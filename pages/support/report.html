@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+ <!-- Page Title -->
+<title>Report an Issue - Support | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/support/report.html">
+<meta name="description" content="Report any issues, bugs, or errors you encounter on Ace Varsity. Our team will review and fix them quickly.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Report an Issue - Support | Ace Varsity">
+<meta property="og:description" content="Report any issues, bugs, or errors you encounter on Ace Varsity. Our team will review and fix them quickly.">
+<meta property="og:url" content="https://acevarsity.com.ng/pages/support/report.html">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report an Issue - Support | Ace Varsity">
+<meta name="twitter:description" content="Report any issues, bugs, or errors you encounter on Ace Varsity. Our team will review and fix them quickly.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+  <!-- Font Awesome 6 (Free Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main-style.css">
+  <link rel="stylesheet" href="../../css/pages/support/report.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+
+  <style>
+    /* Additional styles for email disclaimer and improved UX */
+    .email-disclaimer {
+      background: var(--soft-blue);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--slate-light);
+      border-left: 3px solid var(--primary-gold);
+    }
+    .email-disclaimer i {
+      color: var(--primary-gold);
+      font-size: 1.2rem;
+    }
+    @media (max-width: 640px) {
+      .email-disclaimer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .form-message {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      display: none;
+    }
+    .form-message.success {
+      background: #10B98120;
+      color: var(--success-green);
+      border-left: 4px solid var(--success-green);
+      display: block;
+    }
+    .form-message.error {
+      background: #EF444420;
+      color: var(--error-red);
+      border-left: 4px solid var(--error-red);
+      display: block;
+    }
+    .form-message.info {
+      background: #3B82F620;
+      color: var(--primary-blue);
+      border-left: 4px solid var(--primary-blue);
+      display: block;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+    }
+    .radio-option:hover {
+      border-color: var(--primary-gold);
+      background: var(--soft-blue);
+    }
+    .radio-option input[type="radio"] {
+      accent-color: var(--primary-gold);
+      margin: 0;
+    }
+
+    .file-attachment {
+      border: 2px dashed var(--border-light);
+      padding: var(--space-lg);
+      text-align: center;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .file-attachment:hover {
+      border-color: var(--primary-gold);
+      background: var(--soft-blue);
+    }
+    .inline-hint {
+      font-size: 0.8rem;
+      color: var(--slate-light);
+      margin-top: 4px;
+    }
+    .inline-hint i {
+      margin-right: 4px;
+    }
+  </style>
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Report An Issue",
+      "item": "https://acevarsity.com.ng/pages/support/help.html"
+    }
+  ]
+}
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body> 
+
+  <div id="nav-bar"></div>
+
+<main>
+  <section class="report-hero">
+    <div class="container">
+      <h1><i class="fas fa-bug"></i> Report an Issue</h1>
+      <p>Help us improve Ace varsity. Whether it's a broken link, wrong answer in past questions, CBT glitch, or any suggestion — we value your feedback.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="form-container">
+      <div class="form-header">
+        <h2><i class="fas fa-flag-checkered"></i> Issue Reporting Form</h2>
+        <p style="margin-top: 6px;">All reports are reviewed within 24-48 hours. Thank you for making our platform better.</p>
+      </div>
+      <div class="form-body">
+        
+        <!-- Email Disclaimer -->
+        <div class="email-disclaimer">
+          <i class="fas fa-envelope"></i>
+          <span>Your report will be submitted directly to our team for review. You can also email us directly at <strong>acevarsityng@gmail.com</strong></span>
+        </div>
+
+        <form id="reportIssueForm">
+          <div class="form-group">
+            <label>Full Name <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="e.g., Ibrahim Musa" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <input type="email" id="email" placeholder="yourmail@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Issue Category <span class="required">*</span></label>
+            <select id="issueCategory" required>
+              <option value="">-- Select category --</option>
+              <option value="Broken Link / 404">Broken Link / 404 Error</option>
+              <option value="Wrong Content / Past Question Error">Wrong Content / Past Question Error</option>
+              <option value="CBT Practice Issue">CBT Practice Issue (timer, scoring)</option>
+              <option value="Login / Account Access">Login / Account Access</option>
+              <option value="Resource Download Problem">Resource Download Problem</option>
+              <option value="Feature Request / Suggestion">Feature Request / Suggestion</option>
+              <option value="Billing / Payment (Paystack)">Billing / Payment (Paystack)</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Page URL or Resource Name</label>
+            <input type="text" id="pageUrl" placeholder="e.g., /resources/past-questions/csc101.pdf">
+            <div class="inline-hint"><i class="fas fa-link"></i> Provide the specific link where issue occurred (if applicable).</div>
+          </div>
+          <div class="form-group">
+            <label>Describe the Issue <span class="required">*</span></label>
+            <textarea id="issueDescription" rows="5" placeholder="Please explain clearly what went wrong, what you expected, and steps to reproduce the issue..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Severity <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="severity" value="Low" checked> <i class="fas fa-thermometer-low"></i> Low (Minor typo, suggestion)</label>
+              <label class="radio-option"><input type="radio" name="severity" value="Medium"> <i class="fas fa-thermometer-half"></i> Medium (Inconvenient, missing resource)</label>
+              <label class="radio-option"><input type="radio" name="severity" value="High"> <i class="fas fa-thermometer-high"></i> High (Broken feature, wrong answers, payment)</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Attach Screenshot (Optional)</label>
+            <div class="file-attachment" id="fileDropZone">
+              <i class="fas fa-cloud-upload-alt" style="font-size: 1.5rem; color: var(--primary-gold);"></i>
+              <p style="margin-top: 6px;">Click or drag & drop screenshot (PNG, JPG)</p>
+              <input type="file" id="screenshotFile" accept="image/*" style="display: none;">
+            </div>
+            <div class="inline-hint" id="fileNameDisplay"></div>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Report</button>
+          <div id="formFeedback" class="form-message"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Quick Tips Card -->
+    <div class="tips-card">
+      <div style="display: flex; gap: 12px; align-items: flex-start;">
+        <i class="fas fa-lightbulb" style="font-size: 1.8rem; color: var(--primary-gold);"></i>
+        <div>
+          <h3><i class="fas fa-hand-sparkles"></i> Before you report:</h3>
+          <ul style="margin-left: 1.2rem; color: var(--slate-light);">
+            <li>Refresh the page or try clearing cache for temporary glitches.</li>
+            <li>Ensure you're using the latest version of Chrome/Firefox/Edge.</li>
+            <li>For past question errors, mention the course code and year.</li>
+            <li>We prioritize high-severity issues (wrong answers, broken CBT).</li>
+          </ul>
+          <p style="margin-top: 8px;">📞 Alternatively, email <strong>acevarsityng@gmail.com</strong> or WhatsApp <strong>+234 903 436 3005</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+ <!-- footer -->
+  <div id="footer"></div>
+
+<script src="../../js/core/supabase-config.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script>
+  // ============================================================
+  // REPORT ISSUE FORM - SUPABASE (issue_reports table)
+  // ============================================================
+
+  fetch("../../components/navbar.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("nav-bar").innerHTML = data;
+    
+      // Load navbar.js after navbar HTML is injected
+      const navScript = document.createElement('script');
+      navScript.src = "../../js/components/navbar.js";
+      document.body.appendChild(navScript);
+    });
+
+  fetch("../../components/footer.html")
+    .then(res => res.text())
+    .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+
+  (function() {
+    // Dark Mode
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+      localStorage.setItem('unimaidReportDark', isDark ? 'enabled' : 'disabled');
+    }
+    function toggleDark() {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark';
+      setDarkMode(!current);
+    }
+    if (darkToggle) {
+      darkToggle.addEventListener('click', toggleDark);
+      const saved = localStorage.getItem('unimaidReportDark');
+      if (saved === 'enabled') setDarkMode(true);
+      else setDarkMode(false);
+    }
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+        hamburger.setAttribute('aria-expanded', !expanded);
+      });
+    }
+
+    // File upload
+    const fileInput = document.getElementById('screenshotFile');
+    const dropZone = document.getElementById('fileDropZone');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      if (fileInput.files.length > 0) {
+        fileNameDisplay.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success-green);"></i> Selected: ${fileInput.files[0].name}`;
+      } else {
+        fileNameDisplay.innerHTML = '';
+      }
+    });
+    
+    // drag & drop
+    dropZone.addEventListener('dragover', (e) => { 
+      e.preventDefault(); 
+      dropZone.style.borderColor = 'var(--primary-gold)'; 
+    });
+    dropZone.addEventListener('dragleave', () => { 
+      dropZone.style.borderColor = 'var(--border-light)'; 
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = 'var(--border-light)';
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        fileNameDisplay.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success-green);"></i> Selected: ${fileInput.files[0].name}`;
+      }
+    });
+
+    // ============================================================
+    // FORM SUBMISSION HANDLER - SUPABASE (issue_reports table)
+    // ============================================================
+    const form = document.getElementById('reportIssueForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      // Get values
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const category = document.getElementById('issueCategory').value;
+      const description = document.getElementById('issueDescription').value.trim();
+      const pageUrl = document.getElementById('pageUrl').value.trim();
+      const severityRadio = document.querySelector('input[name="severity"]:checked');
+      const severityLabel = severityRadio ? severityRadio.value : 'Low';
+      const severity = severityLabel.toLowerCase(); // table check constraint expects lowercase
+      const screenshotFile = fileInput.files.length ? fileInput.files[0] : null;
+
+      // Validation
+      if (!fullName || !email || !category || !description) {
+        feedbackDiv.className = 'form-message error';
+        feedbackDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please fill all required fields (Name, Email, Category, Description).';
+        return;
+      }
+      if (!email.includes('@') || !email.includes('.')) {
+        feedbackDiv.className = 'form-message error';
+        feedbackDiv.innerHTML = '<i class="fas fa-envelope-exclamation"></i> Enter a valid email address.';
+        return;
+      }
+      if (screenshotFile && screenshotFile.size > 10 * 1024 * 1024) {
+        feedbackDiv.className = 'form-message error';
+        feedbackDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Screenshot is too large — max 10MB.';
+        return;
+      }
+
+      const submitBtn = form.querySelector('.btn-submit');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
+
+      try {
+        await window.supabaseReady.catch(() => {});
+        if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
+          throw new Error('Service unavailable. Please refresh the page and try again.');
+        }
+
+        // Upload screenshot (if provided) to the private
+        // "issue-screenshots" bucket — not public, since a bug-report
+        // screenshot can easily contain personal account details.
+        let screenshotPath = null;
+        if (screenshotFile) {
+          const fileExt = screenshotFile.name.split('.').pop();
+          screenshotPath = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${fileExt}`;
+          const { error: uploadError } = await supabase.storage
+            .from('issue-screenshots')
+            .upload(screenshotPath, screenshotFile);
+          if (uploadError) throw uploadError;
+        }
+
+        const { error } = await supabase.from('issue_reports').insert({
+          full_name: fullName,
+          email: email,
+          issue_category: category,
+          page_url: pageUrl || null,
+          issue_description: description,
+          severity: severity,
+          screenshot_url: screenshotPath
+        });
+        if (error) throw error;
+
+        form.reset();
+        if (fileNameDisplay) fileNameDisplay.innerHTML = '';
+        document.querySelector('input[value="Low"]').checked = true;
+
+        feedbackDiv.className = 'form-message success';
+        feedbackDiv.textContent = '';
+        const icon = document.createElement('i');
+        icon.className = 'fas fa-check-circle';
+        feedbackDiv.appendChild(icon);
+        feedbackDiv.appendChild(document.createTextNode(
+          ` Thank you ${fullName}! Your report has been submitted. Our support team will review and respond within 48 hours. 🎓`
+        ));
+        feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (error) {
+        console.error('Issue report submit error:', error);
+        feedbackDiv.className = 'form-message error';
+        feedbackDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Something went wrong submitting your report. Please try again or email us directly at acevarsityng@gmail.com';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Report';
+        setTimeout(() => {
+          feedbackDiv.className = 'form-message';
+          feedbackDiv.innerHTML = '';
+        }, 10000);
+      }
+    });
+    
+  })();
+</script>
+</body>
+</html>

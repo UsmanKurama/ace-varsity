@@ -1,0 +1,189 @@
+   
+    /* Accessibility focus styles - enhanced */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Skip to content link - for keyboard users */
+    .skip-to-content {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary-gold);
+      color: #1E3A8A;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-weight: bold;
+      z-index: 999;
+      transition: top 0.2s;
+    }
+
+    .skip-to-content:focus {
+      top: 0;
+    }
+
+    /* Hero */
+    .accessibility-hero {
+      background: linear-gradient(120deg, var(--primary-blue) 0%, #2b4a9e 100%);
+      color: white;
+      padding: var(--space-2xl) 0;
+      text-align: center;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      margin-bottom: var(--space-xl);
+    }
+
+    .accessibility-hero h1 { 
+      color: white; 
+    }
+
+    .accessibility-hero p { 
+      max-width: 700px; 
+      margin: var(--space-md) auto 0; 
+      opacity: 0.9; 
+    }
+
+    /* Accessibility Toolbar */
+    .accessibility-toolbar {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      border: 1px solid var(--border-light);
+      position: sticky;
+      top: 70px;
+      z-index: 99;
+      backdrop-filter: blur(8px);
+    }
+
+    .accessibility-btn {
+      background: var(--soft-blue);
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .accessibility-btn:hover {
+      background: var(--primary-gold);
+      transform: scale(1.02);
+    }
+    
+    .accessibility-btn.active {
+      background: var(--primary-gold);
+      color: #1E3A8A;
+    }
+
+    /* Content Container */
+    .accessibility-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .accessibility-section {
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .accessibility-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    
+    .accessibility-section h2 {
+      font-size: 1.5rem;
+      color: var(--primary-blue);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .accessibility-section h2 i {
+      color: var(--primary-gold);
+      font-size: 1.3rem;
+    }
+
+    .accessibility-section h3 {
+      font-size: 1.1rem;
+      color: var(--primary-blue);
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+
+    .accessibility-section p {
+      margin-bottom: var(--space-md);
+      color: var(--slate-light);
+    }
+
+    .accessibility-section ul, .accessibility-section ol {
+      margin: var(--space-md) 0 var(--space-md) var(--space-lg);
+      color: var(--slate-light);
+    }
+
+    .accessibility-section li {
+      margin-bottom: var(--space-sm);
+    }
+    
+    .highlight-box {
+      background: var(--soft-blue);
+      border-left: 4px solid var(--primary-gold);
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .compliance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--success-green);
+      color: white;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    .last-updated {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--slate-light);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (max-width: 768px) {
+      .accessibility-card { 
+        padding: var(--space-lg); 
+      }
+
+      .accessibility-section h2 { 
+        font-size: 1.3rem; 
+      }
+
+      .accessibility-toolbar { 
+        top: 60px; 
+      }
+      
+      .accessibility-btn { 
+        padding: 6px 12px; 
+        font-size: 0.75rem; 
+      }
+    }

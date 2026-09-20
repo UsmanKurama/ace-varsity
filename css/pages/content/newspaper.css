@@ -1,0 +1,220 @@
+
+    /* Hero Section */
+    .hero {
+      background: var(--primary-blue);
+      color: white;
+      padding: 3rem 0;
+      text-align: center;
+      border-radius: 0 0 2rem 2rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 { 
+        font-size: clamp(1.8rem, 5vw, 2.5rem); 
+        font-weight: 800; 
+        margin-bottom: 0.5rem; 
+    }
+
+    .hero h1 { 
+        color: white; 
+        margin-right: 10px; 
+    }
+
+    .hero p { 
+        max-width: 700px; 
+        margin: 0 auto; 
+        opacity: 0.9; 
+        font-size: 1rem; 
+    }
+
+    /* Stats Banner */
+    .stats-banner {
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border: 1px solid var(--primary-gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-item { 
+      text-align: center; 
+    }
+
+    .stat-number { 
+      font-size: 1.8rem; 
+      font-weight: 800; 
+      color: var(--primary-blue); 
+    }
+
+    .stat-label { 
+      font-size: 0.75rem; 
+        color: var(--slate); 
+        text-transform: uppercase; 
+        letter-spacing: 1px; 
+      }
+
+    /* Search and Filter */
+    .search-section {
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 500px;
+      margin: 0 auto 1rem;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-full);
+      background: var(--bg-white);
+      font-size: 0.9rem;
+    }
+    
+    .search-box input:focus { 
+      outline: none; 
+      border-color: var(--primary-gold); 
+    }
+
+    .alphabet-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .alpha-btn {
+      background: var(--bg-white);
+      border: 1px solid var(--slate-200);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .alpha-btn:hover, .alpha-btn.active {
+      background: var(--primary-gold);
+      border-color: var(--primary-gold);
+      color: var(--primary-blue);
+    }
+
+    /* Newspapers Grid */
+    .newspapers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .news-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid var(--slate-200);
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-gold);
+    }
+
+    .news-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+
+    .news-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+
+    .news-badge {
+      background: var(--slate-200);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+
+    .news-focus {
+      display: inline-block;
+      background: rgba(245,166,35,0.15);
+      color: var(--primary-gold-dark);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .news-summary {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .news-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: gap 0.2s;
+    }
+
+    .news-link:hover { gap: 12px; }
+
+    /* Letter Section Header */
+    .letter-section {
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .letter-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-gold);
+      border-bottom: 3px solid var(--primary-gold);
+      display: inline-block;
+      padding-bottom: 0.25rem;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+    }
+
+    @media (max-width: 640px) {
+      .newspapers-grid { 
+        grid-template-columns: 1fr; 
+      }
+
+      .search-box { 
+        flex-direction: column; 
+      }
+
+      .stats-banner { 
+        flex-direction: column; 
+        align-items: center; gap: 1rem; 
+      }
+    } 

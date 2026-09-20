@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Reset Password | Ace Varsity</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/main-style.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .auth-container { max-width: 480px; margin: 2rem auto; padding: 0 1.5rem; }
+    .auth-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-md);
+    }
+    .auth-header { text-align: center; margin-bottom: var(--space-xl); }
+    .auth-header h1 { font-size: 1.8rem; margin-bottom: var(--space-sm); }
+    .auth-header p { color: var(--slate-light); }
+    .form-group { margin-bottom: var(--space-lg); }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-gold);
+      box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--primary-gold);
+      color: var(--primary-blue);
+      border: none;
+      padding: 14px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-submit:hover {
+      background: var(--primary-gold-dark);
+      transform: translateY(-2px);
+    }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-links {
+      text-align: center;
+      margin-top: var(--space-lg);
+      font-size: 0.9rem;
+    }
+    .auth-links a {
+      color: var(--primary-gold);
+      text-decoration: none;
+    }
+    .auth-links a:hover { text-decoration: underline; }
+    .form-message {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      display: none;
+    }
+    .form-message.success {
+      background: #10B98120;
+      color: var(--success-green);
+      border-left: 4px solid var(--success-green);
+      display: block;
+    }
+    .form-message.error {
+      background: #EF444420;
+      color: var(--error-red);
+      border-left: 4px solid var(--error-red);
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- nav-bar -->
+  <div id="nav-bar"></div>
+
+  <main>
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1><i class="fas fa-key" style="color: var(--primary-gold);"></i> Reset Password</h1>
+          <p>Enter your email address and we'll send you a reset link</p>
+        </div>
+
+        <div id="formMessage" class="form-message"></div>
+
+        <form id="resetForm">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="youremail@example.com" required>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Send Reset Link
+          </button>
+        </form>
+
+        <div class="auth-links">
+          <a href="/login.html"><i class="fas fa-arrow-left"></i> Back to Login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- footer -->
+  <div id="footer"></div>
+
+  <script src="js/core/supabase-config.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script>
+    // Load components
+    fetch("components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        const navScript = document.createElement('script');
+        navScript.src = "js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+
+    fetch("components/footer.html")
+      .then(res => res.text())
+      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="js/components/footer.js";document.body.appendChild(s);})());
+
+    // ============================================================
+    // PASSWORD RESET FORM HANDLING
+    // ============================================================
+    const form = document.getElementById('resetForm');
+    const email = document.getElementById('email');
+    const submitBtn = document.getElementById('submitBtn');
+    const formMessage = document.getElementById('formMessage');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const emailVal = email.value.trim();
+
+      if (!emailVal) {
+        showMessage('Please enter your email address.', 'error');
+        return;
+      }
+      if (!emailVal.includes('@') || !emailVal.includes('.')) {
+        showMessage('Please enter a valid email address.', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending...';
+
+      const result = await resetPassword(emailVal);
+
+      if (result.success) {
+        showMessage('Password reset link sent! Please check your email.', 'success');
+        form.reset();
+      } else {
+        showMessage(result.error || 'Failed to send reset link. Please try again.', 'error');
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Reset Link';
+    });
+
+    function showMessage(msg, type) {
+      formMessage.textContent = msg;
+      formMessage.className = 'form-message ' + type;
+      formMessage.style.display = 'block';
+      setTimeout(() => {
+        formMessage.style.display = 'none';
+      }, 5000);
+    }
+
+    // Back to Top
+    const backBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) backBtn.classList.add('visible');
+      else backBtn.classList.remove('visible');
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Dark Mode
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      if (darkToggle) darkToggle.innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('aceVarsityAuthDark', isDark ? 'enabled' : 'disabled');
+    }
+    if (darkToggle) {
+      const saved = localStorage.getItem('aceVarsityAuthDark');
+      if (saved === 'enabled') setDarkMode(true);
+      darkToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark';
+        setDarkMode(!current);
+      });
+    }
+  </script>
+</body>
+</html>

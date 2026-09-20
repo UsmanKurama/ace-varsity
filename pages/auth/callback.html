@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Callback | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/auth/callback.html">
+<meta name="robots" content="noindex, follow">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f8fafc;
+        }
+        .container {
+            text-align: center;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            max-width: 420px;
+            width: 90%;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #f59e0b;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .link {
+            color: #f59e0b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        h2 {
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+        p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        .mt-4 { margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner" id="spinner"></div>
+        <h2 id="title">Processing Authentication...</h2>
+        <p id="message">Please wait while we complete your sign in.</p>
+    </div>
+
+<script src="/js/core/supabase-config.js"></script>
+    <script>
+        async function handleOAuthCallback() {
+            try {
+                // IMPORTANT: don't just call getSession() once here. The
+                // Supabase client exchanges the OAuth code/hash in the URL
+                // for a session asynchronously right after it's created
+                // (in supabase-config.js), and that exchange is not
+                // guaranteed to finish before this script runs. Calling
+                // getSession() immediately can catch it mid-flight and
+                // return null even though sign-in is about to succeed —
+                // showing "Authentication Failed" for a real success.
+                //
+                // First check for an error the provider put in the URL
+                // (e.g. the user denied access) so we can fail fast.
+                const urlParams = new URLSearchParams(window.location.search);
+                const hashParams = new URLSearchParams(window.location.hash.slice(1));
+                const providerError = urlParams.get('error_description') || urlParams.get('error') ||
+                    hashParams.get('error_description') || hashParams.get('error');
+                if (providerError) {
+                    throw new Error(providerError);
+                }
+
+                // Wait for the (possibly retrying) Supabase client init
+                // before using it at all.
+                await window.supabaseReady;
+
+                // If a session already exists (exchange already finished), use it.
+                const { data: initial } = await supabase.auth.getSession();
+                if (initial.session) {
+                    onAuthSuccess();
+                    return;
+                }
+
+                // Otherwise wait for the client to finish exchanging the
+                // code and fire SIGNED_IN, with a timeout as a fallback.
+                let settled = false;
+                const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+                    if (settled) return;
+                    if (session) {
+                        settled = true;
+                        listener.subscription.unsubscribe();
+                        onAuthSuccess();
+                    }
+                });
+
+                setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    listener.subscription.unsubscribe();
+                    onAuthFailure(new Error('Authentication timed out. Please try again.'));
+                }, 8000);
+            } catch (error) {
+                onAuthFailure(error);
+            }
+        }
+
+        function onAuthSuccess() {
+            document.getElementById('spinner').style.display = 'none';
+            document.getElementById('title').innerHTML = '<span class="success">✅ Success!</span>';
+            document.getElementById('message').innerHTML =
+                'You have been successfully authenticated. Redirecting to dashboard...';
+
+            setTimeout(() => {
+                window.location.href = '/pages/auth/dashboard.html';
+            }, 1500);
+        }
+
+        function onAuthFailure(error) {
+            console.error('Callback error:', error);
+            document.getElementById('spinner').style.display = 'none';
+            document.getElementById('title').innerHTML = '<span class="error">❌ Authentication Failed</span>';
+
+            // SECURITY: error.message can come directly from an attacker-
+            // controlled URL query param (?error_description=...) — an
+            // attacker could craft a callback link containing HTML/script
+            // and send it to a victim. Never insert it via innerHTML.
+            // textContent for the untrusted part, static markup for the rest.
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = '';
+            const textNode = document.createTextNode(
+                error.message || 'Something went wrong. Please try again.'
+            );
+            messageEl.appendChild(textNode);
+            messageEl.appendChild(document.createElement('br'));
+            messageEl.appendChild(document.createElement('br'));
+            const link = document.createElement('a');
+            link.href = '/pages/auth/login.html';
+            link.className = 'link';
+            link.textContent = '← Return to Sign In';
+            messageEl.appendChild(link);
+        }
+
+        window.onload = handleOAuthCallback;
+    </script>
+</body>
+</html>

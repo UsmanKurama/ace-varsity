@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ 
+<meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <!-- Page Title -->
+<title>Self Improvement - Personal Development for Students | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/tools/self-improvement-books.html">
+<meta name="description" content="Discover self-improvement tips, personal development strategies, and growth resources for Nigerian students.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Self Improvement - Personal Development for Students | Ace Varsity">
+<meta property="og:description" content="Discover self-improvement tips, personal development strategies, and growth resources for Nigerian students.">
+<meta property="og:url" content="https://acevarsity.com.ng/pages/tools/self-improvement-books.html">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self Improvement - Personal Development for Students | Ace Varsity">
+<meta name="twitter:description" content="Discover self-improvement tips, personal development strategies, and growth resources for Nigerian students.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main-style.css">
+  <link rel="stylesheet" href="../../css/pages/tools/self-improvement-books.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Self improvement Books",
+      "item": "https://acevarsity.com.ng/pages/tools/self-improvement-books.html"
+    }
+  ]
+}
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+   <!-- nav-bar -->
+  <div id="nav-bar"></div>
+
+<main>
+  <section class="books-hero">
+    <div class="container" style="max-width:1280px; margin:0 auto; padding:0 1.5rem;">
+      <h1><i class="fas fa-brain"></i> Self Improvement Books</h1>
+      <p>Curated collection of transformative books for students, entrepreneurs, and lifelong learners. Boost productivity, mindset, leadership, and emotional intelligence.</p>
+    </div>
+  </section>
+
+  <div class="container" style="max-width:1280px; margin:0 auto; padding:0 1.5rem;">
+    <!-- Filter Bar -->
+    <div class="filter-section">
+      <div class="filter-group"><label><i class="fas fa-search"></i> Search Book</label><input type="text" id="searchBook" placeholder="Title, author, keyword..."></div>
+      <div class="filter-group"><label><i class="fas fa-tag"></i> Category</label>
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Productivity">🚀 Productivity</option>
+          <option value="Mindset">🧠 Mindset & Psychology</option>
+          <option value="Leadership">👔 Leadership</option>
+          <option value="Communication">💬 Communication</option>
+          <option value="Finance">💰 Financial Growth</option>
+          <option value="Wellness">🧘 Wellness & Habit</option>
+        </select>
+      </div>
+      <button id="resetBooksBtn" class="btn btn-outline"><i class="fas fa-undo-alt"></i> Reset</button>
+    </div>
+
+    <!-- Books Grid -->
+    <div id="booksGridContainer" class="books-grid"></div>
+    <div id="noResultsMsg" class="no-results" style="display: none;"><i class="fas fa-book-open"></i> No books match your filters. Try different keywords.</div>
+
+    <!-- Inspirational Quote -->
+    <div style="background: var(--bg-white); border-radius: var(--radius-lg); padding: var(--space-lg); margin-top: var(--space-xl); text-align: center; border: 1px solid var(--border-light);">
+      <i class="fas fa-quote-left" style="color: var(--primary-gold); font-size: 1.8rem;"></i>
+      <p style="font-style: italic; margin: var(--space-sm) 0;">"The only limit to your impact is your imagination and commitment." — Tony Robbins</p>
+      <p style="font-size: 0.8rem;">📚 Read, reflect, and transform. Every book is a stepping stone to greatness.</p>
+    </div>
+  </div>
+</main>
+
+ <!-- footer -->
+  <div id="footer"></div>
+
+<script src="../../js/core/supabase-config.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script>
+   fetch("../../components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        // Load navbar.js after navbar HTML is injected
+        const navScript = document.createElement('script');
+        navScript.src = "../../js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+  
+      
+    fetch("../../components/footer.html")
+      .then(res => res.text())
+      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+  (function() {
+    // ---------- SELF IMPROVEMENT BOOKS DATABASE (Rich, Realistic) ----------
+    const books = [
+      { id: 1, title: "Atomic Habits", author: "James Clear", category: "Productivity", description: "Tiny changes, remarkable results. Learn how to build good habits and break bad ones.", coverIcon: "fas fa-seedling", link: "#" },
+      { id: 2, title: "The 7 Habits of Highly Effective People", author: "Stephen R. Covey", category: "Productivity", description: "Powerful lessons in personal change, proactive behavior, and leadership.", coverIcon: "fas fa-chart-line", link: "#" },
+      { id: 3, title: "Mindset: The New Psychology of Success", author: "Carol S. Dweck", category: "Mindset", description: "Fixed vs. growth mindset — how our beliefs shape our potential.", coverIcon: "fas fa-brain", link: "#" },
+      { id: 4, title: "How to Win Friends and Influence People", author: "Dale Carnegie", category: "Communication", description: "Timeless principles for effective communication and building relationships.", coverIcon: "fas fa-handshake", link: "#" },
+      { id: 5, title: "Deep Work", author: "Cal Newport", category: "Productivity", description: "Rules for focused success in a distracted world.", coverIcon: "fas fa-bullseye", link: "#" },
+      { id: 6, title: "The Power of Now", author: "Eckhart Tolle", category: "Wellness", description: "Spiritual enlightenment and living in the present moment.", coverIcon: "fas fa-sun", link: "#" },
+      { id: 7, title: "Leaders Eat Last", author: "Simon Sinek", category: "Leadership", description: "Why great leaders create environments where people feel safe.", coverIcon: "fas fa-users", link: "#" },
+      { id: 8, title: "Rich Dad Poor Dad", author: "Robert Kiyosaki", category: "Finance", description: "Financial literacy and building wealth through assets.", coverIcon: "fas fa-dollar-sign", link: "#" },
+      { id: 9, title: "Grit: The Power of Passion and Perseverance", author: "Angela Duckworth", category: "Mindset", description: "Why grit matters more than talent for success.", coverIcon: "fas fa-fire", link: "#" },
+      { id: 10, title: "The 5 AM Club", author: "Robin Sharma", category: "Productivity", description: "Morning routine mastery for peak performance.", coverIcon: "fas fa-clock", link: "#" },
+      { id: 11, title: "Dare to Lead", author: "Brené Brown", category: "Leadership", description: "Brave work, tough conversations, and whole hearts.", coverIcon: "fas fa-crown", link: "#" },
+      { id: 12, title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson", category: "Mindset", description: "Counterintuitive approach to living a good life.", coverIcon: "fas fa-feather-alt", link: "#" },
+      { id: 13, title: "Thinking, Fast and Slow", author: "Daniel Kahneman", category: "Mindset", description: "Two systems that drive the way we think and make decisions.", coverIcon: "fas fa-robot", link: "#" },
+      { id: 14, title: "You Are a Badass", author: "Jen Sincero", category: "Mindset", description: "How to stop doubting your greatness and start living an awesome life.", coverIcon: "fas fa-star", link: "#" },
+      { id: 15, title: "The Psychology of Money", author: "Morgan Housel", category: "Finance", description: "Timeless lessons on wealth, greed, and happiness.", coverIcon: "fas fa-coins", link: "#" }
+    ];
+
+    // DOM elements
+    const container = document.getElementById('booksGridContainer');
+    const searchInput = document.getElementById('searchBook');
+    const categorySelect = document.getElementById('categoryFilter');
+    const resetBtn = document.getElementById('resetBooksBtn');
+    const noResultsDiv = document.getElementById('noResultsMsg');
+
+    // Render books
+    function renderBooks() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      const category = categorySelect.value;
+
+      let filtered = books.filter(book => {
+        const matchSearch = searchTerm === '' || book.title.toLowerCase().includes(searchTerm) || book.author.toLowerCase().includes(searchTerm) || book.description.toLowerCase().includes(searchTerm);
+        const matchCategory = category === 'all' || book.category === category;
+        return matchSearch && matchCategory;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        noResultsDiv.style.display = 'block';
+        return;
+      }
+      noResultsDiv.style.display = 'none';
+
+      container.innerHTML = filtered.map(book => `
+        <div class="book-card">
+          <div class="book-cover"><i class="${book.coverIcon}"></i></div>
+          <div class="book-content">
+            <div class="book-title">${book.title}</div>
+            <div class="book-author">by ${book.author}</div>
+            <div class="book-meta"><span class="category-badge"><i class="fas fa-tag"></i> ${book.category}</span></div>
+            <div class="book-description">${book.description}</div>
+            <div class="book-actions">
+              <button class="btn-sm" data-book="${book.title}" data-link="${book.link}"><i class="fas fa-download"></i> Get Summary</button>
+              <button class="btn-sm btn-outline-sm" data-book="${book.title}" style="background:transparent; border:1px solid var(--primary-gold);"><i class="fas fa-bookmark"></i> Save</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // attach event listeners for demo buttons
+      document.querySelectorAll('.btn-sm').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const bookTitle = btn.dataset.book;
+          if (btn.innerHTML.includes('Get Summary')) {
+            alert(`📘 "${bookTitle}" — Full summary & reading guide will be available in the professional version. Stay tuned for free downloadable PDFs!`);
+          } else {
+            alert(`🔖 "${bookTitle}" has been saved to your reading list. (Feature coming soon with user accounts)`);
+          }
+        });
+      });
+    }
+
+    // Event listeners
+    searchInput.addEventListener('input', renderBooks);
+    categorySelect.addEventListener('change', renderBooks);
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      categorySelect.value = 'all';
+      renderBooks();
+    });
+
+    // Dark Mode Toggle
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+      localStorage.setItem('unimaidBooksDark', isDark ? 'enabled' : 'disabled');
+    }
+    function toggleDark() {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark';
+      setDarkMode(!current);
+    }
+    if (darkToggle) {
+      darkToggle.addEventListener('click', toggleDark);
+      const saved = localStorage.getItem('unimaidBooksDark');
+      if (saved === 'enabled') setDarkMode(true);
+      else setDarkMode(false);
+    }
+
+    // Mobile hamburger
+    const hamburger = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        const expanded = hamburger.getAttribute('aria-expanded');
+        hamburger.setAttribute('aria-expanded', !expanded);
+      });
+    }
+
+    // Initial render
+    renderBooks();
+
+    // dummy nav links
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (link.getAttribute('href') === '#') e.preventDefault();
+        if (navLinks && navLinks.classList.contains('active')) navLinks.classList.remove('active');
+        if (!link.innerHTML.includes('Dark')) alert("🔁 Navigate to full website (demo). Self improvement books are ready for reading!");
+      });
+    });
+  })();
+</script>
+</body>
+</html>

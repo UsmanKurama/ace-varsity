@@ -1,0 +1,217 @@
+/* Hero / About spotlight */
+    .about-hero {
+      background: linear-gradient(120deg, var(--primary-blue) 0%, #2b4a9e 100%);
+      color: white;
+      padding: var(--space-2xl) 0;
+      text-align: center;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      margin-bottom: var(--space-xl);
+    }
+
+    .about-hero h1, .about-hero p { 
+      color: white; 
+    }
+
+    .about-hero p { 
+      max-width: 720px; 
+      margin: var(--space-md) auto 0; 
+      opacity: 0.92; 
+    }
+
+    /* Stats / Metrics */
+    .stats-grid { 
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-2xl) 0;
+    }
+
+    .stat-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      transition: all 0.25s;
+    }
+
+    .stat-card i { 
+      font-size: 2.5rem; 
+      color: var(--primary-gold); 
+      margin-bottom: var(--space-sm); 
+    }
+
+    .stat-number { 
+      font-size: 2.5rem; 
+      font-weight: 800; 
+      color: var(--primary-blue); 
+      line-height: 1; 
+    }
+
+    .stat-label { 
+      font-size: 0.9rem; 
+      text-transform: uppercase; 
+      letter-spacing: 1px; 
+      font-weight: 600; 
+    }
+
+    /* Problem/Solution Section (professional cards) */
+    .ps-grid {
+      display: grid;
+      gap: var(--space-lg);
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .ps-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--primary-gold);
+      height: 100%;
+    }
+
+    .ps-card.problem { 
+      border-top-color: #ef4444; 
+    }
+
+    .ps-card.solution { 
+      border-top-color: var(--primary-gold); 
+    }
+
+    .ps-card i { 
+      font-size: 2.3rem; 
+      margin-bottom: var(--space-md); 
+      color: var(--primary-blue); 
+    }
+    
+    /* Roadmap / Milestones */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+    
+    .milestone {
+      display: flex;
+      gap: var(--space-md);
+      background: var(--bg-white);
+      padding: var(--space-lg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      transition: transform 0.2s;
+    }
+
+    .milestone-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--soft-blue);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--primary-gold);
+    }
+    
+    .milestone-content h3 { 
+      margin-bottom: 6px; 
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-gold);
+      color: #1E3A8A;
+      padding: 0.7rem 1.6rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      border: 1px solid var(--primary-gold);
+      color: var(--primary-gold);
+    }
+
+    .btn:hover { 
+      background: var(--primary-gold-dark); 
+      transform: translateY(-2px); 
+    }
+    
+    .founder-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      margin: var(--space-xl) 0;
+      align-items: center;
+      border: 1px solid var(--border-light);
+    }
+
+    .founder-image {
+      background: black;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary-gold);
+      overflow: hidden;
+    }
+
+    .founder-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .founder-info {
+      text-align: justify;
+      min-width: 280px;
+    }
+
+    @media (max-width: 768px) {
+      .ps-grid { 
+        grid-template-columns: 1fr; 
+      }
+
+      .milestone { 
+        flex-direction: column; 
+        align-items: center; 
+        text-align: center; 
+      }
+
+      .founder-card { 
+        flex-direction: column; 
+        text-align: center; 
+      }      
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-outline-gold:hover { 
+      background: var(--primary-gold); 
+      color: white; 
+    }

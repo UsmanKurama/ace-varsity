@@ -1,0 +1,23 @@
+# Ace Varsity — robots.txt
+# https://acevarsity.com.ng
+
+User-agent: *
+Allow: /
+
+# Private / authenticated-only pages — no public content to index,
+# and access is gated by Supabase auth + RLS regardless.
+Disallow: /pages/auth/dashboard.html
+Disallow: /pages/auth/profile.html
+Disallow: /pages/auth/reset-password.html
+Disallow: /pages/auth/callback.html
+Disallow: /pages/admin/
+Disallow: /pages/marketplace/
+
+# Utility page whose content is entirely driven by a query parameter
+# (?file=...) — no single canonical piece of content to rank.
+Disallow: /pages/tools/view-Pdf.html
+
+# Internal planning document, not public-facing content.
+Disallow: /docs/
+
+Sitemap: https://acevarsity.com.ng/sitemap.xml

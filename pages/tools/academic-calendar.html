@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+
+  <!-- Page Title -->
+  <title>Academic Calendar - University Dates & Schedules | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/tools/academic-calendar.html">
+  <meta name="description" content="UNIMAID Academic Calendar 2024-2025. Find important dates, semester schedules, and exam timelines for planning your academic year.">
+<!-- Open Graph -->
+<meta property="og:title" content="Academic Calendar - University Dates & Schedules | Ace Varsity">
+<meta property="og:description" content="Stay updated with the latest academic calendar for Nigerian universities. View semester dates, exam schedules, and holiday breaks.">
+<meta property="og:url" content="https://acevarsity.com.ng/pages/tools/academic-calendar.html">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Academic Calendar - University Dates & Schedules | Ace Varsity">
+<meta name="twitter:description" content="Stay updated with the latest academic calendar for Nigerian universities. View semester dates, exam schedules, and holiday breaks.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+  <!-- Font Awesome 6 (Free Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main-style.css">
+  <link rel="stylesheet" href="../../css/pages/tools/academic-calendar.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  <style>
+
+    :root {
+      --exam-red: #EF4444;
+      --registration-green: #10B981;
+      --holiday-purple: #8B5CF6;
+    }
+  </style>
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Academic-Calendar",
+      "item": "https://acevarsity.com.ng/pages/tools/academic-calendar.html"
+    }
+  ]
+}
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+   <!-- nav-bar -->
+  <div id="nav-bar"></div>
+
+<main>
+  <section class="calendar-hero">
+    <div class="container">
+      <h1><i class="fas fa-calendar-check"></i> Academic Calendar 2024/2025</h1>
+      <p>Stay on track with important dates: Registration, lectures, examinations, breaks, and university deadlines. Filter by session, event type, or search.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-item"><span class="event-badge badge-exam">📝 Examination</span> <span>Exam dates</span></div>
+      <div class="legend-item"><span class="event-badge badge-reg">📌 Registration</span> <span>Course reg & payments</span></div>
+      <div class="legend-item"><span class="event-badge badge-lecture">📖 Lecture Period</span> <span>Teaching weeks</span></div>
+      <div class="legend-item"><span class="event-badge badge-holiday">🏖️ Holiday/Break</span> <span>University closure</span></div>
+      <div class="legend-item"><span class="event-badge badge-deadline">⏰ Deadline</span> <span>Add/Drop, submission</span></div>
+    </div>
+
+    <!-- Filters & Actions -->
+    <div class="calendar-controls">
+      <div class="filter-group"><label><i class="fas fa-calendar-week"></i> Academic Session</label>
+        <select id="sessionFilter">
+          <option value="2025/2026">2025/2026 Session</option>
+          <option value="2026/2027">2026/2027 Coming Soon</option>
+        </select>
+      </div>
+      <div class="filter-group"><label><i class="fas fa-tag"></i> Event Type</label>
+        <select id="typeFilter">
+          <option value="all">All Events</option>
+          <option value="Registration">Registration</option>
+          <option value="Lecture">Lecture Period</option>
+          <option value="Examination">Examination</option>
+          <option value="Break">Break / Holiday</option>
+          <option value="Deadline">Deadline</option>
+        </select>
+      </div>
+      <div class="filter-group"><label><i class="fas fa-search"></i> Search Event</label>
+        <input type="text" id="searchEvent" placeholder="e.g., registration, exam...">
+      </div>
+      <button id="resetCalendarBtn" class="btn btn-outline"><i class="fas fa-undo-alt"></i> Reset</button>
+      <button id="exportIcalBtn" class="btn"><i class="fas fa-download"></i> Export .ics</button>
+    </div>
+
+    <!-- Calendar Table -->
+    <div class="calendar-table-wrapper">
+      <table class="calendar-table" id="calendarTable">
+        <thead>
+          <tr><th>Date</th><th>Event</th><th>Type</th><th>Details</th></tr>
+        </thead>
+        <tbody id="calendarBody">
+          <!-- dynamic injection -->
+        </tbody>
+      </table>
+    </div>
+    <div id="noEventMsg" style="text-align: center; padding: 2rem; display: none; background: var(--bg-white); border-radius: var(--radius-lg);">
+      <i class="fas fa-calendar-times"></i> No events match your filters. Try adjusting session or search.
+    </div>
+
+    <!-- Additional semester card -->
+    <div style="background: var(--bg-white); border-radius: var(--radius-lg); padding: var(--space-lg); margin-top: var(--space-md); border: 1px solid var(--border-light);">
+      <h3><i class="fas fa-bell" style="color: var(--primary-gold);"></i> Upcoming Deadlines</h3>
+      <div id="upcomingAlerts"></div>
+    </div>
+  </div>
+</main>
+ 
+
+<button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+ <!-- footer -->
+  <div id="footer"></div>
+
+<script src="../../js/core/supabase-config.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script>
+   fetch("../../components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        // Load navbar.js after navbar HTML is injected
+        const navScript = document.createElement('script');
+        navScript.src = "../../js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+  
+      
+    fetch("../../components/footer.html")
+      .then(res => res.text())
+      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+      
+
+  // Back to Top button
+  const backBtn = document.getElementById('backToTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) backBtn.classList.add('visible');
+    else backBtn.classList.remove('visible');
+  });
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+
+  (function() {
+    // ---------- DYNAMIC ACADEMIC CALENDAR DATA (UNIMAID style) ----------
+    const calendarEvents = {
+      "2025/2026": [
+        { id: 1, date: "2026-01-15", event: "First Semester 2025/2026 Academic Section Commences (Week 2)", type: "Lecture", details: "Begining of First Semester Academic Session." },
+        { id: 2, date: "2026-04-13", event: "First Semester 2025/2026 session Examination Commence (Week 16)", type: "Examination", details: "Begining of First semester Examination." },
+        { id: 3, date: "2026-05-08", event: "First Semester 2025/2026 Academic Section Examination End (Week 19)", type: "Deadline", details: "End of First Semester Examination." },
+        { id: 4, date: "2026-05-11", event: "Post Graduate Examination Commence (Week 20)", type: "Examination", details: "Begining of Post Graduate Examination." },
+        { id: 5, date: "2026-05-22", event: "Post Graduate College Examination Ends (Week 21)", type: "Break", details: "Ends of Post Graduate Examination." },
+        { id: 6, date: "2026-05-25", event: "Second Semester 2025/2026 Academic Sessions Begins (Week 22)", type: "Lecture", details: "Commencement of Second Semester." },
+        { id: 7, date: "2026-08-24", event: "Second Semester 2025/2026 Examination Commence (Week 35)", type: "Examination", details: "Begining of Second Semester Examination." },
+        { id: 8, date: "2026-09-24", event: "Second Semester 2025/2026 Session Examination End (Week 39)", type: "Deadline", details: "End of Second Semester Exams." },
+        { id: 9, date: "2026-10-05", event: "Second Semester 2025/2026 Post Graduate Examination Commence (Week 41)", type: "Examination", details: "Begining of Post Graduate exams." },
+        { id: 10, date: "2026-10-12", event: "Second Semester 2025/2026 Post Graduate Examination End (Week 42)", type: "Deadline", details: "End of Post Graduate Exams." },
+        { id: 11, date: "2026-10-23", event: "End on2025/2026 Academic Session (Week 43)", type: "Deadline", details: "The End of 2025/2026 Academic Session." },
+
+        // { id: 12, date: "2026-03-31", event: "2nd Semester Lectures Begin", type: "Lecture", details: "Start of second semester teaching." },
+        // { id: 13, date: "2025-05-30", event: "End of 2nd Semester Lectures", type: "Lecture", details: "Lectures conclude." },
+        // { id: 14, date: "2025-06-09", event: "2nd Semester Examinations", type: "Examination", details: "Session exams begin." },
+        // { id: 15, date: "2025-07-04", event: "End of Session & Break", type: "Break", details: "Long vacation starts." },
+        // { id: 16, date: "2024-10-20", event: "Course Add/Drop Deadline", type: "Deadline", details: "Last day to modify registration." },
+        // { id: 17, date: "2025-04-25", event: "2nd Semester Add/Drop Deadline", type: "Deadline", details: "Final day for course adjustments." }
+      ],
+      "2026/2027": [ 
+        
+      ]
+    }; 
+
+    let currentSession = "2024/2025";
+    let currentType = "all";
+    let searchKeyword = "";
+
+    // DOM elements
+    const sessionFilter = document.getElementById('sessionFilter');
+    const typeFilter = document.getElementById('typeFilter');
+    const searchEvent = document.getElementById('searchEvent');
+    const resetBtn = document.getElementById('resetCalendarBtn');
+    const calendarBody = document.getElementById('calendarBody');
+    const noEventMsg = document.getElementById('noEventMsg');
+    const upcomingAlertsDiv = document.getElementById('upcomingAlerts');
+
+    // Helper: format date to readable (DD MMM YYYY)
+    function formatDate(dateStr) {
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    // Event type badge class
+    function getBadgeClass(type) {
+      switch(type) {
+        case 'Examination': return 'badge-exam';
+        case 'Registration': return 'badge-reg';
+        case 'Lecture': return 'badge-lecture';
+        case 'Break': return 'badge-holiday';
+        case 'Deadline': return 'badge-deadline';
+        default: return 'badge-lecture';
+      }
+    }
+
+    // Render calendar based on filters
+    function renderCalendar() {
+      let events = calendarEvents[currentSession] || [];
+      
+      // filter by type
+      if (currentType !== 'all') {
+        events = events.filter(ev => ev.type === currentType);
+      }
+      // filter by search keyword (event name or details)
+      if (searchKeyword.trim() !== "") {
+        const kw = searchKeyword.toLowerCase();
+        events = events.filter(ev => ev.event.toLowerCase().includes(kw) || ev.details.toLowerCase().includes(kw));
+      }
+      
+      if (events.length === 0) {
+        calendarBody.innerHTML = '';
+        noEventMsg.style.display = 'block';
+        return;
+      }
+      noEventMsg.style.display = 'none';
+      
+      // sort by date
+      events.sort((a,b) => new Date(a.date) - new Date(b.date));
+      
+      const today = new Date();
+      calendarBody.innerHTML = events.map(ev => {
+        const eventDate = new Date(ev.date);
+        const isUpcoming = eventDate >= today && (currentSession === "2024/2025");
+        const rowClass = isUpcoming ? 'upcoming-highlight' : '';
+        return `
+          <tr class="${rowClass}">
+            <td style="white-space: nowrap;">${formatDate(ev.date)}</td>
+            <td><strong>${ev.event}</strong></td>
+            <td><span class="event-badge ${getBadgeClass(ev.type)}">${ev.type}</span></td>
+            <td>${ev.details}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Upcoming deadlines (next 3 events soon)
+    function renderUpcomingAlerts() {
+      if (currentSession !== "2025/2026") {
+        upcomingAlertsDiv.innerHTML = '<p><i class="fas fa-info-circle"></i> Upcoming alerts only for current session (2024/2025).</p>';
+        return;
+      }
+      const events = [...(calendarEvents["2025/2026"] || [])];
+      const today = new Date();
+      const upcoming = events.filter(ev => new Date(ev.date) >= today).sort((a,b) => new Date(a.date) - new Date(b.date)).slice(0, 4);
+      if (upcoming.length === 0) {
+        upcomingAlertsDiv.innerHTML = '<p>🎉 No upcoming deadlines currently. Enjoy break!</p>';
+        return;
+      }
+      upcomingAlertsDiv.innerHTML = upcoming.map(ev => `
+        <div style="display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border-light);">
+          <i class="fas fa-bell" style="color: var(--primary-gold);"></i>
+          <span style="font-weight:600;">${formatDate(ev.date)}</span>
+          <span>${ev.event} — ${ev.details.substring(0, 80)}</span>
+        </div>
+      `).join('');
+    }
+
+    // Filter listeners
+    function refreshFilters() {
+      currentSession = sessionFilter.value;
+      currentType = typeFilter.value;
+      searchKeyword = searchEvent.value;
+      renderCalendar();
+      renderUpcomingAlerts();
+    }
+
+    sessionFilter.addEventListener('change', refreshFilters);
+    typeFilter.addEventListener('change', refreshFilters);
+    searchEvent.addEventListener('input', refreshFilters);
+    resetBtn.addEventListener('click', () => {
+      sessionFilter.value = "2025/2026";
+      typeFilter.value = "all";
+      searchEvent.value = "";
+      refreshFilters();
+    });
+
+    // Export .ics functionality (simple download simulation with relevant events)
+    const exportBtn = document.getElementById('exportIcalBtn');
+    function generateICS() {
+      let events = calendarEvents[currentSession] || [];
+      if (currentType !== 'all') events = events.filter(ev => ev.type === currentType);
+      if (searchKeyword.trim() !== "") {
+        const kw = searchKeyword.toLowerCase();
+        events = events.filter(ev => ev.event.toLowerCase().includes(kw) || ev.details.toLowerCase().includes(kw));
+      }
+      if (events.length === 0) return null;
+      let icsContent = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//UniMaid Prep Hub//Calendar//EN\n";
+      events.forEach(ev => {
+        const startDate = new Date(ev.date);
+        const endDate = new Date(startDate);
+        endDate.setDate(endDate.getDate() + 1); // one day event
+        const formatICS = (d) => d.toISOString().replace(/-/g, '').replace(/:/g, '').split('.')[0] + 'Z';
+        icsContent += `BEGIN:VEVENT\nUID:${ev.id}@unimaidprephub\nDTSTAMP:${formatICS(new Date())}\nDTSTART:${formatICS(startDate)}\nDTEND:${formatICS(endDate)}\nSUMMARY:${ev.event}\nDESCRIPTION:${ev.details}\nCATEGORIES:${ev.type}\nEND:VEVENT\n`;
+      });
+      icsContent += "END:VCALENDAR";
+      return icsContent;
+    }
+
+    exportBtn.addEventListener('click', () => {
+      const icsData = generateICS();
+      if (!icsData) {
+        alert("No events to export based on current filters.");
+        return;
+      }
+      const blob = new Blob([icsData], { type: "text/calendar" });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = `unimaid_academic_calendar_${currentSession}.ics`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+
+    // Dark Mode
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+      localStorage.setItem('unimaidCalendarDark', isDark ? 'enabled' : 'disabled');
+    }
+    function toggleDark() {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark';
+      setDarkMode(!current);
+    }
+    if (darkToggle) {
+      darkToggle.addEventListener('click', toggleDark);
+      const saved = localStorage.getItem('unimaidCalendarDark');
+      if (saved === 'enabled') setDarkMode(true);
+      else setDarkMode(false);
+    }
+
+
+    // initial render
+    refreshFilters();
+  })();
+</script>
+</body>
+</html>

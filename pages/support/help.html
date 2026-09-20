@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <!-- Page Title -->
+<title>Help Centre & FAQ | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/support/help.html">
+<meta name="description" content="Find answers to common questions about using Ace Varsity — account help, CBT practice, downloading resources, and more. Get support fast.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Help Centre & FAQ | Ace Varsity">
+<meta property="og:description" content="Find answers to common questions about using Ace Varsity — account help, CBT practice, downloading resources, and more.">
+<meta property="og:url" content="https://acevarsity.com.ng/pages/support/help.html">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Help Centre & FAQ | Ace Varsity">
+<meta name="twitter:description" content="Find answers to common questions about using Ace Varsity — account help, CBT practice, downloads, and more.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main-style.css">
+  <link rel="stylesheet" href="../../css/pages/support/help.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Help Center",
+      "item": "https://acevarsity.com.ng/pages/support/help.html"
+    }
+  ]
+}
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  
+   <!-- nav-bar -->
+  <div id="nav-bar"></div>  
+
+<main>
+  <section class="faq-hero">
+    <div class="container" style="max-width:1280px; margin:0 auto; padding:0 1.5rem;">
+      <h1><i class="fas fa-question-circle"></i> Help Centre & FAQ</h1>
+      <p>Find answers to common questions about Ace varsity. Browse categories or search for specific topics.</p>
+    </div>
+  </section>
+
+  <!-- Search Bar -->
+  <div class="search-container">
+    <div class="search-box">
+      <input type="text" id="faqSearchInput" placeholder="Search for answers... e.g., 'CBT', 'past questions', 'account'">
+      <button id="searchFaqBtn"><i class="fas fa-search"></i> Search</button>
+    </div>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="category-tabs" id="categoryTabs">
+    <button class="category-btn active" data-category="all"><i class="fas fa-globe"></i> All</button>
+    <button class="category-btn" data-category="getting-started"><i class="fas fa-rocket"></i> Getting Started</button>
+    <button class="category-btn" data-category="cbt"><i class="fas fa-laptop-code"></i> CBT Exams</button>
+    <button class="category-btn" data-category="resources"><i class="fas fa-database"></i> Resources</button>
+    <button class="category-btn" data-category="account"><i class="fas fa-user"></i> Account & Payments</button>
+    <button class="category-btn" data-category="technical"><i class="fas fa-wrench"></i> Technical</button>
+  </div>
+
+  <!-- FAQ Container -->
+  <div class="faq-container" id="faqContainer">
+    <!-- FAQ items will be dynamically rendered here -->
+    <div class="no-results" id="noResultsMsg" style="display: none;">
+      <i class="fas fa-face-frown" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+      <p>No matching questions found. Try different keywords or <a href="/pages/company/contact.html" style="color: var(--primary-gold);">contact support</a>.</p>
+    </div>
+  </div>
+
+  <!-- Help & Support Cards -->
+  <div class="faq-container">
+    <div class="help-cards">
+      <div class="help-card">
+        <i class="fas fa-envelope"></i>
+        <h3>Still have questions?</h3>
+        <p>Our support team is ready to help you.</p>
+        <a href="/pages/company/contact.html" class="btn-link">Contact Support <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="help-card">
+        <i class="fas fa-bug"/pages/support/report.html" class="btn-link">Report Issue <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="help-card">
+        <i class="fas fa-comments"></i>
+        <h3>Join Community</h3>
+        <p>Connect with other students.</p>
+        <a href="/pages/company/social.html" class="btn-link">Join Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+ <!-- footer -->
+  <div id="footer"></div>
+
+<script src="../../js/core/supabase-config.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script>
+   fetch("../../components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        
+        // Load navbar.js after navbar HTML is injected
+        const navScript = document.createElement('script');
+        navScript.src = "../../js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+  
+      
+    fetch("../../components/footer.html")
+      .then(res => res.text())
+      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+
+  (function() {
+    // ---------- FAQ DATABASE ----------
+    const faqData = [
+      // Getting Started
+      { id: 1, category: "getting-started", question: "What is Ace varsity?", answer: "Ace varsity is an EdTech platform dedicated to University students and JAMB aspirants across the country. We provide past questions, handouts, CBT practice exams, and self-improvement resources all in one place." },
+      { id: 2, category: "getting-started", question: "Is Ace varsity free?", answer: "Yes! We offer a freemium model. Basic access to past questions, handouts, and limited CBT practice is completely free. Premium features (advanced CBT, detailed analytics, ad-free experience) are available via Paystack payment." },
+      { id: 3, category: "getting-started", question: "Do I need to create an account?", answer: "You can browse some resources without an account. However, to take CBT exams, track your progress, save favorite resources, and access premium content, you'll need to create a free account." },
+      { id: 4, category: "getting-started", question: "Who can use this platform?", answer: "Ace varsity is designed for University students (all Universities, all levels) and JAMB candidates targeting Nigerian University. However, anyone seeking quality Nigerian exam preparation materials can benefit." },
+      
+      // CBT Exams
+      { id: 5, category: "cbt", question: "How do CBT exams work?", answer: "Our CBT simulator mimics real exam conditions. Each test has a timer, multiple-choice questions, and instant scoring. After completion, you'll see your score and detailed explanations for each answer." },
+      { id: 6, category: "cbt", question: "Can I retake a CBT exam?", answer: "Yes! You can retake any CBT exam as many times as you want. This helps you track your improvement over time." },
+      { id: 7, category: "cbt", question: "Are CBT questions accurate?", answer: "Our CBT questions are compiled from verified past questions, textbooks, and expert contributions. We regularly update the question bank to match current syllabi." },
+      { id: 8, category: "cbt", question: "What happens if I lose internet during a CBT?", answer: "Your progress is saved automatically. When you reconnect, you can resume from where you left off." },
+      
+      // Resources
+      { id: 9, category: "resources", question: "What types of resources are available?", answer: "We offer past questions (2000-2024), lecture handouts, JAMB syllabus, JAMB past questions, General Studies (GST) materials, financial literacy books, and self-improvement e-books." },
+      { id: 10, category: "resources", question: "How do I download a past question?", answer: "Navigate to the Resources page, find your desired material, and click the 'Download' button. Free resources download immediately; premium resources require payment or subscription." },
+      { id: 11, category: "resources", question: "Are the past questions accurate?", answer: "We source past questions from verified University's archives and student contributions. While we strive for 100% accuracy, we recommend cross-referencing with official materials when possible." },
+      { id: 12, category: "resources", question: "Can I contribute my own notes or handouts?", answer: "Absolutely! We welcome contributions from students and lecturers. Contact us via the <a href='/pages/support/report.html'>Report Issue page</a> or <a href='mailto:acevarsityng@gmail.com'>email</a>  " },
+      
+      // Account & Payments
+      { id: 13, category: "account", question: "How do I create an account?", answer: "Click the 'Sign Up' button on the homepage, enter your name, email, and password. Verification email will be sent to confirm your account." },
+      { id: 14, category: "account", question: "I forgot my password. What should I do?", answer: "Click 'Forgot Password' on the login page. We'll send a reset link to your registered email address." },
+      { id: 15, category: "account", question: "How do I upgrade to premium?", answer: "Log into your account, go to 'Upgrade' or 'Premium' section, choose your plan, and complete payment via Paystack (cards, bank transfer, USSD)." },
+      { id: 16, category: "account", question: "Is my payment information secure?", answer: "Yes. All payments are processed by Paystack, a PCI-DSS compliant payment gateway. We never store your full card details on our servers." },
+      { id: 17, category: "account", question: "What is your refund policy?", answer: "Due to the digital nature of our products, all sales are final. However, if you experience technical issues preventing access, contact us within 7 days for review." },
+      
+      // Technical
+      { id: 18, category: "technical", question: "Which browsers are supported?", answer: "We recommend the latest versions of Chrome, Firefox, Safari, and Edge. The platform also works on mobile browsers (Chrome for Android, Safari for iOS)." },
+      { id: 19, category: "technical", question: "The site is loading slowly. What can I do?", answer: "Try clearing your browser cache, disabling VPN, or switching to a faster network." },
+      { id: 20, category: "technical", question: "Does the platform work on mobile phones?", answer: "Yes! Our platform is fully responsive and works on smartphones and tablets. You can take CBT exams, download resources, and access all features on mobile." },
+      { id: 21, category: "technical", question: "How do I enable dark mode?", answer: "Click the 'Dark' button in the navigation bar at the top right. Your preference is saved for future visits using local storage." },
+      { id: 22, category: "technical", question: "What accessibility features are available?", answer: "We support keyboard navigation, screen readers, high contrast mode, text resizing, and reduced motion. Visit our <a href='/pages/legal/Accessibility.html'>Accessibility page</a> for details." }
+    ];
+
+    // DOM elements
+    const faqContainer = document.getElementById('faqContainer');
+    const searchInput = document.getElementById('faqSearchInput');
+    const searchBtn = document.getElementById('searchFaqBtn');
+    const noResultsMsg = document.getElementById('noResultsMsg');
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    // Group FAQs by category for display
+    function groupByCategory(faqs) {
+      const groups = {
+        'getting-started': { title: 'Getting Started', icon: 'fa-rocket', items: [] },
+        'cbt': { title: 'CBT Exams', icon: 'fa-laptop-code', items: [] },
+        'resources': { title: 'Resources & Materials', icon: 'fa-database', items: [] },
+        'account': { title: 'Account & Payments', icon: 'fa-user', items: [] },
+        'technical': { title: 'Technical Support', icon: 'fa-wrench', items: [] }
+      };
+      
+      faqs.forEach(faq => {
+        if (groups[faq.category]) {
+          groups[faq.category].items.push(faq);
+        }
+      });
+      return groups;
+    }
+
+    // Render filtered FAQs
+    function renderFAQs() {
+      let filtered = [...faqData];
+      
+      // Filter by category
+      if (activeCategory !== 'all') {
+        filtered = filtered.filter(faq => faq.category === activeCategory);
+      }
+      
+      // Filter by search query
+      if (searchQuery.trim() !== '') {
+        const query = searchQuery.toLowerCase();
+        filtered = filtered.filter(faq => 
+          faq.question.toLowerCase().includes(query) || 
+          faq.answer.toLowerCase().includes(query)
+        );
+      }
+      
+      if (filtered.length === 0) {
+        faqContainer.innerHTML = '';
+        noResultsMsg.style.display = 'block';
+        return;
+      }
+      noResultsMsg.style.display = 'none';
+      
+      // Group by category for organized display
+      const grouped = groupByCategory(filtered);
+      let html = '';
+      
+      for (const [key, group] of Object.entries(grouped)) {
+        if (group.items.length === 0) continue;
+        
+        html += `
+          <div class="faq-section" data-category="${key}">
+            <h2><i class="fas ${group.icon}"></i> ${group.title}</h2>
+            ${group.items.map(faq => `
+              <div class="faq-item" data-id="${faq.id}">
+                <div class="faq-question">
+                  <span>${faq.question}</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>${faq.answer}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      faqContainer.innerHTML = html;
+      
+      // Re-attach accordion event listeners
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const questionDiv = item.querySelector('.faq-question');
+        questionDiv.addEventListener('click', () => {
+          // Close other items (optional - keeps only one open)
+          document.querySelectorAll('.faq-item').forEach(other => {
+            if (other !== item && other.classList.contains('active')) {
+              other.classList.remove('active');
+            }
+          });
+          item.classList.toggle('active');
+        });
+      });
+      
+      // If there's a search query, auto-expand all matching items
+      if (searchQuery.trim() !== '') {
+        document.querySelectorAll('.faq-item').forEach(item => {
+          item.classList.add('active');
+        });
+      }
+    }
+    
+    // Update active category button
+    function updateCategoryButtons() {
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        const cat = btn.dataset.category;
+        if (cat === activeCategory) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+    
+    // Event handlers
+    function setCategory(category) {
+      activeCategory = category;
+      updateCategoryButtons();
+      renderFAQs();
+    }
+    
+    function setSearch(query) {
+      searchQuery = query;
+      searchInput.value = query;
+      renderFAQs();
+    }
+    
+    function resetAndSearch() {
+      setSearch(searchInput.value.trim());
+    }
+    
+    // Category button listeners
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setCategory(btn.dataset.category);
+      });
+    });
+    
+    // Search listeners
+    searchBtn.addEventListener('click', resetAndSearch);
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') resetAndSearch();
+    });
+    
+    // Dark Mode Toggle
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+      localStorage.setItem('unimaidFaqDark', isDark ? 'enabled' : 'disabled');
+    }
+    function toggleDark() {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark';
+      setDarkMode(!current);
+    }
+    if (darkToggle) {
+      darkToggle.addEventListener('click', toggleDark);
+      const saved = localStorage.getItem('unimaidFaqDark');
+      if (saved === 'enabled') setDarkMode(true);
+      else setDarkMode(false);
+    }
+    
+    // Mobile Hamburger
+    const hamburger = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+        hamburger.setAttribute('aria-expanded', !expanded);
+      });
+    }
+    
+    // Initial render
+    renderFAQs();
+    
+    // Update active nav link
+    const currentPath = window.location.pathname.split('/').pop() || 'faq.html';
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === currentPath) {
+        link.style.color = 'var(--primary-gold)';
+      }
+    });
+  })();
+</script>
+</body>
+</html>

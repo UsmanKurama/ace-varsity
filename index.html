@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+   <!-- Page Title -->
+<title>Free Past Questions, CBT Practice & Study Resources | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/index.html">
+<meta name="description" content="Access past questions, CBT practice exams, handouts, and study resources for Nigerian universities. Free to use, growing every week.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Ace Varsity - Free Past Questions, CBT Practice & Study Resources">
+<meta property="og:description" content="Access past questions, CBT practice, handouts & study resources for Nigerian universities. Free to use.">
+<meta property="og:url" content="https://acevarsity.com.ng/">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ace Varsity - Free Past Questions, CBT Practice & Study Resources">
+<meta name="twitter:description" content="Access past questions, CBT practice, handouts & study resources for Nigerian universities.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+    <meta name="keywords" content="past questions, CBT, JAMB, university, Nigerian universities, exam preparation, study resources, study tips, materials">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/components/navbar.css">
+    <link rel="stylesheet" href="css/pages/root/index.css">
+    <link rel="stylesheet" href="css/main-style.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Additional styles for streamlined landing */
+        
+        .hero .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 640px) {
+            .hero .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero .cta-buttons a {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Ace Varsity",
+            "url": "https://acevarsity.com.ng",
+            "logo": "https://acevarsity.com.ng/images/favicon/android-chrome-512x512.png"
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Ace Varsity",
+            "alternateName": "Ace Varsity - Learn Smart. Pass Easy.",
+            "url": "https://acevarsity.com.ng"
+        }
+    </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- nav-bar -->
+    <div id="nav-bar"></div>
+
+    <main>
+        <!-- ========== HERO SECTION ========== -->
+        <section class="hero">
+            <div class="hero-grid-pattern"></div>
+            <div class="container">
+                <span class="brand-status-badge brand-status-badge--hero"><span class="dot" aria-hidden="true"></span>Early Access &bull; 2026</span>
+                <span class="hero-badge"><i class="fas fa-star"></i> Built for Nigerian University Students</span>
+                <h1><i class="fas fa-graduation-cap"></i> Your Gateway to <span class="headline-accent">Academic Excellence</span></h1>
+                <p>Access past questions, CBT simulations, handouts, and study resources from Nigerian universities. Free to use, growing every week.</p>
+                <div class="cta-buttons">
+                    <a href="https://jamb.acevarsity.com.ng" class="btn-primary"><i class="fas fa-rocket"></i> Jamb Materials</a>
+                    <a href="/pages/tools/resources.html" class="btn-outline"><i class="fas fa-play-circle"></i> Browse Resources</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TRUST BANNER ========== -->
+        <div class="trust-banner">
+            <div class="container">
+                <div class="trust-items">
+                    <span class="trust-item"><i class="fas fa-check-circle"></i> <span id="trustStudentCount">Join students</span> already using Ace Varsity</span>
+                    <span class="trust-item"><i class="fas fa-tag"></i> Free to Use</span>
+                    <span class="trust-item"><i class="fas fa-headset"></i> WhatsApp Support</span>
+                    <span class="trust-item"><i class="fas fa-mobile-alt"></i> Mobile Optimized</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== FEATURES SHOWCASE ========== -->
+        <div class="container">
+            <div class="marketing-section-header" data-aos="fade-up">
+                <h2><i class="fas fa-gem"></i> Why Choose Ace Varsity?</h2>
+                <p>Everything you need to excel in your exams, all in one place</p>
+            </div>
+            <div class="marketing-features-grid">
+                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="marketing-feature-icon"><i class="fas fa-database"></i></div>
+                    <h3>50,000+ Past Questions</h3>
+                    <p>Verified past questions from all Nigerian universities spanning 3+ years</p>
+                </div>
+                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="50">
+                    <div class="marketing-feature-icon"><i class="fas fa-file"></i></div>
+                    <h3>Lecture Handouts</h3>
+                    <p>Curated notes and summaries from top-performing students across all faculties.</p>
+                </div>
+                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="marketing-feature-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>CBT Simulator</h3>
+                    <p>Real exam experience with timed tests and instant scoring</p>
+                </div>
+                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="marketing-feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your performance and identify weak areas</p>
+                </div>
+                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="marketing-feature-icon"><i class="fas fa-users"></i></div>
+                    <h3>Study Community</h3>
+                    <p>Connect with peers and share resources</p>
+                </div>
+                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="50">
+                    <div class="marketing-feature-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Certificates</h3>
+                    <p>Earn certificates for completed courses</p>
+                </div>
+                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="marketing-feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Optimized</h3>
+                    <p>Study anytime, anywhere on any device</p>
+                </div>
+                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="marketing-feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated support team always ready to help</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== STATS COUNTER ========== -->
+        <div class="container">
+            <div class="marketing-stats" data-aos="fade-up">
+                <div class="marketing-stat">
+                    <i class="fas fa-database"></i>
+                    <h3 class="counter" id="statPracticeQuestions" data-target="0">0</h3>
+                    <p>Practice Questions</p>
+                </div>
+                <div class="marketing-stat">
+                    <i class="fas fa-book-open"></i>
+                    <h3 class="counter" id="statCourses" data-target="0">0</h3>
+                    <p>Courses Covered</p>
+                </div>
+                <div class="marketing-stat">
+                    <i class="fas fa-layer-group"></i>
+                    <h3 class="counter" id="statFaculties" data-target="0">0</h3>
+                    <p>Faculties</p>
+                </div>
+                <div class="marketing-stat">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3 class="counter" id="statStudents" data-target="0">0</h3>
+                    <p>Registered Students</p>
+                </div>
+                <div class="marketing-stat">
+                    <i class="fas fa-university"></i>
+                    <h3 class="counter" id="statUniversities" data-target="0">0</h3>
+                    <p>Universities Represented</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TESTIMONIALS ========== -->
+        <div class="container" id="testimonialsSection" style="display:none;">
+            <div class="marketing-section-header" data-aos="fade-up">
+                <h2><i class="fas fa-comments"></i> What Our Students Say</h2>
+                <p>Real feedback from real Ace Varsity users</p>
+            </div>
+            <div class="marketing-testimonials" id="testimonialsGrid"></div>
+        </div>
+
+        <!-- ========== ESSENTIAL TOOLS ========== -->
+        <div class="container">
+            <div class="quick-section">
+                <div class="marketing-section-header" data-aos="fade-up">
+                    <h2><i class="fas fa-star-of-life"></i> Essential Tools & Materials</h2>
+                    <p>Fast access to the resources students reach for most</p>
+                </div>
+                <div class="quick-grid" id="quickAccessGrid"></div>
+            </div>
+        </div>
+
+        <!-- ========== NEWSLETTER ========== -->
+        <div class="container">
+            <div class="marketing-newsletter" data-aos="fade-up">
+                <h3><i class="fas fa-envelope"></i> Get Study Tips & Updates</h3>
+                <p>Subscribe for exam tips, scholarship alerts, and new resources</p>
+                <form class="newsletter-form-group" id="heroNewsletterForm">
+                    <input type="email" id="heroNewsletterEmail" placeholder="Your email address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+
+        <!-- ========== AUDIENCE MARQUEE ========== -->
+        <section id="universities" class="universities-section" data-aos="fade-up">
+            <h2 class="section-title">Built for Nigerian Students Everywhere</h2>
+            <div class="marquee-wrapper">
+                <div class="marquee">
+                    <span class="marquee-item"><i class="fas fa-graduation-cap"></i> JAMB Candidates</span>
+                    <span class="marquee-item"><i class="fas fa-university"></i> University Students</span>
+                    <span class="marquee-item"><i class="fas fa-book-open"></i> GST Course Takers</span>
+                    <span class="marquee-item"><i class="fas fa-user-graduate"></i> Undergraduates</span>
+                    <span class="marquee-item"><i class="fas fa-chalkboard-teacher"></i> Educators</span>
+                    <!-- Duplicate for seamless loop -->
+                    <span class="marquee-item"><i class="fas fa-graduation-cap"></i> JAMB Candidates</span>
+                    <span class="marquee-item"><i class="fas fa-university"></i> University Students</span>
+                    <span class="marquee-item"><i class="fas fa-book-open"></i> GST Course Takers</span>
+                    <span class="marquee-item"><i class="fas fa-user-graduate"></i> Undergraduates</span>
+                    <span class="marquee-item"><i class="fas fa-chalkboard-teacher"></i> Educators</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FINAL CTA ========== -->
+        <div class="container">
+            <div class="marketing-cta" data-aos="zoom-in">
+                <h2><i class="fas fa-rocket"></i> Ready to Ace Your Exams?</h2>
+                <p>Create a free account and start practicing today — it's free to get started.</p>
+                <a href="/pages/auth/signup.html" class="btn-primary"><i class="fas fa-user-plus"></i> Create Free Account</a>
+            </div>
+        </div>
+    </main>
+
+    <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- footer -->
+    <div id="footer"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/core/supabase-config.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script>
+        // Logged-in users should land on their dashboard, not the
+        // marketing homepage. Checked first, before anything else on
+        // this page initializes.
+        (async function redirectIfLoggedIn() {
+            if (typeof window.getCurrentUser !== 'function') return;
+            try {
+                const result = await window.getCurrentUser();
+                if (result.success && result.user) {
+                    window.location.replace('/pages/auth/dashboard.html');
+                }
+            } catch (err) {
+                console.error('Home auth check failed:', err);
+            }
+        })();
+
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        fetch("components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("nav-bar").innerHTML = data;
+                const navScript = document.createElement('script');
+                navScript.src = "js/components/navbar.js";
+                document.body.appendChild(navScript);
+            });
+
+        fetch("components/footer.html")
+            .then(res => res.text())
+            .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="js/components/footer.js";document.body.appendChild(s);})());
+
+        // Back to Top button
+        const backBtn = document.getElementById('backToTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) backBtn.classList.add('visible');
+            else backBtn.classList.remove('visible');
+        });
+        backBtn.addEventListener('click', () => window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        }));
+
+        // Testimonials Data
+        // Counter Animation — targets are fetched live from Supabase via
+        // a narrow aggregate-only function (get_homepage_stats). We
+        // never query profiles directly here — RLS correctly restricts
+        // that table to each user's own row, and this only ever needs
+        // counts, not individual data.
+        async function loadRealStats() {
+            try {
+                await window.supabaseReady.catch(() => {});
+                if (typeof window.supabase === 'undefined' || typeof window.supabase.rpc !== 'function') return;
+
+                const { data, error } = await supabase.rpc('get_homepage_stats').single();
+                if (error) throw error;
+
+                const map = {
+                    statPracticeQuestions: data.published_questions,
+                    statCourses: data.active_courses,
+                    statFaculties: data.active_faculties,
+                    statStudents: data.registered_students,
+                    statUniversities: data.universities_represented
+                };
+                Object.entries(map).forEach(([id, value]) => {
+                    const el = document.getElementById(id);
+                    if (el && typeof value === 'number') el.setAttribute('data-target', value);
+                });
+
+                const trustCountEl = document.getElementById('trustStudentCount');
+                if (trustCountEl && typeof data.registered_students === 'number') {
+                    trustCountEl.textContent = data.registered_students > 0
+                        ? `${data.registered_students.toLocaleString()} students`
+                        : 'Be one of the first students';
+                }
+            } catch (err) {
+                console.error('Error loading homepage stats:', err);
+                // Leave data-target at 0 (already the HTML default) rather
+                // than showing a stale or fabricated number on error.
+            }
+        }
+
+        let statsDataReady = false;
+        let statsSectionVisible = false;
+        let statsAnimated = false;
+
+        function tryAnimateCounters() {
+            if (statsAnimated || !statsDataReady || !statsSectionVisible) return;
+            statsAnimated = true;
+            animateCounters();
+        }
+
+        loadRealStats().finally(() => {
+            statsDataReady = true;
+            tryAnimateCounters();
+        });
+
+        // ============================================================
+        // TESTIMONIALS — real, user-submitted, staff-approved only.
+        // The section stays hidden entirely if no genuine testimonial
+        // has been approved yet, rather than showing placeholder or
+        // fabricated content.
+        // ============================================================
+        async function loadTestimonials() {
+            try {
+                await window.supabaseReady.catch(() => {});
+                if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') return;
+                const { data, error } = await supabase
+                    .from('testimonials')
+                    .select('display_name, context, quote, rating')
+                    .eq('status', 'approved')
+                    .order('created_at', { ascending: false })
+                    .limit(9);
+                if (error) throw error;
+                if (!data || data.length === 0) return; // keep section hidden
+
+                const grid = document.getElementById('testimonialsGrid');
+                const section = document.getElementById('testimonialsSection');
+                grid.innerHTML = '';
+                data.forEach((t, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'marketing-testimonial-card';
+                    card.setAttribute('data-aos', 'fade-up');
+                    card.setAttribute('data-aos-delay', String(i * 80));
+
+                    const quoteEl = document.createElement('p');
+                    quoteEl.className = 'testimonial-text';
+                    quoteEl.textContent = `"${t.quote}"`; // textContent — never innerHTML for user-submitted text
+                    card.appendChild(quoteEl);
+
+                    const authorRow = document.createElement('div');
+                    authorRow.className = 'testimonial-author';
+                    const avatar = document.createElement('div');
+                    avatar.className = 'testimonial-avatar';
+                    avatar.innerHTML = '<i class="fas fa-user-graduate"></i>';
+                    authorRow.appendChild(avatar);
+
+                    const nameBlock = document.createElement('div');
+                    const nameEl = document.createElement('div');
+                    nameEl.className = 'testimonial-name';
+                    nameEl.textContent = t.display_name;
+                    nameBlock.appendChild(nameEl);
+                    if (t.context) {
+                        const contextEl = document.createElement('div');
+                        contextEl.className = 'testimonial-title';
+                        contextEl.textContent = t.context;
+                        nameBlock.appendChild(contextEl);
+                    }
+                    authorRow.appendChild(nameBlock);
+                    card.appendChild(authorRow);
+                    grid.appendChild(card);
+                });
+                section.style.display = '';
+                if (window.AOS) AOS.refreshHard();
+            } catch (err) {
+                console.error('Error loading testimonials:', err);
+                // Section stays hidden on error — never show broken/empty UI.
+            }
+        }
+        loadTestimonials();
+
+        const counters = document.querySelectorAll('.counter');
+        const speed = 100;
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const updateCount = () => {
+                    const increment = target / speed;
+                    if (count < target) {
+                        count += increment;
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+                updateCount();
+            });
+        };
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                statsSectionVisible = true;
+                tryAnimateCounters();
+                statsObserver.disconnect();
+            }
+        }, {
+            threshold: 0.3
+        });
+        const statsSection = document.querySelector('.marketing-stats');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // Newsletter Form (hero section) — backed by Supabase
+        // (newsletter_subscribers table). This is a separate form/id
+        // from the footer's newsletter form — they used to share the id
+        // "newsletterForm", which meant footer.js's getElementById call
+        // was silently grabbing THIS form instead of its own, leaving
+        // the actual footer form's submit unhandled.
+        const heroNewsletterForm = document.getElementById('heroNewsletterForm');
+        if (heroNewsletterForm) {
+            heroNewsletterForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById('heroNewsletterEmail');
+                const email = emailInput.value.trim();
+                const btn = heroNewsletterForm.querySelector('button[type="submit"]');
+                const originalBtnHtml = btn.innerHTML;
+
+                if (!email || !email.includes('@')) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i>';
+
+                try {
+                    await window.supabaseReady.catch(() => {});
+                    if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
+                        throw new Error('Service unavailable');
+                    }
+                    const { error } = await supabase.from('newsletter_subscribers').insert({ email: email });
+                    if (error && error.code !== '23505') throw error; // 23505 = already subscribed, treat as success
+                    alert('📣 Thanks for subscribing! You\'ll receive study tips and updates from Ace Varsity.');
+                    heroNewsletterForm.reset();
+                } catch (err) {
+                    console.error('Newsletter subscription error:', err);
+                    alert('Something went wrong. Please try again.');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnHtml;
+                }
+            });
+        }
+
+        (function() {
+            const quickResources = [{
+                title: "Academic Calendar",
+                icon: "fas fa-calendar-alt",
+                desc: "Official university schedule, semester deadlines & holidays.",
+                link: "/pages/tools/academic-calendar.html",
+                color: "#1E3A8A"
+            }, {
+                title: "JAMB Prep",
+                icon: "fas fa-scroll",
+                desc: "Syllabus, past questions & CBT practice for UTME.",
+                link: "https://jamb.acevarsity.com.ng",
+                color: "#F59E0B"
+            }, {
+                title: "GST Study Pack",
+                icon: "fas fa-university",
+                desc: "GST 101-202: Nigerian peoples & Culture.",
+                link: "/cbt/GST-cbt.html",
+                color: "#8B5CF6"
+            }, {
+                title: "Self Improvement",
+                icon: "fas fa-brain",
+                desc: "E-books on productivity, leadership & mindset.",
+                link: "/pages/tools/self-improvement-books.html",
+                color: "#17434b"
+            }, {
+                title: "Nigerian Newspaper Directory",
+                icon: "fas fa-newspaper",
+                desc: "Your complete guide to all major Nigerian newspapers.",
+                link: "/pages/content/newspaper.html",
+                color: "#17434b"
+            }];
+            const quickGrid = document.getElementById('quickAccessGrid');
+            if (quickGrid) {
+                quickGrid.innerHTML = quickResources.map((r, i) => `
+          <a href="${r.link}" style="text-decoration: none; color: inherit; display: block;" data-aos="fade-up" data-aos-delay="${(i % 3) * 60}">
+            <div class="quick-card" style="--quick-glow: ${r.color}33;">
+              <div class="quick-icon" style="color:${r.color}; background: linear-gradient(135deg, ${r.color}1f, ${r.color}0d);"><i class="${r.icon}" style="font-size:1.6rem;"></i></div>
+              <h3>${r.title}</h3>
+              <p>${r.desc}</p>
+              <div class="quick-link" style="color:${r.color};">Explore <i class="fas fa-arrow-right"></i></div>
+            </div>
+          </a>
+        `).join('');
+                if (window.AOS) AOS.refreshHard();
+            }
+
+            // Dark Mode
+            const darkToggle = document.getElementById('darkModeToggleBtn');
+
+            function setDark(isDark) {
+                document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+                if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+                localStorage.setItem('aceDarkMode', isDark ? 'enabled' : 'disabled');
+            }
+            if (darkToggle) {
+                darkToggle.addEventListener('click', () => {
+                    const current = document.documentElement.getAttribute('data-theme') === 'dark';
+                    setDark(!current);
+                });
+            }
+            if (localStorage.getItem('aceDarkMode') === 'enabled') setDark(true);
+            else setDark(false);
+        })();
+    </script>
+</body>
+
+</html>

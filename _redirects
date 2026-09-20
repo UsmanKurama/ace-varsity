@@ -1,0 +1,46 @@
+# Netlify redirect rules
+# Generated after reorganizing loose root-level pages into /pages/<category>/
+# Keeps old bookmarked and search-indexed URLs working via 301 redirects.
+
+/about.html                      /pages/company/about.html                 301
+/contact.html                    /pages/company/contact.html                301
+/contribute.html                 /pages/company/contribute.html             301
+/partners.html                   /pages/company/partners.html               301
+/social.html                     /pages/company/social.html                 301
+/course-request.html             /pages/company/course-request.html         301
+
+# Blog moved to its own subdomain
+/blog.html                       https://blog.acevarsity.com.ng             301
+/blog-view.html                  https://blog.acevarsity.com.ng             301
+/pages/content/blog.html         https://blog.acevarsity.com.ng             301
+/pages/content/blog-view.html    https://blog.acevarsity.com.ng             301
+
+/newspaper.html                  /pages/content/newspaper.html              301
+
+/gpa-calculator.html             /pages/tools/gpa-calculator.html            301
+/resources.html                  /pages/tools/resources.html                 301
+/academic-calendar.html          /pages/tools/academic-calendar.html         301
+/self-improvement-books.html     /pages/tools/self-improvement-books.html    301
+/view-Pdf.html                   /pages/tools/view-Pdf.html                  301
+/view-pdf.html                   /pages/tools/view-Pdf.html                  301
+
+# JAMB moved to its own subdomain
+/jamb-material.html              https://jamb.acevarsity.com.ng             301
+/jamb-past-questions.html        https://jamb.acevarsity.com.ng             301
+/Jamb-syllabus.html              https://jamb.acevarsity.com.ng             301
+/jamb-syllabus.html              https://jamb.acevarsity.com.ng             301
+/pages/tools/jamb-material.html          https://jamb.acevarsity.com.ng     301
+/pages/tools/jamb-past-questions.html    https://jamb.acevarsity.com.ng     301
+/pages/tools/Jamb-syllabus.html          https://jamb.acevarsity.com.ng     301
+/cbt/jamb-cbt.html                       https://jamb.acevarsity.com.ng     301
+/cbt/jamb-mock.html                      https://jamb.acevarsity.com.ng     301
+
+/pages/Accessibility.html        /pages/legal/Accessibility.html             301
+/pages/accessibility.html        /pages/legal/Accessibility.html             301
+/pages/Policy.html               /pages/legal/Policy.html                   301
+/pages/copyright-Policy.html     /pages/legal/copyright-Policy.html         301
+/pages/copyright-policy.html     /pages/legal/copyright-Policy.html         301
+/pages/disclaimer.html           /pages/legal/disclaimer.html               301
+/pages/terms.html                /pages/legal/terms.html                    301
+/pages/help.html                 /pages/support/help.html                   301
+/pages/report.html                /pages/support/report.html                 301

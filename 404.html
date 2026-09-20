@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+  
+<meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Page Not Found</title>
+<link rel="canonical" href="https://acevarsity.com.ng/404.html">
+<meta name="robots" content="noindex, follow">
+  <!-- Font Awesome  (Free Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/main-style.css">
+  <link rel="stylesheet" href="css/pages/root/404.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- nav-bar-->
+  <div id="nav-bar"></div>
+<main class="error-container">
+  <div class="error-card">
+    <div class="error-icon"><i class="fas fa-compass"></i></div>
+    <div class="error-code">404</div>
+    <h1 class="error-title">Page Not Found</h1>
+    <p class="error-message">Oops! The page you're looking for seems to have wandered off campus. It might have been moved, deleted, or never existed.</p>
+        
+    <div class="action-links">
+      <a href="/" class="action-link" id="goHomeLink"><i class="fas fa-home"></i> Back to Home</a>
+      <a href="/pages/tools/resources.html" class="action-link" id="goResourcesLink"><i class="fas fa-book-open"></i> Browse Resources</a>
+      <!--a href="/pages/support/report.html" class="action-link"><i class="fas fa-headset"></i> Report Issue</a-->
+    </div>
+    
+    <div style="margin-top: var(--space-lg); font-size: 0.8rem; color: var(--slate-light);">
+      <i class="fas fa-lightbulb"></i> Tip: Use the navigation bar to find what you need.
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+<script src="js/core/supabase-config.js"></script>
+<script src="js/core/auth.js"></script>
+<script>
+   fetch("components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        // Load navbar.js after navbar HTML is injected
+        const navScript = document.createElement('script');
+        navScript.src = "js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+
+  fetch("components/footer.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("footer").innerHTML = data;
+      const footerScript = document.createElement('script');
+      footerScript.src = "js/components/footer.js";
+      document.body.appendChild(footerScript);
+    });
+  
+  // Back to Top button
+  const backBtn = document.getElementById('backToTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) backBtn.classList.add('visible');
+    else backBtn.classList.remove('visible');
+  });
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  (function() {
+    // Dark Mode Toggle (consistent with main site)
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+      localStorage.setItem('unimaid404Dark', isDark ? 'enabled' : 'disabled');
+    }
+    function toggleDarkMode() {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark';
+      setDarkMode(!current);
+    }
+    if (darkToggle) {
+      darkToggle.addEventListener('click', toggleDarkMode);
+      const saved = localStorage.getItem('unimaid404Dark');
+      if (saved === 'enabled') setDarkMode(true);
+      else setDarkMode(false);
+    }
+        
+    // Add silly but friendly 404 interactive text effect
+    const errorCodeSpan = document.querySelector('.error-code');
+    if (errorCodeSpan) {
+      errorCodeSpan.addEventListener('mouseenter', () => {
+        errorCodeSpan.style.opacity = '0.8';
+        errorCodeSpan.style.transform = 'scale(1.02)';
+        errorCodeSpan.style.transition = '0.2s';
+      });
+      errorCodeSpan.addEventListener('mouseleave', () => {
+        errorCodeSpan.style.opacity = '1';
+        errorCodeSpan.style.transform = 'scale(1)';
+      });
+    }
+    
+    // Optional: log friendly message to console
+    console.log("%c🚀 UniMaid Prep Hub 404 | Even lost students find gold here!", "color: #F59E0B; font-size: 14px; font-weight: bold;");
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+  
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<!-- Page Title -->
+<title>Share Study Resources - Contribute | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/company/contribute.html">
+<meta name="description" content="Help fellow Nigerian students by sharing past questions, handouts, and study materials. Contribute to Ace Varsity's growing resource library.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Share Study Resources - Contribute to Ace Varsity">
+<meta property="og:description" content="Help fellow Nigerian students by sharing past questions, handouts, and study materials. Contribute to Ace Varsity's growing library.">
+<meta property="og:url" content="https://acevarsity.com.ng/pages/company/contribute.html">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Share Study Resources - Contribute to Ace Varsity">
+<meta name="twitter:description" content="Help fellow Nigerian students by sharing past questions, handouts, and study materials.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="../../css/main-style.css">
+<link rel="stylesheet" href="../../css/components/navbar.css">
+<link rel="stylesheet" href="../../css/components/footer.css">
+  
+<style>
+  /* ============================================
+     CONTRIBUTE PAGE STYLES
+     ============================================ */
+  
+  .contribute-hero {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #2b4a9e 100%);
+    color: white;
+    padding: var(--space-2xl) 0;
+    text-align: center;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    margin-bottom: var(--space-xl);
+    position: relative;
+    overflow: hidden;
+  }
+  .contribute-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contribute-hero h1 { color: white; font-size: clamp(1.8rem, 5vw, 2.5rem); }
+  .contribute-hero h1 i { color: var(--primary-gold); margin-right: 10px; }
+  .contribute-hero p { color: rgba(255,255,255,0.85); max-width: 700px; margin: var(--space-md) auto 0; }
+
+  .contribute-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg) var(--space-2xl);
+  }
+
+  /* Info Cards */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+  }
+  .info-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    border: 1px solid var(--border-light);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-gold);
+  }
+  .info-card i {
+    font-size: 2.5rem;
+    color: var(--primary-gold);
+    margin-bottom: var(--space-sm);
+  }
+  .info-card h3 { font-size: 1.1rem; margin-bottom: var(--space-sm); }
+  .info-card p { font-size: 0.85rem; color: var(--slate-light); }
+
+  /* Form Card */
+  .form-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-light);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-xl);
+  }
+  .form-card h2 {
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    margin-bottom: var(--space-sm);
+  }
+  .form-card .subtitle {
+    color: var(--slate-light);
+    margin-bottom: var(--space-lg);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+  @media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+  }
+
+  .form-group {
+    margin-bottom: var(--space-lg);
+  }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: var(--slate);
+  }
+  .form-group label .required {
+    color: var(--error-red);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: var(--bg-white);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: 0.2s;
+    color: var(--slate);
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  .form-group .file-upload {
+    border: 2px dashed var(--border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-xl);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .form-group .file-upload:hover {
+    border-color: var(--primary-gold);
+    background: var(--soft-blue);
+  }
+  .form-group .file-upload i {
+    font-size: 2.5rem;
+    color: var(--primary-gold);
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+  .form-group .file-upload p {
+    font-size: 0.85rem;
+    color: var(--slate-light);
+  }
+  .form-group .file-upload input[type="file"] {
+    display: none;
+  }
+
+  /* Checkbox */
+  .checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: var(--space-lg) 0;
+  }
+  .checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--primary-gold);
+  }
+  .checkbox-group label {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--slate-light);
+    margin-bottom: 0;
+  }
+  .checkbox-group label a {
+    color: var(--primary-gold);
+    text-decoration: none;
+  }
+  .checkbox-group label a:hover {
+    text-decoration: underline;
+  }
+
+  .btn-submit {
+    background: var(--primary-gold);
+    color: var(--primary-blue);
+    border: none;
+    padding: 14px 28px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-submit:hover {
+    background: var(--primary-gold-dark);
+    transform: translateY(-2px);
+  }
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .form-message {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    display: none;
+  }
+  .form-message.success {
+    background: #10B98120;
+    color: var(--success-green);
+    border-left: 4px solid var(--success-green);
+    display: block;
+  }
+  .form-message.error {
+    background: #EF444420;
+    color: var(--error-red);
+    border-left: 4px solid var(--error-red);
+    display: block;
+  }
+
+  /* Disclaimer & Copyright Section */
+  .disclaimer-copyright {
+    background: var(--soft-blue);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    border: 1px solid var(--border-light);
+    margin: var(--space-xl) 0;
+  }
+  .disclaimer-copyright h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-blue);
+    margin-bottom: var(--space-md);
+  }
+  .disclaimer-copyright h3 i {
+    color: var(--primary-gold);
+  }
+  .disclaimer-copyright ul {
+    list-style: none;
+    padding: 0;
+  }
+  .disclaimer-copyright ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    color: var(--slate-light);
+    font-size: 0.9rem;
+  }
+  .disclaimer-copyright ul li:last-child {
+    border-bottom: none;
+  }
+  .disclaimer-copyright ul li i {
+    color: var(--primary-gold);
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .disclaimer-copyright .warning-box {
+    background: #FEF3C7;
+    border-left: 4px solid var(--warning-orange);
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+    margin: var(--space-md) 0;
+    color: #92400E;
+  }
+  [data-theme="dark"] .disclaimer-copyright .warning-box {
+    background: #422006;
+    border-left-color: var(--warning-orange);
+    color: #FDE68A;
+  }
+
+  /* Back to Top */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--primary-gold);
+    color: var(--primary-blue);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-md);
+  }
+  .back-to-top.visible { opacity: 1; visibility: visible; }
+  .back-to-top:hover { transform: translateY(-5px); background: var(--primary-gold-dark); }
+
+  @media (max-width: 640px) {
+    .disclaimer-copyright { padding: var(--space-lg); }
+    .form-card { padding: var(--space-lg); }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Contribute",
+      "item": "https://acevarsity.com.ng/pages/company/contribute.html"
+    }
+  ]
+}
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- nav-bar -->
+<div id="nav-bar"></div>
+
+<main>
+<!-- Hero -->
+<section class="contribute-hero">
+  <div class="container">
+    <h1><i class="fas fa-hands-helping"></i> Contribute Resources</h1>
+    <p>Help us build Nigeria's largest academic resource library. Share your past questions, handouts, lecture notes, and study materials with fellow students.</p>
+  </div>
+</section>
+
+<div class="contribute-container">
+  <!-- Info Cards -->
+  <div class="info-grid">
+    <div class="info-card">
+      <i class="fas fa-file-alt"></i>
+      <h3>Past Questions</h3>
+      <p>Share verified past questions from your courses. Help students prepare better for exams.</p>
+    </div>
+    <div class="info-card">
+      <i class="fas fa-book-open"></i>
+      <h3>Lecture Handouts</h3>
+      <p>Contribute lecture notes, handouts, and study guides that you've created or compiled.</p>
+    </div>
+    <div class="info-card">
+      <i class="fas fa-laptop-code"></i>
+      <h3>CBT Materials</h3>
+      <p>Share practice questions, CBT simulations, and exam preparation materials.</p>
+    </div>
+    <div class="info-card">
+      <i class="fas fa-users"></i>
+      <h3>Study Guides</h3>
+      <p>Contribute comprehensive study guides, summaries, and revision materials for any course.</p>
+    </div>
+  </div>
+
+  <!-- Contribution Form -->
+  <div class="form-card">
+    <h2><i class="fas fa-paper-plane"></i> Submit Your Resource</h2>
+    <p class="subtitle">Fill in the details below to contribute a resource. All submissions are reviewed before publishing.</p>
+
+    <form id="contributeForm">
+      <div class="form-grid">
+        <!-- Left Column -->
+        <div>
+          <div class="form-group">
+            <label>Full Name <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="e.g., Aisha Bello" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <input type="email" id="email" placeholder="youremail@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>University <span class="required">*</span></label>
+            <input type="text" id="university" placeholder="e.g., University of Maiduguri" required>
+          </div>
+          <div class="form-group">
+            <label>Faculty <span class="required">*</span></label>
+            <select id="faculty" required>
+              <option value="">Select Faculty</option>
+              <option value="Agriculture">Agriculture</option>
+              <option value="Allied Health Sciences">Allied Health Sciences</option>
+              <option value="Arts">Arts</option>
+              <option value="Basic Medical Sciences">Basic Medical Sciences</option>
+              <option value="Clinical Sciences">Clinical Sciences</option>
+              <option value="Dentistry">Dentistry</option>
+              <option value="Education">Education</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Environmental Sciences">Environmental Sciences</option>
+              <option value="Law">Law</option>
+              <option value="Management Sciences">Management Sciences</option>
+              <option value="Pharmacy">Pharmacy</option>
+              <option value="Science">Science</option>
+              <option value="Social Sciences">Social Sciences</option>
+              <option value="Veterinary Medicine">Veterinary Medicine</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+          <div class="form-group">
+            <label>Department <span class="required">*</span></label>
+            <input type="text" id="department" placeholder="e.g., Computer Science" required>
+          </div>
+          <div class="form-group">
+            <label>Course Code <span class="required">*</span></label>
+            <input type="text" id="courseCode" placeholder="e.g., CSC 101" required>
+          </div>
+          <div class="form-group">
+            <label>Course Title <span class="required">*</span></label>
+            <input type="text" id="courseTitle" placeholder="e.g., Introduction to Programming" required>
+          </div>
+          <div class="form-group">
+            <label>Resource Type <span class="required">*</span></label>
+            <select id="resourceType" required>
+              <option value="">Select Type</option>
+              <option value="Past Questions">Past Questions</option>
+              <option value="Lecture Handout">Lecture Handout</option>
+              <option value="Study Guide">Study Guide</option>
+              <option value="CBT Practice">CBT Practice</option>
+              <option value="Lecture Notes">Lecture Notes</option>
+              <option value="Assignment">Assignment / Project</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Width Fields -->
+      <div class="form-group">
+        <label>Resource Description <span class="required">*</span></label>
+        <textarea id="resourceDescription" rows="3" placeholder="Describe the resource you're contributing..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Upload Resource File</label>
+        <div class="file-upload" id="fileDropZone">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Click to upload or drag & drop your file</p>
+          <p style="font-size: 0.7rem; color: var(--slate-light); margin-top: 4px;">Supported formats: PDF, DOCX, PPTX, XLSX, ZIP (Max 10MB)</p>
+          <input type="file" id="resourceFile" accept=".pdf,.docx,.pptx,.xlsx,.zip">
+        </div>
+        <div id="fileNameDisplay" style="font-size: 0.85rem; color: var(--success-green); margin-top: 6px; display: none;">
+          <i class="fas fa-check-circle"></i> <span id="selectedFileName"></span>
+        </div>
+      </div>
+
+      <!-- Checkboxes -->
+      <div class="checkbox-group">
+        <input type="checkbox" id="agreeTerms" required>
+        <label>I confirm that I have the rights to share this resource and it does not infringe on any copyright. I understand that Ace Varsity may review, modify, or remove submissions.</label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="agreeDisclaimer" required>
+        <label>I have read and agree to the <a href="/pages/legal/disclaimer.html" target="_blank">Disclaimer</a> and <a href="/pages/legal/copyright-Policy.html" target="_blank">Copyright Policy</a>. I understand that my submission is voluntary and I will not hold Ace Varsity liable for any use of the material.</label>
+      </div>
+
+      <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Resource</button>
+      <div id="formFeedback" class="form-message"></div>
+    </form>
+  </div>
+
+  <!-- Disclaimer & Copyright Section -->
+  <div class="disclaimer-copyright">
+    <h3><i class="fas fa-shield-alt"></i> Important Disclaimer & Copyright Information</h3>
+    
+    <div class="warning-box">
+      <i class="fas fa-exclamation-triangle"></i>
+      <strong>Copyright Warning:</strong> By submitting content to Ace Varsity, you affirm that you are the rightful owner or have obtained permission to share the material. Unauthorized submission of copyrighted content is prohibited and may result in legal action.
+    </div>
+
+    <ul>
+      <li>
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <strong>Ownership Verification:</strong> You confirm that you are the original creator or have explicit permission from the copyright holder to share the resource on Ace Varsity.
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <strong>License Grant:</strong> By submitting, you grant Ace Varsity a non-exclusive, royalty-free, perpetual license to use, modify, display, and distribute your resource on the platform.
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <strong>Attribution:</strong> We will credit you as the contributor (if you choose to be named) and respect your intellectual property rights.
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <strong>Accuracy:</strong> You are responsible for ensuring the accuracy of the information you provide. Ace Varsity reserves the right to verify and edit submissions.
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <strong>Removal Rights:</strong> Ace Varsity reserves the right to reject, modify, or remove any submitted content without prior notice.
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <strong>No Compensation:</strong> Contributions are voluntary. You will not receive monetary compensation for submitted materials, but you will be credited as a contributor.
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <strong>Indemnification:</strong> You agree to indemnify and hold Ace Varsity harmless from any claims arising from your submitted content, including copyright infringement claims.
+        </div>
+      </li>
+    </ul>
+
+    <div style="margin-top: var(--space-md); padding: var(--space-md); background: var(--bg-white); border-radius: var(--radius-lg); border: 1px solid var(--border-light);">
+      <p style="font-size: 0.85rem; color: var(--slate-light); margin: 0;">
+        <i class="fas fa-info-circle" style="color: var(--primary-gold);"></i>
+        <strong>Need more information?</strong> Read our full <a href="/pages/legal/copyright-Policy.html" style="color: var(--primary-gold);">Copyright Policy</a> and <a href="/pages/legal/disclaimer.html" style="color: var(--primary-gold);">Disclaimer</a> for complete details.
+      </p>
+    </div>
+  </div>
+</div>
+</main>
+
+<button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+<!-- footer -->
+<div id="footer"></div>
+
+<script src="../../js/core/supabase-config.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script>
+// ============================================================
+// LOAD COMPONENTS
+// ============================================================
+fetch("../../components/navbar.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("nav-bar").innerHTML = data;
+    const navScript = document.createElement('script');
+    navScript.src = "../../js/components/navbar.js";
+    document.body.appendChild(navScript);
+  });
+
+fetch("../../components/footer.html")
+  .then(res => res.text())
+  .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+
+// ============================================================
+// FILE UPLOAD
+// ============================================================
+const fileInput = document.getElementById('resourceFile');
+const fileDropZone = document.getElementById('fileDropZone');
+const fileNameDisplay = document.getElementById('fileNameDisplay');
+const selectedFileName = document.getElementById('selectedFileName');
+
+fileDropZone.addEventListener('click', () => fileInput.click());
+
+fileInput.addEventListener('change', function() {
+  if (this.files.length > 0) {
+    selectedFileName.textContent = this.files[0].name;
+    fileNameDisplay.style.display = 'block';
+  } else {
+    fileNameDisplay.style.display = 'none';
+  }
+});
+
+// Drag and drop support
+fileDropZone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  fileDropZone.style.borderColor = 'var(--primary-gold)';
+  fileDropZone.style.background = 'var(--soft-blue)';
+});
+
+fileDropZone.addEventListener('dragleave', () => {
+  fileDropZone.style.borderColor = 'var(--border-light)';
+  fileDropZone.style.background = '';
+});
+
+fileDropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  fileDropZone.style.borderColor = 'var(--border-light)';
+  fileDropZone.style.background = '';
+  if (e.dataTransfer.files.length > 0) {
+    fileInput.files = e.dataTransfer.files;
+    selectedFileName.textContent = fileInput.files[0].name;
+    fileNameDisplay.style.display = 'block';
+  }
+});
+
+// ============================================================
+// FORM SUBMISSION - EMAIL (MAILTO) WITH FILE INSTRUCTIONS
+// ============================================================
+const form = document.getElementById('contributeForm');
+const feedbackDiv = document.getElementById('formFeedback');
+const EMAIL_ADDRESS = 'acevarsityng@gmail.com';
+
+function setFeedback(el, className, html) {
+  el.className = className;
+  el.innerHTML = html;
+}
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  // Collect form data
+  const fullName = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const university = document.getElementById('university').value.trim();
+  const faculty = document.getElementById('faculty').value;
+  const department = document.getElementById('department').value.trim();
+  const courseCode = document.getElementById('courseCode').value.trim();
+  const courseTitle = document.getElementById('courseTitle').value.trim();
+  const resourceType = document.getElementById('resourceType').value;
+  const resourceDescription = document.getElementById('resourceDescription').value.trim();
+  const file = fileInput.files.length > 0 ? fileInput.files[0] : null;
+  const agreeTerms = document.getElementById('agreeTerms').checked;
+  const agreeDisclaimer = document.getElementById('agreeDisclaimer').checked;
+
+  // Validation
+  if (!fullName || !email || !university || !faculty || !department || !courseCode || !courseTitle || !resourceType || !resourceDescription) {
+    setFeedback(feedbackDiv, 'form-message error', '<i class="fas fa-exclamation-circle"></i> Please fill in all required fields.');
+    return;
+  }
+  if (!email.includes('@') || !email.includes('.')) {
+    setFeedback(feedbackDiv, 'form-message error', '<i class="fas fa-envelope-exclamation"></i> Enter a valid email address.');
+    return;
+  }
+  if (!agreeTerms || !agreeDisclaimer) {
+    setFeedback(feedbackDiv, 'form-message error', '<i class="fas fa-exclamation-circle"></i> Please agree to the terms and disclaimer before submitting.');
+    return;
+  }
+  if (file && file.size > 10 * 1024 * 1024) {
+    setFeedback(feedbackDiv, 'form-message error', '<i class="fas fa-exclamation-circle"></i> File is too large — max 10MB.');
+    return;
+  }
+
+  // Disable button and show loading
+  const submitBtn = form.querySelector('.btn-submit');
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
+
+  try {
+    await window.supabaseReady.catch(() => {});
+    if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
+      throw new Error('Service unavailable. Please refresh the page and try again.');
+    }
+
+    // Upload the file first (if provided) to the private "contributions"
+    // bucket — not public, since submissions are unreviewed. Staff
+    // review and publish approved resources into the real
+    // past_questions/lecture_notes/handouts tables separately.
+    let filePath = null;
+    if (file) {
+      const fileExt = file.name.split('.').pop();
+      filePath = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${fileExt}`;
+      const { error: uploadError } = await supabase.storage
+        .from('contributions')
+        .upload(filePath, file);
+      if (uploadError) throw uploadError;
+    }
+
+    const { error } = await supabase.from('resource_contributions').insert({
+      full_name: fullName,
+      email: email,
+      university: university,
+      faculty: faculty,
+      department: department,
+      course_code: courseCode,
+      course_title: courseTitle,
+      resource_type: resourceType,
+      description: resourceDescription,
+      file_url: filePath
+    });
+    if (error) throw error;
+
+    feedbackDiv.className = 'form-message success';
+    feedbackDiv.textContent = '';
+    const successIcon = document.createElement('i');
+    successIcon.className = 'fas fa-check-circle';
+    feedbackDiv.appendChild(successIcon);
+    feedbackDiv.appendChild(document.createTextNode(
+      ` Thanks ${fullName}! Your contribution has been submitted for review. We'll notify you once it's published. 🎓`
+    ));
+    form.reset();
+    fileNameDisplay.style.display = 'none';
+  } catch (error) {
+    console.error('Contribution submit error:', error);
+    setFeedback(feedbackDiv, 'form-message error',
+      `<i class="fas fa-exclamation-triangle"></i> Something went wrong submitting your contribution. Please try again or email us directly at <strong>${EMAIL_ADDRESS}</strong>.`);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Resource';
+    setTimeout(() => {
+      feedbackDiv.className = 'form-message';
+      feedbackDiv.innerHTML = '';
+    }, 15000);
+  }
+});
+
+// ============================================================
+// BACK TO TOP
+// ============================================================
+const backBtn = document.getElementById('backToTopBtn');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) backBtn.classList.add('visible');
+  else backBtn.classList.remove('visible');
+});
+backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ============================================================
+// DARK MODE
+// ============================================================
+const darkToggle = document.getElementById('darkModeToggle');
+function setDarkMode(isDark) {
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+  if (darkToggle) darkToggle.innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
+  localStorage.setItem('aceVarsityContributeDark', isDark ? 'enabled' : 'disabled');
+}
+if (darkToggle) {
+  const saved = localStorage.getItem('aceVarsityContributeDark');
+  if (saved === 'enabled') setDarkMode(true);
+  darkToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark';
+    setDarkMode(!current);
+  });
+}
+</script>
+</body>
+</html>

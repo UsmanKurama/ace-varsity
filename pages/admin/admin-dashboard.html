@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/images/favicon/site.webmanifest">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Admin Dashboard | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/admin/admin-dashboard.html">
+<meta name="robots" content="noindex, follow">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/css/main-style.css">
+    <link rel="stylesheet" href="/css/components/navbar.css">
+    <link rel="stylesheet" href="/css/components/footer.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-xl) 1.5rem 3rem;
+        }
+
+        .admin-header {
+            margin-bottom: var(--space-xl);
+        }
+
+        .admin-header h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .admin-header p {
+            color: var(--text-secondary, #667);
+        }
+
+        /* Gate states */
+        .admin-gate {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 5rem 1.5rem;
+            gap: 1rem;
+        }
+
+        .admin-gate i {
+            font-size: 2.5rem;
+            color: var(--primary-gold, #F5A623);
+        }
+
+        .admin-gate.error i {
+            color: var(--error-red, #EF4444);
+        }
+
+        #adminContent {
+            display: none;
+        }
+
+        /* Tabs */
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5rem;
+        }
+
+        .admin-tab {
+            padding: 0.65rem 1.1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary, #667);
+            border-bottom: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .admin-tab.active {
+            color: var(--primary-blue, #1a2f6e);
+            border-bottom-color: var(--primary-gold, #F5A623);
+        }
+
+        .admin-tab .count-badge {
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 999px;
+            padding: 0.1rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .admin-tab.active .count-badge {
+            background: var(--primary-gold, #F5A623);
+            color: white;
+        }
+
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-table-wrap {
+            overflow-x: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-lg, 12px);
+        }
+
+        table.admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        table.admin-table th {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.03);
+            padding: 0.6rem 0.75rem;
+            white-space: nowrap;
+            font-weight: 700;
+        }
+
+        table.admin-table td {
+            padding: 0.6rem 0.75rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            vertical-align: top;
+            max-width: 260px;
+        }
+
+        table.admin-table td.wrap-cell {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        table.admin-table td.nowrap-cell {
+            white-space: nowrap;
+        }
+
+        .status-select {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.5rem;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .file-btn {
+            font-size: 0.78rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid var(--primary-blue, #1a2f6e);
+            background: none;
+            color: var(--primary-blue, #1a2f6e);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .file-btn:hover {
+            background: var(--primary-blue, #1a2f6e);
+            color: white;
+        }
+
+        .empty-row td {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary, #667);
+        }
+
+        .admin-loading {
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary, #667);
+        }
+
+        .refresh-btn {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            background: white;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav-bar"></div>
+
+    <main class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-shield-halved"></i> Admin Dashboard</h1>
+            <p>All form submissions across the site, pulled live from Supabase.</p>
+        </div>
+
+        <!-- Gate states -->
+        <div id="loadingGate" class="admin-gate">
+            <i class="fas fa-spinner fa-pulse"></i>
+            <p>Checking access…</p>
+        </div>
+
+        <div id="deniedGate" class="admin-gate error" style="display:none;">
+            <i class="fas fa-lock"></i>
+            <h2>Access Denied</h2>
+            <p>This page is only available to Ace Varsity staff (moderators and admins).</p>
+            <a href="/pages/auth/dashboard.html" class="btn-primary" style="margin-top:0.5rem;">Back to Dashboard</a>
+        </div>
+
+        <!-- Real content -->
+        <div id="adminContent">
+            <button class="refresh-btn" id="refreshBtn"><i class="fas fa-rotate"></i> Refresh</button>
+
+            <div class="admin-tabs" id="adminTabs">
+                <button class="admin-tab" data-tab="team">
+                    <i class="fas fa-users"></i> Team <span class="count-badge" id="count-team">–</span>
+                </button>
+                <button class="admin-tab" data-tab="testimonials">
+                    <i class="fas fa-comment-dots"></i> Testimonials <span class="count-badge" id="count-testimonials">–</span>
+                </button>
+                <button class="admin-tab active" data-tab="contact">
+                    <i class="fas fa-envelope"></i> Contact Messages <span class="count-badge" id="count-contact">–</span>
+                </button>
+                <button class="admin-tab" data-tab="newsletter">
+                    <i class="fas fa-newspaper"></i> Newsletter <span class="count-badge" id="count-newsletter">–</span>
+                </button>
+                <button class="admin-tab" data-tab="courses">
+                    <i class="fas fa-book"></i> Course Requests <span class="count-badge" id="count-courses">–</span>
+                </button>
+                <button class="admin-tab" data-tab="contributions">
+                    <i class="fas fa-file-arrow-up"></i> Contributions <span class="count-badge" id="count-contributions">–</span>
+                </button>
+                <button class="admin-tab" data-tab="issues">
+                    <i class="fas fa-bug"></i> Issue Reports <span class="count-badge" id="count-issues">–</span>
+                </button>
+            </div>
+
+            <div class="admin-panel" id="panel-team">
+                <div style="display:grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 700px;">
+                    <div class="admin-table-wrap" style="padding: 1.25rem;">
+                        <h3 id="teamFormTitle" style="margin-top:0;">Add Team Member</h3>
+                        <form id="teamMemberForm">
+                            <input type="hidden" id="teamMemberId" value="">
+                            <div style="margin-bottom:0.75rem;">
+                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;">Full Name</label>
+                                <input type="text" id="teamFullName" required style="width:100%;padding:0.5rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);">
+                            </div>
+                            <div style="margin-bottom:0.75rem;">
+                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;">Role / Title</label>
+                                <input type="text" id="teamRoleTitle" required placeholder="e.g. Co-Founder & CTO" style="width:100%;padding:0.5rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);">
+                            </div>
+                            <div style="margin-bottom:0.75rem;">
+                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;">Bio (separate paragraphs with a blank line)</label>
+                                <textarea id="teamBio" rows="5" required style="width:100%;padding:0.5rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></textarea>
+                            </div>
+                            <div style="margin-bottom:0.75rem;">
+                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;">Photo</label>
+                                <input type="file" id="teamPhotoFile" accept="image/*">
+                                <div id="teamCurrentPhoto" style="margin-top:0.5rem;"></div>
+                            </div>
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom:0.75rem;">
+                                <div><label style="display:block;font-size:0.8rem;">Twitter/X URL</label><input type="url" id="socialTwitter" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;">LinkedIn URL</label><input type="url" id="socialLinkedin" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;">Facebook URL</label><input type="url" id="socialFacebook" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;">WhatsApp Link</label><input type="url" id="socialWhatsapp" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;">Instagram URL</label><input type="url" id="socialInstagram" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;">GitHub URL</label><input type="url" id="socialGithub" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                            </div>
+                            <button type="submit" class="refresh-btn" id="teamFormSubmitBtn" style="background:var(--primary-blue,#1a2f6e);color:white;border:none;">Add Member</button>
+                            <button type="button" class="refresh-btn" id="teamFormCancelBtn" style="display:none;">Cancel Edit</button>
+                            <div id="teamFormFeedback" style="margin-top:0.5rem;font-size:0.85rem;"></div>
+                        </form>
+                    </div>
+
+                    <div class="admin-table-wrap" style="padding: 1.25rem;">
+                        <h3 style="margin-top:0;">Current Team</h3>
+                        <div id="teamMembersList"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-panel" id="panel-testimonials">
+                <div class="admin-table-wrap"><table class="admin-table"><thead></thead><tbody></tbody></table></div>
+            </div>
+            <div class="admin-panel active" id="panel-contact">
+                <div class="admin-table-wrap"><table class="admin-table"><thead></thead><tbody></tbody></table></div>
+            </div>
+            <div class="admin-panel" id="panel-newsletter">
+                <div class="admin-table-wrap"><table class="admin-table"><thead></thead><tbody></tbody></table></div>
+            </div>
+            <div class="admin-panel" id="panel-courses">
+                <div class="admin-table-wrap"><table class="admin-table"><thead></thead><tbody></tbody></table></div>
+            </div>
+            <div class="admin-panel" id="panel-contributions">
+                <div class="admin-table-wrap"><table class="admin-table"><thead></thead><tbody></tbody></table></div>
+            </div>
+            <div class="admin-panel" id="panel-issues">
+                <div class="admin-table-wrap"><table class="admin-table"><thead></thead><tbody></tbody></table></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="/js/core/supabase-config.js"></script>
+    <script src="/js/core/auth.js"></script>
+    <script>
+    // ============================================================
+    // LOAD COMPONENTS
+    // ============================================================
+    fetch("/components/navbar.html")
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById("nav-bar").innerHTML = data;
+            const navScript = document.createElement('script');
+            navScript.src = "/js/components/navbar.js";
+            document.body.appendChild(navScript);
+        })
+        .catch(err => console.error('Navbar load error:', err));
+
+    fetch("/components/footer.html")
+        .then(res => res.text())
+        .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="/js/components/footer.js";document.body.appendChild(s);})())
+        .catch(err => console.error('Footer load error:', err));
+
+    // ============================================================
+    // ACCESS GATE
+    // ============================================================
+    // This client-side check only controls what the UI shows — the
+    // real security boundary is Supabase RLS (only moderator/admin
+    // roles can SELECT from these tables at all; every query below
+    // will simply return zero rows for anyone else, gate or no gate).
+    (async function initAdminGate() {
+        const userResult = await getCurrentUser();
+        if (!userResult.success || !userResult.user) {
+            sessionStorage.setItem('redirectAfterLogin', '/pages/admin/admin-dashboard.html');
+            window.location.href = '/pages/auth/login.html';
+            return;
+        }
+
+        const profileResult = await getUserProfile(userResult.user.id);
+        const role = profileResult.success && profileResult.profile ? profileResult.profile.role : null;
+
+        document.getElementById('loadingGate').style.display = 'none';
+
+        if (role !== 'admin' && role !== 'moderator') {
+            document.getElementById('deniedGate').style.display = 'flex';
+            return;
+        }
+
+        document.getElementById('adminContent').style.display = 'block';
+        initAdminDashboard();
+    })();
+
+    // ============================================================
+    // ADMIN DASHBOARD
+    // ============================================================
+    function initAdminDashboard() {
+
+        // Config for each tab: table name, ordering column, columns to
+        // render, and the allowed status values (must match each
+        // table's CHECK constraint in the database).
+        const TABS = {
+            testimonials: {
+                table: 'testimonials',
+                orderCol: 'created_at',
+                statusOptions: ['pending', 'approved', 'rejected'],
+                columns: [
+                    { key: 'created_at', label: 'Date', type: 'date' },
+                    { key: 'display_name', label: 'Name' },
+                    { key: 'context', label: 'Context' },
+                    { key: 'quote', label: 'Quote', wrap: true },
+                    { key: 'rating', label: 'Rating' },
+                    { key: 'status', label: 'Status', type: 'status' }
+                ]
+            },
+            contact: {
+                table: 'contact_messages',
+                orderCol: 'created_at',
+                statusOptions: ['unread', 'read', 'replied', 'archived', 'spam'],
+                columns: [
+                    { key: 'created_at', label: 'Date', type: 'date' },
+                    { key: 'name', label: 'Name' },
+                    { key: 'email', label: 'Email' },
+                    { key: 'subject', label: 'Subject' },
+                    { key: 'message', label: 'Message', wrap: true },
+                    { key: 'status', label: 'Status', type: 'status' }
+                ]
+            },
+            newsletter: {
+                table: 'newsletter_subscribers',
+                orderCol: 'subscribed_at',
+                statusOptions: ['active', 'unsubscribed'],
+                columns: [
+                    { key: 'subscribed_at', label: 'Subscribed', type: 'date' },
+                    { key: 'name', label: 'Name' },
+                    { key: 'email', label: 'Email' },
+                    { key: 'status', label: 'Status', type: 'status' }
+                ]
+            },
+            courses: {
+                table: 'course_requests',
+                orderCol: 'created_at',
+                statusOptions: ['pending', 'in_progress', 'fulfilled', 'declined'],
+                columns: [
+                    { key: 'created_at', label: 'Date', type: 'date' },
+                    { key: 'full_name', label: 'Name' },
+                    { key: 'email', label: 'Email' },
+                    { key: 'course_code', label: 'Code' },
+                    { key: 'course_title', label: 'Title' },
+                    { key: 'faculty', label: 'Faculty' },
+                    { key: 'department', label: 'Department' },
+                    { key: 'level', label: 'Level' },
+                    { key: 'notes', label: 'Notes', wrap: true },
+                    { key: 'status', label: 'Status', type: 'status' }
+                ]
+            },
+            contributions: {
+                table: 'resource_contributions',
+                orderCol: 'created_at',
+                statusOptions: ['pending', 'approved', 'rejected'],
+                storageBucket: 'contributions',
+                fileCol: 'file_url',
+                columns: [
+                    { key: 'created_at', label: 'Date', type: 'date' },
+                    { key: 'full_name', label: 'Name' },
+                    { key: 'email', label: 'Email' },
+                    { key: 'university', label: 'University' },
+                    { key: 'course_code', label: 'Code' },
+                    { key: 'course_title', label: 'Title' },
+                    { key: 'resource_type', label: 'Type' },
+                    { key: 'description', label: 'Description', wrap: true },
+                    { key: 'file_url', label: 'File', type: 'file' },
+                    { key: 'status', label: 'Status', type: 'status' }
+                ]
+            },
+            issues: {
+                table: 'issue_reports',
+                orderCol: 'created_at',
+                statusOptions: ['open', 'in_progress', 'resolved', 'wont_fix'],
+                storageBucket: 'issue-screenshots',
+                fileCol: 'screenshot_url',
+                columns: [
+                    { key: 'created_at', label: 'Date', type: 'date' },
+                    { key: 'full_name', label: 'Name' },
+                    { key: 'email', label: 'Email' },
+                    { key: 'issue_category', label: 'Category' },
+                    { key: 'severity', label: 'Severity' },
+                    { key: 'page_url', label: 'Page' },
+                    { key: 'issue_description', label: 'Description', wrap: true },
+                    { key: 'screenshot_url', label: 'Screenshot', type: 'file' },
+                    { key: 'status', label: 'Status', type: 'status' }
+                ]
+            }
+        };
+
+        const loadedTabs = new Set();
+
+        function formatDate(value) {
+            if (!value) return '—';
+            const d = new Date(value);
+            return d.toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
+        }
+
+        // Builds a table cell with safe DOM APIs — every value here is
+        // untrusted, user-submitted text (names, messages, descriptions),
+        // so it's always inserted via textContent, never innerHTML.
+        function buildCell(row, col, tabKey) {
+            const td = document.createElement('td');
+            const value = row[col.key];
+
+            if (col.type === 'date') {
+                td.className = 'nowrap-cell';
+                td.textContent = formatDate(value);
+                return td;
+            }
+
+            if (col.type === 'status') {
+                const select = document.createElement('select');
+                select.className = 'status-select';
+                TABS[tabKey].statusOptions.forEach(opt => {
+                    const optionEl = document.createElement('option');
+                    optionEl.value = opt;
+                    optionEl.textContent = opt.replace(/_/g, ' ');
+                    if (opt === value) optionEl.selected = true;
+                    select.appendChild(optionEl);
+                });
+                select.addEventListener('change', async () => {
+                    select.disabled = true;
+                    const { error } = await supabase
+                        .from(TABS[tabKey].table)
+                        .update({ status: select.value })
+                        .eq('id', row.id);
+                    select.disabled = false;
+                    if (error) {
+                        console.error('Status update error:', error);
+                        alert('Could not update status. Please try again.');
+                        select.value = value;
+                    }
+                });
+                td.appendChild(select);
+                return td;
+            }
+
+            if (col.type === 'file') {
+                if (!value) {
+                    td.textContent = '—';
+                    return td;
+                }
+                const btn = document.createElement('button');
+                btn.className = 'file-btn';
+                btn.innerHTML = '<i class="fas fa-eye"></i> View';
+                btn.addEventListener('click', async () => {
+                    btn.disabled = true;
+                    const originalHtml = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i>';
+                    const { data, error } = await supabase.storage
+                        .from(TABS[tabKey].storageBucket)
+                        .createSignedUrl(value, 300); // 5-minute link
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                    if (error || !data) {
+                        console.error('Signed URL error:', error);
+                        alert('Could not load the file. It may have been removed.');
+                        return;
+                    }
+                    window.open(data.signedUrl, '_blank', 'noopener');
+                });
+                td.appendChild(btn);
+                return td;
+            }
+
+            // Plain text column — textContent only, never innerHTML.
+            if (col.wrap) td.className = 'wrap-cell';
+            td.textContent = (value === null || value === undefined || value === '') ? '—' : String(value);
+            return td;
+        }
+
+        async function loadTab(tabKey) {
+            const config = TABS[tabKey];
+            const panel = document.getElementById('panel-' + tabKey);
+            const table = panel.querySelector('table');
+            const thead = table.querySelector('thead');
+            const tbody = table.querySelector('tbody');
+
+            tbody.innerHTML = '';
+            const loadingRow = document.createElement('tr');
+            const loadingCell = document.createElement('td');
+            loadingCell.colSpan = config.columns.length;
+            loadingCell.className = 'admin-loading';
+            loadingCell.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Loading…';
+            loadingRow.appendChild(loadingCell);
+            tbody.appendChild(loadingRow);
+
+            // Build header once
+            thead.innerHTML = '';
+            const headRow = document.createElement('tr');
+            config.columns.forEach(col => {
+                const th = document.createElement('th');
+                th.textContent = col.label;
+                headRow.appendChild(th);
+            });
+            thead.appendChild(headRow);
+
+            const { data, error, count } = await supabase
+                .from(config.table)
+                .select('*', { count: 'exact' })
+                .order(config.orderCol, { ascending: false })
+                .limit(200);
+
+            const countBadge = document.getElementById('count-' + tabKey);
+            if (error) {
+                console.error(`Error loading ${config.table}:`, error);
+                tbody.innerHTML = '';
+                const errRow = document.createElement('tr');
+                const errCell = document.createElement('td');
+                errCell.colSpan = config.columns.length;
+                errCell.className = 'empty-row';
+                errCell.textContent = 'Could not load this data. You may not have access, or the table is unreachable.';
+                errRow.appendChild(errCell);
+                tbody.appendChild(errRow);
+                if (countBadge) countBadge.textContent = '!';
+                return;
+            }
+
+            if (countBadge) countBadge.textContent = count !== null ? count : (data ? data.length : 0);
+
+            tbody.innerHTML = '';
+            if (!data || data.length === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.className = 'empty-row';
+                const emptyCell = document.createElement('td');
+                emptyCell.colSpan = config.columns.length;
+                emptyCell.textContent = 'No submissions yet.';
+                emptyRow.appendChild(emptyCell);
+                tbody.appendChild(emptyRow);
+                return;
+            }
+
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                config.columns.forEach(col => {
+                    tr.appendChild(buildCell(row, col, tabKey));
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ============================================================
+        // TEAM MANAGEMENT (bespoke CRUD — not the generic status-dropdown
+        // pattern used by the other tabs, since this needs full editing
+        // and photo upload)
+        // ============================================================
+        const socialFieldMap = {
+            twitter: 'socialTwitter', linkedin: 'socialLinkedin', facebook: 'socialFacebook',
+            whatsapp: 'socialWhatsapp', instagram: 'socialInstagram', github: 'socialGithub'
+        };
+
+        function resetTeamForm() {
+            document.getElementById('teamMemberId').value = '';
+            document.getElementById('teamFullName').value = '';
+            document.getElementById('teamRoleTitle').value = '';
+            document.getElementById('teamBio').value = '';
+            document.getElementById('teamPhotoFile').value = '';
+            document.getElementById('teamCurrentPhoto').innerHTML = '';
+            Object.values(socialFieldMap).forEach(id => document.getElementById(id).value = '');
+            document.getElementById('teamFormTitle').textContent = 'Add Team Member';
+            document.getElementById('teamFormSubmitBtn').textContent = 'Add Member';
+            document.getElementById('teamFormCancelBtn').style.display = 'none';
+        }
+
+        async function loadTeamManagement() {
+            const listEl = document.getElementById('teamMembersList');
+            listEl.innerHTML = '<div class="admin-loading"><i class="fas fa-spinner fa-pulse"></i> Loading…</div>';
+            try {
+                const { data, error } = await supabase
+                    .from('team_members')
+                    .select('*')
+                    .order('display_order', { ascending: true });
+                if (error) throw error;
+
+                const countBadge = document.getElementById('count-team');
+                if (countBadge) countBadge.textContent = data ? data.length : 0;
+
+                listEl.innerHTML = '';
+                if (!data || data.length === 0) {
+                    listEl.innerHTML = '<p style="color:#667;">No team members yet — add the first one above.</p>';
+                    return;
+                }
+
+                data.forEach((member, idx) => {
+                    const row = document.createElement('div');
+                    row.style.cssText = 'display:flex;align-items:center;gap:0.75rem;padding:0.75rem 0;border-top:1px solid rgba(0,0,0,0.06);';
+
+                    const img = document.createElement('img');
+                    img.src = member.image_url || '/images/favicon/android-chrome-512x512.png';
+                    img.style.cssText = 'width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;';
+                    row.appendChild(img);
+
+                    const info = document.createElement('div');
+                    info.style.flex = '1';
+                    const nameEl = document.createElement('div');
+                    nameEl.style.fontWeight = '700';
+                    nameEl.textContent = member.full_name + (member.is_active ? '' : ' (inactive)');
+                    const roleEl = document.createElement('div');
+                    roleEl.style.cssText = 'font-size:0.8rem;color:#667;';
+                    roleEl.textContent = member.role_title;
+                    info.appendChild(nameEl);
+                    info.appendChild(roleEl);
+                    row.appendChild(info);
+
+                    const actions = document.createElement('div');
+                    actions.style.cssText = 'display:flex;gap:0.35rem;flex-wrap:wrap;';
+
+                    const upBtn = document.createElement('button');
+                    upBtn.className = 'file-btn';
+                    upBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+                    upBtn.disabled = idx === 0;
+                    upBtn.addEventListener('click', () => reorderMember(data, idx, -1));
+                    actions.appendChild(upBtn);
+
+                    const downBtn = document.createElement('button');
+                    downBtn.className = 'file-btn';
+                    downBtn.innerHTML = '<i class="fas fa-arrow-down"></i>';
+                    downBtn.disabled = idx === data.length - 1;
+                    downBtn.addEventListener('click', () => reorderMember(data, idx, 1));
+                    actions.appendChild(downBtn);
+
+                    const editBtn = document.createElement('button');
+                    editBtn.className = 'file-btn';
+                    editBtn.innerHTML = '<i class="fas fa-pen"></i> Edit';
+                    editBtn.addEventListener('click', () => editMember(member));
+                    actions.appendChild(editBtn);
+
+                    const toggleBtn = document.createElement('button');
+                    toggleBtn.className = 'file-btn';
+                    toggleBtn.innerHTML = member.is_active ? '<i class="fas fa-eye-slash"></i> Hide' : '<i class="fas fa-eye"></i> Show';
+                    toggleBtn.addEventListener('click', async () => {
+                        await supabase.from('team_members').update({ is_active: !member.is_active }).eq('id', member.id);
+                        loadTeamManagement();
+                    });
+                    actions.appendChild(toggleBtn);
+
+                    const delBtn = document.createElement('button');
+                    delBtn.className = 'file-btn';
+                    delBtn.style.cssText = 'border-color:#EF4444;color:#EF4444;';
+                    delBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                    delBtn.addEventListener('click', async () => {
+                        if (!confirm(`Remove ${member.full_name} from the team page?`)) return;
+                        await supabase.from('team_members').delete().eq('id', member.id);
+                        loadTeamManagement();
+                    });
+                    actions.appendChild(delBtn);
+
+                    row.appendChild(actions);
+                    listEl.appendChild(row);
+                });
+            } catch (err) {
+                console.error('Error loading team members:', err);
+                listEl.innerHTML = '<p style="color:#EF4444;">Could not load team members.</p>';
+            }
+        }
+
+        async function reorderMember(list, idx, direction) {
+            const swapIdx = idx + direction;
+            if (swapIdx < 0 || swapIdx >= list.length) return;
+            const a = list[idx], b = list[swapIdx];
+            await Promise.all([
+                supabase.from('team_members').update({ display_order: b.display_order }).eq('id', a.id),
+                supabase.from('team_members').update({ display_order: a.display_order }).eq('id', b.id)
+            ]);
+            loadTeamManagement();
+        }
+
+        function editMember(member) {
+            document.getElementById('teamMemberId').value = member.id;
+            document.getElementById('teamFullName').value = member.full_name;
+            document.getElementById('teamRoleTitle').value = member.role_title;
+            document.getElementById('teamBio').value = member.bio;
+            const socials = member.socials || {};
+            Object.entries(socialFieldMap).forEach(([key, elId]) => {
+                document.getElementById(elId).value = socials[key] || '';
+            });
+            if (member.image_url) {
+                document.getElementById('teamCurrentPhoto').innerHTML =
+                    `<img src="${member.image_url}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;">`;
+            }
+            document.getElementById('teamFormTitle').textContent = 'Edit Team Member';
+            document.getElementById('teamFormSubmitBtn').textContent = 'Save Changes';
+            document.getElementById('teamFormCancelBtn').style.display = 'inline-block';
+            document.getElementById('panel-team').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        document.getElementById('teamFormCancelBtn').addEventListener('click', resetTeamForm);
+
+        document.getElementById('teamMemberForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('teamFormFeedback');
+            const submitBtn = document.getElementById('teamFormSubmitBtn');
+            const memberId = document.getElementById('teamMemberId').value;
+            const fullName = document.getElementById('teamFullName').value.trim();
+            const roleTitle = document.getElementById('teamRoleTitle').value.trim();
+            const bio = document.getElementById('teamBio').value.trim();
+            const photoFile = document.getElementById('teamPhotoFile').files[0] || null;
+
+            const socials = {};
+            Object.entries(socialFieldMap).forEach(([key, elId]) => {
+                const val = document.getElementById(elId).value.trim();
+                if (val) socials[key] = val;
+            });
+
+            if (!fullName || !roleTitle || !bio) {
+                feedback.textContent = 'Please fill in name, role, and bio.';
+                feedback.style.color = '#EF4444';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Saving…';
+
+            try {
+                let imageUrl = null;
+                if (photoFile) {
+                    const ext = photoFile.name.split('.').pop();
+                    const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+                    const { error: uploadError } = await supabase.storage.from('team-photos').upload(path, photoFile);
+                    if (uploadError) throw uploadError;
+                    const { data: urlData } = supabase.storage.from('team-photos').getPublicUrl(path);
+                    imageUrl = urlData.publicUrl;
+                }
+
+                const payload = { full_name: fullName, role_title: roleTitle, bio: bio, socials: socials };
+                if (imageUrl) payload.image_url = imageUrl;
+
+                if (memberId) {
+                    const { error } = await supabase.from('team_members').update(payload).eq('id', memberId);
+                    if (error) throw error;
+                } else {
+                    // New members go to the end of the display order.
+                    const { data: maxRow } = await supabase.from('team_members').select('display_order').order('display_order', { ascending: false }).limit(1).maybeSingle();
+                    payload.display_order = maxRow ? maxRow.display_order + 1 : 0;
+                    const { error } = await supabase.from('team_members').insert(payload);
+                    if (error) throw error;
+                }
+
+                feedback.style.color = '#10B981';
+                feedback.textContent = 'Saved.';
+                resetTeamForm();
+                loadTeamManagement();
+            } catch (err) {
+                console.error('Team member save error:', err);
+                feedback.style.color = '#EF4444';
+                feedback.textContent = 'Something went wrong. Please try again.';
+                submitBtn.textContent = originalText;
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        function switchTab(tabKey) {
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabKey);
+            });
+            document.querySelectorAll('.admin-panel').forEach(panel => {
+                panel.classList.toggle('active', panel.id === 'panel-' + tabKey);
+            });
+            if (!loadedTabs.has(tabKey)) {
+                loadedTabs.add(tabKey);
+                if (tabKey === 'team') {
+                    loadTeamManagement();
+                } else {
+                    loadTab(tabKey);
+                }
+            }
+        }
+
+        document.querySelectorAll('.admin-tab').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            const activeTab = document.querySelector('.admin-tab.active').dataset.tab;
+            if (activeTab === 'team') { loadTeamManagement(); } else { loadTab(activeTab); }
+            // Also refresh counts for all tabs already loaded, in the background.
+            loadedTabs.forEach(key => {
+                if (key !== activeTab) { if (key === 'team') { loadTeamManagement(); } else { loadTab(key); } }
+            });
+        });
+
+        // Load the default (first) tab on page load.
+        loadTab('contact');
+        loadedTabs.add('contact');
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+ <!-- Page Title -->
+<title>Social - Connect with Fellow Students | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/company/social.html">
+<meta name="description" content="Connect with fellow Nigerian students, join study groups, and share knowledge on Ace Varsity's social platform.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Social - Connect with Fellow Students | Ace Varsity">
+<meta property="og:description" content="Connect with fellow Nigerian students, join study groups, and share knowledge on Ace Varsity's social platform.">
+<meta property="og:url" content="https://acevarsity.com.ng/pages/company/social.html">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Social - Connect with Fellow Students | Ace Varsity">
+<meta name="twitter:description" content="Connect with fellow Nigerian students, join study groups, and share knowledge on Ace Varsity's social platform.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main-style.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  
+  <style>
+    /* ============================================
+       ACE VARSITY SOCIAL PAGE - PREMIUM STYLES
+       ============================================ */
+    
+    /* Hero Section */
+    .social-hero {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #2b4a9e 100%);
+      color: white;
+      padding: var(--space-2xl) 0;
+      text-align: center;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      margin-bottom: var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .social-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 60%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .social-hero h1 { color: white; font-size: clamp(1.8rem, 5vw, 2.5rem); }
+    .social-hero h1 i { color: var(--primary-gold); margin-right: 10px; }
+    .social-hero p { color: rgba(255,255,255,0.85); max-width: 700px; margin: var(--space-md) auto 0; }
+
+    /* Social Grid */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+    .social-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      text-align: center;
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+    .social-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-gold), var(--primary-gold-light));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .social-card:hover::before {
+      transform: scaleX(1);
+    }
+    .social-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-gold);
+    }
+    .social-icon-circle {
+      width: 80px;
+      height: 80px;
+      background: var(--soft-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-md);
+      font-size: 2.5rem;
+      transition: all 0.3s ease;
+    }
+    .social-card:hover .social-icon-circle {
+      background: var(--primary-gold);
+      transform: scale(1.05);
+    }
+    .social-card:hover .social-icon-circle i {
+      color: var(--primary-blue) !important;
+    }
+    .social-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--primary-blue);
+    }
+    .social-handle {
+      font-size: 0.85rem;
+      color: var(--primary-gold);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+    .social-desc {
+      font-size: 0.8rem;
+      color: var(--slate-light);
+      line-height: 1.4;
+    }
+    .badge-new {
+      background: var(--primary-gold);
+      color: var(--primary-blue);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge-coming {
+      background: var(--slate-200);
+      color: var(--slate-light);
+      font-size: 0.55rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .follower-count {
+      font-size: 0.7rem;
+      color: var(--slate-light);
+      margin-top: var(--space-xs);
+    }
+    .follower-count i { margin-right: 4px; }
+
+    /* Stats Banner Premium */
+    .stats-banner-premium {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-md);
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .stat-item-premium i {
+      font-size: 1.8rem;
+      color: var(--primary-gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .stat-item-premium .stat-number {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+    }
+    .stat-item-premium .stat-label {
+      font-size: 0.65rem;
+      color: var(--slate-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Community Guidelines */
+    .community-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      text-align: center;
+      border: 1px solid var(--border-light);
+      margin: var(--space-xl) 0;
+    }
+    .community-card i {
+      font-size: 2.5rem;
+      color: var(--primary-gold);
+      margin-bottom: var(--space-sm);
+    }
+    .community-card h3 { margin-bottom: var(--space-sm); }
+    .community-card p { color: var(--slate-light); margin-bottom: var(--space-md); }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .badge-group .badge {
+      background: var(--soft-blue);
+      color: var(--primary-blue);
+      padding: 0.3rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .social-grid { grid-template-columns: 1fr; }
+      .social-icon-circle { width: 60px; height: 60px; font-size: 2rem; }
+      .stats-banner-premium { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Social",
+      "item": "https://acevarsity.com.ng/pages/company/social.html"
+    }
+  ]
+}
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- nav-bar -->
+  <div id="nav-bar"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="social-hero">
+      <div class="container">
+        <h1><i class="fas fa-share-alt"></i> Connect With Ace Varsity</h1>
+        <p>Follow us on all platforms to stay updated with free resources, exam tips, live sessions, and community events. Join thousands of students already connected!</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Stats Banner -->
+      <div class="stats-banner-premium">
+        <div class="stat-item-premium"><i class="fas fa-users"></i><div class="stat-number">10k+</div><div class="stat-label">Community Members</div></div>
+        <div class="stat-item-premium"><i class="fas fa-download"></i><div class="stat-number">5k+</div><div class="stat-label">Resources Shared</div></div>
+        <div class="stat-item-premium"><i class="fas fa-comments"></i><div class="stat-number">24/7</div><div class="stat-label">Active Support</div></div>
+        <div class="stat-item-premium"><i class="fas fa-star"></i><div class="stat-number">4.9</div><div class="stat-label">Community Rating</div></div>
+      </div>
+
+      <!-- Social Media Grid -->
+      <div class="social-grid" id="socialGrid">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Community Guidelines -->
+      <div class="community-card">
+        <i class="fas fa-shield-alt"></i>
+        <h3>🌍 Join the Ace Varsity Community</h3>
+        <p>We're building Nigeria's largest EdTech family. Follow us for free resources, live Q&A sessions, scholarship alerts, and daily exam tips. Be respectful and help others succeed.</p>
+        <div class="badge-group">
+          <span class="badge"><i class="fas fa-check-circle"></i> Verified Resources</span>
+          <span class="badge"><i class="fas fa-bell"></i> Daily Updates</span>
+          <span class="badge"><i class="fas fa-laptop-code"></i> Free CBT Tests</span>
+          <span class="badge"><i class="fas fa-users"></i> Study Groups</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- footer -->
+  <div id="footer"></div>
+
+  <script src="../../js/core/supabase-config.js"></script>
+  <script src="../../js/core/auth.js"></script>
+  <script>
+    // ============================================================
+    // ACE VARSITY SOCIAL MEDIA DATA - ALL @acevarsityng HANDLES
+    // ============================================================
+    const socialPlatforms = [
+      { 
+        name: "Facebook", 
+        icon: "fab fa-facebook", 
+        handle: "@acevarsityng", 
+        url: "https://facebook.com/acevarsityng", 
+        color: "#1877F2", 
+        description: "Community posts, live sessions & announcements.",
+        followers: "2.1k"
+      },
+      { 
+        name: "X (Twitter)", 
+        icon: "fab fa-twitter", 
+        handle: "@acevarsityng", 
+        url: "https://twitter.com/acevarsityng", 
+        color: "#1DA1F2", 
+        description: "Quick updates, threads & past questions.",
+        followers: "1.8k"
+      },
+      { 
+        name: "Instagram", 
+        icon: "fab fa-instagram", 
+        handle: "@acevarsityng", 
+        url: "https://instagram.com/acevarsityng", 
+        color: "#E4405F", 
+        description: "Visual study notes, reels & student spotlights.",
+        followers: "3.4k"
+      },
+      { 
+        name: "TikTok", 
+        icon: "fab fa-tiktok", 
+        handle: "@acevarsityng", 
+        url: "https://tiktok.com/@acevarsityng", 
+        color: "#000000", 
+        description: "Short study hacks, CBT tips & motivational clips.",
+        followers: "1.2k"
+      },
+      { 
+        name: "YouTube", 
+        icon: "fab fa-youtube", 
+        handle: "Ace Varsity", 
+        url: "https://youtube.com/@acevarsityng", 
+        color: "#FF0000", 
+        description: "Video tutorials, CBT walkthroughs & lectures.",
+        followers: "856"
+      },
+      { 
+        name: "WhatsApp Group", 
+        icon: "fab fa-whatsapp", 
+        handle: "Join Group", 
+        url: "https://chat.whatsapp.com/acevarsity", 
+        color: "#25D366", 
+        description: "Active discussion, Q&A with peers & mentors.",
+        followers: "1.5k",
+        badge: "Join Now"
+      },
+      { 
+        name: "WhatsApp Channel", 
+        icon: "fab fa-whatsapp", 
+        handle: "Broadcast Channel", 
+        url: "https://whatsapp.com/channel/acevarsity", 
+        color: "#075E54", 
+        description: "One-way updates: resources, deadlines & news.",
+        followers: "950"
+      },
+      { 
+        name: "Telegram Group", 
+        icon: "fab fa-telegram", 
+        handle: "t.me/acevarsity", 
+        url: "https://t.me/acevarsity", 
+        color: "#26A5E4", 
+        description: "File sharing, bot quizzes & large community.",
+        followers: "2.3k",
+        badge: "Join Now"
+      },
+      { 
+        name: "Telegram Channel", 
+        icon: "fab fa-telegram", 
+        handle: "Ace Varsity Updates", 
+        url: "https://t.me/acevarsitychannel", 
+        color: "#0088cc", 
+        description: "Instant alerts on new past questions & CBT exams.",
+        followers: "1.1k"
+      },
+      { 
+        name: "LinkedIn", 
+        icon: "fab fa-linkedin", 
+        handle: "Ace Varsity", 
+        url: "https://linkedin.com/company/acevarsity", 
+        color: "#0A66C2", 
+        description: "Professional networking & career guidance.",
+        followers: "420"
+      },
+      { 
+        name: "Snapchat", 
+        icon: "fab fa-snapchat", 
+        handle: "acevarsity", 
+        url: "https://snapchat.com/add/acevarsity", 
+        color: "#FFFC00", 
+        description: "Behind-the-scenes & quick reminders.",
+        followers: "300"
+      },
+      { 
+        name: "Discord", 
+        icon: "fab fa-discord", 
+        handle: "Ace Varsity Lounge", 
+        url: "https://discord.gg/acevarsity", 
+        color: "#5865F2", 
+        description: "Voice chats, study rooms & peer tutoring.",
+        followers: "650",
+        badge: "Join Now"
+      }
+    ];
+
+    // ============================================================
+    // RENDER SOCIAL CARDS
+    // ============================================================
+    const container = document.getElementById('socialGrid');
+    if (container) {
+      container.innerHTML = socialPlatforms.map(platform => `
+        <a href="${platform.url}" class="social-card" target="_blank" rel="noopener noreferrer">
+          <div class="social-icon-circle" style="background: var(--soft-blue);">
+            <i class="${platform.icon}" style="color: ${platform.color};"></i>
+          </div>
+          <div class="social-name">
+            ${platform.name}
+            ${platform.badge ? `<span class="badge-new">${platform.badge}</span>` : ''}
+          </div>
+          <div class="social-handle">${platform.handle}</div>
+          <div class="social-desc">${platform.description}</div>
+          <div class="follower-count"><i class="fas fa-users"></i> ${platform.followers} followers</div>
+        </a>
+      `).join('');
+    }
+
+    // ============================================================
+    // LOAD COMPONENTS
+    // ============================================================
+    fetch("../../components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        const navScript = document.createElement('script');
+        navScript.src = "../../js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+
+    fetch("../../components/footer.html")
+      .then(res => res.text())
+      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+
+    // ============================================================
+    // BACK TO TOP
+    // ============================================================
+    const backBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) backBtn.classList.add('visible');
+      else backBtn.classList.remove('visible');
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ============================================================
+    // DARK MODE
+    // ============================================================
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      if (darkToggle) darkToggle.innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('aceVarsitySocialDark', isDark ? 'enabled' : 'disabled');
+    }
+    if (darkToggle) {
+      const saved = localStorage.getItem('aceVarsitySocialDark');
+      if (saved === 'enabled') setDarkMode(true);
+      darkToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark';
+        setDarkMode(!current);
+      });
+    }
+
+    // ============================================================
+    // MOBILE MENU
+    // ============================================================
+    const hamburger = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+        hamburger.setAttribute('aria-expanded', !expanded);
+      });
+    }
+
+    // ============================================================
+    // SOCIAL CARD INTERACTION (Analytics simulation)
+    // ============================================================
+    document.querySelectorAll('.social-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        // Track social link clicks (you can replace with actual analytics)
+        const platform = this.querySelector('.social-name')?.textContent?.trim() || 'Unknown';
+        console.log(`[Social] Clicked: ${platform}`);
+      });
+    });
+  </script>
+</body>
+</html>

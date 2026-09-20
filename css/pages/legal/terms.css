@@ -1,0 +1,112 @@
+
+    main {
+      flex: 1;
+    }
+
+    /* Hero */
+    .terms-hero {
+      background: linear-gradient(120deg, var(--primary-blue) 0%, #2b4a9e 100%);
+      color: white;
+      padding: var(--space-2xl) 0;
+      text-align: center;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      margin-bottom: var(--space-xl);
+    }
+
+    .terms-hero h1 { 
+      color: white; 
+    }
+
+    .terms-hero p { 
+      max-width: 700px; 
+      margin: var(--space-md) auto 0; 
+      opacity: 0.9; 
+    }
+
+    /* Content Container */
+    .terms-container {
+      max-width: 1000px;
+      margin: 0 auto; 
+      padding: 0 var(--space-lg) var(--space-2xl);
+    }
+
+    .terms-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .terms-section {
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .terms-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .terms-section h2 {
+      font-size: 1.5rem;
+      color: var(--primary-blue);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .terms-section h2 i {
+      color: var(--primary-gold);
+      font-size: 1.3rem;
+    }
+
+    .terms-section h3 {
+      font-size: 1.1rem;
+      color: var(--primary-blue);
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+
+    .terms-section p {
+      margin-bottom: var(--space-md);
+      color: var(--slate-light);
+    }
+
+    .terms-section ul, .terms-section ol {
+      margin: var(--space-md) 0 var(--space-md) var(--space-lg);
+      color: var(--slate-light);
+    }
+
+    .terms-section li {
+      margin-bottom: var(--space-sm);
+    }
+
+    .highlight-box {
+      background: var(--soft-blue);
+      border-left: 4px solid var(--primary-gold);
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .last-updated {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--slate-light);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-light);
+    }
+   
+    @media (max-width: 768px) {
+      .terms-card { 
+        padding: var(--space-lg); 
+      }
+      
+      .terms-section h2 { 
+        font-size: 1.3rem; 
+      }
+    }

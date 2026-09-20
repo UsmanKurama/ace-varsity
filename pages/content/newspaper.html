@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="description" content="Ace Varsity - Complete Nigerian Newspaper Directory. Access all major Nigerian newspapers in alphabetical order with summaries and direct links.">
+  <meta name="keywords" content="Nigerian newspapers, The Guardian Nigeria, Punch, Vanguard, ThisDay, Daily Trust, Premium Times, Ace Varsity">
+  <title>Ace Varsity | Nigerian Newspaper Directory - All Major Papers</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/content/newspaper.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Nigerian Newspaper Directory - All Major Papers | Ace Varsity">
+  <meta property="og:description" content="Complete directory of Nigerian newspapers in alphabetical order with summaries and direct links.">
+  <meta property="og:url" content="https://acevarsity.com.ng/pages/content/newspaper.html">
+  <meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ace Varsity">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nigerian Newspaper Directory - All Major Papers | Ace Varsity">
+  <meta name="twitter:description" content="Complete directory of Nigerian newspapers in alphabetical order with summaries and direct links.">
+  <meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+
+  <script type="application/ld+json">
+      {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://acevarsity.com.ng/" },
+              { "@type": "ListItem", "position": 2, "name": "Nigerian Newspapers", "item": "https://acevarsity.com.ng/pages/content/newspaper.html" }
+          ]
+      }
+  </script>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/main-style.css">
+  <link rel="stylesheet" href="../../css/pages/content/newspaper.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Newspaper",
+      "item": "https://acevarsity.com.ng/pages/content/newspaper.html"
+    }
+  ]
+}
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <div id="nav-bar"></div>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1><i class="fas fa-newspaper"></i> Nigerian Newspaper Directory</h1>
+      <p>Your complete guide to all major Nigerian newspapers. Stay informed with the latest news from trusted sources across the nation.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Stats -->
+    <div class="stats-banner" id="statsBanner">
+      <div class="stat-item"><div class="stat-number" id="totalCount">0</div><div class="stat-label">Newspapers</div></div>
+      <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">News Coverage</div></div>
+      <div class="stat-item"><div class="stat-number">🌍</div><div class="stat-label">National & Regional</div></div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="search-section">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by newspaper name or focus...">
+      </div>
+      <div class="alphabet-filter" id="alphabetFilter"></div>
+    </div>
+
+    <!-- Newspapers Grid (Dynamic) -->
+    <div id="newspapersContainer"></div>
+  </div>
+</main>
+
+
+<button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+ <!-- footer -->
+  <div id="footer"></div>
+
+<script src="../../js/core/supabase-config.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script>
+   fetch("../../components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        // Load navbar.js after navbar HTML is injected
+        const navScript = document.createElement('script');
+        navScript.src = "../../js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+  
+      
+    fetch("../../components/footer.html")
+      .then(res => res.text())
+      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+      
+
+  // Back to Top button
+  const backBtn = document.getElementById('backToTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) backBtn.classList.add('visible');
+    else backBtn.classList.remove('visible');
+  });
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+
+  // Data now lives in Supabase (newspaper_directory table) instead of
+  // being hardcoded here. Loaded async; render functions below are
+  // unchanged except for using this fetched array.
+  let newspapers = [];
+  let letters = [];
+
+  async function loadNewspapers() {
+    container.innerHTML = '<div class="admin-loading" style="padding:3rem;text-align:center;"><i class="fas fa-spinner fa-pulse"></i> Loading newspapers…</div>';
+    try {
+      await window.supabaseReady.catch(() => {});
+      if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
+        throw new Error('Service unavailable');
+      }
+      const { data, error } = await supabase
+        .from('newspaper_directory')
+        .select('name, focus, summary, link')
+        .order('name', { ascending: true });
+      if (error) throw error;
+
+      newspapers = (data || []).map(n => ({
+        name: n.name,
+        focus: n.focus,
+        summary: n.summary,
+        link: n.link,
+        letter: n.name.charAt(0).toUpperCase()
+      }));
+      letters = [...new Set(newspapers.map(n => n.letter))].sort();
+
+      renderAlphabetFilter();
+      renderNewspapers();
+    } catch (err) {
+      console.error('Error loading newspapers:', err);
+      container.innerHTML = '<div class="no-results"><i class="fas fa-triangle-exclamation" style="font-size:2rem;margin-bottom:1rem;opacity:0.5;"></i><p>Could not load the newspaper directory. Please refresh the page.</p></div>';
+    }
+  }
+
+  // DOM Elements
+  const container = document.getElementById('newspapersContainer');
+  const searchInput = document.getElementById('searchInput');
+  const alphabetFilterDiv = document.getElementById('alphabetFilter');
+  const totalCountSpan = document.getElementById('totalCount');
+
+  let currentLetter = 'all';
+  let searchQuery = '';
+
+  // Render alphabet filter buttons
+  function renderAlphabetFilter() {
+    alphabetFilterDiv.innerHTML = `<button class="alpha-btn ${currentLetter === 'all' ? 'active' : ''}" data-letter="all">ALL</button>` +
+      letters.map(letter => `<button class="alpha-btn ${currentLetter === letter ? 'active' : ''}" data-letter="${letter}">${letter}</button>`).join('');
+    
+    document.querySelectorAll('.alpha-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLetter = btn.dataset.letter;
+        renderAlphabetFilter();
+        renderNewspapers();
+      });
+    });
+  }
+
+  // Render newspapers with filtering
+  function renderNewspapers() {
+    let filtered = [...newspapers];
+    
+    // Filter by letter
+    if (currentLetter !== 'all') {
+      filtered = filtered.filter(n => n.letter === currentLetter);
+    }
+    
+    // Filter by search query
+    if (searchQuery.trim() !== '') {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(n => 
+        n.name.toLowerCase().includes(query) || 
+        n.focus.toLowerCase().includes(query) || 
+        n.summary.toLowerCase().includes(query)
+      );
+    }
+    
+    // Update total count
+    totalCountSpan.textContent = filtered.length;
+    
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="no-results"><i class="fas fa-newspaper" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i><p>No newspapers found matching your criteria.</p></div>`;
+      return;
+    }
+    
+    // Group by first letter for organized display
+    const grouped = {};
+    filtered.forEach(news => {
+      const firstLetter = news.name.charAt(0).toUpperCase();
+      if (!grouped[firstLetter]) grouped[firstLetter] = [];
+      grouped[firstLetter].push(news);
+    });
+    
+    // Sort letters
+    const sortedLetters = Object.keys(grouped).sort();
+    
+    let html = '';
+    sortedLetters.forEach(letter => {
+      html += `<div class="letter-section"><div class="letter-title">${letter}</div></div>`;
+      html += `<div class="newspapers-grid">`;
+      grouped[letter].forEach(news => {
+        html += `
+          <div class="news-card">
+            <div class="news-header">
+              <div class="news-name">${news.name}</div>
+              <div class="news-badge"><i class="fas fa-newspaper"></i></div>
+            </div>
+            <div class="news-focus"><i class="fas fa-bullseye"></i> ${news.focus}</div>
+            <div class="news-summary">${news.summary}</div>
+            <a href="${news.link}" target="_blank" rel="noopener noreferrer" class="news-link"><i class="fas fa-external-link-alt"></i> Visit Website →</a>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    });
+    
+    container.innerHTML = html;
+  }
+
+  // Search input handler
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderNewspapers();
+  });
+
+  // Dark Mode
+  const darkToggle = document.getElementById('darkModeToggle');
+  function setDarkMode(isDark) {
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+    if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+    localStorage.setItem('aceVarsityDark', isDark ? 'enabled' : 'disabled');
+  }
+  function toggleDark() {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark';
+    setDarkMode(!current);
+  }
+  if (darkToggle) {
+    darkToggle.addEventListener('click', toggleDark);
+    const saved = localStorage.getItem('aceVarsityDark');
+    if (saved === 'enabled') setDarkMode(true);
+    else setDarkMode(false);
+  }
+
+  // Mobile Menu
+  const hamburger = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+  }
+
+  // Initialize
+  loadNewspapers();
+</script>
+</body>
+</html>

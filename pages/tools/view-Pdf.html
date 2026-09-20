@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+ <!-- Page Title -->
+<title>PDF Viewer - Read Study Materials Online | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/tools/view-Pdf.html">
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="View and read PDF study materials, past questions, and handouts directly on Ace Varsity. No download required.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="PDF Viewer - Read Study Materials Online | Ace Varsity">
+<meta property="og:description" content="View and read PDF study materials, past questions, and handouts directly on Ace Varsity. No download required.">
+<meta property="og:url" content="https://acevarsity.com.ng/pages/tools/view-Pdf.html">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF Viewer - Read Study Materials Online | Ace Varsity">
+<meta name="twitter:description" content="View and read PDF study materials, past questions, and handouts directly on Ace Varsity.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main-style.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  
+  <!-- PDF.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  
+  <style>
+    /* ============================================
+       COURSE MATERIAL VIEWER STYLES
+       ============================================ */
+
+    /* Hero */
+    .viewer-hero {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #2b4a9e 100%);
+      color: white;
+      padding: var(--space-xl) 0;
+      text-align: center;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      margin-bottom: var(--space-xl);
+    }
+    .viewer-hero h1 { color: white; margin-bottom: var(--space-sm); }
+    .viewer-hero h1 i { color: var(--primary-gold); margin-right: 10px; }
+    .viewer-hero p { color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto; }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--slate-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb a { color: var(--primary-gold); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* Content Wrapper */
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+    @media (min-width: 1024px) {
+      .content-wrapper {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+    .content-main {
+      flex: 2;
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      padding: var(--space-xl);
+      min-height: 500px;
+    }
+    .content-sidebar {
+      flex: 1;
+      min-width: 280px;
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      padding: var(--space-xl);
+    }
+    @media (max-width: 1024px) {
+      .content-sidebar { width: 100%; }
+    }
+
+    /* Viewer Controls */
+    .viewer-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-light);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .viewer-controls .page-info {
+      font-size: 0.85rem;
+      color: var(--slate-light);
+    }
+    .viewer-controls .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .viewer-controls .btn-sm {
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-sm-primary {
+      background: var(--primary-gold);
+      color: var(--primary-blue);
+    }
+    .btn-sm-primary:hover {
+      background: var(--primary-gold-dark);
+    }
+    .btn-sm-outline {
+      background: transparent;
+      border: 1px solid var(--primary-gold);
+      color: var(--primary-gold);
+    }
+    .btn-sm-outline:hover {
+      background: var(--primary-gold);
+      color: var(--primary-blue);
+    }
+
+    /* PDF Canvas - LARGER SIZE */
+    #pdfCanvas {
+      width: 100%;
+      height: auto;
+      max-height: 900px;
+      border-radius: var(--radius-md);
+      background: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Loading State */
+    .loading-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-2xl);
+      color: var(--slate-light);
+    }
+    .loading-state .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border-light);
+      border-top-color: var(--primary-gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: var(--space-md);
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Error State */
+    .error-state {
+      text-align: center;
+      padding: var(--space-2xl);
+      color: var(--error-red);
+    }
+    .error-state i {
+      font-size: 3rem;
+      margin-bottom: var(--space-md);
+      opacity: 0.5;
+    }
+
+    /* Sidebar Content - FULLY FUNCTIONAL */
+    .sidebar-section {
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .sidebar-section:last-child { border-bottom: none; margin-bottom: 0; }
+    .sidebar-section h4 {
+      font-size: 1rem;
+      margin-bottom: var(--space-sm);
+      color: var(--primary-blue);
+    }
+    .sidebar-section .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .sidebar-section .info-item:last-child { border-bottom: none; }
+    .sidebar-section .info-item .label { color: var(--slate-light); }
+    .sidebar-section .info-item .value { font-weight: 600; color: var(--slate); }
+
+    /* Guidance Steps */
+    .guidance-steps {
+      list-style: none;
+      padding: 0;
+    }
+    .guidance-steps li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.85rem;
+    }
+    .guidance-steps li:last-child { border-bottom: none; }
+    .guidance-steps .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--primary-gold);
+      color: var(--primary-blue);
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-top: var(--space-md);
+    }
+    .action-buttons .btn {
+      flex: 1;
+      justify-content: center;
+      min-width: 120px;
+    }
+    .btn-download {
+      background: var(--success-green);
+      color: white;
+    }
+    .btn-download:hover {
+      background: #0B8A5E;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 640px) {
+      .content-main { padding: var(--space-lg); }
+      .content-sidebar { padding: var(--space-lg); }
+      .viewer-controls {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .viewer-controls .btn-group {
+        justify-content: center;
+      }
+    }
+  </style>
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- nav-bar -->
+  <div id="nav-bar"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="viewer-hero">
+      <div class="container">
+        <h1><i class="fas fa-book-reader"></i> <span id="materialTitle">Course Material Viewer</span></h1>
+        <p id="materialDescription">Read and study course materials directly on Ace Varsity. Navigate through pages and take notes as you learn.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+        <i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i>
+        <a href="/pages/tools/resources.html"><i class="fas fa-book-open"></i> Resources</a>
+        <i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i>
+        <span id="breadcrumbTitle">Course Material</span>
+      </div>
+
+      <!-- Content Wrapper -->
+      <div class="content-wrapper">
+        <!-- Main Content -->
+        <div class="content-main" id="contentMain">
+          <!-- Loading State -->
+          <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading course material...</p>
+          </div>
+
+          <!-- Error State -->
+          <div id="errorState" class="error-state" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i>
+            <h3>Unable to load content</h3>
+            <p>Please check your connection or try again later.</p>
+          </div>
+
+          <!-- PDF Viewer -->
+          <div id="pdfViewer" style="display: none;">
+            <div class="viewer-controls">
+              <span class="page-info" id="pageInfo">Loading PDF...</span>
+              <div class="btn-group">
+                <button id="prevPage" class="btn-sm btn-sm-outline"><i class="fas fa-arrow-left"></i> Prev</button>
+                <button id="nextPage" class="btn-sm btn-sm-outline">Next <i class="fas fa-arrow-right"></i></button>
+                <button id="zoomIn" class="btn-sm btn-sm-primary"><i class="fas fa-plus"></i></button>
+                <button id="zoomOut" class="btn-sm btn-sm-outline"><i class="fas fa-minus"></i></button>
+              </div>
+            </div>
+            <canvas id="pdfCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Sidebar - FULLY FUNCTIONAL -->
+        <div class="content-sidebar">
+          <!-- Material Info -->
+          <div class="sidebar-section">
+            <h4><i class="fas fa-info-circle"></i> Material Info</h4>
+            <div class="info-item"><span class="label">Title</span><span class="value" id="infoTitle">-</span></div>
+            <div class="info-item"><span class="label">Course Code</span><span class="value" id="infoCode">-</span></div>
+            <div class="info-item"><span class="label">Level</span><span class="value" id="infoLevel">-</span></div>
+            <div class="info-item"><span class="label">Faculty</span><span class="value" id="infoFaculty">-</span></div>
+            <div class="info-item"><span class="label">File Type</span><span class="value" id="infoType">-</span></div>
+          </div>
+
+          <!-- How to Use -->
+          <div class="sidebar-section">
+            <h4><i class="fas fa-lightbulb"></i> How to Use</h4>
+            <ul class="guidance-steps">
+              <li><span class="step-number">1</span> Use <strong>Prev / Next</strong> to navigate pages</li>
+              <li><span class="step-number">2</span> Use <strong>+ / -</strong> to zoom in and out</li>
+              <li><span class="step-number">3</span> Use <strong>arrow keys</strong> on your keyboard</li>
+              <li><span class="step-number">4</span> Click <strong>Download</strong> to save for offline</li>
+            </ul>
+          </div>
+
+          <!-- Actions -->
+          <div class="sidebar-section">
+            <h4><i class="fas fa-cog"></i> Actions</h4>
+            <div class="action-buttons">
+              <button id="downloadBtn" class="btn btn-download"><i class="fas fa-download"></i> Download</button>
+              <button id="printBtn" class="btn btn-sm-primary"><i class="fas fa-print"></i> Print</button>
+            </div>
+            <a href="/pages/company/course-request.html" style="display: block; margin-top: var(--space-sm); text-align: center; color: var(--primary-gold); font-size: 0.85rem;">
+              <i class="fas fa-plus-circle"></i> Request a course
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="../../js/core/supabase-config.js"></script>
+  <script src="../../js/core/auth.js"></script>
+  <script>
+    // ============================================================
+    // COURSE MATERIAL VIEWER - FULLY FUNCTIONAL
+    // ============================================================
+
+    // Get URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const file = urlParams.get('file');
+    const title = urlParams.get('title') || 'Course Material';
+    const type = urlParams.get('type') || 'pdf';
+    const code = urlParams.get('code') || '---';
+    const level = urlParams.get('level') || '---';
+    const faculty = urlParams.get('faculty') || '---';
+
+    // DOM Elements
+    const loadingState = document.getElementById('loadingState');
+    const errorState = document.getElementById('errorState');
+    const pdfViewer = document.getElementById('pdfViewer');
+    const canvas = document.getElementById('pdfCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Update metadata
+    document.getElementById('materialTitle').textContent = title;
+    document.getElementById('breadcrumbTitle').textContent = title;
+    document.getElementById('infoTitle').textContent = title;
+    document.getElementById('infoCode').textContent = code;
+    document.getElementById('infoLevel').textContent = level;
+    document.getElementById('infoFaculty').textContent = faculty;
+    document.getElementById('infoType').textContent = type.toUpperCase();
+
+    // ============================================================
+    // PDF VIEWER
+    // ============================================================
+    if (type === 'pdf' && file) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      let pdfDoc = null;
+      let pageNum = 1;
+      let scale = 1.8;
+
+      function renderPage(num) {
+        if (!pdfDoc) return;
+        pdfDoc.getPage(num).then(function(page) {
+          const viewport = page.getViewport({ scale: scale });
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+
+          const renderContext = {
+            canvasContext: ctx,
+            viewport: viewport
+          };
+          page.render(renderContext);
+          document.getElementById('pageInfo').textContent = `Page ${num} of ${pdfDoc.numPages}`;
+        });
+      }
+
+      // Load PDF
+      loadingState.style.display = 'flex';
+      pdfViewer.style.display = 'none';
+
+      pdfjsLib.getDocument(file).promise.then(function(pdf) {
+        pdfDoc = pdf;
+        loadingState.style.display = 'none';
+        pdfViewer.style.display = 'block';
+        document.getElementById('pageInfo').textContent = `Page 1 of ${pdf.numPages}`;
+        renderPage(pageNum);
+      }).catch(function() {
+        loadingState.style.display = 'none';
+        errorState.style.display = 'block';
+        errorState.querySelector('p').textContent = 'Unable to load PDF. The file may be missing or in an unsupported format.';
+      });
+
+      // Navigation
+      document.getElementById('prevPage').addEventListener('click', function() {
+        if (!pdfDoc || pageNum <= 1) return;
+        pageNum--;
+        renderPage(pageNum);
+      });
+
+      document.getElementById('nextPage').addEventListener('click', function() {
+        if (!pdfDoc || pageNum >= pdfDoc.numPages) return;
+        pageNum++;
+        renderPage(pageNum);
+      });
+
+      document.getElementById('zoomIn').addEventListener('click', function() {
+        scale = Math.min(scale + 0.25, 3.5);
+        renderPage(pageNum);
+      });
+
+      document.getElementById('zoomOut').addEventListener('click', function() {
+        scale = Math.max(scale - 0.25, 0.5);
+        renderPage(pageNum);
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') document.getElementById('prevPage').click();
+        if (e.key === 'ArrowRight') document.getElementById('nextPage').click();
+        if (e.key === '+' || e.key === '=') document.getElementById('zoomIn').click();
+        if (e.key === '-') document.getElementById('zoomOut').click();
+      });
+
+      // ============================================================
+      // DOWNLOAD WITH COLORED WATERMARK
+      // ============================================================
+      document.getElementById('downloadBtn').addEventListener('click', function() {
+        const btn = this;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Preparing...';
+        btn.disabled = true;
+
+        const pageToRender = pageNum;
+        pdfDoc.getPage(pageToRender).then(function(page) {
+          const viewport = page.getViewport({ scale: 2.0 });
+          
+          const tempCanvas = document.createElement('canvas');
+          const tempCtx = tempCanvas.getContext('2d');
+          tempCanvas.width = viewport.width;
+          tempCanvas.height = viewport.height;
+          
+          const renderContext = {
+            canvasContext: tempCtx,
+            viewport: viewport
+          };
+          
+          page.render(renderContext).promise.then(function() {
+            // Add watermark
+            tempCtx.save();
+            tempCtx.globalAlpha = 0.25;
+            
+            const centerX = tempCanvas.width / 2;
+            const centerY = tempCanvas.height / 2;
+            
+            tempCtx.translate(centerX, centerY);
+            tempCtx.rotate(-Math.PI / 4);
+            tempCtx.textAlign = 'center';
+            tempCtx.textBaseline = 'middle';
+            
+            tempCtx.font = 'bold 80px Arial';
+            tempCtx.fillStyle = '#1E3A8A';
+            tempCtx.fillText('Ace', -80, 0);
+            
+            tempCtx.font = 'bold 80px Arial';
+            tempCtx.fillStyle = '#F59E0B';
+            tempCtx.fillText('Varsity', 80, 0);
+            
+            tempCtx.restore();
+            
+            // Footer
+            tempCtx.save();
+            tempCtx.globalAlpha = 0.2;
+            tempCtx.fillStyle = '#1E3A8A';
+            tempCtx.font = '20px Arial';
+            tempCtx.textAlign = 'center';
+            tempCtx.textBaseline = 'bottom';
+            tempCtx.fillText('Ace Varsity - acevarsity.com.ng', tempCanvas.width/2, tempCanvas.height - 20);
+            tempCtx.restore();
+            
+            const link = document.createElement('a');
+            link.download = `${title.replace(/\s+/g, '_')}.png`;
+            link.href = tempCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+          });
+        });
+      });
+
+      // ============================================================
+      // PRINT - FIXED VERSION
+      // ============================================================
+      document.getElementById('printBtn').addEventListener('click', function() {
+        const printBtn = this;
+        const originalText = printBtn.innerHTML;
+        printBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Preparing print...';
+        printBtn.disabled = true;
+
+        // Open print window
+        const printWindow = window.open('', '_blank', 'width=900,height=700');
+        printWindow.document.write(`
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>${title}</title>
+            <style>
+              body { margin: 0; padding: 20px; font-family: Arial, sans-serif; background: white; }
+              .page-container { 
+                position: relative; 
+                margin-bottom: 20px; 
+                page-break-after: always; 
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                overflow: hidden;
+              }
+              .page-container img { width: 100%; height: auto; display: block; }
+              .header-info { text-align: center; padding: 20px; margin-bottom: 20px; }
+              .header-info h2 { color: #1E3A8A; margin: 0; }
+              .header-info p { color: #64748B; margin: 5px 0; }
+              .no-print { display: block; }
+              .watermark-layer { 
+                position: fixed; 
+                top: 0; left: 0; width: 100%; height: 100%; 
+                pointer-events: none; z-index: 1000;
+                display: flex; align-items: center; justify-content: center;
+                opacity: 0.08;
+              }
+              .watermark-layer span.ace { color: #1E3A8A; font-size: 80px; font-weight: bold; font-family: Arial; transform: rotate(-45deg); }
+              .watermark-layer span.varsity { color: #F59E0B; font-size: 80px; font-weight: bold; font-family: Arial; transform: rotate(-45deg); }
+              .footer-text { 
+                position: fixed; bottom: 10px; left: 0; right: 0; 
+                text-align: center; font-size: 14px; color: #1E3A8A; opacity: 0.2;
+                font-family: Arial;
+              }
+              @media print {
+                .no-print { display: none; }
+                .page-container { border: none; margin-bottom: 0; page-break-after: always; }
+                .watermark-layer { opacity: 0.08; }
+                .footer-text { opacity: 0.15; }
+              }
+            </style>
+          </head>
+          <body>
+            <div class="header-info no-print">
+              <h2>${title}</h2>
+              <p><strong>Course Code:</strong> ${code} | <strong>Level:</strong> ${level} | <strong>Faculty:</strong> ${faculty}</p>
+              <button onclick="window.print()" style="padding: 12px 24px; background: #F59E0B; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; margin: 10px 0; color: #1E3A8A; font-size: 16px;">🖨️ Print All Pages</button>
+            </div>
+            <div class="watermark-layer">
+              <span style="transform: rotate(-45deg); font-size: 80px; font-weight: bold;">
+                <span class="ace">Ace</span> <span class="varsity">Varsity</span>
+              </span>
+            </div>
+            <div class="footer-text">Ace Varsity - acevarsity.com.ng</div>
+            <div id="pdfPages"></div>
+          </body>
+          </html>
+        `);
+        printWindow.document.close();
+
+        // Render all pages
+        const totalPages = pdfDoc.numPages;
+        const pagesContainer = printWindow.document.getElementById('pdfPages');
+        let pagesLoaded = 0;
+
+        for (let i = 1; i <= totalPages; i++) {
+          pdfDoc.getPage(i).then(function(page) {
+            const viewport = page.getViewport({ scale: 1.5 });
+            const pageCanvas = document.createElement('canvas');
+            pageCanvas.width = viewport.width;
+            pageCanvas.height = viewport.height;
+            const pageCtx = pageCanvas.getContext('2d');
+            
+            page.render({ canvasContext: pageCtx, viewport: viewport }).promise.then(function() {
+              // Add watermark to the page image
+              pageCtx.save();
+              pageCtx.globalAlpha = 0.10;
+              const cx = pageCanvas.width / 2;
+              const cy = pageCanvas.height / 2;
+              pageCtx.translate(cx, cy);
+              pageCtx.rotate(-Math.PI / 4);
+              pageCtx.textAlign = 'center';
+              pageCtx.textBaseline = 'middle';
+              pageCtx.font = 'bold 60px Arial';
+              pageCtx.fillStyle = '#1E3A8A';
+              pageCtx.fillText('Ace', -70, 0);
+              pageCtx.fillStyle = '#F59E0B';
+              pageCtx.fillText('Varsity', 70, 0);
+              pageCtx.restore();
+              
+              // Create image element
+              const img = printWindow.document.createElement('img');
+              img.src = pageCanvas.toDataURL('image/png');
+              img.alt = `Page ${i}`;
+              
+              const container = printWindow.document.createElement('div');
+              container.className = 'page-container';
+              container.appendChild(img);
+              pagesContainer.appendChild(container);
+              
+              pagesLoaded++;
+              if (pagesLoaded === totalPages) {
+                printBtn.innerHTML = originalText;
+                printBtn.disabled = false;
+                // Auto-trigger print dialog after a short delay
+                setTimeout(() => {
+                  if (confirm('All pages loaded. Do you want to print now?')) {
+                    printWindow.focus();
+                    printWindow.print();
+                  }
+                }, 800);
+              }
+            });
+          });
+        }
+        
+        // Safety timeout
+        setTimeout(() => {
+          printBtn.innerHTML = originalText;
+          printBtn.disabled = false;
+        }, 30000);
+      });
+
+    // ============================================================
+    // TEXT CONTENT VIEWER
+    // ============================================================
+    } else if (type === 'text' && file) {
+      loadingState.style.display = 'flex';
+      pdfViewer.style.display = 'none';
+
+      fetch(file)
+        .then(response => {
+          if (!response.ok) throw new Error('Content not found');
+          return response.text();
+        })
+        .then(html => {
+          loadingState.style.display = 'none';
+          document.getElementById('textContentViewer').style.display = 'block';
+          document.getElementById('textContentBody').innerHTML = html;
+        })
+        .catch(() => {
+          loadingState.style.display = 'none';
+          errorState.style.display = 'block';
+          errorState.querySelector('p').textContent = 'Unable to load content. The file may be missing.';
+        });
+
+      document.getElementById('downloadBtn').addEventListener('click', function() {
+        const content = document.getElementById('textContentBody').innerText;
+        const blob = new Blob([content], { type: 'text/plain' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = title + '.txt';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+      });
+
+      document.getElementById('printBtn').addEventListener('click', function() {
+        window.print();
+      });
+
+    // ============================================================
+    // NO CONTENT
+    // ============================================================
+    } else {
+      loadingState.style.display = 'none';
+      errorState.style.display = 'block';
+      errorState.querySelector('h3').textContent = 'No content specified';
+      errorState.querySelector('p').textContent = 'Please provide a valid file parameter in the URL.';
+    }
+
+    // ============================================================
+    // LOAD COMPONENTS
+    // ============================================================
+
+    fetch("../../components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        const navScript = document.createElement('script');
+        navScript.src = "../../js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+
+    // No footer on this page — the PDF viewer is meant to be a
+    // full-screen, focused tool, not a page that scrolls into
+    // marketing/site-navigation content.
+
+    // ============================================================
+    // BACK TO TOP
+    // ============================================================
+
+    const backBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) backBtn.classList.add('visible');
+      else backBtn.classList.remove('visible');
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ============================================================
+    // DARK MODE
+    // ============================================================
+
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      if (darkToggle) darkToggle.innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('aceVarsityViewerDark', isDark ? 'enabled' : 'disabled');
+    }
+    if (darkToggle) {
+      const saved = localStorage.getItem('aceVarsityViewerDark');
+      if (saved === 'enabled') setDarkMode(true);
+      darkToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark';
+        setDarkMode(!current);
+      });
+    }
+  </script>
+</body>
+</html>

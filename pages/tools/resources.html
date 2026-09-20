@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <!-- Page Title -->
+<title>Free Past Questions & Study Resources | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/tools/resources.html">
+<meta name="description" content="Download free past questions, handouts, and study materials for all Nigerian universities. Ace your exams with Ace Varsity.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Free Past Questions & Study Resources for Nigerian Students">
+<meta property="og:description" content="Download free past questions, handouts, and study materials for all Nigerian universities. Ace your exams with Ace Varsity.">
+<meta property="og:url" content="https://acevarsity.com.ng/pages/tools/resources.html">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Past Questions & Study Resources for Nigerian Students">
+<meta name="twitter:description" content="Download free past questions, handouts, and study materials for all Nigerian universities.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main-style.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  <style>
+    /* ============================================
+       RESOURCE LIBRARY PAGE STYLES
+       ============================================ */
+    
+    /* Hero */
+    .library-hero {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #2b4a9e 100%);
+      color: white;
+      padding: var(--space-2xl) 0;
+      text-align: center;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      margin-bottom: var(--space-xl);
+    }
+    .library-hero h1 { color: white; margin-bottom: var(--space-sm); }
+    .library-hero h1 i { color: var(--primary-gold); margin-right: 10px; }
+    .library-hero p { color: rgba(255,255,255,0.85); max-width: 700px; margin: 0 auto; }
+
+    /* Stats Banner */
+    .stats-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .stats-banner .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-gold);
+    }
+    .stats-banner .stat-label {
+      font-size: 0.75rem;
+      color: var(--slate-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Filter & Search */
+    .filter-section {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      border: 1px solid var(--border-light);
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    @media (max-width: 768px) {
+      .filter-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-sm);
+      }
+    }
+    @media (max-width: 480px) {
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .filter-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      color: var(--slate);
+    }
+    .filter-group input,
+    .filter-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .filter-group input:focus,
+    .filter-group select:focus {
+      outline: none;
+      border-color: var(--primary-gold);
+      box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+    }
+    .filter-group .btn-reset {
+      background: transparent;
+      border: 1px solid var(--primary-gold);
+      color: var(--primary-gold);
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .filter-group .btn-reset:hover {
+      background: var(--primary-gold);
+      color: var(--primary-blue);
+    }
+
+    /* Resources Grid - 2 on mobile, 3 on tablet, 4 on desktop */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    @media (min-width: 768px) {
+      .resources-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .resources-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Resource Card */
+    .resource-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      padding: var(--space-lg);
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .resource-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-gold), var(--primary-gold-light));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .resource-card:hover::before {
+      transform: scaleX(1);
+    }
+    .resource-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-gold);
+    }
+    .resource-code {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary-gold);
+      background: rgba(245,158,11,0.1);
+      padding: 0.2rem 0.8rem;
+      border-radius: var(--radius-full);
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      align-self: flex-start;
+    }
+    .resource-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: var(--space-xs);
+      line-height: 1.3;
+    }
+    .resource-level {
+      font-size: 0.7rem;
+      color: var(--slate-light);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .resource-level i { color: var(--primary-gold); }
+    .resource-desc {
+      font-size: 0.8rem;
+      color: var(--slate-light);
+      margin-bottom: var(--space-md);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .resource-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: auto;
+    }
+    .resource-actions .btn-view {
+      padding: 0.5rem 1.2rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-gold);
+      color: var(--primary-blue);
+      width: 100%;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .resource-actions .btn-view:hover {
+      background: var(--primary-gold-dark);
+      transform: translateY(-2px);
+    }
+    .resource-actions .btn-view i { font-size: 0.8rem; }
+
+    /* No Results */
+    .no-results {
+      text-align: center;
+      padding: var(--space-2xl);
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      grid-column: 1 / -1;
+    }
+    .no-results i {
+      font-size: 2.5rem;
+      color: var(--primary-gold);
+      opacity: 0.4;
+      margin-bottom: var(--space-md);
+    }
+    .no-results h3 { margin-bottom: var(--space-sm); }
+    .no-results p { color: var(--slate-light); }
+
+    /* Note Banner */
+    .note-banner {
+      background: linear-gradient(135deg, var(--soft-blue) 0%, rgba(245,158,11,0.08) 100%);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .note-banner i {
+      font-size: 2rem;
+      color: var(--primary-gold);
+    }
+    .note-banner h4 { margin-bottom: 0.2rem; }
+    .note-banner p { font-size: 0.85rem; color: var(--slate-light); margin: 0; }
+    .note-banner .btn {
+      margin-left: auto;
+      background: var(--primary-gold);
+      color: var(--primary-blue);
+      padding: 0.5rem 1.5rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .note-banner .btn:hover {
+      background: var(--primary-gold-dark);
+      transform: translateY(-2px);
+    }
+    @media (max-width: 640px) {
+      .note-banner { flex-direction: column; text-align: center; }
+      .note-banner .btn { margin-left: 0; }
+    }
+
+    /* No generic footer style here – relies on footer.css */
+  </style>
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://acevarsity.com.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://acevarsity.com.ng/pages/tools/resources.html"
+    }
+  ]
+}
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- nav-bar -->
+  <div id="nav-bar"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="library-hero">
+      <div class="container">
+        <h1><i class="fas fa-book-open"></i> Academic Resource Library</h1>
+        <p>Access complete course materials, past questions, handouts, and lecture notes for all UNIMAID faculties and departments.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Stats Banner -->
+      <div class="stats-banner">
+        <div><div class="stat-number" id="totalCourses">0</div><div class="stat-label">Total Courses</div></div>
+        <div><div class="stat-number" id="totalFaculties">0</div><div class="stat-label">Faculties</div></div>
+        <div><div class="stat-number" id="totalLevels">0</div><div class="stat-label">Levels</div></div>
+        <div><div class="stat-number" id="totalDepartments">0</div><div class="stat-label">Departments</div></div>
+      </div>
+
+      <!-- Filter Section -->
+      <div class="filter-section">
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label><i class="fas fa-search"></i> Search Course</label>
+            <input type="text" id="searchInput" placeholder="e.g., CSC 101 or Python">
+          </div>
+          <div class="filter-group">
+            <label><i class="fas fa-building"></i> Faculty</label>
+            <select id="facultyFilter">
+              <option value="all">All Faculties</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label><i class="fas fa-layer-group"></i> Level</label>
+            <select id="levelFilter">
+              <option value="all">All Levels</option>
+              <option value="100">100 Level</option>
+              <option value="200">200 Level</option>
+              <option value="300">300 Level</option>
+              <option value="400">400 Level</option>
+              <option value="500">500 Level</option>
+              <option value="600">600 Level</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <button id="resetFiltersBtn" class="btn-reset"><i class="fas fa-undo-alt"></i> Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resources Grid -->
+      <div id="resourcesGrid" class="resources-grid"></div>
+
+      <!-- Note Banner for Missing Materials -->
+      <div class="note-banner">
+        <i class="fas fa-info-circle"></i>
+        <div>
+          <h4>📚 Don't See Your Course?</h4>
+          <p>We're continuously adding new materials. If your course isn't listed, let us know and we'll prioritize it.</p>
+        </div>
+        <button class="btn" id="requestCourseBtn"><i class="fas fa-paper-plane"></i> Request Course</button>
+      </div>
+    </div>
+  </main>
+
+  <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- footer -->
+  <div id="footer"></div>
+
+  <script src="../../js/core/supabase-config.js"></script>
+  <script src="../../js/core/auth.js"></script>
+  <script>
+    fetch("../../components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        const navScript = document.createElement('script');
+        navScript.src = "../../js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+
+    fetch("../../components/footer.html")
+      .then(res => res.text())
+      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+    // ============================================================
+    // COMPLETE UNIMAID COURSES DATABASE WITH FULL PARAMETERS
+    // ============================================================
+
+    // Course data now lives in Supabase (courses/academic_departments/
+    // faculties tables) instead of being hardcoded here.
+    let courses = [];
+
+    async function loadCourses() {
+      resourceGrid.innerHTML = '<div class="no-results"><i class="fas fa-spinner fa-pulse"></i><p>Loading course library…</p></div>';
+      try {
+        await window.supabaseReady.catch(() => {});
+        if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
+          throw new Error('Service unavailable');
+        }
+        const { data, error } = await supabase
+          .from('courses')
+          .select(`
+            code, title, description,
+            level:levels(name),
+            department:academic_departments(name, faculty:faculties(name))
+          `)
+          .is('deleted_at', null)
+          .order('code', { ascending: true });
+        if (error) throw error;
+
+        courses = (data || []).map(c => {
+          const faculty = c.department?.faculty?.name || 'General';
+          const dept = c.department?.name || '';
+          const level = c.level?.name || '';
+          return {
+            code: c.code,
+            title: c.title,
+            faculty: faculty,
+            level: level,
+            dept: dept,
+            desc: c.description || '',
+            // NOTE: real per-course files (past_questions/lecture_notes/
+            // handouts) haven't been uploaded yet for any course. This
+            // used to link every single course to the same unrelated
+            // placeholder PDF (a JAMB Art syllabus with uncertain
+            // copyright provenance) — misleading, since e.g. clicking
+            // "View" on a Law course returned an Art syllabus. Now
+            // honestly shows a "not yet available" state until real
+            // files exist.
+            hasMaterial: false
+          };
+        });
+
+        initCourseLibraryUI();
+      } catch (err) {
+        console.error('Error loading course library:', err);
+        resourceGrid.innerHTML = '<div class="no-results"><i class="fas fa-triangle-exclamation"></i><p>Could not load the course library. Please refresh the page.</p></div>';
+      }
+    }
+
+    // ============================================================
+    // RENDER FUNCTIONS
+    // ============================================================
+
+    const resourceGrid = document.getElementById('resourcesGrid');
+    const searchInput = document.getElementById('searchInput');
+    const facultyFilter = document.getElementById('facultyFilter');
+    const levelFilter = document.getElementById('levelFilter');
+    const resetBtn = document.getElementById('resetFiltersBtn');
+
+    // Called once courses[] has been fetched from Supabase — populates
+    // the faculty filter and stats banner, then does the first render.
+    function initCourseLibraryUI() {
+      facultyFilter.querySelectorAll('option:not([value="all"])').forEach(opt => opt.remove());
+      const faculties = [...new Set(courses.map(c => c.faculty))].sort();
+      faculties.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = f;
+        opt.textContent = f;
+        facultyFilter.appendChild(opt);
+      });
+
+      document.getElementById('totalCourses').textContent = courses.length;
+      document.getElementById('totalFaculties').textContent = faculties.length;
+      const levels = [...new Set(courses.map(c => c.level))];
+      document.getElementById('totalLevels').textContent = levels.length;
+      const depts = [...new Set(courses.map(c => c.dept))];
+      document.getElementById('totalDepartments').textContent = depts.length;
+
+      applyFilters();
+    }
+
+    // Render cards
+    function renderCourses(filtered) {
+      if (filtered.length === 0) {
+        resourceGrid.innerHTML = `
+          <div class="no-results">
+            <i class="fas fa-search"></i>
+            <h3>No courses found</h3>
+            <p>Try adjusting your search or filters. We're adding new materials regularly.</p>
+          </div>
+        `;
+        return;
+      }
+
+      resourceGrid.innerHTML = filtered.map(course => `
+        <div class="resource-card">
+          <span class="resource-code">${course.code}</span>
+          <h4 class="resource-title">${course.title}</h4>
+          <div class="resource-level"><i class="fas fa-layer-group"></i> ${course.level} Level · ${course.dept}</div>
+          <p class="resource-desc">${course.desc}</p>
+          <div class="resource-actions">
+            ${course.hasMaterial
+              ? `<a href="${course.link}" class="btn-view"><i class="fas fa-eye"></i> View</a>`
+              : `<span class="btn-view" style="opacity:0.6;cursor:default;pointer-events:none;"><i class="fas fa-clock"></i> Materials coming soon</span>
+                 <a href="/pages/company/contribute.html" class="btn-view" style="margin-left:0.4rem;"><i class="fas fa-upload"></i> Contribute this</a>`
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter logic
+    function applyFilters() {
+      const search = searchInput.value.toLowerCase().trim();
+      const faculty = facultyFilter.value;
+      const level = levelFilter.value;
+
+      const filtered = courses.filter(c => {
+        const matchSearch = search === '' || 
+          c.code.toLowerCase().includes(search) || 
+          c.title.toLowerCase().includes(search) ||
+          c.desc.toLowerCase().includes(search);
+        const matchFaculty = faculty === 'all' || c.faculty === faculty;
+        const matchLevel = level === 'all' || c.level === level;
+        return matchSearch && matchFaculty && matchLevel;
+      });
+
+      renderCourses(filtered);
+    }
+
+    // Event listeners
+    searchInput.addEventListener('input', applyFilters);
+    facultyFilter.addEventListener('change', applyFilters);
+    levelFilter.addEventListener('change', applyFilters);
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      facultyFilter.value = 'all';
+      levelFilter.value = 'all';
+      applyFilters();
+    });
+
+    // Request course button
+    document.getElementById('requestCourseBtn').addEventListener('click', () => {
+      alert('📝 Course request submitted! We\'ll notify you when materials are added. Visit the Contact page for specific requests.');
+    });
+
+    // Initial load (async — fetches from Supabase, then calls initCourseLibraryUI())
+    loadCourses();
+
+    // Load components
+    fetch("../../components/navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("nav-bar").innerHTML = data;
+        const navScript = document.createElement('script');
+        navScript.src = "../../js/components/navbar.js";
+        document.body.appendChild(navScript);
+      });
+
+    fetch("../../components/footer.html")
+      .then(res => res.text())
+      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+
+    // Back to Top
+    const backBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) backBtn.classList.add('visible');
+      else backBtn.classList.remove('visible');
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Dark Mode
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      if (darkToggle) darkToggle.innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
+      localStorage.setItem('aceVarsityResourceDark', isDark ? 'enabled' : 'disabled');
+    }
+    if (darkToggle) {
+      const saved = localStorage.getItem('aceVarsityResourceDark');
+      if (saved === 'enabled') setDarkMode(true);
+      darkToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark';
+        setDarkMode(!current);
+      });
+    }
+  </script>
+</body>
+</html>

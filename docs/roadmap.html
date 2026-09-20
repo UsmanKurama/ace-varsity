@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ace Varsity Roadmap 2026–2030</title>
+<link rel="canonical" href="https://acevarsity.com.ng/docs/roadmap.html">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* ── Mirror main-style.css tokens ── */
+  :root {
+    --primary-blue:      #1E3A8A;
+    --primary-gold:      #F59E0B;
+    --primary-gold-light:#FBBF24;
+    --primary-gold-dark: #D97706;
+    --success-green:     #10B981;
+    --cbt-purple:        #8B5CF6;
+    --coral:             #F97316;
+    --slate:             #475569;
+    --slate-light:       #64748B;
+    --slate-200:         #E2E8F0;
+    --bg-light:          #F8FAFC;
+    --bg-white:          #FFFFFF;
+    --soft-blue:         #DBEAFE;
+    --border-light:      #E2E8F0;
+
+    --font-heading: 'Poppins', sans-serif;
+    --font-body:    'Inter', system-ui, sans-serif;
+
+    --radius-sm:   0.5rem;
+    --radius-md:   0.75rem;
+    --radius-lg:   1rem;
+    --radius-xl:   1.5rem;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+
+    --space-xs:  clamp(0.25rem, 1vw, 0.5rem);
+    --space-sm:  clamp(0.5rem,  2vw, 0.75rem);
+    --space-md:  clamp(0.75rem, 3vw, 1rem);
+    --space-lg:  clamp(1rem,    4vw, 1.5rem);
+    --space-xl:  clamp(1.5rem,  5vw, 2rem);
+    --space-2xl: clamp(2rem,    6vw, 3rem);
+  }
+
+  /* Dark mode */
+  [data-theme="dark"] {
+    --bg-light:     #0F172A;
+    --bg-white:     #1E293B;
+    --border-light: #334155;
+    --slate:        #89ADDA;
+    --slate-light:  #94A3B8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-light);
+    color: var(--slate);
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4 {
+    font-family: var(--font-heading);
+    color: var(--primary-blue);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--primary-blue);
+    color: #fff;
+    padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: rgba(245,158,11,.12);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(245,158,11,.18);
+    border: 1px solid rgba(245,158,11,.45);
+    color: var(--primary-gold-light);
+    border-radius: var(--radius-full);
+    padding: 4px 14px;
+    font-family: var(--font-body);
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--space-md);
+  }
+
+  .hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 5vw, 2.8rem);
+    color: #fff; margin-bottom: var(--space-sm);
+  }
+  .hero h1 span { color: var(--primary-gold); }
+  .hero p { color: rgba(255,255,255,.65); font-size: clamp(0.875rem, 2vw, 1rem); max-width: 500px; }
+
+  /* timeline bar */
+  .timeline-bar {
+    max-width: 860px; margin: var(--space-xl) auto 0;
+    display: flex; position: relative; z-index: 1;
+    overflow-x: auto; padding-bottom: var(--space-sm);
+  }
+  .t-step {
+    flex: 1; min-width: 110px; text-align: center; position: relative;
+    padding: 0 var(--space-xs);
+  }
+  .t-step::after {
+    content: ''; position: absolute;
+    top: 14px; left: 50%; right: -50%; height: 2px;
+    background: rgba(255,255,255,.15);
+  }
+  .t-step:last-child::after { display: none; }
+  .t-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    margin: 0 auto var(--space-xs);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-heading); font-weight: 700; font-size: 12px;
+    position: relative; z-index: 1; border: 2px solid;
+  }
+  .t-step strong { display: block; font-size: 11px; color: rgba(255,255,255,.9); font-family: var(--font-heading); }
+  .t-step span   { display: block; font-size: 10px; color: rgba(255,255,255,.5); margin-top: 2px; }
+
+  .td1 { background: rgba(245,158,11,.2); border-color: var(--primary-gold);   color: var(--primary-gold); }
+  .td2 { background: rgba(16,185,129,.2); border-color: var(--success-green);  color: var(--success-green); }
+  .td3 { background: rgba(139,92,246,.2); border-color: var(--cbt-purple);     color: var(--cbt-purple); }
+  .td4 { background: rgba(249,115,22,.2); border-color: var(--coral);          color: var(--coral); }
+
+  /* ── MAIN ── */
+  .main { max-width: 860px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-2xl); }
+
+  /* ── PHASE CARD ── */
+  .phase {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-lg);
+    overflow: hidden;
+  }
+  .phase-header {
+    padding: var(--space-lg) var(--space-xl);
+    border-bottom: 1px solid var(--border-light);
+    display: flex; align-items: flex-start; gap: var(--space-md);
+  }
+  .phase-num {
+    width: 48px; height: 48px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-heading); font-weight: 700; font-size: 20px;
+    color: #fff; flex-shrink: 0;
+  }
+  .phase-meta { flex: 1; }
+  .phase-meta .eyebrow {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--slate-light); margin-bottom: 4px;
+  }
+  .phase-meta h2 { font-size: clamp(1rem, 3vw, 1.25rem); margin-bottom: 4px; }
+  .phase-meta .obj { font-size: 0.875rem; color: var(--slate-light); font-family: var(--font-body); font-weight: 400; }
+
+  .phase-body { padding: var(--space-lg) var(--space-xl); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  @media(max-width: 600px){ .cols { grid-template-columns: 1fr; } }
+
+  .block h3 {
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--slate-light); margin-bottom: var(--space-sm); font-family: var(--font-body);
+  }
+  .block ul { list-style: none; }
+  .block ul li {
+    padding: 5px 0 5px 16px;
+    font-size: 0.875rem; color: var(--slate);
+    border-bottom: 1px solid var(--bg-light);
+    position: relative;
+  }
+  .block ul li:last-child { border-bottom: none; }
+  .block ul li::before {
+    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+
+  /* revenue strip */
+  .revenue-strip {
+    margin-top: var(--space-lg);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; gap: var(--space-md);
+    border: 1px solid;
+  }
+  .rev-icon {
+    width: 38px; height: 38px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .rev-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+  .rev-value { font-family: var(--font-heading); font-weight: 700; font-size: 0.95rem; color: var(--primary-blue); margin-top: 2px; }
+
+  /* targets */
+  .targets { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
+  .chip {
+    padding: 5px 14px; border-radius: var(--radius-full);
+    font-size: 0.75rem; font-weight: 600;
+    background: var(--soft-blue); color: var(--primary-blue);
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  /* ── PHASE ACCENT COLORS ── */
+  .ph1 .phase-num { background: var(--primary-gold); }
+  .ph1 .phase-meta h2 { color: var(--primary-gold-dark); }
+  .ph1 .block ul li::before { background: var(--primary-gold); }
+  .ph1 .revenue-strip { background: #FFFBEB; border-color: #FDE68A; }
+  .ph1 .rev-icon { background: #FEF3C7; }
+  .ph1 .rev-label { color: #92400E; }
+
+  .ph2 .phase-num { background: var(--success-green); }
+  .ph2 .phase-meta h2 { color: #047857; }
+  .ph2 .block ul li::before { background: var(--success-green); }
+  .ph2 .revenue-strip { background: #ECFDF5; border-color: #A7F3D0; }
+  .ph2 .rev-icon { background: #D1FAE5; }
+  .ph2 .rev-label { color: #065F46; }
+
+  .ph3 .phase-num { background: var(--cbt-purple); }
+  .ph3 .phase-meta h2 { color: #6D28D9; }
+  .ph3 .block ul li::before { background: var(--cbt-purple); }
+  .ph3 .revenue-strip { background: #FAF5FF; border-color: #DDD6FE; }
+  .ph3 .rev-icon { background: #EDE9FE; }
+  .ph3 .rev-label { color: #5B21B6; }
+
+  .ph4 .phase-num { background: var(--coral); }
+  .ph4 .phase-meta h2 { color: #C2410C; }
+  .ph4 .block ul li::before { background: var(--coral); }
+  .ph4 .revenue-strip { background: #FFF7ED; border-color: #FED7AA; }
+  .ph4 .rev-icon { background: #FFEDD5; }
+  .ph4 .rev-label { color: #9A3412; }
+
+  /* ── BOTTOM GRID ── */
+  .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-lg); }
+  @media(max-width:600px){ .bottom-grid { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-lg);
+  }
+  .mini-card h2 {
+    font-size: 0.95rem; margin-bottom: var(--space-md);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .mini-card h2 .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* tech stack */
+  .stack-group { margin-bottom: var(--space-md); }
+  .stack-group:last-child { margin-bottom: 0; }
+  .stack-stage {
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .07em; color: var(--slate-light); margin-bottom: 6px;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 4px 10px; border-radius: var(--radius-sm);
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .pill.current { background: #DBEAFE; color: var(--primary-blue); }
+  .pill.next    { background: #FFFBEB; color: var(--primary-gold-dark); border: 1px solid #FDE68A; }
+
+  /* funding rows */
+  .fund-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    background: var(--bg-light);
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+  }
+  .fund-row:last-child { margin-bottom: 0; }
+  .fund-row .fname { font-weight: 700; color: var(--primary-blue); font-family: var(--font-heading); font-size: 0.8rem; }
+  .fund-row .fsource { color: var(--slate-light); }
+
+  /* ── METRICS ── */
+  .metrics-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+  .metrics-card h2 { font-size: 0.95rem; margin-bottom: var(--space-md); }
+  .metric-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .metric-chip {
+    flex: 1; min-width: 130px;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    font-size: 0.8rem; font-weight: 600; color: var(--slate);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ── VISION ── */
+  .vision {
+    background: var(--primary-blue);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    position: relative; overflow: hidden;
+  }
+  .vision::after {
+    content: ''; position: absolute;
+    right: -60px; bottom: -60px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: rgba(245,158,11,.1);
+    pointer-events: none;
+  }
+  .vision h2 {
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    color: var(--primary-gold); margin-bottom: var(--space-sm);
+    position: relative; z-index: 1;
+  }
+  .vision p {
+    color: rgba(255,255,255,.72); font-size: 0.9rem;
+    line-height: 1.7; max-width: 680px;
+    position: relative; z-index: 1;
+  }
+
+  .footer-note {
+    text-align: center; color: var(--slate-light);
+    font-size: 0.75rem; margin-top: var(--space-lg);
+  }
+
+  @media (max-width: 480px) {
+    .phase-header { flex-direction: column; gap: var(--space-sm); }
+    .phase-body, .phase-header { padding: var(--space-md); }
+    .mini-card, .metrics-card, .vision { padding: var(--space-md); }
+    .main { padding: var(--space-md); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Strategic Product Roadmap</div>
+    <h1>Ace Varsity <span>2026 – 2030</span></h1>
+    <p>Nigeria's #1 EdTech platform — from UNIMAID's campus to every university in the country.</p>
+
+    <div class="timeline-bar">
+      <div class="t-step">
+        <div class="t-dot td1">1</div>
+        <strong>Foundation</strong>
+        <span>0–6 months</span>
+      </div>
+      <div class="t-step">
+        <div class="t-dot td2">2</div>
+        <strong>Expansion</strong>
+        <span>6–18 months</span>
+      </div>
+      <div class="t-step">
+        <div class="t-dot td3">3</div>
+        <strong>Multi-University</strong>
+        <span>18–36 months</span>
+      </div>
+      <div class="t-step">
+        <div class="t-dot td4">4</div>
+        <strong>National</strong>
+        <span>3–5 years</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- PHASE 1 -->
+  <div class="phase ph1">
+    <div class="phase-header">
+      <div class="phase-num">1</div>
+      <div class="phase-meta">
+        <div class="eyebrow">Phase 1 · 0–6 Months</div>
+        <h2>Foundation Stage</h2>
+        <p class="obj">Build credibility, gather users, and validate demand.</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="cols">
+        <div class="block">
+          <h3>🛠 Platform Development</h3>
+          <ul>
+            <li>Complete core website features</li>
+            <li>Optimize for mobile devices</li>
+            <li>Improve speed & user experience</li>
+            <li>Implement material search</li>
+            <li>Create user accounts & profiles</li>
+            <li>Add traffic & engagement analytics</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>📚 Content Acquisition</h3>
+          <ul>
+            <li>Course outlines & handouts</li>
+            <li>Past questions database</li>
+            <li>Academic calendars</li>
+            <li>Departmental guides</li>
+            <li>Priority: UNIMAID 100L & 200L</li>
+            <li>Focus on high-demand courses</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>🤝 Community & Partnerships</h3>
+          <ul>
+            <li>WhatsApp & Telegram channels</li>
+            <li>Facebook page + X account</li>
+            <li>Target first 1,000 students</li>
+            <li>Student & faculty associations</li>
+            <li>Class rep network</li>
+            <li>Begin UNIMAID collaboration talks</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>💰 Revenue Streams</h3>
+          <ul>
+            <li>Website advertisements</li>
+            <li>Sponsored posts</li>
+            <li>Premium gated materials</li>
+          </ul>
+        </div>
+      </div>
+      <div class="revenue-strip">
+        <div class="rev-icon">🎯</div>
+        <div>
+          <div class="rev-label">Revenue Goal</div>
+          <div class="rev-value">First income — prove monetisation model</div>
+        </div>
+      </div>
+      <div class="targets">
+        <div class="chip">👥 1,000 students</div>
+        <div class="chip">🏛 UNIMAID launch</div>
+        <div class="chip">📄 Core content live</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase ph2">
+    <div class="phase-header">
+      <div class="phase-num">2</div>
+      <div class="phase-meta">
+        <div class="eyebrow">Phase 2 · 6–18 Months</div>
+        <h2>Expansion Stage</h2>
+        <p class="obj">Become the dominant academic platform within UNIMAID.</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="cols">
+        <div class="block">
+          <h3>⚙️ New Features</h3>
+          <ul>
+            <li>Student dashboard</li>
+            <li>Material upload system</li>
+            <li>Course recommendation engine</li>
+            <li>Exam preparation section</li>
+            <li>Scholarship opportunities</li>
+            <li>Internship listings</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>🎓 New Services</h3>
+          <ul>
+            <li>Assignment assistance</li>
+            <li>Academic consultancy</li>
+            <li>CV writing services</li>
+            <li>Project topic recommendations</li>
+          </ul>
+        </div>
+      </div>
+      <div class="revenue-strip">
+        <div class="rev-icon">💳</div>
+        <div>
+          <div class="rev-label">Revenue Goal</div>
+          <div class="rev-value">₦100,000 – ₦500,000 / month</div>
+        </div>
+      </div>
+      <div class="targets">
+        <div class="chip">👥 10,000 users</div>
+        <div class="chip">📊 100K monthly visits</div>
+        <div class="chip">🏫 Every UNIMAID faculty</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase ph3">
+    <div class="phase-header">
+      <div class="phase-num">3</div>
+      <div class="phase-meta">
+        <div class="eyebrow">Phase 3 · 18–36 Months</div>
+        <h2>Multi-University Expansion</h2>
+        <p class="obj">Expand beyond UNIMAID to North-East universities.</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="cols">
+        <div class="block">
+          <h3>🏛 Target Universities</h3>
+          <ul>
+            <li>University of Maiduguri</li>
+            <li>Borno State University</li>
+            <li>Yobe State University</li>
+            <li>Federal University Gashua</li>
+            <li>Minimum 5 universities total</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>⚙️ New Features</h3>
+          <ul>
+            <li>Multi-campus support</li>
+            <li>Campus-specific portals</li>
+            <li>Student ambassador program</li>
+            <li>University rankings & statistics</li>
+          </ul>
+        </div>
+      </div>
+      <div class="revenue-strip">
+        <div class="rev-icon">💳</div>
+        <div>
+          <div class="rev-label">Revenue Goal</div>
+          <div class="rev-value">₦500,000 – ₦2,000,000 / month</div>
+        </div>
+      </div>
+      <div class="targets">
+        <div class="chip">👥 50,000 users</div>
+        <div class="chip">📊 500K monthly visits</div>
+        <div class="chip">🤝 Ambassador network live</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase ph4">
+    <div class="phase-header">
+      <div class="phase-num">4</div>
+      <div class="phase-meta">
+        <div class="eyebrow">Phase 4 · 3–5 Years</div>
+        <h2>National Education Ecosystem</h2>
+        <p class="obj">Transform Ace Varsity into Nigeria's national student platform.</p>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="cols">
+        <div class="block">
+          <h3>🚀 Core Products</h3>
+          <ul>
+            <li>Learning Management System (LMS)</li>
+            <li>Online courses & certifications</li>
+            <li>Career & recruitment portal</li>
+            <li>Student marketplace</li>
+            <li>AI-powered study assistant</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>🌐 Additional Verticals</h3>
+          <ul>
+            <li>University admission guidance</li>
+            <li>National scholarship portal</li>
+            <li>Research repository</li>
+            <li>Recruitment platform</li>
+          </ul>
+        </div>
+      </div>
+      <div class="revenue-strip">
+        <div class="rev-icon">💳</div>
+        <div>
+          <div class="rev-label">Revenue Goal</div>
+          <div class="rev-value">₦5,000,000+ / month</div>
+        </div>
+      </div>
+      <div class="targets">
+        <div class="chip">👥 500,000+ students</div>
+        <div class="chip">🏛 All major universities</div>
+        <div class="chip">🤖 AI study assistant</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH + FUNDING -->
+  <div class="bottom-grid">
+    <div class="mini-card">
+      <h2><div class="dot" style="background:var(--primary-blue)"></div>Technology Roadmap</h2>
+      <div class="stack-group">
+        <div class="stack-stage">Current Stack</div>
+        <div class="pills">
+          <span class="pill current">HTML</span>
+          <span class="pill current">CSS</span>
+          <span class="pill current">JavaScript</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-stage">Next — Frontend</div>
+        <div class="pills">
+          <span class="pill next">React</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-stage">Next — Backend</div>
+        <div class="pills">
+          <span class="pill next">Node.js</span>
+          <span class="pill next">PostgreSQL</span>
+          <span class="pill next">MySQL</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-stage">Infrastructure</div>
+        <div class="pills">
+          <span class="pill next">Auth System</span>
+          <span class="pill next">Cloud Hosting</span>
+          <span class="pill next">CI/CD</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-card">
+      <h2><div class="dot" style="background:var(--primary-gold)"></div>Funding Roadmap</h2>
+      <div class="fund-row"><span class="fname">Early Stage</span><span class="fsource">Personal funds</span></div>
+      <div class="fund-row"><span class="fname">Growth Stage</span><span class="fsource">Advertisements</span></div>
+      <div class="fund-row"><span class="fname">Expansion</span><span class="fsource">Partnerships & Sponsorships</span></div>
+      <div class="fund-row"><span class="fname">Scale Stage</span><span class="fsource">Grants & Investors</span></div>
+      <div style="margin-top:var(--space-md); padding:var(--space-sm) var(--space-md); background:var(--soft-blue); border-radius:var(--radius-sm);">
+        <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--primary-blue);margin-bottom:4px;">Potential Sources</div>
+        <div style="font-size:0.8rem;color:var(--slate);line-height:1.6;">University partnerships · Govt youth programs · Education grants · Angel investors</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- METRICS -->
+  <div class="metrics-card">
+    <h2>📈 Key Metrics to Track</h2>
+    <div class="metric-grid">
+      <div class="metric-chip">👤 Registered Users</div>
+      <div class="metric-chip">📅 Monthly Active Users</div>
+      <div class="metric-chip">👁 Page Views</div>
+      <div class="metric-chip">📂 Materials Uploaded</div>
+      <div class="metric-chip">💰 Revenue (₦)</div>
+      <div class="metric-chip">🏛 University Partnerships</div>
+      <div class="metric-chip">🔄 User Retention Rate</div>
+    </div>
+  </div>
+
+  <!-- VISION -->
+  <div class="vision">
+    <h2>🌍 Long-Term Vision</h2>
+    <p>To become Nigeria's leading digital academic ecosystem that provides students with study materials, career opportunities, academic support, and professional development services — from admission to graduation and beyond.</p>
+  </div>
+
+  <p class="footer-note">Ace Varsity · acevarsity.com.ng · Built for Nigeria's students</p>
+</div>
+
+</body>
+</html>
