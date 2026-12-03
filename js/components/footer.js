@@ -1,25 +1,26 @@
 (function() {
   // ============================================================
-  // AUTH-STATE FOOTER TOGGLE
+  // AUTH-STATE FOOTER VARIANT
   // ============================================================
-  // Logged-in users see a condensed footer (educational links + the
-  // real WhatsApp contact only) instead of the full marketing footer
-  // with newsletter signup, company links, and legal bar.
-  (async function initFooterAuthState() {
+  // Signed-in users get the compact footer; guests get the full one.
+  // Both share the same legal bottom bar. The cached hint (kept fresh
+  // by auth.js) picks the variant on the first frame so the page doesn't
+  // jump; the real session check then confirms it.
+  const siteFooter = document.getElementById('siteFooter');
+  function setFooterVariant(signedIn) {
+    if (siteFooter) siteFooter.setAttribute('data-variant', signedIn ? 'compact' : 'full');
+    const brand = siteFooter && siteFooter.querySelector('.footer-compact .footer-wordmark');
+    if (brand) brand.setAttribute('href', signedIn ? '/pages/auth/dashboard.html' : '/');
+  }
+  let hinted = false;
+  try { hinted = localStorage.getItem('acevarsityAuthHint') === '1'; } catch (e) { /* storage unavailable */ }
+  setFooterVariant(hinted);
+
+  (async function confirmFooterAuth() {
     if (typeof window.getCurrentUser !== 'function') return; // auth.js not loaded on this page
     try {
       const result = await window.getCurrentUser();
-      const footerFull = document.getElementById('footerFull');
-      const footerShort = document.getElementById('footerShort');
-      if (!footerFull || !footerShort) return;
-
-      if (result.success && result.user) {
-        footerFull.setAttribute('hidden', '');
-        footerShort.removeAttribute('hidden');
-      } else {
-        footerFull.removeAttribute('hidden');
-        footerShort.setAttribute('hidden', '');
-      }
+      setFooterVariant(!!(result && result.success && result.user));
     } catch (err) {
       console.error('Footer auth state check failed:', err);
     }
@@ -168,7 +169,7 @@
   // that ships inside footer.html would be a hidden, duplicate-ID node —
   // remove it rather than wire up a second, overlapping button.
   const allBackToTopButtons = document.querySelectorAll('#backToTopBtn');
-  const footerBackToTop = document.querySelector('.main-footer + #backToTopBtn, footer #backToTopBtn') ||
+  const footerBackToTop = document.querySelector('.site-footer + #backToTopBtn, footer #backToTopBtn') ||
     (allBackToTopButtons.length > 1 ? allBackToTopButtons[allBackToTopButtons.length - 1] : null);
 
   if (allBackToTopButtons.length > 1 && footerBackToTop) {
@@ -210,39 +211,7 @@
   });
 
   // Dynamic copyright year
-  const copyrightPara = document.querySelector('.footer-bottom-content p');
-  if (copyrightPara) {
-    const currentYear = new Date().getFullYear();
-    copyrightPara.innerHTML = `<i class="far fa-copyright"></i> ${currentYear} Ace Varsity. All rights reserved.`;
-  }
+  const yearEl = document.getElementById('footerYear');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // ========== FIX FOOTER LINKS FOR SUBDIRECTORY PAGES ==========
-  (function() {
-    const currentPath = window.location.pathname;
-
-    const isInPagesSubdir = currentPath.includes('/pages/');
-    const isInAuthSubdir = currentPath.includes('/auth/');
-    const isInAdminSubdir = currentPath.includes('/admin/');
-    const isInMarketplaceSubdir = currentPath.includes('/marketplace/');
-    const isInCbtSubdir = currentPath.includes('/cbt/');
-    const isInSubdir = isInPagesSubdir || isInAuthSubdir || isInAdminSubdir || isInMarketplaceSubdir || isInCbtSubdir;
-
-    if (isInSubdir) {
-      const footerLinks = document.querySelectorAll('.footer-links a, .footer-bottom-links a');
-      footerLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href && !href.startsWith('/') && !href.startsWith('http') && !href.startsWith('#')) {
-          if (href.startsWith('pages/') && isInPagesSubdir) {
-            link.setAttribute('href', href.split('/')[1]);
-          } else if (href.startsWith('pages/') && !isInPagesSubdir) {
-            link.setAttribute('href', '../' + href);
-          } else if (!href.startsWith('pages/')) {
-            link.setAttribute('href', '../' + href);
-          }
-        }
-      });
-    }
-  })();
-
-  console.log('Footer script active.');
 })();
