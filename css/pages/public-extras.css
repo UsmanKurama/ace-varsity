@@ -1,0 +1,22 @@
+/* Shared extras for the public pages. Uses existing brand tokens. */
+.how-grid { list-style: none; margin: 0 auto var(--space-2xl); padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); max-width: 960px; }
+.how-grid li { background: var(--bg-white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-xl); box-shadow: var(--shadow-sm); }
+.how-grid h3 { font-family: var(--font-heading); color: var(--primary-blue); font-size: 1.05rem; margin: .6rem 0 .3rem; }
+.how-grid p { margin: 0; color: var(--slate); line-height: 1.55; }
+.how-n { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: var(--primary-gold); color: #1E3A8A; font-weight: 700; align-items: center; justify-content: center; }
+.faq-list { max-width: 800px; margin: 0 auto var(--space-2xl); }
+.faq-list details { background: var(--bg-white); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: .9rem 1.1rem; margin-bottom: .6rem; }
+.faq-list summary { cursor: pointer; font-weight: 600; color: var(--primary-blue); min-height: 24px; }
+.faq-list summary:focus-visible, .faq-list a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.faq-list p { margin: .6rem 0 0; color: var(--slate); line-height: 1.6; }
+.faq-list a { color: var(--primary-blue); font-weight: 600; }
+.status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-lg); margin: var(--space-xl) 0; }
+.status-card { background: var(--bg-white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-xl); text-align: left; }
+.status-card h2 { font-family: var(--font-heading); color: var(--primary-blue); font-size: 1.05rem; margin: .5rem 0; }
+.status-card ul { margin: 0; padding-left: 1.1rem; color: var(--slate); line-height: 1.6; }
+.pill-status { display: inline-block; padding: .15rem .7rem; border-radius: 99px; font-size: .78rem; font-weight: 700; }
+.pill-live { background: #D1FAE5; color: #065F46; } .pill-next { background: #FEF3C7; color: #92400E; } .pill-plan { background: var(--soft-blue); color: var(--primary-blue); }
+@media (max-width: 720px) { .how-grid { grid-template-columns: 1fr; } }
+[hidden] { display: none !important; }
+
+@media (min-width: 901px) { .marketing-features-grid { grid-template-columns: repeat(3, 1fr); } }
