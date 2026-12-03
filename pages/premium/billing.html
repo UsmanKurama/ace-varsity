@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium & Billing | Ace Varsity</title>
+<meta name="description" content="Manage your Ace Varsity Premium plan and view payment history.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://acevarsity.com.ng/pages/premium/billing.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/pages/premium.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="nav-bar"></div>
+<main class="pv-main" id="main">
+
+<div class="pv-wrap">
+  <div class="pv-head" style="text-align:left;margin-bottom:var(--space-lg)"><h1>Premium &amp; billing</h1><p>Your plan, expiry date and payment history.</p></div>
+  <section class="pv-card" id="plan" aria-live="polite"><p class="pv-note">Loading&hellip;</p></section>
+  <div id="pvMsg" class="pv-msg" role="alert" hidden></div>
+  <section class="pv-section" aria-labelledby="histTitle">
+    <h2 id="histTitle">Payment history</h2>
+    <div id="history"><p class="pv-note">Loading&hellip;</p></div>
+  </section>
+</div>
+
+</main>
+<div id="footer"></div>
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/core/auth-guard.js"></script>
+<script src="/js/core/premium.js"></script>
+<script>
+fetch("/components/navbar.html").then(r => r.text()).then(h => {
+  document.getElementById("nav-bar").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
+});
+fetch("/components/footer.html").then(r => r.text()).then(h => {
+  document.getElementById("footer").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
+});
+</script>
+<script>
+(async function () {
+  if (!(await requireAuth())) return;
+  const esc = AVPremium.esc;
+  const [plan, status] = await Promise.all([AVPremium.getPlan(), AVPremium.getStatus()]);
+  const box = document.getElementById('plan'), msg = document.getElementById('pvMsg');
+  const active = status && status.active;
+  box.innerHTML = '<h2 style="font:600 1.1rem var(--font-heading);color:var(--primary-blue)">' + (active ? 'Premium' : 'Free plan') + '</h2>' +
+    '<p style="margin:.5rem 0 1rem;color:var(--slate)">' + (active
+      ? (status.expiresAt ? 'Active until <strong>' + AVPremium.dateText(status.expiresAt) + '</strong>.' : 'Active.')
+      : 'You are on the free plan. Premium adds CBT explanations, attempt review and analytics.') + '</p>' +
+    (plan ? '<button type="button" class="pv-btn pv-btn-gold" id="buy">' + (active ? 'Add ' + plan.duration_days + ' days' : 'Upgrade for ' + AVPremium.naira(plan.amount_kobo)) + '</button>' : '');
+  const buy = document.getElementById('buy');
+  if (buy) buy.addEventListener('click', async function () {
+    buy.disabled = true; msg.hidden = true;
+    try { await AVPremium.startCheckout(); }
+    catch (e) { msg.textContent = AVPremium.message(e.code); msg.hidden = false; buy.disabled = false; }
+  });
+  const c = await AVPremium.sb();
+  const r = await c.from('payments').select('reference, amount_kobo, status, created_at, premium_until').order('created_at', { ascending: false }).limit(50);
+  const h = document.getElementById('history');
+  if (r.error) { h.innerHTML = '<p class="pv-msg">We could not load your payments. Refresh to try again.</p>'; return; }
+  if (!r.data.length) { h.innerHTML = '<div class="pv-empty pv-card"><i class="fas fa-receipt" aria-hidden="true"></i>No payments yet. Your receipts will appear here.</div>'; return; }
+  const label = { success: ['ok', 'Paid'], failed: ['bad', 'Failed'], pending: ['wait', 'Pending'] };
+  h.innerHTML = '<div class="pv-scroll"><table class="pv-table"><thead><tr><th>Date</th><th>Reference</th><th>Amount</th><th>Status</th><th>Valid until</th></tr></thead><tbody>' +
+    r.data.map(p => { const l = label[p.status] || ['wait', esc(p.status)];
+      return '<tr><td>' + AVPremium.dateText(p.created_at) + '</td><td>' + esc(p.reference) + '</td><td>' + AVPremium.naira(p.amount_kobo) +
+        '</td><td><span class="pv-badge ' + l[0] + '">' + l[1] + '</span></td><td>' + (p.premium_until ? AVPremium.dateText(p.premium_until) : '\u2014') + '</td></tr>'; }).join('') +
+    '</tbody></table></div>';
+})();
+</script>
+</body>
+</html>
