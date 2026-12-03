@@ -1,4 +1,6 @@
-# Netlify redirect rules
+# Cloudflare Pages redirect rules (_redirects file)
+# MAINTENANCE MODE: add this as the FIRST rule to show the maintenance page, remove it to go live again:
+# /*  /pages/system/maintenance.html  200
 # Generated after reorganizing loose root-level pages into /pages/<category>/
 # Keeps old bookmarked and search-indexed URLs working via 301 redirects.
 
