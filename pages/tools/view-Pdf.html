@@ -11,7 +11,7 @@
 <link rel="manifest" href="/images/favicon/site.webmanifest">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
  <!-- Page Title -->
 <title>PDF Viewer - Read Study Materials Online | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/pages/tools/view-Pdf.html">
@@ -310,6 +310,7 @@
         <a href="/pages/tools/resources.html"><i class="fas fa-book-open"></i> Resources</a>
         <i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i>
         <span id="breadcrumbTitle">Course Material</span>
+        <button type="button" id="saveBtn" aria-pressed="false" hidden style="margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.4rem .9rem;border-radius:8px;border:1.5px solid #1E3A8A;background:transparent;color:#1E3A8A;font:600 .9rem inherit;cursor:pointer"><i class="fas fa-bookmark" aria-hidden="true"></i> <span id="saveLabel">Save</span></button>
       </div>
 
       <!-- Content Wrapper -->
@@ -383,7 +384,7 @@
     </div>
   </main>
 
-  <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+  <button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
 
   <script src="../../js/core/supabase-config.js"></script>
   <script src="../../js/core/auth.js"></script>
@@ -416,6 +417,40 @@
     document.getElementById('infoLevel').textContent = level;
     document.getElementById('infoFaculty').textContent = faculty;
     document.getElementById('infoType').textContent = type.toUpperCase();
+
+    // Signed-in students: remember this view ("Continue learning") and allow saving the resource.
+    (async function trackAndSave() {
+      try {
+        if (!file || !/^(https?:\/\/|\/)/.test(file)) return;
+        await window.supabaseReady;
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) return;
+        const meta = { p_url: file, p_title: title, p_code: code === '---' ? null : code, p_kind: type };
+        supabase.rpc('record_resource_view', meta).then(function () {}, function () {});
+        const btn = document.getElementById('saveBtn'), label = document.getElementById('saveLabel');
+        let savedId = null;
+        function paint(msg) {
+          btn.setAttribute('aria-pressed', savedId ? 'true' : 'false');
+          label.textContent = msg || (savedId ? 'Saved' : 'Save');
+          btn.style.background = savedId ? '#1E3A8A' : 'transparent'; btn.style.color = savedId ? '#fff' : '#1E3A8A';
+        }
+        const ex = await supabase.from('saved_resources').select('id').eq('url', file).maybeSingle();
+        if (ex.data) savedId = ex.data.id;
+        paint(); btn.hidden = false;
+        btn.addEventListener('click', async function () {
+          btn.disabled = true; let msg = null;
+          if (savedId) {
+            const d = await supabase.from('saved_resources').delete().eq('id', savedId);
+            if (d.error) msg = 'Could not remove'; else savedId = null;
+          } else {
+            const ins = await supabase.from('saved_resources').insert({ user_id: session.user.id, url: file, title: title, course_code: meta.p_code, kind: type }).select('id').single();
+            if (ins.error) msg = /LIMIT_REACHED/.test(ins.error.message) ? 'Saved list is full' : 'Could not save'; else savedId = ins.data.id;
+          }
+          paint(msg); btn.disabled = false;
+          if (msg) setTimeout(function () { paint(); }, 2000);
+        });
+      } catch (e) { /* tracking is optional; never block reading */ }
+    })();
 
     // ============================================================
     // PDF VIEWER
