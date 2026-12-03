@@ -12,7 +12,7 @@
 <link rel="manifest" href="/images/favicon/site.webmanifest">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
   
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
 <!-- Page Title -->
 <title>Share Study Resources - Contribute | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/pages/company/contribute.html">
@@ -418,19 +418,19 @@
         <!-- Left Column -->
         <div>
           <div class="form-group">
-            <label>Full Name <span class="required">*</span></label>
+            <label for="fullName">Full Name <span class="required">*</span></label>
             <input type="text" id="fullName" placeholder="e.g., Aisha Bello" required>
           </div>
           <div class="form-group">
-            <label>Email Address <span class="required">*</span></label>
+            <label for="email">Email Address <span class="required">*</span></label>
             <input type="email" id="email" placeholder="youremail@example.com" required>
           </div>
           <div class="form-group">
-            <label>University <span class="required">*</span></label>
+            <label for="university">University <span class="required">*</span></label>
             <input type="text" id="university" placeholder="e.g., University of Maiduguri" required>
           </div>
           <div class="form-group">
-            <label>Faculty <span class="required">*</span></label>
+            <label for="faculty">Faculty <span class="required">*</span></label>
             <select id="faculty" required>
               <option value="">Select Faculty</option>
               <option value="Agriculture">Agriculture</option>
@@ -455,19 +455,19 @@
         <!-- Right Column -->
         <div>
           <div class="form-group">
-            <label>Department <span class="required">*</span></label>
+            <label for="department">Department <span class="required">*</span></label>
             <input type="text" id="department" placeholder="e.g., Computer Science" required>
           </div>
           <div class="form-group">
-            <label>Course Code <span class="required">*</span></label>
+            <label for="courseCode">Course Code <span class="required">*</span></label>
             <input type="text" id="courseCode" placeholder="e.g., CSC 101" required>
           </div>
           <div class="form-group">
-            <label>Course Title <span class="required">*</span></label>
+            <label for="courseTitle">Course Title <span class="required">*</span></label>
             <input type="text" id="courseTitle" placeholder="e.g., Introduction to Programming" required>
           </div>
           <div class="form-group">
-            <label>Resource Type <span class="required">*</span></label>
+            <label for="resourceType">Resource Type <span class="required">*</span></label>
             <select id="resourceType" required>
               <option value="">Select Type</option>
               <option value="Past Questions">Past Questions</option>
@@ -484,12 +484,12 @@
 
       <!-- Full Width Fields -->
       <div class="form-group">
-        <label>Resource Description <span class="required">*</span></label>
+        <label for="resourceDescription">Resource Description <span class="required">*</span></label>
         <textarea id="resourceDescription" rows="3" placeholder="Describe the resource you're contributing..."></textarea>
       </div>
 
       <div class="form-group">
-        <label>Upload Resource File</label>
+        <label for="resourceFile">Upload Resource File</label>
         <div class="file-upload" id="fileDropZone">
           <i class="fas fa-cloud-upload-alt"></i>
           <p>Click to upload or drag & drop your file</p>
@@ -503,8 +503,8 @@
 
       <!-- Checkboxes -->
       <div class="checkbox-group">
-        <input type="checkbox" id="agreeTerms" required>
-        <label>I confirm that I have the rights to share this resource and it does not infringe on any copyright. I understand that Ace Varsity may review, modify, or remove submissions.</label>
+        <input aria-label="Agree Terms" type="checkbox" id="agreeTerms" required>
+        <label for="agreeDisclaimer">I confirm that I have the rights to share this resource and it does not infringe on any copyright. I understand that Ace Varsity may review, modify, or remove submissions.</label>
       </div>
 
       <div class="checkbox-group">
@@ -581,7 +581,7 @@
 </div>
 </main>
 
-<button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+<button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
 
 <!-- footer -->
 <div id="footer"></div>
