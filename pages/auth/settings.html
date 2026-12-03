@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Settings | Ace Varsity</title>
+<meta name="description" content="Change your password, review your plan or delete your Ace Varsity account.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://acevarsity.com.ng/pages/auth/settings.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/pages/premium.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="nav-bar"></div>
+<main class="pv-main" id="main">
+
+<div class="pv-wrap">
+  <div class="pv-head" style="text-align:left;margin-bottom:var(--space-lg)"><h1>Account settings</h1><p id="who">Manage your password and account.</p></div>
+  <div class="pv-stack">
+    <section class="pv-card" aria-labelledby="pwH">
+      <h2 id="pwH">Change password</h2>
+      <form id="pwForm" novalidate>
+        <div class="pv-field"><label for="newPw">New password</label><input id="newPw" type="password" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></div>
+        <div class="pv-field"><label for="newPw2">Confirm new password</label><input id="newPw2" type="password" autocomplete="new-password" required></div>
+        <label style="display:flex;gap:.5rem;align-items:center;margin-bottom:var(--space-md)"><input type="checkbox" id="showPw"> Show passwords</label>
+        <button type="submit" class="pv-btn pv-btn-blue" id="pwBtn">Update password</button>
+        <div id="pwErr" class="pv-msg" role="alert" hidden></div><div id="pwOk" class="pv-ok" role="status" hidden></div>
+      </form>
+    </section>
+    <section class="pv-card" aria-labelledby="planH">
+      <h2 id="planH">Plan &amp; billing</h2>
+      <p id="planText" class="pv-note" style="margin:0 0 1rem">Loading&hellip;</p>
+      <a class="pv-btn pv-btn-outline" href="/pages/premium/billing.html">Premium &amp; billing</a>
+    </section>
+    <section class="pv-card pv-danger" aria-labelledby="delH">
+      <h2 id="delH">Delete account</h2>
+      <p class="pv-note" style="margin:0 0 .6rem">This permanently deletes your profile, CBT results, saved resources, study goals, achievements and notifications. It cannot be undone.</p>
+      <ul class="pv-note" style="margin:0 0 1rem;padding-left:1.1rem"><li>Any remaining Premium time is forfeited and not refunded.</li><li>Payment records are kept, without your name or profile link, for accounting as described in our <a class="pv-link" href="/pages/legal/Policy.html">Privacy Policy</a>.</li></ul>
+      <div class="pv-field"><label for="delConfirm">Type DELETE to confirm</label><input id="delConfirm" type="text" autocomplete="off" autocapitalize="characters"></div>
+      <button type="button" class="pv-btn pv-btn-danger" id="delBtn" disabled>Delete my account</button>
+      <div id="delErr" class="pv-msg" role="alert" hidden></div>
+    </section>
+  </div>
+</div>
+
+</main>
+<div id="footer"></div>
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/core/auth-guard.js"></script>
+<script src="/js/core/premium.js"></script>
+<script>
+fetch("/components/navbar.html").then(r => r.text()).then(h => {
+  document.getElementById("nav-bar").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
+});
+fetch("/components/footer.html").then(r => r.text()).then(h => {
+  document.getElementById("footer").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
+});
+</script>
+<script>
+(async function () {
+  if (!(await requireAuth())) return;
+  const c = await AVPremium.sb();
+  const u = (await getCurrentUser()).user;
+  if (u && u.email) document.getElementById('who').textContent = 'Signed in as ' + u.email;
+  const st = await AVPremium.getStatus().catch(() => null);
+  document.getElementById('planText').textContent = st && st.active
+    ? 'You have Premium' + (st.expiresAt ? ' until ' + AVPremium.dateText(st.expiresAt) : '') + '.' : 'You are on the free plan.';
+
+  const f = document.getElementById('pwForm'), err = document.getElementById('pwErr'), ok = document.getElementById('pwOk');
+  document.getElementById('showPw').addEventListener('change', function () { ['newPw', 'newPw2'].forEach(id => { document.getElementById(id).type = this.checked ? 'text' : 'password'; }); });
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault(); err.hidden = true; ok.hidden = true;
+    const a = document.getElementById('newPw').value, b = document.getElementById('newPw2').value;
+    if (a.length < 8) { err.textContent = 'Your password must be at least 8 characters.'; err.hidden = false; return; }
+    if (a !== b) { err.textContent = 'The two passwords do not match.'; err.hidden = false; return; }
+    const btn = document.getElementById('pwBtn'); btn.disabled = true;
+    const r = await c.auth.updateUser({ password: a });
+    btn.disabled = false;
+    if (r.error) { err.textContent = /same|different/i.test(r.error.message) ? 'Choose a password you have not used before.' : 'We could not change your password. Log out, log in again, then retry.'; err.hidden = false; return; }
+    f.reset(); ok.textContent = 'Your password has been updated.'; ok.hidden = false;
+  });
+
+  const conf = document.getElementById('delConfirm'), del = document.getElementById('delBtn'), dErr = document.getElementById('delErr');
+  conf.addEventListener('input', () => { del.disabled = conf.value.trim() !== 'DELETE'; });
+  del.addEventListener('click', async function () {
+    dErr.hidden = true; del.disabled = true; del.textContent = 'Deleting\u2026';
+    try {
+      await AVPremium.invoke('delete-account', { confirm: 'DELETE' });
+      await c.auth.signOut().catch(() => {});
+      location.href = '/?account_deleted=1';
+    } catch (e) {
+      del.textContent = 'Delete my account'; del.disabled = false;
+      dErr.textContent = e.code === 'staff_account' ? 'Staff accounts must be removed by another administrator.' : 'We could not delete your account. Please try again or contact support.';
+      dErr.hidden = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
