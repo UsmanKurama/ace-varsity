@@ -12,7 +12,7 @@
 <link rel="manifest" href="/images/favicon/site.webmanifest">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>My Profile | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/pages/auth/profile.html">
 <meta name="robots" content="noindex, follow">
@@ -397,7 +397,7 @@
                         <button class="avatar-upload-btn" id="avatarUploadBtn" aria-label="Upload avatar">
               <i class="fas fa-camera"></i>
             </button>
-                        <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+                        <input aria-label="Avatar Input" type="file" id="avatarInput" accept="image/*" style="display:none;">
                     </div>
                     <div class="profile-info">
                         <h2 class="profile-name" id="displayName">Loading...</h2>
@@ -456,7 +456,7 @@
                     </p>
 
                     <div class="form-group">
-                        <label>Username</label>
+                        <label for="usernameInput">Username</label>
                         <div style="display:flex; gap:0.5rem;">
                             <input type="text" id="usernameInput" placeholder="e.g. aisha_bello" maxlength="20" style="flex:1;">
                             <button type="button" class="btn-save" id="saveUsernameBtn" style="white-space:nowrap;"><i class="fas fa-check"></i> Save</button>
@@ -466,7 +466,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Bio</label>
+                        <label for="bioInput">Bio</label>
                         <textarea id="bioInput" rows="3" maxlength="300" placeholder="Tell other students about yourself..."></textarea>
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.35rem;">
                             <span id="bioCharCount" style="font-size:0.78rem; color:var(--slate-light);">0/300</span>
@@ -482,15 +482,15 @@
                 <form id="profileForm" class="profile-form">
                     <div>
                         <div class="form-group">
-                            <label>Full Name <span class="required">*</span></label>
+                            <label for="fullName">Full Name <span class="required">*</span></label>
                             <input type="text" id="fullName" placeholder="Your full name">
                         </div>
                         <div class="form-group">
-                            <label>University</label>
+                            <label for="university">University</label>
                             <input type="text" id="university" placeholder="Your university">
                         </div>
                         <div class="form-group">
-                            <label>Faculty</label>
+                            <label for="faculty">Faculty</label>
                             <select id="faculty">
                 <option value="">Select Faculty</option>
                 <option value="Agriculture">Agriculture</option>
@@ -513,11 +513,11 @@
                     </div>
                     <div>
                         <div class="form-group">
-                            <label>Department</label>
+                            <label for="department">Department</label>
                             <input type="text" id="department" placeholder="Your department">
                         </div>
                         <div class="form-group">
-                            <label>Level</label>
+                            <label for="level">Level</label>
                             <select id="level">
                 <option value="">Select Level</option>
                 <option value="100">100 Level</option>
@@ -556,11 +556,11 @@
                 <div id="testimonialStatusBox" style="display:none;"></div>
                 <form id="testimonialForm" style="display:none;">
                     <div class="form-group">
-                        <label>Your feedback (10-500 characters)</label>
+                        <label for="testimonialQuote">Your feedback (10-500 characters)</label>
                         <textarea id="testimonialQuote" rows="3" maxlength="500" required placeholder="Tell other students what Ace Varsity has been like for you..."></textarea>
                     </div>
                     <div class="form-group">
-                        <label>Rating (optional)</label>
+                        <label for="testimonialRating">Rating (optional)</label>
                         <select id="testimonialRating">
                             <option value="">Prefer not to say</option>
                             <option value="5">5 - Excellent</option>
@@ -577,7 +577,7 @@
         </div>
     </main>
 
-    <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+    <button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
 
     <!-- footer -->
     <div id="footer"></div>
