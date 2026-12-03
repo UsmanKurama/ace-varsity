@@ -53,6 +53,9 @@
   --radius-xl: 1.5rem;
   --radius-full: 9999px;
   
+  /* Fixed navbar height — single source of truth (navbar.css reads it) */
+  --nav-h: 64px;
+
   /* Container widths */
   --container-sm: 640px;
   --container-md: 768px;
@@ -141,15 +144,9 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  padding-top: 70px; /* Account for fixed navbar height on desktop */
+  padding-top: var(--nav-h, 64px); /* Offset for the fixed navbar */
 }
 
-/* Adjust padding for smaller screens */
-@media (max-width: 768px) {
-  body {
-    padding-top: 60px;  /* Navbar height on mobile */
-  }
-}
 
 /* ---------- Responsive Container ---------- */
 .container {
@@ -538,31 +535,6 @@ button {
   transform: translateY(-5px);
   background: #FBBF24;
   box-shadow: 0 12px 22px rgba(245,158,11,0.4);
-}
-
-/* print adjustments */
-@media print {
-  .main-footer {
-    background: none !important;
-    color: black !important;
-    border-top: 2px solid #ccc;
-  }
-
-  .footer-col h4,
-  .footer-logo h3 {
-    color: black !important;
-  }
-
-  .footer-links a,
-  .footer-contact p {
-    color: #333 !important;
-  }
-
-  .newsletter-input-group,
-  .footer-social,
-  .back-to-top {
-    display: none;
-  }
 }
 
 /* ---------- Dark Mode Toggle ---------- */
