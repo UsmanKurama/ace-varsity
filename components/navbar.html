@@ -1,178 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
+<!--
+  Ace Varsity navbar (fragment — injected into <div id="nav-bar"> by each page).
+  One markup, two states. navbar.js sets data-auth="guest|user" on .navbar and
+  every auth-dependent element below is toggled by data-show, so the bar is
+  identical on every page for a given state.
+-->
+<header class="site-header">
+  <nav class="navbar" id="navbar" data-auth="pending" aria-label="Main">
+    <div class="nav-container">
 
-  <!-- Primary favicon for modern browsers -->
-<link rel="icon" type="image/png" sizes="32x32" href="images/favicon/android-chrome-192x192.png">
-<link rel="icon" type="image/png" sizes="16x16" href="images/favicon/android-chrome-192x192.png">
+      <a href="/" class="logo" id="navLogoLink" aria-label="Ace Varsity home">
+        <span class="logo-mark">Ace<span>Varsity</span></span>
+        <span class="brand-status-badge brand-status-badge--inline"><span class="dot" aria-hidden="true"></span>Early Access &bull; 2026</span>
+      </a>
 
-<!-- Apple Touch Icon -->
-<link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+        <span class="toggle-bar"></span>
+      </button>
 
-<!-- Android Chrome Icons -->
-<link rel="icon" type="image/png" sizes="192x192" href="images/favicon/android-chrome-192x192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="images/favicon/android-chrome-512x512.png">
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <!-- Guest: Home. Signed in: Dashboard. Same slot, same position. -->
+          <li class="nav-item" data-show="guest">
+            <a href="/" class="nav-link" data-page="home"><i class="fas fa-house nav-icon" aria-hidden="true"></i><span>Home</span></a>
+          </li>
+          <li class="nav-item" data-show="user">
+            <a href="/pages/auth/dashboard.html" class="nav-link" data-page="dashboard"><i class="fas fa-gauge nav-icon" aria-hidden="true"></i><span>Dashboard</span></a>
+          </li>
 
-<!-- Manifest for PWA support  -->
-<link rel="manifest" href="images/favicon/site.webmanifest">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <!-- Font Awesome (Icons) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="../css/components/navbar.css">
-  <link rel="stylesheet" href="../css/main-style.css">
-</head>
-<body>
-  <header>
-    <nav class="navbar" id="navbar">
-      <div class="nav-container">
-        <!-- Logo Image -->
-        <a href="/" class="logo" id="navLogoLink" aria-label="Ace Varsity Home">
-          <div class="logo">
-            <h3 role="presentation">Ace<span>Varsity</span></h3>
-          </div>
-          <span class="brand-status-badge brand-status-badge--inline"><span class="dot" aria-hidden="true"></span>Early Access &bull; 2026</span>
-        </a>
-
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span class="toggle-bar"></span>
-          <span class="toggle-bar"></span>
-          <span class="toggle-bar"></span>
-        </button>
-
-        <div class="nav-menu" id="navMenu">
-          <ul class="nav-links">
-            <li class="nav-item">
-              <a href="/" class="nav-link active" id="navHomeLink" data-page="home">
-                <i class="fas fa-home nav-icon"></i>
-                <span>Home</span>
-              </a>
-            </li>
-            <li class="nav-item dropdown" id="navResourcesDropdown">
-              <button class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                <i class="fas fa-layer-group nav-icon"></i>
-                <span>Resources</span>
-                <i class="fas fa-chevron-down dropdown-arrow"></i>
-              </button>
-              <div class="dropdown-menu" role="menu">
-                <a href="/pages/tools/academic-calendar.html" class="dropdown-item" role="menuitem"><i class="fas fa-graduation-cap"></i> Academic Calendar</a>
-                <a href="/cbt/GST-cbt.html" class="dropdown-item" role="menuitem"><i class="fas fa-file-alt"></i> GST CBT</a>
-                <a href="https://jamb.acevarsity.com.ng" class="dropdown-item" role="menuitem"><i class="fas fa-file-alt"></i> JAMB</a>
-                <a href="/pages/tools/resources.html" class="dropdown-item" role="menuitem"><i class="fas fa-book"></i> Course Library</a>
-                <a href="/pages/content/newspaper.html" class="dropdown-item" role="menuitem"><i class="fas fa-file-alt"></i> Current Affairs</a>
-                <a href="https://blog.acevarsity.com.ng" class="dropdown-item" role="menuitem"><i class="fas fa-book"></i> Blog</a>
-                <a href="/pages/tools/gpa-calculator.html" class="dropdown-item" role="menuitem"><i class="fas fa-calculator"></i> GPA Calculator</a>
-              </div>
-            </li>
-            <li class="nav-item marketing-link">
-              <a href="/pages/company/social.html" class="nav-link" data-page="social">
-                <i class="fas fa-users nav-icon"></i>
-                <span>Social</span>
-              </a>
-            </li>
-            <li class="nav-item marketing-link">
-              <a href="/pages/company/contribute.html" class="nav-link" data-page="contribute">
-                <i class="fas fa-hands-helping nav-icon"></i>
-                <span>Contribute</span>
-              </a>
-            </li>
-            <li class="nav-item marketing-link">
-              <a href="/pages/company/contact.html" class="nav-link" data-page="contact">
-                <i class="fas fa-phone nav-icon"></i>
-                <span>Contact</span>
-              </a>
-            </li>
-            <li class="nav-item marketing-link">
-              <a href="/pages/company/about.html" class="nav-link" data-page="about">
-                <i class="fas fa-info-circle nav-icon"></i>
-                <span>About</span>
-              </a>
-            </li>
-
-            <!-- Shown only when logged in: direct access alongside the
-                 (also-visible-when-logged-in) Resources dropdown above. -->
-            <li class="nav-item app-link">
-              <a href="/pages/auth/dashboard.html" class="nav-link" data-page="dashboard">
-                <i class="fas fa-gauge nav-icon"></i>
-                <span>Dashboard</span>
-              </a>
-            </li>
-            <li class="nav-item app-link">
-              <a href="/pages/auth/profile.html" class="nav-link" data-page="profile">
-                <i class="fas fa-user nav-icon"></i>
-                <span>Profile</span>
-              </a>
-            </li>
-          </ul>
-
-          <div class="nav-actions">
-            <!-- Search -->
-            <button class="action-btn search-toggle" id="searchToggle" aria-label="Search" aria-expanded="false">
-              <i class="fas fa-search"></i>
+          <li class="nav-item dropdown" id="navResourcesDropdown">
+            <button type="button" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+              <i class="fas fa-layer-group nav-icon" aria-hidden="true"></i>
+              <span>Resources</span>
+              <i class="fas fa-chevron-down dropdown-arrow" aria-hidden="true"></i>
             </button>
-
-            <!-- Theme toggle -->
-            <button class="action-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-              <i class="fas fa-moon theme-icon"></i>
-              <span class="theme-text">Dark</span>
-            </button>
-
-            <!-- Guest actions: shown when no user is signed in -->
-            <div class="auth-actions" id="guestActions">
-              <a href="/pages/auth/login.html" class="btn-nav btn-nav-outline">Login</a>
-              <a href="/pages/auth/signup.html" class="btn-nav btn-nav-filled">Sign Up</a>
+            <div class="dropdown-menu" role="menu">
+              <a href="/pages/tools/resources.html" class="dropdown-item" role="menuitem"><i class="fas fa-book-open" aria-hidden="true"></i>Course Library</a>
+              <a href="/cbt/GST-cbt.html" class="dropdown-item" role="menuitem"><i class="fas fa-laptop-code" aria-hidden="true"></i>GST CBT</a>
+              <a href="https://jamb.acevarsity.com.ng" class="dropdown-item" role="menuitem"><i class="fas fa-pen-to-square" aria-hidden="true"></i>JAMB</a>
+              <a href="/pages/tools/academic-calendar.html" class="dropdown-item" role="menuitem"><i class="fas fa-calendar-days" aria-hidden="true"></i>Academic Calendar</a>
+              <a href="/pages/tools/gpa-calculator.html" class="dropdown-item" role="menuitem"><i class="fas fa-calculator" aria-hidden="true"></i>GPA Calculator</a>
+              <a href="/pages/content/newspaper.html" class="dropdown-item" role="menuitem"><i class="fas fa-newspaper" aria-hidden="true"></i>Current Affairs</a>
+              <a href="https://blog.acevarsity.com.ng" class="dropdown-item" role="menuitem"><i class="fas fa-blog" aria-hidden="true"></i>Blog</a>
             </div>
+          </li>
 
-            <!-- Signed-in user menu: hidden until auth state confirms a session -->
-            <div class="user-menu" id="userMenu" hidden>
-              <button class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
-                <span class="user-avatar" id="userAvatar">A</span>
-                <span class="user-name" id="userName">Account</span>
-                <i class="fas fa-chevron-down dropdown-arrow"></i>
-              </button>
-              <div class="user-dropdown" role="menu">
-                <a href="/pages/auth/dashboard.html" role="menuitem"><i class="fas fa-gauge"></i> Dashboard</a>
-                <a href="/pages/auth/profile.html" role="menuitem"><i class="fas fa-user"></i> Profile</a>
-                <a href="/pages/auth/cbt-history.html" role="menuitem"><i class="fas fa-clock-rotate-left"></i> CBT History</a>
-                <a href="/pages/premium/billing.html" role="menuitem"><i class="fas fa-crown"></i> Premium &amp; Billing</a>
-                <a href="/pages/admin/admin-dashboard.html" role="menuitem" id="navAdminLink" hidden><i class="fas fa-shield-halved"></i> Admin Dashboard</a>
-                <hr class="dropdown-divider">
-                <a href="#" id="navLogoutBtn" role="menuitem"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          <!-- Guest-only marketing links -->
+          <li class="nav-item" data-show="guest">
+            <a href="/pages/company/social.html" class="nav-link" data-page="social"><i class="fas fa-users nav-icon" aria-hidden="true"></i><span>Social</span></a>
+          </li>
+          <li class="nav-item" data-show="guest">
+            <a href="/pages/company/contribute.html" class="nav-link" data-page="contribute"><i class="fas fa-hands-helping nav-icon" aria-hidden="true"></i><span>Contribute</span></a>
+          </li>
+          <li class="nav-item" data-show="guest">
+            <a href="/pages/company/contact.html" class="nav-link" data-page="contact"><i class="fas fa-envelope nav-icon" aria-hidden="true"></i><span>Contact</span></a>
+          </li>
+          <li class="nav-item" data-show="guest">
+            <a href="/pages/company/about.html" class="nav-link" data-page="about"><i class="fas fa-circle-info nav-icon" aria-hidden="true"></i><span>About</span></a>
+          </li>
+
+          <!-- Signed-in-only app links -->
+          <li class="nav-item" data-show="user">
+            <a href="/cbt/cbt-practice.html" class="nav-link" data-page="practice"><i class="fas fa-pen-to-square nav-icon" aria-hidden="true"></i><span>CBT Practice</span></a>
+          </li>
+          <li class="nav-item" data-show="user">
+            <a href="/pages/support/help.html" class="nav-link" data-page="help"><i class="fas fa-circle-question nav-icon" aria-hidden="true"></i><span>Help</span></a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="action-btn search-toggle" id="searchToggle" aria-label="Search" aria-expanded="false">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <span class="action-label">Search</span>
+          </button>
+
+          <button type="button" class="action-btn theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
+            <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
+            <span class="action-label theme-text">Dark mode</span>
+          </button>
+
+          <span class="nav-divider" aria-hidden="true"></span>
+
+          <!-- Guest -->
+          <div class="auth-actions" id="guestActions" data-show="guest">
+            <a href="/pages/auth/login.html" class="btn-nav btn-nav-outline">Log in</a>
+            <a href="/pages/auth/signup.html" class="btn-nav btn-nav-filled">Sign up</a>
+          </div>
+
+          <!-- Signed in -->
+          <div class="user-menu" id="userMenu" data-show="user">
+            <button type="button" class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+              <span class="user-avatar" id="userAvatar">A</span>
+              <span class="user-name" id="userName">Account</span>
+              <i class="fas fa-chevron-down dropdown-arrow" aria-hidden="true"></i>
+            </button>
+            <div class="user-dropdown" role="menu">
+              <div class="user-dropdown-head">
+                <strong id="userFullName">Your account</strong>
+                <span id="userEmail"></span>
               </div>
+              <a href="/pages/auth/dashboard.html" role="menuitem"><i class="fas fa-gauge" aria-hidden="true"></i>Dashboard</a>
+              <a href="/pages/auth/profile.html" role="menuitem"><i class="fas fa-user" aria-hidden="true"></i>Profile</a>
+              <a href="/pages/auth/cbt-history.html" role="menuitem"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i>CBT History</a>
+              <a href="/pages/premium/billing.html" role="menuitem"><i class="fas fa-crown" aria-hidden="true"></i>Premium &amp; Billing</a>
+              <a href="/pages/auth/settings.html" role="menuitem"><i class="fas fa-gear" aria-hidden="true"></i>Settings</a>
+              <a href="/pages/admin/admin-dashboard.html" role="menuitem" id="navAdminLink" hidden><i class="fas fa-shield-halved" aria-hidden="true"></i>Admin Dashboard</a>
+              <hr class="dropdown-divider">
+              <a href="#" id="navLogoutBtn" role="menuitem" class="is-danger"><i class="fas fa-right-from-bracket" aria-hidden="true"></i>Log out</a>
             </div>
           </div>
         </div>
-        <div class="nav-overlay" id="navOverlay"></div>
       </div>
+      <div class="nav-overlay" id="navOverlay"></div>
+    </div>
 
-      <!-- Expandable search bar -->
-      <div class="nav-search" id="navSearch">
-        <div class="nav-search-inner">
-          <i class="fas fa-search search-icon"></i>
-          <input type="text" id="globalSearch" placeholder="Search courses, past questions, notes…" aria-label="Search Ace Varsity">
-          <button class="search-close" id="searchClose" aria-label="Close search"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="search-results" id="searchResults"></div>
+    <div class="nav-search" id="navSearch">
+      <div class="nav-search-inner">
+        <i class="fas fa-magnifying-glass search-icon" aria-hidden="true"></i>
+        <input type="text" id="globalSearch" placeholder="Search courses, tools, past questions…" aria-label="Search Ace Varsity" autocomplete="off">
+        <button type="button" class="search-close" id="searchClose" aria-label="Close search"><i class="fas fa-xmark" aria-hidden="true"></i></button>
       </div>
-    </nav>
-
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Ace Varsity",
-  "url": "https://acevarsity.com.ng",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://acevarsity.com.ng/search?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>
-
-  </header>
-
-  <script src="../js/components/navbar.js"></script>
-</body>
-</html>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </nav>
+</header>
