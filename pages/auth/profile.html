@@ -23,1026 +23,794 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         /* ============================================
-       PROFILE - MODERN UI/UX
-       ============================================ */
-        
-        .profile-container {
-            max-width: 1000px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
+           PROFILE — refined layout
+           ============================================ */
+        .pf { --pf-radius: 16px; --pf-line: var(--border-light); --pf-muted: var(--slate-light);
+              --pf-ink: var(--primary-blue); --pf-surface: var(--bg-white);
+              max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+        [data-theme="dark"] .pf { --pf-ink: #E2E8F0; }
+        .pf *:focus-visible { outline: 2px solid var(--primary-gold); outline-offset: 2px; }
+
+        /* ---------- Hero ---------- */
+        .pf-hero { background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: 20px;
+                   overflow: hidden; box-shadow: 0 1px 2px rgb(15 23 42 / .04), 0 8px 24px -12px rgb(15 23 42 / .12); }
+        .pf-cover { height: 132px; position: relative;
+                    background: radial-gradient(120% 140% at 85% -20%, rgba(245,158,11,.35), transparent 55%),
+                                linear-gradient(135deg, #1E3A8A 0%, #2c4fb3 60%, #3b63d1 100%); }
+        .pf-cover::after { content: ""; position: absolute; inset: 0; opacity: .12;
+                    background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 18px 18px; }
+        .pf-hero-body { display: flex; gap: 1.5rem; align-items: flex-start; padding: 0 2rem 1.5rem; margin-top: -56px; position: relative; flex-wrap: wrap; }
+        .pf-avatar-wrap { position: relative; flex: none; }
+        .pf-avatar { width: 112px; height: 112px; border-radius: 50%; border: 4px solid var(--pf-surface);
+                     background: linear-gradient(135deg, #DBEAFE, #BFDBFE); color: #1E3A8A; display: flex; align-items: center; justify-content: center;
+                     font-size: 2.6rem; font-weight: 700; overflow: hidden; box-shadow: 0 6px 18px -6px rgb(15 23 42 / .35); }
+        .pf-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pf-avatar-btn { position: absolute; right: 2px; bottom: 4px; width: 34px; height: 34px; border-radius: 50%;
+                     border: 3px solid var(--pf-surface); background: var(--primary-gold); color: #1f2937; cursor: pointer;
+                     display: flex; align-items: center; justify-content: center; font-size: .8rem; transition: transform .15s; }
+        .pf-avatar-btn:hover { transform: scale(1.08); }
+        .pf-avatar.busy::after { content: ""; position: absolute; inset: 0; background: rgba(15,23,42,.45); }
+        .pf-avatar-spin { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; z-index: 2; }
+        .pf-avatar-wrap.busy .pf-avatar-spin { display: flex; }
+        .pf-id { flex: 1; min-width: 220px; padding-top: 68px; }
+        .pf-name { font-family: var(--font-heading); font-size: 1.6rem; line-height: 1.2; color: var(--pf-ink); margin: 0; word-break: break-word; }
+        .pf-handle { color: var(--pf-muted); font-size: .95rem; margin-top: .15rem; }
+        .pf-bio { color: var(--slate); font-size: .95rem; margin-top: .6rem; max-width: 60ch; line-height: 1.55; }
+        .pf-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+        .pf-chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 600; padding: .3rem .7rem;
+                   border-radius: 999px; background: rgba(30,58,138,.08); color: var(--pf-ink); border: 1px solid transparent; }
+        [data-theme="dark"] .pf-chip { background: rgba(148,163,184,.12); }
+        .pf-chip.gold { background: rgba(245,158,11,.14); color: #B45309; }
+        [data-theme="dark"] .pf-chip.gold { color: #FBBF24; }
+        .pf-chip.ok { background: rgba(16,185,129,.12); color: #047857; }
+        [data-theme="dark"] .pf-chip.ok { color: #34D399; }
+        .pf-hero-actions { display: flex; gap: .6rem; padding-top: 68px; flex-wrap: wrap; }
+
+        /* ---------- Buttons ---------- */
+        .pf-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font: inherit; font-weight: 600; font-size: .9rem;
+                  padding: .65rem 1.1rem; border-radius: 10px; border: 1px solid transparent; cursor: pointer; text-decoration: none;
+                  transition: background .15s, box-shadow .15s, transform .05s, opacity .15s; line-height: 1.2; white-space: nowrap; }
+        .pf-btn:active { transform: translateY(1px); }
+        .pf-btn.primary { background: var(--primary-blue); color: #fff; box-shadow: 0 1px 2px rgb(30 58 138 / .3); }
+        .pf-btn.primary:hover:not(:disabled) { background: #17307a; box-shadow: 0 4px 12px -4px rgb(30 58 138 / .5); }
+        [data-theme="dark"] .pf-btn.primary { background: #3b63d1; }
+        .pf-btn.ghost { background: transparent; border-color: var(--pf-line); color: var(--pf-ink); }
+        .pf-btn.ghost:hover:not(:disabled) { background: rgba(100,116,139,.1); }
+        .pf-btn.danger { background: transparent; border-color: rgba(239,68,68,.45); color: #DC2626; }
+        .pf-btn.danger:hover:not(:disabled) { background: rgba(239,68,68,.08); }
+        .pf-btn.danger-solid { background: #DC2626; color: #fff; }
+        .pf-btn:disabled { opacity: .5; cursor: not-allowed; }
+        .pf-btn.sm { padding: .5rem .85rem; font-size: .84rem; }
+        .spin { width: 15px; height: 15px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; display: inline-block; animation: pfspin .7s linear infinite; }
+        .pf-avatar-spin .spin { width: 28px; height: 28px; color: #fff; border-width: 3px; }
+        @keyframes pfspin { to { transform: rotate(360deg); } }
+
+        /* ---------- Stats ---------- */
+        .pf-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; margin-top: 1.1rem; }
+        .pf-stat { background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: 14px; padding: 1rem 1.1rem; display: flex; gap: .85rem; align-items: center; }
+        .pf-stat-ico { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex: none; font-size: 1rem;
+                       background: rgba(30,58,138,.09); color: #1E3A8A; }
+        [data-theme="dark"] .pf-stat-ico { background: rgba(148,163,184,.14); color: #CBD5E1; }
+        .pf-stat:nth-child(4n+2) .pf-stat-ico { background: rgba(245,158,11,.14); color: #D97706; }
+        .pf-stat:nth-child(4n+3) .pf-stat-ico { background: rgba(16,185,129,.12); color: #059669; }
+        .pf-stat:nth-child(4n+4) .pf-stat-ico { background: rgba(139,92,246,.12); color: #7C3AED; }
+        .pf-stat-num { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; color: var(--pf-ink); line-height: 1.1; }
+        .pf-stat-label { font-size: .76rem; color: var(--pf-muted); margin-top: .2rem; font-weight: 500; }
+
+        /* ---------- Body layout ---------- */
+        .pf-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1.5rem; margin-top: 1.5rem; align-items: start; }
+        .pf-nav { position: sticky; top: 92px; display: flex; flex-direction: column; gap: .15rem; }
+        .pf-nav a { display: flex; align-items: center; gap: .7rem; padding: .65rem .85rem; border-radius: 10px; color: var(--slate); text-decoration: none; font-weight: 500; font-size: .92rem; border-left: 3px solid transparent; }
+        .pf-nav a i { width: 18px; text-align: center; color: var(--pf-muted); }
+        .pf-nav a:hover { background: rgba(100,116,139,.1); }
+        .pf-nav a.active { background: rgba(30,58,138,.08); color: var(--pf-ink); border-left-color: var(--primary-gold); font-weight: 600; }
+        [data-theme="dark"] .pf-nav a.active { background: rgba(148,163,184,.12); }
+        .pf-nav a.active i { color: var(--primary-gold-dark); }
+        .pf-sections { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+
+        .pf-card { background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); scroll-margin-top: 96px; box-shadow: 0 1px 2px rgb(15 23 42 / .03); }
+        .pf-card-head { padding: 1.25rem 1.5rem .9rem; border-bottom: 1px solid var(--pf-line); }
+        .pf-card-head h2 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--pf-ink); margin: 0; }
+        .pf-card-head p { color: var(--pf-muted); font-size: .86rem; margin: .25rem 0 0; }
+        .pf-card-body { padding: 1.25rem 1.5rem; }
+        .pf-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.5rem; border-top: 1px solid var(--pf-line);
+                        background: rgba(100,116,139,.05); border-radius: 0 0 var(--pf-radius) var(--pf-radius); flex-wrap: wrap; }
+        .pf-dirty { font-size: .82rem; color: var(--pf-muted); display: inline-flex; align-items: center; gap: .45rem; }
+        .pf-dirty.on { color: #B45309; }
+        [data-theme="dark"] .pf-dirty.on { color: #FBBF24; }
+        .pf-dirty .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+        .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; }
+        .pf-field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+        .pf-field.full { grid-column: 1 / -1; }
+        .pf-field label { font-size: .84rem; font-weight: 600; color: var(--pf-ink); display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+        .pf-field label .req { color: #DC2626; margin-left: 2px; }
+        .pf-field label .count { font-weight: 500; color: var(--pf-muted); font-size: .76rem; }
+        .pf .pf-input { width: 100%; padding: .7rem .85rem; border: 1px solid var(--pf-line); border-radius: 10px; background: var(--bg-white); color: var(--slate);
+                        font: inherit; font-size: .95rem; transition: border-color .15s, box-shadow .15s; margin: 0; }
+        [data-theme="dark"] .pf .pf-input { background: #0F172A; }
+        .pf .pf-input:hover:not(:disabled) { border-color: #94A3B8; }
+        .pf .pf-input:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(30,58,138,.15); }
+        [data-theme="dark"] .pf .pf-input:focus { border-color: #60A5FA; box-shadow: 0 0 0 3px rgba(96,165,250,.2); }
+        .pf .pf-input:disabled { background: rgba(100,116,139,.08); cursor: not-allowed; }
+        .pf .pf-input.invalid { border-color: #EF4444; box-shadow: 0 0 0 3px rgba(239,68,68,.12); }
+        textarea.pf-input { resize: vertical; min-height: 92px; line-height: 1.5; }
+        .pf-affix { position: relative; }
+        .pf-affix span.pre { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--pf-muted); pointer-events: none; }
+        .pf-affix input { padding-left: 1.7rem !important; }
+        .pf-hint { font-size: .78rem; color: var(--pf-muted); min-height: 1.1em; }
+        .pf-hint.err { color: #DC2626; }
+        .pf-hint.lock { color: #B45309; }
+        [data-theme="dark"] .pf-hint.lock { color: #FBBF24; }
+        .pf-inline { display: flex; gap: .6rem; }
+        .pf-inline .pf-input { flex: 1; }
+
+        .pf-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--pf-line); flex-wrap: wrap; }
+        .pf-row:first-child { border-top: 0; padding-top: 0; }
+        .pf-row:last-child { padding-bottom: 0; }
+        .pf-row h3 { font-size: .95rem; color: var(--pf-ink); margin: 0 0 .15rem; font-family: var(--font-body); font-weight: 600; }
+        .pf-row p { font-size: .84rem; color: var(--pf-muted); margin: 0; }
+        .pf-card.danger-zone { border-color: rgba(239,68,68,.3); }
+        .pf-card.danger-zone .pf-card-head h2 { color: #DC2626; }
+
+        .pf-testi-status { border: 1px solid var(--pf-line); border-radius: 12px; padding: 1rem 1.1rem; background: rgba(100,116,139,.05); }
+        .pf-testi-status blockquote { margin: .6rem 0 0; font-style: italic; color: var(--slate); border-left: 3px solid var(--primary-gold); padding-left: .8rem; }
+
+        /* ---------- Toasts & modal ---------- */
+        .pf-toasts { position: fixed; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; gap: .6rem; z-index: 3000; max-width: calc(100vw - 2.5rem); }
+        .pf-toast { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem 1rem; border-radius: 12px; background: #0F172A; color: #F8FAFC; font-size: .9rem;
+                    box-shadow: 0 12px 30px -10px rgb(0 0 0 / .45); border-left: 4px solid #10B981; animation: pftoast .2s ease-out; min-width: 240px; }
+        .pf-toast.error { border-left-color: #EF4444; }
+        .pf-toast.info { border-left-color: #3B82F6; }
+        .pf-toast i { margin-top: .15rem; }
+        .pf-toast.success i { color: #34D399; } .pf-toast.error i { color: #F87171; } .pf-toast.info i { color: #60A5FA; }
+        @keyframes pftoast { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .pf-modal { position: fixed; inset: 0; background: rgba(15,23,42,.6); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 3100; backdrop-filter: blur(2px); }
+        .pf-modal.open { display: flex; }
+        .pf-modal-box { background: var(--pf-surface); border-radius: 16px; max-width: 440px; width: 100%; padding: 1.5rem; box-shadow: 0 24px 60px -16px rgb(0 0 0 / .5); }
+        .pf-modal-box h3 { font-family: var(--font-heading); color: var(--pf-ink); margin: 0 0 .5rem; }
+        .pf-modal-box p { color: var(--slate); font-size: .92rem; line-height: 1.55; }
+        .pf-modal-actions { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1.25rem; flex-wrap: wrap; }
+
+        .pf-skeleton { background: linear-gradient(90deg, rgba(100,116,139,.12), rgba(100,116,139,.22), rgba(100,116,139,.12)); background-size: 200% 100%; animation: pfsk 1.2s infinite; border-radius: 6px; color: transparent !important; display: inline-block; min-width: 140px; }
+        @keyframes pfsk { to { background-position: -200% 0; } }
+
+        .back-to-top { z-index: 900; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 960px) {
+            .pf-stats { grid-template-columns: repeat(2, 1fr); }
+            .pf-layout { grid-template-columns: 1fr; gap: 1rem; }
+            .pf-nav { position: sticky; top: 64px; z-index: 50; flex-direction: row; overflow-x: auto; background: var(--bg-light); padding: .5rem 0; margin: 0 -1.25rem; padding-inline: 1.25rem; scrollbar-width: none; gap: .4rem; }
+            .pf-nav::-webkit-scrollbar { display: none; }
+            .pf-nav a { white-space: nowrap; border: 1px solid var(--pf-line); border-radius: 999px; padding: .45rem .9rem; background: var(--pf-surface); font-size: .85rem; }
+            .pf-nav a.active { border-color: var(--primary-gold); }
         }
-        /* ===== PROFILE CARD ===== */
-        
-        .profile-card {
-            background: var(--bg-white);
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--border-light);
-            padding: var(--space-2xl);
-            box-shadow: var(--shadow-md);
-        }
-        /* ===== PROFILE HEADER ===== */
-        
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: var(--space-xl);
-            margin-bottom: var(--space-xl);
-            flex-wrap: wrap;
-        }
-        
-        .profile-avatar-wrapper {
-            position: relative;
-            flex-shrink: 0;
-        }
-        
-        .profile-avatar {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-dark));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: var(--primary-blue);
-            border: 4px solid var(--bg-white);
-            box-shadow: var(--shadow-md);
-            transition: all 0.3s;
-            cursor: pointer;
-            overflow: hidden;
-        }
-        
-        .profile-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .profile-avatar:hover {
-            transform: scale(1.02);
-            border-color: var(--primary-gold);
-        }
-        
-        .avatar-upload-btn {
-            position: absolute;
-            bottom: -5px;
-            right: -5px;
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            cursor: pointer;
-            border: 2px solid var(--bg-white);
-            transition: all 0.2s;
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .avatar-upload-btn:hover {
-            transform: scale(1.1);
-            background: var(--primary-gold-dark);
-        }
-        
-        .profile-info {
-            flex: 1;
-        }
-        
-        .profile-name {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 4px;
-            color: var(--primary-blue);
-        }
-        
-        .profile-email {
-            color: var(--slate-light);
-            font-size: 0.95rem;
-            margin-bottom: 8px;
-        }
-        
-        .profile-badges {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 12px;
-            border-radius: var(--radius-full);
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-        
-        .badge-premium {
-            background: rgba(245, 166, 35, 0.15);
-            color: var(--primary-gold);
-        }
-        
-        .badge-verified {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success-green);
-        }
-        
-        .badge-member {
-            background: var(--soft-blue);
-            color: var(--primary-blue);
-        }
-        /* ===== PROFILE STATS ===== */
-        
-        .profile-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: var(--space-md);
-            margin: var(--space-xl) 0;
-            padding: var(--space-lg);
-            background: var(--bg-light);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-light);
-        }
-        
-        .profile-stat {
-            text-align: center;
-        }
-        
-        .profile-stat-number {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary-gold);
-        }
-        
-        .profile-stat-label {
-            font-size: 0.7rem;
-            color: var(--slate-light);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 2px;
-        }
-        /* ===== FORM ===== */
-        
-        .profile-form {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-lg);
-        }
-        
-        @media (max-width: 768px) {
-            .profile-form {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .form-group {
-            margin-bottom: var(--space-md);
-        }
-        
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            font-size: 0.85rem;
-            margin-bottom: 6px;
-            color: var(--slate);
-        }
-        
-        .form-group label .required {
-            color: var(--error-red);
-        }
-        
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1.5px solid var(--border-light);
-            border-radius: var(--radius-md);
-            background: var(--bg-white);
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            transition: all 0.2s;
-            color: var(--slate);
-        }
-        
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-gold);
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
-        }
-        
-        .form-group textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
-        
-        .form-group .hint {
-            font-size: 0.7rem;
-            color: var(--slate-light);
-            margin-top: 4px;
-        }
-        /* ===== BUTTONS ===== */
-        
-        .btn-save {
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-            border: none;
-            padding: 14px 32px;
-            border-radius: var(--radius-full);
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1rem;
-        }
-        
-        .btn-save:hover {
-            background: var(--primary-gold-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
-        }
-        
-        .btn-save:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .btn-danger {
-            background: var(--error-red);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: var(--radius-full);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-danger:hover {
-            background: #DC2626;
-            transform: translateY(-2px);
-        }
-        
-        .form-actions {
-            display: flex;
-            gap: var(--space-md);
-            flex-wrap: wrap;
-            margin-top: var(--space-lg);
-            padding-top: var(--space-lg);
-            border-top: 1px solid var(--border-light);
-        }
-        /* ===== MESSAGES ===== */
-        
-        .form-message {
-            margin-top: var(--space-md);
-            padding: var(--space-md);
-            border-radius: var(--radius-md);
-            display: none;
-        }
-        
-        .form-message.success {
-            background: #10B98120;
-            color: var(--success-green);
-            border-left: 4px solid var(--success-green);
-            display: block;
-        }
-        
-        .form-message.error {
-            background: #EF444420;
-            color: var(--error-red);
-            border-left: 4px solid var(--error-red);
-            display: block;
-        }
-        /* ===== LINKS ===== */
-        
-        .back-links {
-            text-align: center;
-            margin-top: var(--space-xl);
-            padding-top: var(--space-md);
-            border-top: 1px solid var(--border-light);
-        }
-        
-        .back-links a {
-            color: var(--slate-light);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.2s;
-        }
-        
-        .back-links a:hover {
-            color: var(--primary-gold);
-        }
-        
-        .back-links .sep {
-            margin: 0 10px;
-            color: var(--border-light);
-        }
-        
         @media (max-width: 640px) {
-            .profile-container {
-                padding: 0 1rem;
-            }
-            .profile-card {
-                padding: var(--space-lg);
-            }
-            .profile-header {
-                flex-direction: column;
-                text-align: center;
-            }
-            .profile-avatar {
-                width: 80px;
-                height: 80px;
-                font-size: 2.2rem;
-            }
-            .profile-badges {
-                justify-content: center;
-            }
-            .form-actions {
-                flex-direction: column;
-            }
-            .form-actions .btn-save,
-            .form-actions .btn-danger {
-                width: 100%;
-                justify-content: center;
-            }
+            .pf { padding: 1rem .9rem 3rem; }
+            .pf-cover { height: 96px; }
+            .pf-hero-body { padding: 0 1.1rem 1.25rem; margin-top: -48px; flex-direction: column; align-items: flex-start; gap: .9rem; }
+            .pf-avatar { width: 96px; height: 96px; }
+            .pf-id, .pf-hero-actions { padding-top: 0; }
+            .pf-hero-actions { width: 100%; } .pf-hero-actions .pf-btn { flex: 1; }
+            .pf-grid { grid-template-columns: 1fr; }
+            .pf-card-head, .pf-card-body, .pf-card-foot { padding-inline: 1.1rem; }
+            .pf-stat { padding: .85rem; gap: .65rem; } .pf-stat-ico { width: 34px; height: 34px; }
+            .pf-card-foot .pf-btn { width: 100%; }
+            .pf-toasts { left: .9rem; right: .9rem; bottom: 4.5rem; }
+            .pf-nav { margin: 0 -.9rem; padding-inline: .9rem; }
         }
+        @media (prefers-reduced-motion: reduce) { .pf *, .pf-toast { animation: none !important; transition: none !important; } }
     </style>
 </head>
 
 <body>
 
-    <!-- nav-bar -->
     <div id="nav-bar"></div>
 
-    <main>
-        <div class="profile-container">
-            <div class="profile-card">
-                <!-- ===== PROFILE HEADER ===== -->
-                <div class="profile-header">
-                    <div class="profile-avatar-wrapper">
-                        <div class="profile-avatar" id="avatarDisplay">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <button class="avatar-upload-btn" id="avatarUploadBtn" aria-label="Upload avatar">
-              <i class="fas fa-camera"></i>
-            </button>
-                        <input aria-label="Avatar Input" type="file" id="avatarInput" accept="image/*" style="display:none;">
-                    </div>
-                    <div class="profile-info">
-                        <h2 class="profile-name" id="displayName">Loading...</h2>
-                        <p class="profile-email" id="displayEmail">Loading...</p>
-                        <div class="profile-badges">
-                            <span class="badge badge-member" id="membershipBadge">🎓 Free Member</span>
-                            <span class="badge badge-verified" id="verifiedBadge" style="display:none;"><i class="fas fa-check-circle"></i> Verified</span>
-                        </div>
+    <main class="pf" id="main">
+        <!-- ============ HERO ============ -->
+        <section class="pf-hero" aria-label="Profile summary">
+            <div class="pf-cover" aria-hidden="true"></div>
+            <div class="pf-hero-body">
+                <div class="pf-avatar-wrap" id="avatarWrap">
+                    <div class="pf-avatar" id="avatarDisplay" aria-hidden="true"><i class="fas fa-user"></i></div>
+                    <div class="pf-avatar-spin"><span class="spin"></span></div>
+                    <button type="button" class="pf-avatar-btn" id="avatarUploadBtn" aria-label="Change profile photo" title="Change photo"><i class="fas fa-camera"></i></button>
+                    <input aria-label="Profile photo" type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp" hidden>
+                </div>
+                <div class="pf-id">
+                    <h1 class="pf-name" id="displayName"><span class="pf-skeleton">Loading name</span></h1>
+                    <div class="pf-handle" id="displayHandle"></div>
+                    <p class="pf-bio" id="displayBio" hidden></p>
+                    <div class="pf-meta">
+                        <span class="pf-chip" id="membershipBadge"><i class="fas fa-graduation-cap"></i> Free member</span>
+                        <span class="pf-chip ok" id="verifiedBadge" hidden><i class="fas fa-circle-check"></i> Verified</span>
+                        <span class="pf-chip" id="schoolChip" hidden><i class="fas fa-building-columns"></i> <span></span></span>
                     </div>
                 </div>
-
-                <!-- ===== PROFILE STATS ===== -->
-                <div class="profile-stats">
-                    <div class="profile-stat">
-                        <div class="profile-stat-number" id="statResources">0</div>
-                        <div class="profile-stat-label">Resources</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-number" id="statCBT">0</div>
-                        <div class="profile-stat-label">CBT Exams</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-number" id="statStreak">—</div>
-                        <div class="profile-stat-label">Member Since</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-number" id="statScore">0%</div>
-                        <div class="profile-stat-label">Avg Score</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-number" id="statXp">0</div>
-                        <div class="profile-stat-label"><i class="fas fa-bolt"></i> XP</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-number" id="statDayStreak">0</div>
-                        <div class="profile-stat-label"><i class="fas fa-fire"></i> Day Streak</div>
-                    </div>
-                    <div class="profile-stat" style="cursor:pointer;" id="followersStatBtn">
-                        <div class="profile-stat-number" id="statFollowers">0</div>
-                        <div class="profile-stat-label">Followers</div>
-                    </div>
-                    <div class="profile-stat" style="cursor:pointer;" id="followingStatBtn">
-                        <div class="profile-stat-number" id="statFollowing">0</div>
-                        <div class="profile-stat-label">Following</div>
-                    </div>
-                </div>
-
-                <p class="profile-ach-link" style="text-align:center;margin:var(--space-md) 0 0">
-                    <a href="/pages/auth/achievements.html" style="color:var(--primary-blue);font-weight:600;text-decoration:none"><i class="fas fa-trophy" aria-hidden="true" style="color:var(--primary-gold)"></i> View your achievements</a>
-                </p>
-
-                <!-- ===== FORM MESSAGE ===== -->
-                <div id="formMessage" class="form-message"></div>
-
-                <!-- ===== USERNAME & BIO ===== -->
-                <div class="profile-card" id="usernameBioCard" style="margin-bottom: 1.5rem;">
-                    <h3><i class="fas fa-at"></i> Username & Bio</h3>
-                    <p class="hint" style="margin-bottom: 1rem;">
-                        <i class="fas fa-info-circle"></i> Your username can be changed once every 30 days. Your bio can be changed once every 7 days.
-                    </p>
-
-                    <div class="form-group">
-                        <label for="usernameInput">Username</label>
-                        <div style="display:flex; gap:0.5rem;">
-                            <input type="text" id="usernameInput" placeholder="e.g. aisha_bello" maxlength="20" style="flex:1;">
-                            <button type="button" class="btn-save" id="saveUsernameBtn" style="white-space:nowrap;"><i class="fas fa-check"></i> Save</button>
-                        </div>
-                        <div id="usernameHint" style="font-size:0.8rem; margin-top:0.35rem; color:var(--slate-light);">3-20 characters: letters, numbers, and underscores only.</div>
-                        <div id="usernameCooldownMsg" style="font-size:0.8rem; margin-top:0.35rem; color:var(--primary-gold); display:none;"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="bioInput">Bio</label>
-                        <textarea id="bioInput" rows="3" maxlength="300" placeholder="Tell other students about yourself..."></textarea>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.35rem;">
-                            <span id="bioCharCount" style="font-size:0.78rem; color:var(--slate-light);">0/300</span>
-                            <button type="button" class="btn-save" id="saveBioBtn"><i class="fas fa-check"></i> Save Bio</button>
-                        </div>
-                        <div id="bioCooldownMsg" style="font-size:0.8rem; margin-top:0.35rem; color:var(--primary-gold); display:none;"></div>
-                    </div>
-
-                    <div id="usernameBioFeedback" style="font-size:0.85rem; margin-top:0.5rem;"></div>
-                </div>
-
-                <!-- ===== PROFILE FORM ===== -->
-                <form id="profileForm" class="profile-form">
-                    <div>
-                        <div class="form-group">
-                            <label for="fullName">Full Name <span class="required">*</span></label>
-                            <input type="text" id="fullName" placeholder="Your full name">
-                        </div>
-                        <div class="form-group">
-                            <label for="university">University</label>
-                            <input type="text" id="university" placeholder="Your university">
-                        </div>
-                        <div class="form-group">
-                            <label for="faculty">Faculty</label>
-                            <select id="faculty">
-                <option value="">Select Faculty</option>
-                <option value="Agriculture">Agriculture</option>
-                <option value="Allied Health Sciences">Allied Health Sciences</option>
-                <option value="Arts">Arts</option>
-                <option value="Basic Medical Sciences">Basic Medical Sciences</option>
-                <option value="Clinical Sciences">Clinical Sciences</option>
-                <option value="Dentistry">Dentistry</option>
-                <option value="Education">Education</option>
-                <option value="Engineering">Engineering</option>
-                <option value="Environmental Sciences">Environmental Sciences</option>
-                <option value="Law">Law</option>
-                <option value="Management Sciences">Management Sciences</option>
-                <option value="Pharmacy">Pharmacy</option>
-                <option value="Science">Science</option>
-                <option value="Social Sciences">Social Sciences</option>
-                <option value="Veterinary Medicine">Veterinary Medicine</option>
-              </select>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="form-group">
-                            <label for="department">Department</label>
-                            <input type="text" id="department" placeholder="Your department">
-                        </div>
-                        <div class="form-group">
-                            <label for="level">Level</label>
-                            <select id="level">
-                <option value="">Select Level</option>
-                <option value="100">100 Level</option>
-                <option value="200">200 Level</option>
-                <option value="300">300 Level</option>
-                <option value="400">400 Level</option>
-                <option value="500">500 Level</option>
-                <option value="600">600 Level</option>
-              </select>
-                        </div>
-                    </div>
-                </form>
-
-                <!-- ===== FORM ACTIONS ===== -->
-                <div class="form-actions">
-                    <button type="submit" class="btn-save" id="saveBtn"><i class="fas fa-save"></i> Save Changes</button>
-                    <button class="btn-danger" id="deleteAccountBtn"><i class="fas fa-trash-alt"></i> Delete Account</button>
-                </div>
-
-                <!-- ===== BACK LINKS ===== -->
-                <div class="back-links">
-                    <a href="/pages/auth/dashboard.html"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
-                    <span class="sep">|</span>
-                    <a href="#" id="viewPublicProfileLink" target="_blank"><i class="fas fa-eye"></i> View Public Profile</a>
-                    <span class="sep">|</span>
-                    <a href="#" id="changePasswordLink"><i class="fas fa-key"></i> Change Password</a>
+                <div class="pf-hero-actions">
+                    <a class="pf-btn ghost" id="viewPublicProfileLink" href="#" target="_blank" rel="noopener"><i class="fas fa-eye"></i> Public profile</a>
+                    <a class="pf-btn ghost" href="/pages/auth/achievements.html"><i class="fas fa-trophy"></i> Achievements</a>
                 </div>
             </div>
+        </section>
 
-            <!-- ===== SHARE YOUR EXPERIENCE ===== -->
-            <div class="profile-card" id="testimonialCard" style="margin-top: 1.5rem;">
-                <h3><i class="fas fa-comment-dots"></i> Share Your Experience</h3>
-                <p class="hint" style="margin-bottom: 1rem;">
-                    <i class="fas fa-info-circle"></i> Your feedback may be featured on the Ace Varsity homepage after review by our team. You can submit one testimonial per account.
-                </p>
-                <div id="testimonialStatusBox" style="display:none;"></div>
-                <form id="testimonialForm" style="display:none;">
-                    <div class="form-group">
-                        <label for="testimonialQuote">Your feedback (10-500 characters)</label>
-                        <textarea id="testimonialQuote" rows="3" maxlength="500" required placeholder="Tell other students what Ace Varsity has been like for you..."></textarea>
+        <!-- ============ STATS ============ -->
+        <section class="pf-stats" aria-label="Your activity">
+            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-bolt"></i></div><div><div class="pf-stat-num" id="statXp">0</div><div class="pf-stat-label">XP points</div></div></div>
+            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-fire"></i></div><div><div class="pf-stat-num" id="statDayStreak">0</div><div class="pf-stat-label">Day streak</div></div></div>
+            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-pen-to-square"></i></div><div><div class="pf-stat-num" id="statCBT">0</div><div class="pf-stat-label">CBT exams</div></div></div>
+            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-bullseye"></i></div><div><div class="pf-stat-num" id="statScore">—</div><div class="pf-stat-label">Average score</div></div></div>
+            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-download"></i></div><div><div class="pf-stat-num" id="statResources">0</div><div class="pf-stat-label">Resources</div></div></div>
+            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-user-group"></i></div><div><div class="pf-stat-num" id="statFollowers">0</div><div class="pf-stat-label">Followers</div></div></div>
+            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-user-plus"></i></div><div><div class="pf-stat-num" id="statFollowing">0</div><div class="pf-stat-label">Following</div></div></div>
+            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-calendar-check"></i></div><div><div class="pf-stat-num" id="statStreak">—</div><div class="pf-stat-label">Member since</div></div></div>
+        </section>
+
+        <div class="pf-layout">
+            <nav class="pf-nav" aria-label="Profile sections" id="pfNav">
+                <a href="#sec-personal" class="active"><i class="fas fa-id-card"></i> Personal</a>
+                <a href="#sec-academic"><i class="fas fa-graduation-cap"></i> Academic</a>
+                <a href="#sec-account"><i class="fas fa-shield-halved"></i> Account</a>
+                <a href="#sec-feedback"><i class="fas fa-comment-dots"></i> Feedback</a>
+            </nav>
+
+            <div class="pf-sections">
+                <!-- ============ PERSONAL ============ -->
+                <section class="pf-card" id="sec-personal">
+                    <div class="pf-card-head">
+                        <h2>Personal information</h2>
+                        <p>How you appear to other students on Ace Varsity.</p>
                     </div>
-                    <div class="form-group">
-                        <label for="testimonialRating">Rating (optional)</label>
-                        <select id="testimonialRating">
-                            <option value="">Prefer not to say</option>
-                            <option value="5">5 - Excellent</option>
-                            <option value="4">4 - Good</option>
-                            <option value="3">3 - Average</option>
-                            <option value="2">2 - Below Average</option>
-                            <option value="1">1 - Poor</option>
-                        </select>
+                    <div class="pf-card-body">
+                        <div class="pf-grid">
+                            <div class="pf-field full">
+                                <label for="usernameInput">Username</label>
+                                <div class="pf-inline">
+                                    <div class="pf-affix" style="flex:1"><span class="pre">@</span><input type="text" id="usernameInput" class="pf-input" placeholder="aisha_bello" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+                                    <button type="button" class="pf-btn primary" id="saveUsernameBtn" disabled><i class="fas fa-check"></i> Save</button>
+                                </div>
+                                <div class="pf-hint" id="usernameHint">3–20 characters: letters, numbers and underscores. Can be changed every 30 days.</div>
+                            </div>
+                            <div class="pf-field full">
+                                <label for="bioInput">Bio <span class="count" id="bioCharCount">0/300</span></label>
+                                <textarea id="bioInput" class="pf-input" rows="3" maxlength="300" placeholder="Tell other students a little about yourself…"></textarea>
+                                <div class="pf-inline" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
+                                    <div class="pf-hint" id="bioHint">Can be changed every 7 days.</div>
+                                    <button type="button" class="pf-btn primary sm" id="saveBioBtn" disabled><i class="fas fa-check"></i> Save bio</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <button type="submit" class="btn-save"><i class="fas fa-paper-plane"></i> Submit for Review</button>
-                    <div id="testimonialFormFeedback" style="margin-top:0.5rem;"></div>
+                </section>
+
+                <!-- ============ ACADEMIC (form) ============ -->
+                <form class="pf-card" id="profileForm" novalidate>
+                    <div id="sec-academic" style="scroll-margin-top:96px"></div>
+                    <div class="pf-card-head">
+                        <h2>Academic details</h2>
+                        <p>Used to personalise resources and past questions for you.</p>
+                    </div>
+                    <div class="pf-card-body">
+                        <div class="pf-grid">
+                            <div class="pf-field full">
+                                <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                                <input type="text" id="fullName" class="pf-input" placeholder="Your full name" maxlength="80" autocomplete="name" required>
+                                <div class="pf-hint" id="fullNameHint"></div>
+                            </div>
+                            <div class="pf-field full">
+                                <label for="university">University</label>
+                                <input type="text" id="university" class="pf-input" placeholder="e.g. University of Lagos" maxlength="120" autocomplete="organization">
+                            </div>
+                            <div class="pf-field">
+                                <label for="faculty">Faculty</label>
+                                <select id="faculty" class="pf-input">
+                                    <option value="">Select faculty</option>
+                                    <option value="Agriculture">Agriculture</option>
+                                    <option value="Allied Health Sciences">Allied Health Sciences</option>
+                                    <option value="Arts">Arts</option>
+                                    <option value="Basic Medical Sciences">Basic Medical Sciences</option>
+                                    <option value="Clinical Sciences">Clinical Sciences</option>
+                                    <option value="Dentistry">Dentistry</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Environmental Sciences">Environmental Sciences</option>
+                                    <option value="Law">Law</option>
+                                    <option value="Management Sciences">Management Sciences</option>
+                                    <option value="Pharmacy">Pharmacy</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Social Sciences">Social Sciences</option>
+                                    <option value="Veterinary Medicine">Veterinary Medicine</option>
+                                </select>
+                            </div>
+                            <div class="pf-field">
+                                <label for="level">Level</label>
+                                <select id="level" class="pf-input">
+                                    <option value="">Select level</option>
+                                    <option value="100">100 Level</option>
+                                    <option value="200">200 Level</option>
+                                    <option value="300">300 Level</option>
+                                    <option value="400">400 Level</option>
+                                    <option value="500">500 Level</option>
+                                    <option value="600">600 Level</option>
+                                </select>
+                            </div>
+                            <div class="pf-field full">
+                                <label for="department">Department</label>
+                                <input type="text" id="department" class="pf-input" placeholder="e.g. Computer Science" maxlength="120">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pf-card-foot">
+                        <span class="pf-dirty" id="dirtyNote"><span class="dot"></span><span id="dirtyText">All changes saved</span></span>
+                        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+                            <button type="button" class="pf-btn ghost" id="resetBtn" disabled>Discard</button>
+                            <button type="submit" class="pf-btn primary" id="saveBtn" disabled><i class="fas fa-floppy-disk"></i> Save changes</button>
+                        </div>
+                    </div>
                 </form>
+
+                <!-- ============ ACCOUNT ============ -->
+                <section class="pf-card" id="sec-account">
+                    <div class="pf-card-head">
+                        <h2>Account &amp; security</h2>
+                        <p>Manage how you sign in and your account.</p>
+                    </div>
+                    <div class="pf-card-body">
+                        <div class="pf-row">
+                            <div><h3>Email address</h3><p id="displayEmail">Loading…</p></div>
+                            <span class="pf-chip ok" id="emailVerifiedChip" hidden><i class="fas fa-circle-check"></i> Verified</span>
+                        </div>
+                        <div class="pf-row">
+                            <div><h3>Password</h3><p>Send a secure reset link to your email.</p></div>
+                            <button type="button" class="pf-btn ghost sm" id="changePasswordLink"><i class="fas fa-key"></i> Change password</button>
+                        </div>
+                        <div class="pf-row">
+                            <div><h3>Dashboard</h3><p>Return to your study dashboard.</p></div>
+                            <a class="pf-btn ghost sm" href="/pages/auth/dashboard.html"><i class="fas fa-arrow-left"></i> Back to dashboard</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ FEEDBACK ============ -->
+                <section class="pf-card" id="sec-feedback">
+                    <div class="pf-card-head">
+                        <h2>Share your experience</h2>
+                        <p>Your feedback may be featured on our homepage after review. One testimonial per account.</p>
+                    </div>
+                    <div class="pf-card-body">
+                        <div id="testimonialStatusBox" class="pf-testi-status" hidden></div>
+                        <form id="testimonialForm" hidden novalidate>
+                            <div class="pf-grid">
+                                <div class="pf-field full">
+                                    <label for="testimonialQuote">Your feedback <span class="count" id="quoteCount">0/500</span></label>
+                                    <textarea id="testimonialQuote" class="pf-input" rows="4" maxlength="500" placeholder="Tell other students what Ace Varsity has been like for you…"></textarea>
+                                </div>
+                                <div class="pf-field">
+                                    <label for="testimonialRating">Rating (optional)</label>
+                                    <select id="testimonialRating" class="pf-input">
+                                        <option value="">Prefer not to say</option>
+                                        <option value="5">★★★★★ Excellent</option>
+                                        <option value="4">★★★★ Good</option>
+                                        <option value="3">★★★ Average</option>
+                                        <option value="2">★★ Below average</option>
+                                        <option value="1">★ Poor</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="pf-inline" style="margin-top:1rem;align-items:center;flex-wrap:wrap">
+                                <button type="submit" class="pf-btn primary" id="testimonialBtn"><i class="fas fa-paper-plane"></i> Submit for review</button>
+                                <div id="testimonialFormFeedback" class="pf-hint" role="status"></div>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ============ DANGER ============ -->
+                <section class="pf-card danger-zone" id="sec-danger">
+                    <div class="pf-card-head"><h2>Danger zone</h2><p>Irreversible actions for your account.</p></div>
+                    <div class="pf-card-body">
+                        <div class="pf-row">
+                            <div><h3>Delete account</h3><p>Permanently remove your account and all associated data.</p></div>
+                            <button type="button" class="pf-btn danger sm" id="deleteAccountBtn"><i class="fas fa-trash-can"></i> Delete account</button>
+                        </div>
+                    </div>
+                </section>
             </div>
         </div>
     </main>
 
-    <button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+    <div class="pf-toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
-    <!-- footer -->
+    <div class="pf-modal" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+        <div class="pf-modal-box">
+            <h3 id="delTitle">Delete your account?</h3>
+            <p>This permanently removes your profile, progress, XP and history, and cannot be undone. For your security, account deletion is handled by our support team — we'll verify the request came from you and process it promptly.</p>
+            <div class="pf-modal-actions">
+                <button type="button" class="pf-btn ghost" id="delCancel">Cancel</button>
+                <a class="pf-btn danger-solid" id="delConfirm" href="mailto:acevarsityng@gmail.com?subject=Account%20deletion%20request"><i class="fas fa-envelope"></i> Email support</a>
+            </div>
+        </div>
+    </div>
+
+    <button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
     <div id="footer"></div>
 
 <script src="/js/core/supabase-config.js"></script>
-    <script src="/js/core/auth.js"></script>
-    <script src="/js/core/auth-guard.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/core/auth-guard.js"></script>
 <script>
-    // ============================================================
-    // LOAD COMPONENTS
-    // ============================================================
-    fetch("/components/navbar.html")
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById("nav-bar").innerHTML = data;
-            const navScript = document.createElement('script');
-            navScript.src = "/js/components/navbar.js";
-            document.body.appendChild(navScript);
-        })
-        .catch(err => console.error('Navbar load error:', err));
+(function () {
+    'use strict';
 
-    fetch("/components/footer.html")
-        .then(res => res.text())
-        .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="/js/components/footer.js";document.body.appendChild(s);})())
-        .catch(err => console.error('Footer load error:', err));
+    // ---------- Shared components ----------
+    fetch('/components/navbar.html').then(r => r.text()).then(html => {
+        document.getElementById('nav-bar').innerHTML = html;
+        const s = document.createElement('script'); s.src = '/js/components/navbar.js'; document.body.appendChild(s);
+    }).catch(e => console.error('Navbar load error:', e));
+    fetch('/components/footer.html').then(r => r.text()).then(html => {
+        document.getElementById('footer').innerHTML = html;
+        const s = document.createElement('script'); s.src = '/js/components/footer.js'; document.body.appendChild(s);
+    }).catch(e => console.error('Footer load error:', e));
 
-    // ============================================================
-    // PROFILE LOGIC
-    // ============================================================
-    const form = document.getElementById('profileForm');
-    const fullName = document.getElementById('fullName');
-    const university = document.getElementById('university');
-    const faculty = document.getElementById('faculty');
-    const department = document.getElementById('department');
-    const level = document.getElementById('level');
-    const saveBtn = document.getElementById('saveBtn');
-    const formMessage = document.getElementById('formMessage');
-    const displayName = document.getElementById('displayName');
-    const displayEmail = document.getElementById('displayEmail');
-    const membershipBadge = document.getElementById('membershipBadge');
-    const verifiedBadge = document.getElementById('verifiedBadge');
-    const avatarDisplay = document.getElementById('avatarDisplay');
-    const avatarInput = document.getElementById('avatarInput');
-
+    // ---------- Helpers ----------
+    const $ = (id) => document.getElementById(id);
+    const el = {
+        form: $('profileForm'), fullName: $('fullName'), university: $('university'), faculty: $('faculty'),
+        department: $('department'), level: $('level'), saveBtn: $('saveBtn'), resetBtn: $('resetBtn'),
+        displayName: $('displayName'), displayHandle: $('displayHandle'), displayBio: $('displayBio'),
+        displayEmail: $('displayEmail'), avatarDisplay: $('avatarDisplay'), avatarWrap: $('avatarWrap'),
+        avatarInput: $('avatarInput'), username: $('usernameInput'), bio: $('bioInput'),
+        saveUsername: $('saveUsernameBtn'), saveBio: $('saveBioBtn'),
+    };
+    const DAY = 86400000;
     let userId = null;
     let userData = {};
+    let usernameLocked = false, bioLocked = false;
 
-    async function loadProfile() {
-        try {
-            const userResult = await getCurrentUser();
-            if (!userResult.success || !userResult.user) {
-                window.location.href = '/pages/auth/login.html';
-                return;
-            }
+    function toast(msg, type) {
+        type = type || 'success';
+        const icon = { success: 'fa-circle-check', error: 'fa-circle-exclamation', info: 'fa-circle-info' }[type];
+        const t = document.createElement('div');
+        t.className = 'pf-toast ' + type; t.setAttribute('role', type === 'error' ? 'alert' : 'status');
+        const i = document.createElement('i'); i.className = 'fas ' + icon;
+        const s = document.createElement('span'); s.textContent = msg;
+        t.append(i, s); $('toasts').appendChild(t);
+        setTimeout(() => { t.style.transition = 'opacity .3s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, type === 'error' ? 6000 : 3500);
+    }
+    function setBusy(btn, busy, label) {
+        if (busy) { btn.dataset.html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>' + (label ? ' ' + label : ''); }
+        else if (btn.dataset.html) { btn.innerHTML = btn.dataset.html; delete btn.dataset.html; }
+    }
+    function initials(name) {
+        const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+        return ((parts[0] || '')[0] || '').toUpperCase() + ((parts.length > 1 ? parts[parts.length - 1][0] : '') || '').toUpperCase();
+    }
+    // Ensure a <select> can display a stored value that isn't one of the fixed options.
+    function setSelect(sel, value) {
+        value = value || '';
+        if (value && ![...sel.options].some(o => o.value === value)) {
+            const o = document.createElement('option'); o.value = value; o.textContent = value; sel.appendChild(o);
+        }
+        sel.value = value;
+    }
 
-            userId = userResult.user.id;
-            displayEmail.textContent = userResult.user.email;
-
-            const profileResult = await getUserProfile(userId);
-            if (profileResult.success && profileResult.profile) {
-                const p = profileResult.profile;
-                userData = p;
-                displayName.textContent = p.full_name || userResult.user.email.split('@')[0];
-                fullName.value = p.full_name || '';
-                university.value = p.university || '';
-                faculty.value = p.faculty || '';
-                department.value = p.department || '';
-                level.value = p.level || '';
-
-                // Username & bio (separate cooldown-aware section)
-                document.getElementById('usernameInput').value = p.username || '';
-                document.getElementById('bioInput').value = p.bio || '';
-                document.getElementById('bioCharCount').textContent = `${(p.bio || '').length}/300`;
-                applyCooldownState('username', p.username_changed_at, 30);
-                applyCooldownState('bio', p.bio_changed_at, 7);
-
-                const publicLink = document.getElementById('viewPublicProfileLink');
-                if (p.username) {
-                    publicLink.href = `/pages/profile/view.html?u=${encodeURIComponent(p.username)}`;
-                } else {
-                    publicLink.removeAttribute('target');
-                    publicLink.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        document.getElementById('usernameInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        document.getElementById('usernameInput').focus();
-                    });
-                }
-
-                // Update badge
-                if (p.is_premium) {
-                    membershipBadge.textContent = '⭐ Premium Member';
-                    membershipBadge.style.background = 'rgba(245,166,35,0.2)';
-                }
-                if (p.email_verified) {
-                    verifiedBadge.style.display = 'inline-flex';
-                }
-            }
-
-            // Real per-user stats — replaces previously hardcoded demo
-            // numbers (47 resources / 12 CBT / 7-day streak / 76% score
-            // shown identically to every user regardless of actual
-            // activity). "Streak" had no real tracking behind it at all,
-            // so it's replaced with "Member Since" (real profile data)
-            // rather than removed outright.
-            try {
-                const [downloadsRes, attemptsRes] = await Promise.all([
-                    supabase.from('download_history').select('id', { count: 'exact', head: true }).eq('user_id', userId),
-                    supabase.from('cbt_attempts').select('score, total_questions').eq('user_id', userId)
-                ]);
-
-                document.getElementById('statResources').textContent = downloadsRes.count ?? 0;
-
-                const attempts = attemptsRes.data || [];
-                document.getElementById('statCBT').textContent = attempts.length;
-
-                if (attempts.length > 0) {
-                    const avgPct = attempts.reduce((sum, a) => sum + (a.total_questions > 0 ? (a.score / a.total_questions) * 100 : 0), 0) / attempts.length;
-                    document.getElementById('statScore').textContent = `${Math.round(avgPct)}%`;
-                } else {
-                    document.getElementById('statScore').textContent = '—';
-                }
-
-                const streakEl = document.getElementById('statStreak');
-                if (userData.created_at) {
-                    const joined = new Date(userData.created_at);
-                    streakEl.textContent = joined.toLocaleDateString('en-NG', { month: 'short', year: 'numeric' });
-                } else {
-                    streakEl.textContent = '—';
-                }
-
-                // XP and day streak — direct profile columns, real and live.
-                document.getElementById('statXp').textContent = (userData.xp_points ?? 0).toLocaleString();
-                document.getElementById('statDayStreak').textContent = userData.current_streak ?? 0;
-
-                // Follower/following counts — computed live, never a
-                // cached column that could drift.
-                const { data: followCounts } = await supabase.rpc('get_follow_counts', { p_user_id: userId }).single();
-                if (followCounts) {
-                    document.getElementById('statFollowers').textContent = followCounts.followers_count ?? 0;
-                    document.getElementById('statFollowing').textContent = followCounts.following_count ?? 0;
-                }
-            } catch (statsErr) {
-                console.error('Error loading real profile stats:', statsErr);
-            }
-
-            // Load avatar if exists
-            if (userData.avatar_url) {
-                renderAvatarImage(userData.avatar_url);
-            }
-        } catch (error) {
-            console.error('Load profile error:', error);
+    // ---------- Render ----------
+    function renderAvatar() {
+        el.avatarDisplay.textContent = '';
+        if (userData.avatar_url) {
+            const img = document.createElement('img');
+            img.alt = ''; img.src = userData.avatar_url;
+            img.onerror = () => { userData.avatar_url = null; renderAvatar(); };
+            el.avatarDisplay.appendChild(img);
+        } else if (initials(userData.full_name)) {
+            el.avatarDisplay.textContent = initials(userData.full_name);
+        } else {
+            el.avatarDisplay.innerHTML = '<i class="fas fa-user"></i>';
         }
     }
-
-    // Builds the avatar <img> via safe DOM APIs rather than innerHTML
-    // string interpolation (defense-in-depth: avatar_url is only ever set
-    // by our own upload flow to a Supabase-generated public URL, but
-    // there's no reason to risk innerHTML injection here either).
-    function renderAvatarImage(url) {
-        avatarDisplay.textContent = '';
-        const img = document.createElement('img');
-        img.src = url;
-        img.alt = 'Avatar';
-        avatarDisplay.appendChild(img);
+    function renderHero(email) {
+        const name = userData.full_name || (email || '').split('@')[0] || 'Student';
+        el.displayName.textContent = name;
+        el.displayHandle.textContent = userData.username ? '@' + userData.username : 'No username yet';
+        if (userData.bio) { el.displayBio.textContent = userData.bio; el.displayBio.hidden = false; } else { el.displayBio.hidden = true; }
+        const chip = $('schoolChip');
+        const school = [userData.university, userData.level ? userData.level + 'L' : ''].filter(Boolean).join(' · ');
+        if (school) { chip.hidden = false; chip.querySelector('span').textContent = school; } else chip.hidden = true;
+        const mb = $('membershipBadge');
+        if (userData.is_premium) { mb.className = 'pf-chip gold'; mb.innerHTML = '<i class="fas fa-crown"></i> Premium member'; }
+        $('verifiedBadge').hidden = $('emailVerifiedChip').hidden = !userData.email_verified;
+        document.title = name + ' | My Profile | Ace Varsity';
+        renderAvatar();
+        const link = $('viewPublicProfileLink');
+        if (userData.username) { link.href = '/pages/profile/view.html?u=' + encodeURIComponent(userData.username); link.removeAttribute('aria-disabled'); }
+        else { link.href = '#sec-personal'; link.removeAttribute('target'); }
     }
 
-    // ============================================================
-    // SHARE YOUR EXPERIENCE (real testimonials)
-    // ============================================================
+    // Snapshot of the academic form for dirty tracking
+    let baseline = '';
+    const academicFields = () => ({
+        full_name: el.fullName.value.trim(), university: el.university.value.trim(),
+        faculty: el.faculty.value, department: el.department.value.trim(), level: el.level.value,
+    });
+    function fillAcademic() {
+        el.fullName.value = userData.full_name || '';
+        el.university.value = userData.university || '';
+        setSelect(el.faculty, userData.faculty);
+        el.department.value = userData.department || '';
+        setSelect(el.level, userData.level);
+        baseline = JSON.stringify(academicFields());
+        updateDirty();
+    }
+    function isDirty() { return JSON.stringify(academicFields()) !== baseline; }
+    function updateDirty() {
+        const d = isDirty();
+        el.saveBtn.disabled = !d; el.resetBtn.disabled = !d;
+        $('dirtyNote').classList.toggle('on', d);
+        $('dirtyText').textContent = d ? 'You have unsaved changes' : 'All changes saved';
+    }
+    el.form.addEventListener('input', updateDirty);
+    el.form.addEventListener('change', updateDirty);
+    el.resetBtn.addEventListener('click', () => { fillAcademic(); $('fullNameHint').textContent = ''; el.fullName.classList.remove('invalid'); });
+    window.addEventListener('beforeunload', (e) => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+    // ---------- Cooldowns ----------
+    function cooldown(changedAt, days) {
+        if (!changedAt) return 0;
+        const left = days * DAY - (Date.now() - new Date(changedAt).getTime());
+        return left > 0 ? Math.ceil(left / DAY) : 0;
+    }
+    function refreshUsernameState() {
+        const days = cooldown(userData.username_changed_at, 30);
+        usernameLocked = days > 0;
+        el.username.disabled = usernameLocked;
+        const hint = $('usernameHint');
+        if (usernameLocked) { hint.className = 'pf-hint lock'; hint.innerHTML = '<i class="fas fa-lock"></i> You can change your username again in ' + days + ' day' + (days === 1 ? '' : 's') + '.'; }
+        else { hint.className = 'pf-hint'; hint.textContent = '3–20 characters: letters, numbers and underscores. Can be changed every 30 days.'; validateUsername(); }
+        el.saveUsername.disabled = usernameLocked || !usernameChanged() || !usernameValid();
+    }
+    function refreshBioState() {
+        const days = cooldown(userData.bio_changed_at, 7);
+        bioLocked = days > 0;
+        el.bio.disabled = bioLocked;
+        const hint = $('bioHint');
+        if (bioLocked) { hint.className = 'pf-hint lock'; hint.innerHTML = '<i class="fas fa-lock"></i> You can change your bio again in ' + days + ' day' + (days === 1 ? '' : 's') + '.'; }
+        else { hint.className = 'pf-hint'; hint.textContent = 'Can be changed every 7 days.'; }
+        el.saveBio.disabled = bioLocked || !bioChanged();
+    }
+    const usernameVal = () => el.username.value.trim().toLowerCase();
+    const usernameValid = () => /^[a-z0-9_]{3,20}$/.test(usernameVal());
+    const usernameChanged = () => usernameVal() !== (userData.username || '');
+    const bioChanged = () => el.bio.value.trim() !== (userData.bio || '');
+    function validateUsername() {
+        const hint = $('usernameHint'); if (usernameLocked) return;
+        const v = el.username.value.trim();
+        const bad = v.length > 0 && !usernameValid();
+        el.username.classList.toggle('invalid', bad);
+        if (bad) { hint.className = 'pf-hint err'; hint.textContent = 'Use 3–20 letters, numbers or underscores only.'; }
+        else { hint.className = 'pf-hint'; hint.textContent = '3–20 characters: letters, numbers and underscores. Can be changed every 30 days.'; }
+    }
+    el.username.addEventListener('input', () => { validateUsername(); el.saveUsername.disabled = usernameLocked || !usernameChanged() || !usernameValid(); });
+    el.bio.addEventListener('input', () => { $('bioCharCount').textContent = el.bio.value.length + '/300'; el.saveBio.disabled = bioLocked || !bioChanged(); });
+    el.username.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !el.saveUsername.disabled) el.saveUsername.click(); });
+
+    async function rpcSave(btn, fn, args, okMsg) {
+        setBusy(btn, true);
+        try {
+            const { data, error } = await supabase.rpc(fn, args).single();
+            if (error) throw error;
+            if (!data.success) { toast(data.message, 'error'); return false; }
+            toast(okMsg);
+            const fresh = await getUserProfile(userId);
+            if (fresh.success) userData = fresh.profile;
+            return true;
+        } catch (err) {
+            console.error(fn + ' error:', err);
+            toast('Something went wrong. Please try again.', 'error');
+            return false;
+        } finally {
+            setBusy(btn, false);
+            refreshUsernameState(); refreshBioState();
+        }
+    }
+    el.saveUsername.addEventListener('click', async () => {
+        if (!usernameValid()) { validateUsername(); return; }
+        if (await rpcSave(el.saveUsername, 'change_username', { p_new_username: usernameVal() }, 'Username updated')) {
+            el.username.value = userData.username || ''; renderHero(userData.email);
+        }
+    });
+    el.saveBio.addEventListener('click', async () => {
+        if (await rpcSave(el.saveBio, 'change_bio', { p_new_bio: el.bio.value.trim() }, 'Bio updated')) {
+            el.bio.value = userData.bio || ''; renderHero(userData.email);
+        }
+    });
+
+    // ---------- Academic save ----------
+    el.form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const u = academicFields();
+        if (u.full_name.length < 2) {
+            el.fullName.classList.add('invalid'); $('fullNameHint').className = 'pf-hint err';
+            $('fullNameHint').textContent = 'Please enter your full name.'; el.fullName.focus(); return;
+        }
+        el.fullName.classList.remove('invalid'); $('fullNameHint').textContent = '';
+        setBusy(el.saveBtn, true, 'Saving…');
+        try {
+            const res = await updateUserProfile(userId, u);
+            if (res.success) {
+                userData = Object.assign({}, userData, res.profile || u);
+                fillAcademic(); renderHero(userData.email); toast('Profile updated');
+            } else { toast(res.error || 'Could not save your changes.', 'error'); }
+        } catch (err) { console.error(err); toast('An unexpected error occurred. Please try again.', 'error'); }
+        finally { setBusy(el.saveBtn, false); updateDirty(); }
+    });
+
+    // ---------- Avatar ----------
+    $('avatarUploadBtn').addEventListener('click', () => el.avatarInput.click());
+    function resizeToBlob(file, max) {
+        return new Promise((resolve, reject) => {
+            const url = URL.createObjectURL(file); const img = new Image();
+            img.onload = () => {
+                const side = Math.min(img.width, img.height);
+                const size = Math.min(max, side);
+                const c = document.createElement('canvas'); c.width = c.height = size;
+                c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+                URL.revokeObjectURL(url);
+                c.toBlob(b => b ? resolve(b) : reject(new Error('Could not process image')), 'image/jpeg', 0.88);
+            };
+            img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Invalid image')); };
+            img.src = url;
+        });
+    }
+    el.avatarInput.addEventListener('change', async function () {
+        const file = this.files && this.files[0]; this.value = '';
+        if (!file) return;
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast('Please choose a JPG, PNG or WebP image.', 'error'); return; }
+        if (file.size > 8 * 1024 * 1024) { toast('That image is too large. Please choose one under 8 MB.', 'error'); return; }
+        el.avatarWrap.classList.add('busy'); el.avatarDisplay.classList.add('busy');
+        try {
+            const blob = await resizeToBlob(file, 512);
+            const path = userId + '/avatar-' + Date.now() + '.jpg';
+            const up = await supabase.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+            if (up.error) throw up.error;
+            const url = supabase.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+            const res = await updateUserProfile(userId, { avatar_url: url });
+            if (!res.success) throw new Error(res.error);
+            userData.avatar_url = url; renderAvatar(); toast('Profile photo updated');
+            // Tidy up previous uploads so storage doesn't grow unbounded (best-effort).
+            try {
+                const { data: files } = await supabase.storage.from('avatars').list(userId);
+                const stale = (files || []).map(f => userId + '/' + f.name).filter(p => p !== path);
+                if (stale.length) await supabase.storage.from('avatars').remove(stale);
+            } catch (_) { /* non-critical */ }
+        } catch (err) {
+            console.error('Avatar upload error:', err);
+            toast('Could not update your photo. Please try again.', 'error');
+        } finally { el.avatarWrap.classList.remove('busy'); el.avatarDisplay.classList.remove('busy'); }
+    });
+
+    // ---------- Stats ----------
+    async function loadStats() {
+        const set = (id, v) => { $(id).textContent = v; };
+        set('statXp', (userData.xp_points ?? 0).toLocaleString());
+        set('statDayStreak', userData.current_streak ?? 0);
+        if (userData.created_at) set('statStreak', new Date(userData.created_at).toLocaleDateString('en-NG', { month: 'short', year: 'numeric' }));
+        try {
+            const [dl, at, fc] = await Promise.all([
+                supabase.from('download_history').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+                supabase.from('cbt_attempts').select('score, total_questions').eq('user_id', userId),
+                supabase.rpc('get_follow_counts', { p_user_id: userId }).single(),
+            ]);
+            set('statResources', dl.count ?? 0);
+            const attempts = at.data || [];
+            set('statCBT', attempts.length);
+            if (attempts.length) {
+                const avg = attempts.reduce((s, a) => s + (a.total_questions > 0 ? (a.score / a.total_questions) * 100 : 0), 0) / attempts.length;
+                set('statScore', Math.round(avg) + '%');
+            }
+            if (fc.data) { set('statFollowers', fc.data.followers_count ?? 0); set('statFollowing', fc.data.following_count ?? 0); }
+        } catch (err) { console.error('Error loading stats:', err); }
+    }
+
+    // ---------- Load ----------
+    async function loadProfile() {
+        const ur = await getCurrentUser();
+        if (!ur.success || !ur.user) { window.location.href = '/pages/auth/login.html'; return false; }
+        userId = ur.user.id;
+        const email = ur.user.email || '';
+        el.displayEmail.textContent = email;
+        const pr = await getUserProfile(userId);
+        if (pr.success && pr.profile) userData = pr.profile;
+        else { toast('We could not load your profile details. Please refresh.', 'error'); userData = { email }; }
+        userData.email = userData.email || email;
+        renderHero(email);
+        fillAcademic();
+        el.username.value = userData.username || '';
+        el.bio.value = userData.bio || '';
+        $('bioCharCount').textContent = el.bio.value.length + '/300';
+        refreshUsernameState(); refreshBioState();
+        loadStats();
+        return true;
+    }
+
+    // ---------- Testimonials ----------
     async function loadTestimonialStatus() {
         if (!userId) return;
-        const statusBox = document.getElementById('testimonialStatusBox');
-        const form = document.getElementById('testimonialForm');
+        const box = $('testimonialStatusBox'), tf = $('testimonialForm');
         try {
-            const { data, error } = await supabase
-                .from('testimonials')
-                .select('quote, rating, status')
-                .eq('user_id', userId)
-                .maybeSingle();
+            const { data, error } = await supabase.from('testimonials').select('quote, rating, status').eq('user_id', userId).maybeSingle();
             if (error) throw error;
-
             if (data) {
-                const statusLabel = { pending: 'Pending review', approved: 'Approved — may appear on our homepage', rejected: 'Not approved for publication' }[data.status] || data.status;
-                statusBox.style.display = 'block';
-                statusBox.textContent = '';
-                const p1 = document.createElement('p');
-                p1.innerHTML = `<i class="fas fa-circle-info"></i> <strong>Status:</strong> ${statusLabel}`;
-                statusBox.appendChild(p1);
-                const p2 = document.createElement('p');
-                p2.style.fontStyle = 'italic';
-                p2.style.marginTop = '0.5rem';
-                p2.textContent = `"${data.quote}"`; // textContent — user's own submitted text
-                statusBox.appendChild(p2);
-                form.style.display = 'none';
-            } else {
-                form.style.display = 'block';
-            }
-        } catch (err) {
-            console.error('Error loading testimonial status:', err);
-        }
+                const label = { pending: 'Pending review', approved: 'Approved — may appear on our homepage', rejected: 'Not approved for publication' }[data.status] || data.status;
+                box.textContent = '';
+                const p = document.createElement('div'); p.innerHTML = '<i class="fas fa-circle-info"></i> <strong>Status:</strong> ';
+                p.appendChild(document.createTextNode(label));
+                const q = document.createElement('blockquote'); q.textContent = data.quote;
+                box.append(p, q); box.hidden = false; tf.hidden = true;
+            } else { box.hidden = true; tf.hidden = false; }
+        } catch (err) { console.error('Testimonial status error:', err); tf.hidden = false; }
     }
-
-    document.getElementById('testimonialForm').addEventListener('submit', async function(e) {
+    $('testimonialQuote').addEventListener('input', function () { $('quoteCount').textContent = this.value.length + '/500'; });
+    $('testimonialForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const feedbackEl = document.getElementById('testimonialFormFeedback');
-        const quote = document.getElementById('testimonialQuote').value.trim();
-        const ratingVal = document.getElementById('testimonialRating').value;
-
-        if (quote.length < 10 || quote.length > 500) {
-            feedbackEl.textContent = 'Please write between 10 and 500 characters.';
-            feedbackEl.style.color = 'var(--error-red, #EF4444)';
-            return;
-        }
-
-        const displayName = userData.full_name || 'Ace Varsity Student';
-        const context = [userData.university, userData.faculty].filter(Boolean).join(', ');
-
+        const fb = $('testimonialFormFeedback'), btn = $('testimonialBtn');
+        const quote = $('testimonialQuote').value.trim(), rating = $('testimonialRating').value;
+        if (quote.length < 10) { fb.className = 'pf-hint err'; fb.textContent = 'Please write at least 10 characters.'; return; }
+        fb.textContent = '';
+        setBusy(btn, true, 'Submitting…');
         try {
             const { error } = await supabase.from('testimonials').insert({
-                user_id: userId,
-                display_name: displayName,
-                context: context || null,
-                quote: quote,
-                rating: ratingVal ? parseInt(ratingVal, 10) : null
+                user_id: userId, display_name: userData.full_name || 'Ace Varsity Student',
+                context: [userData.university, userData.faculty].filter(Boolean).join(', ') || null,
+                quote, rating: rating ? parseInt(rating, 10) : null,
             });
             if (error) throw error;
-            feedbackEl.textContent = '';
-            feedbackEl.style.color = 'var(--success-green, #10B981)';
+            toast('Thanks! Your feedback was submitted for review.');
             await loadTestimonialStatus();
         } catch (err) {
             console.error('Testimonial submit error:', err);
-            feedbackEl.textContent = 'Something went wrong submitting your feedback. Please try again.';
-            feedbackEl.style.color = 'var(--error-red, #EF4444)';
-        }
+            fb.className = 'pf-hint err'; fb.textContent = 'Something went wrong. Please try again.';
+        } finally { setBusy(btn, false); }
     });
 
-    // Wait for profile (and userId) to load before checking testimonial status
-    // ============================================================
-    // USERNAME & BIO (real 30-day / 7-day server-enforced cooldowns)
-    // ============================================================
-    function applyCooldownState(kind, changedAt, cooldownDays) {
-        const input = document.getElementById(kind === 'username' ? 'usernameInput' : 'bioInput');
-        const btn = document.getElementById(kind === 'username' ? 'saveUsernameBtn' : 'saveBioBtn');
-        const msgEl = document.getElementById(kind + 'CooldownMsg');
-
-        if (!changedAt) { msgEl.style.display = 'none'; return; }
-
-        const elapsedMs = Date.now() - new Date(changedAt).getTime();
-        const cooldownMs = cooldownDays * 24 * 60 * 60 * 1000;
-        if (elapsedMs < cooldownMs) {
-            const daysLeft = Math.ceil((cooldownMs - elapsedMs) / (24 * 60 * 60 * 1000));
-            btn.disabled = true;
-            msgEl.style.display = 'block';
-            msgEl.textContent = `You can change your ${kind} again in ${daysLeft} day${daysLeft === 1 ? '' : 's'}.`;
-        } else {
-            btn.disabled = false;
-            msgEl.style.display = 'none';
-        }
-    }
-
-    document.getElementById('bioInput').addEventListener('input', function() {
-        document.getElementById('bioCharCount').textContent = `${this.value.length}/300`;
-    });
-
-    document.getElementById('saveUsernameBtn').addEventListener('click', async function() {
-        const feedbackEl = document.getElementById('usernameBioFeedback');
-        const val = document.getElementById('usernameInput').value.trim();
-        this.disabled = true;
-        const original = this.innerHTML;
-        this.innerHTML = '<div class="loading-spinner"></div>';
+    // ---------- Account actions ----------
+    $('changePasswordLink').addEventListener('click', async function () {
+        const email = userData.email || el.displayEmail.textContent;
+        setBusy(this, true, 'Sending…');
         try {
-            const { data, error } = await supabase.rpc('change_username', { p_new_username: val }).single();
-            if (error) throw error;
-            feedbackEl.style.color = data.success ? 'var(--success-green,#10B981)' : 'var(--error-red,#EF4444)';
-            feedbackEl.textContent = data.message;
-            if (data.success) {
-                const fresh = await getUserProfile(userId);
-                if (fresh.success) {
-                    userData = fresh.profile;
-                    applyCooldownState('username', userData.username_changed_at, 30);
-                }
-            }
-        } catch (err) {
-            console.error('Username change error:', err);
-            feedbackEl.style.color = 'var(--error-red,#EF4444)';
-            feedbackEl.textContent = 'Something went wrong. Please try again.';
-        } finally {
-            this.disabled = false;
-            this.innerHTML = original;
-        }
+            const r = await resetPassword(email);
+            toast(r.success ? 'Password reset link sent to ' + email : (r.error || 'Could not send the reset link.'), r.success ? 'success' : 'error');
+        } catch (_) { toast('Could not send the reset link.', 'error'); }
+        finally { setBusy(this, false); }
     });
+    const modal = $('deleteModal');
+    $('deleteAccountBtn').addEventListener('click', () => { modal.classList.add('open'); $('delCancel').focus(); });
+    $('delCancel').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
 
-    document.getElementById('saveBioBtn').addEventListener('click', async function() {
-        const feedbackEl = document.getElementById('usernameBioFeedback');
-        const val = document.getElementById('bioInput').value.trim();
-        this.disabled = true;
-        const original = this.innerHTML;
-        this.innerHTML = '<div class="loading-spinner"></div>';
-        try {
-            const { data, error } = await supabase.rpc('change_bio', { p_new_bio: val }).single();
-            if (error) throw error;
-            feedbackEl.style.color = data.success ? 'var(--success-green,#10B981)' : 'var(--error-red,#EF4444)';
-            feedbackEl.textContent = data.message;
-            if (data.success) {
-                const fresh = await getUserProfile(userId);
-                if (fresh.success) {
-                    userData = fresh.profile;
-                    applyCooldownState('bio', userData.bio_changed_at, 7);
-                }
-            }
-        } catch (err) {
-            console.error('Bio change error:', err);
-            feedbackEl.style.color = 'var(--error-red,#EF4444)';
-            feedbackEl.textContent = 'Something went wrong. Please try again.';
-        } finally {
-            this.disabled = false;
-            this.innerHTML = original;
-        }
-    });
-
-    loadProfile().then(loadTestimonialStatus);
-
-    // Avatar upload
-    document.getElementById('avatarUploadBtn').addEventListener('click', () => {
-        avatarInput.click();
-    });
-
-    avatarInput.addEventListener('change', async function(e) {
-        if (this.files && this.files[0]) {
-            const file = this.files[0];
-            
-            // Upload to Supabase Storage
-            try {
-                const fileExt = file.name.split('.').pop();
-                const fileName = `${Date.now()}.${fileExt}`;
-                // Path must start with the user's own id as a folder —
-                // the storage RLS policy in schema.sql only allows a user
-                // to write inside "<their_user_id>/..." in the avatars bucket.
-                const filePath = `${userId}/${fileName}`;
-
-                const { error: uploadError } = await supabase.storage
-                    .from('avatars')
-                    .upload(filePath, file);
-
-                if (uploadError) {
-                    console.error('Upload error:', uploadError);
-                    alert('Failed to upload avatar. Please try again.');
-                    return;
-                }
-
-                // Get public URL
-                const { data: urlData } = supabase.storage
-                    .from('avatars')
-                    .getPublicUrl(filePath);
-
-                const avatarUrl = urlData.publicUrl;
-
-                // Update profile with avatar URL
-                const updateResult = await updateUserProfile(userId, { avatar_url: avatarUrl });
-                if (updateResult.success) {
-                    renderAvatarImage(avatarUrl);
-                    showMessage('✅ Avatar updated successfully!', 'success');
-                }
-            } catch (error) {
-                console.error('Avatar upload error:', error);
-                alert('Failed to upload avatar. Please try again.');
-            }
-        }
-    });
-
-    // Save profile
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
-
-        const updates = {
-            full_name: fullName.value.trim(),
-            university: university.value.trim(),
-            faculty: faculty.value,
-            department: department.value.trim(),
-            level: level.value,
-            updated_at: new Date().toISOString()
-        };
-
-        saveBtn.disabled = true;
-        saveBtn.innerHTML = '<div class="loading-spinner"></div> Saving...';
-
-        try {
-            const result = await updateUserProfile(userId, updates);
-
-            if (result.success) {
-                displayName.textContent = updates.full_name || displayName.textContent;
-                showMessage('✅ Profile updated successfully!', 'success');
-            } else {
-                showMessage('❌ ' + (result.error || 'Failed to update profile.'), 'error');
-            }
-        } catch (error) {
-            console.error('Update error:', error);
-            showMessage('❌ An unexpected error occurred. Please try again.', 'error');
-        }
-
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
-    });
-
-    // Change Password
-    document.getElementById('changePasswordLink').addEventListener('click', (e) => {
-        e.preventDefault();
-        // Redirect to reset password with email pre-filled
-        window.location.href = '/pages/auth/reset-password.html';
-    });
-
-    // Delete Account
-    document.getElementById('deleteAccountBtn').addEventListener('click', () => {
-        if (confirm('⚠️ Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently removed.')) {
-            if (confirm('Are you absolutely sure? This is permanent!')) {
-                alert('🗑️ Account deletion is coming soon. Please contact support at acevarsityng@gmail.com for account deletion requests.');
-            }
-        }
-    });
-
-    function showMessage(msg, type) {
-        formMessage.textContent = msg;
-        formMessage.className = 'form-message ' + type;
-        formMessage.style.display = 'block';
-        setTimeout(() => {
-            formMessage.style.display = 'none';
-        }, 5000);
+    // ---------- Section nav scroll-spy ----------
+    const links = [...document.querySelectorAll('#pfNav a')];
+    const targets = links.map(a => $(a.getAttribute('href').slice(1)));
+    function spy() {
+        let idx = 0; const y = window.scrollY + 140;
+        targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = targets.length - 1;
+        links.forEach((a, i) => a.classList.toggle('active', i === idx));
     }
+    window.addEventListener('scroll', spy, { passive: true });
 
-    // ============================================================
-    // BACK TO TOP
-    // ============================================================
-    const backBtn = document.getElementById('backToTopBtn');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) backBtn.classList.add('visible');
-        else backBtn.classList.remove('visible');
-    });
-    backBtn.addEventListener('click', () => window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    }));
+    // ---------- Back to top ----------
+    const back = $('backToTopBtn');
+    window.addEventListener('scroll', () => back.classList.toggle('visible', window.scrollY > 300), { passive: true });
+    back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // ============================================================
-    // DARK MODE
-    // ============================================================
-    const darkToggle = document.getElementById('darkModeToggle');
+    // ---------- Theme (toggle lives in the navbar; honour saved choice) ----------
+    try { if (localStorage.getItem('aceVarsityAuthDark') === 'enabled') document.documentElement.setAttribute('data-theme', 'dark'); } catch (_) {}
 
-    function setDarkMode(isDark) {
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
-        if (darkToggle) darkToggle.innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
-        localStorage.setItem('aceVarsityAuthDark', isDark ? 'enabled' : 'disabled');
-    }
-    if (darkToggle) {
-        const saved = localStorage.getItem('aceVarsityAuthDark');
-        if (saved === 'enabled') setDarkMode(true);
-        darkToggle.addEventListener('click', () => {
-            const current = document.documentElement.getAttribute('data-theme') === 'dark';
-            setDarkMode(!current);
-        });
-    }
+    loadProfile().then(ok => { if (ok) loadTestimonialStatus(); spy(); });
+})();
 </script>
 </body>
-
 </html>
