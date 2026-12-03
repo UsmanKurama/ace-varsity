@@ -12,7 +12,7 @@
     <link rel="manifest" href="/images/favicon/site.webmanifest">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>Admin Dashboard | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/pages/admin/admin-dashboard.html">
 <meta name="robots" content="noindex, follow">
@@ -195,6 +195,22 @@
             cursor: pointer;
             margin-bottom: 1rem;
         }
+    
+        .admin-tab[hidden] { display:none !important; }
+        .pay-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.75rem; margin-bottom:1rem; }
+        .pay-card { background:#fff; border:1px solid rgba(0,0,0,.08); border-radius:10px; padding:.9rem 1rem; }
+        .pay-card strong { display:block; font-size:1.35rem; color:#1E3A8A; }
+        .pay-card span { font-size:.8rem; color:#556; }
+        .pay-toolbar { display:flex; flex-wrap:wrap; gap:.6rem; margin:1rem 0; align-items:center; }
+        .pay-toolbar input, .pay-toolbar select, .pay-form input, .pay-form select { padding:.5rem .6rem; border-radius:6px; border:1px solid rgba(0,0,0,.2); font:inherit; min-height:40px; }
+        .pay-btn { padding:.55rem 1rem; border-radius:6px; border:0; background:#1E3A8A; color:#fff; font-weight:600; cursor:pointer; min-height:40px; }
+        .pay-btn.alt { background:#fff; color:#1E3A8A; border:1px solid #1E3A8A; }
+        .pay-btn:disabled { opacity:.6; cursor:not-allowed; }
+        .pay-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.6rem; align-items:end; }
+        .pay-form label { font-size:.8rem; font-weight:600; display:block; margin-bottom:.2rem; }
+        .pay-form input, .pay-form select { width:100%; box-sizing:border-box; }
+        .pay-status { padding:.1rem .55rem; border-radius:99px; font-size:.78rem; font-weight:600; }
+        .pay-status.success { background:#D1FAE5; color:#065F46; } .pay-status.failed { background:#FEE2E2; color:#991B1B; } .pay-status.pending { background:#FEF3C7; color:#92400E; }
     </style>
 </head>
 
@@ -246,6 +262,35 @@
                 <button class="admin-tab" data-tab="issues">
                     <i class="fas fa-bug"></i> Issue Reports <span class="count-badge" id="count-issues">–</span>
                 </button>
+                <button class="admin-tab" data-tab="payments" id="paymentsTabBtn" hidden>
+                    <i class="fas fa-credit-card"></i> Payments <span class="count-badge" id="count-payments">–</span>
+                </button>
+            </div>
+
+            <div class="admin-panel" id="panel-payments">
+                <div class="pay-summary" id="paySummary" aria-live="polite"></div>
+                <div class="admin-table-wrap" style="padding:1.25rem;">
+                    <h3 style="margin-top:0;">Manual Premium adjustment</h3>
+                    <p style="font-size:.85rem;color:#556;margin-top:0;">Use this to fix a payment that was charged but not activated, or to remove Premium after a confirmed refund. Every action is recorded with your note.</p>
+                    <form class="pay-form" id="payAdjustForm">
+                        <div><label for="payAdjEmail">User email</label><input type="email" id="payAdjEmail" required></div>
+                        <div><label for="payAdjAction">Action</label><select id="payAdjAction"><option value="grant">Grant days</option><option value="revoke">Revoke Premium</option></select></div>
+                        <div id="payAdjDaysWrap"><label for="payAdjDays">Days (1–365)</label><input type="number" id="payAdjDays" min="1" max="365" value="30"></div>
+                        <div><label for="payAdjNote">Reason / payment reference</label><input type="text" id="payAdjNote" required maxlength="300"></div>
+                        <div><button type="submit" class="pay-btn" id="payAdjBtn">Apply</button></div>
+                    </form>
+                    <div id="payAdjFeedback" role="status" style="margin-top:.6rem;font-size:.9rem;"></div>
+                </div>
+                <div class="pay-toolbar">
+                    <select id="payStatusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="success">Paid</option><option value="pending">Pending</option><option value="failed">Failed</option></select>
+                    <input type="search" id="paySearch" placeholder="Search name, email or reference" aria-label="Search payments" style="flex:1;min-width:200px;">
+                    <button type="button" class="pay-btn alt" id="payExport"><i class="fas fa-download"></i> Export CSV</button>
+                </div>
+                <div id="payCountNote" style="font-size:.8rem;color:#556;margin-bottom:.5rem;"></div>
+                <div class="admin-table-wrap" style="overflow-x:auto;">
+                    <table><thead><tr><th>Date</th><th>User</th><th>Reference</th><th>Amount</th><th>Status</th><th>Method</th><th>Valid until</th></tr></thead><tbody id="payBody"></tbody></table>
+                </div>
+                <div style="text-align:center;margin-top:1rem;"><button type="button" class="pay-btn alt" id="payMore" hidden>Load more</button></div>
             </div>
 
             <div class="admin-panel" id="panel-team">
@@ -255,29 +300,29 @@
                         <form id="teamMemberForm">
                             <input type="hidden" id="teamMemberId" value="">
                             <div style="margin-bottom:0.75rem;">
-                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;">Full Name</label>
+                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;" for="teamFullName">Full Name</label>
                                 <input type="text" id="teamFullName" required style="width:100%;padding:0.5rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);">
                             </div>
                             <div style="margin-bottom:0.75rem;">
-                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;">Role / Title</label>
+                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;" for="teamRoleTitle">Role / Title</label>
                                 <input type="text" id="teamRoleTitle" required placeholder="e.g. Co-Founder & CTO" style="width:100%;padding:0.5rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);">
                             </div>
                             <div style="margin-bottom:0.75rem;">
-                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;">Bio (separate paragraphs with a blank line)</label>
+                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;" for="teamBio">Bio (separate paragraphs with a blank line)</label>
                                 <textarea id="teamBio" rows="5" required style="width:100%;padding:0.5rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></textarea>
                             </div>
                             <div style="margin-bottom:0.75rem;">
-                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;">Photo</label>
+                                <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.25rem;" for="teamPhotoFile">Photo</label>
                                 <input type="file" id="teamPhotoFile" accept="image/*">
                                 <div id="teamCurrentPhoto" style="margin-top:0.5rem;"></div>
                             </div>
                             <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom:0.75rem;">
-                                <div><label style="display:block;font-size:0.8rem;">Twitter/X URL</label><input type="url" id="socialTwitter" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
-                                <div><label style="display:block;font-size:0.8rem;">LinkedIn URL</label><input type="url" id="socialLinkedin" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
-                                <div><label style="display:block;font-size:0.8rem;">Facebook URL</label><input type="url" id="socialFacebook" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
-                                <div><label style="display:block;font-size:0.8rem;">WhatsApp Link</label><input type="url" id="socialWhatsapp" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
-                                <div><label style="display:block;font-size:0.8rem;">Instagram URL</label><input type="url" id="socialInstagram" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
-                                <div><label style="display:block;font-size:0.8rem;">GitHub URL</label><input type="url" id="socialGithub" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;" for="socialTwitter">Twitter/X URL</label><input type="url" id="socialTwitter" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;" for="socialLinkedin">LinkedIn URL</label><input type="url" id="socialLinkedin" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;" for="socialFacebook">Facebook URL</label><input type="url" id="socialFacebook" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;" for="socialWhatsapp">WhatsApp Link</label><input type="url" id="socialWhatsapp" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;" for="socialInstagram">Instagram URL</label><input type="url" id="socialInstagram" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
+                                <div><label style="display:block;font-size:0.8rem;" for="socialGithub">GitHub URL</label><input type="url" id="socialGithub" style="width:100%;padding:0.4rem;border-radius:6px;border:1px solid rgba(0,0,0,0.15);"></div>
                             </div>
                             <button type="submit" class="refresh-btn" id="teamFormSubmitBtn" style="background:var(--primary-blue,#1a2f6e);color:white;border:none;">Add Member</button>
                             <button type="button" class="refresh-btn" id="teamFormCancelBtn" style="display:none;">Cancel Edit</button>
@@ -361,13 +406,13 @@
         }
 
         document.getElementById('adminContent').style.display = 'block';
-        initAdminDashboard();
+        initAdminDashboard(role);
     })();
 
     // ============================================================
     // ADMIN DASHBOARD
     // ============================================================
-    function initAdminDashboard() {
+    function initAdminDashboard(adminRole) {
 
         // Config for each tab: table name, ordering column, columns to
         // render, and the allowed status values (must match each
@@ -830,6 +875,132 @@
             }
         });
 
+        // ============================================================
+        // PAYMENTS (admin role only; the database enforces this too)
+        // ============================================================
+        const PAY_PAGE = 100;
+        let payRows = [], payTotal = 0;
+        const naira = k => '\u20A6' + (k / 100).toLocaleString('en-NG');
+        const fmtDate = iso => iso ? new Date(iso).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }) : '\u2014';
+        const payUser = r => { const p = Array.isArray(r.profiles) ? r.profiles[0] : r.profiles; return p || { full_name: '', email: '' }; };
+
+        async function loadPaymentSummary() {
+            const box = document.getElementById('paySummary');
+            const { data, error } = await supabase.rpc('admin_payment_summary').single();
+            box.innerHTML = '';
+            if (error || !data) { box.textContent = 'Could not load the payment summary.'; return; }
+            [['Collected', naira(data.r_collected_kobo)], ['Paid', data.r_paid_count], ['Pending', data.r_pending_count],
+             ['Failed', data.r_failed_count], ['Active Premium users', data.r_active_premium]].forEach(([label, value]) => {
+                const c = document.createElement('div'); c.className = 'pay-card';
+                const b = document.createElement('strong'); b.textContent = value;
+                const sp = document.createElement('span'); sp.textContent = label;
+                c.append(b, sp); box.appendChild(c);
+            });
+        }
+
+        function filteredPayments() {
+            const st = document.getElementById('payStatusFilter').value;
+            const q = document.getElementById('paySearch').value.trim().toLowerCase();
+            return payRows.filter(r => {
+                if (st && r.status !== st) return false;
+                if (!q) return true;
+                const u = payUser(r);
+                return [r.reference, u.full_name, u.email].some(v => (v || '').toLowerCase().includes(q));
+            });
+        }
+
+        function renderPayments() {
+            const tbody = document.getElementById('payBody');
+            const rows = filteredPayments();
+            tbody.innerHTML = '';
+            if (!rows.length) {
+                const tr = document.createElement('tr'); tr.className = 'empty-row';
+                const td = document.createElement('td'); td.colSpan = 7;
+                td.textContent = payRows.length ? 'No payments match your filters.' : 'No payments yet.';
+                tr.appendChild(td); tbody.appendChild(tr);
+            }
+            rows.forEach(r => {
+                const u = payUser(r), tr = document.createElement('tr');
+                const cells = [fmtDate(r.created_at), (u.full_name || '\u2014') + (u.email ? ' \u2022 ' + u.email : ''), r.reference, naira(r.amount_kobo), null, r.channel || '\u2014', fmtDate(r.premium_until)];
+                cells.forEach((v, i) => {
+                    const td = document.createElement('td');
+                    if (i === 4) { const b = document.createElement('span'); b.className = 'pay-status ' + r.status; b.textContent = r.status === 'success' ? 'Paid' : r.status.charAt(0).toUpperCase() + r.status.slice(1); td.appendChild(b); }
+                    else td.textContent = v;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            document.getElementById('payCountNote').textContent = 'Showing ' + rows.length + ' of ' + payRows.length + ' loaded (' + payTotal + ' total). Filters apply to loaded rows.';
+            document.getElementById('payMore').hidden = payRows.length >= payTotal;
+            document.getElementById('count-payments').textContent = payTotal;
+        }
+
+        async function loadPayments(reset) {
+            if (reset) payRows = [];
+            const from = payRows.length;
+            const { data, error, count } = await supabase.from('payments')
+                .select('reference, amount_kobo, status, channel, created_at, premium_until, profiles(full_name, email)', { count: 'exact' })
+                .order('created_at', { ascending: false }).range(from, from + PAY_PAGE - 1);
+            if (error) {
+                document.getElementById('payBody').innerHTML = '';
+                const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.className = 'empty-row';
+                td.textContent = 'Could not load payments. Only administrators can view them.';
+                tr.appendChild(td); document.getElementById('payBody').appendChild(tr);
+                document.getElementById('count-payments').textContent = '!';
+                return;
+            }
+            payRows = payRows.concat(data || []); payTotal = count || 0;
+            renderPayments();
+        }
+
+        function csvCell(v) {
+            let t = String(v == null ? '' : v);
+            if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;   // stop spreadsheet formula injection
+            return '"' + t.replace(/"/g, '""') + '"';
+        }
+        function exportPaymentsCsv() {
+            const head = ['Date', 'Reference', 'Name', 'Email', 'Amount (NGN)', 'Status', 'Method', 'Premium until'];
+            const lines = [head.map(csvCell).join(',')].concat(filteredPayments().map(r => {
+                const u = payUser(r);
+                return [r.created_at, r.reference, u.full_name, u.email, (r.amount_kobo / 100).toFixed(2), r.status, r.channel, r.premium_until].map(csvCell).join(',');
+            }));
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+            a.download = 'ace-varsity-payments-' + new Date().toISOString().slice(0, 10) + '.csv';
+            document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        }
+
+        function initPaymentsTab() {
+            document.getElementById('paymentsTabBtn').hidden = false;
+            document.getElementById('payStatusFilter').addEventListener('change', renderPayments);
+            document.getElementById('paySearch').addEventListener('input', renderPayments);
+            document.getElementById('payMore').addEventListener('click', () => loadPayments(false));
+            document.getElementById('payExport').addEventListener('click', exportPaymentsCsv);
+            const actionSel = document.getElementById('payAdjAction');
+            actionSel.addEventListener('change', () => { document.getElementById('payAdjDaysWrap').style.display = actionSel.value === 'grant' ? '' : 'none'; });
+            const errText = { note_required: 'Please enter a reason.', user_not_found: 'No user has that email address.', bad_days: 'Days must be between 1 and 365.', 'not allowed': 'Only administrators can do this.' };
+            document.getElementById('payAdjustForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const fb = document.getElementById('payAdjFeedback'), btn = document.getElementById('payAdjBtn');
+                const email = document.getElementById('payAdjEmail').value.trim(), action = actionSel.value;
+                if (action === 'revoke' && !window.confirm('Remove Premium from ' + email + '?')) return;
+                btn.disabled = true; fb.style.color = '#556'; fb.textContent = 'Applying\u2026';
+                const { data, error } = await supabase.rpc('admin_set_premium', {
+                    p_email: email, p_action: action,
+                    p_days: action === 'grant' ? parseInt(document.getElementById('payAdjDays').value, 10) : null,
+                    p_note: document.getElementById('payAdjNote').value
+                });
+                btn.disabled = false;
+                if (error) { fb.style.color = '#B91C1C'; fb.textContent = errText[(error.message || '').trim()] || 'Could not apply the change.'; return; }
+                const row = Array.isArray(data) ? data[0] : data;
+                fb.style.color = '#047857';
+                fb.textContent = action === 'grant' ? 'Premium granted' + (row && row.r_premium_until ? ' until ' + fmtDate(row.r_premium_until) : '') + '.' : 'Premium removed.';
+                document.getElementById('payAdjNote').value = '';
+                loadPaymentSummary();
+            });
+        }
+        if (adminRole === 'admin') initPaymentsTab();
+
         function switchTab(tabKey) {
             document.querySelectorAll('.admin-tab').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.tab === tabKey);
@@ -841,6 +1012,8 @@
                 loadedTabs.add(tabKey);
                 if (tabKey === 'team') {
                     loadTeamManagement();
+                } else if (tabKey === 'payments') {
+                    loadPaymentSummary(); loadPayments(true);
                 } else {
                     loadTab(tabKey);
                 }
@@ -853,10 +1026,10 @@
 
         document.getElementById('refreshBtn').addEventListener('click', () => {
             const activeTab = document.querySelector('.admin-tab.active').dataset.tab;
-            if (activeTab === 'team') { loadTeamManagement(); } else { loadTab(activeTab); }
+            if (activeTab === 'team') { loadTeamManagement(); } else if (activeTab === 'payments') { loadPaymentSummary(); loadPayments(true); } else { loadTab(activeTab); }
             // Also refresh counts for all tabs already loaded, in the background.
             loadedTabs.forEach(key => {
-                if (key !== activeTab) { if (key === 'team') { loadTeamManagement(); } else { loadTab(key); } }
+                if (key !== activeTab) { if (key === 'team') { loadTeamManagement(); } else if (key === 'payments') { loadPaymentSummary(); loadPayments(true); } else { loadTab(key); } }
             });
         });
 
