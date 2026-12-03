@@ -1,96 +1,157 @@
-(function() {
-  // DOM Elements
-  const navbar = document.getElementById('navbar');
-  const mobileToggle = document.getElementById('mobileToggle');
-  const navMenu = document.getElementById('navMenu');
-  const navOverlay = document.getElementById('navOverlay');
-  const searchToggle = document.getElementById('searchToggle');
-  const navSearch = document.getElementById('navSearch');
-  const searchClose = document.getElementById('searchClose');
-  const themeToggle = document.getElementById('themeToggle');
-  const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
-  const userBtn = document.querySelector('.user-btn');
-  const userMenu = document.getElementById('userMenu');
-  const guestActions = document.getElementById('guestActions');
-  const navLogoutBtn = document.getElementById('navLogoutBtn');
-  const userAvatar = document.getElementById('userAvatar');
-  const userName = document.getElementById('userName');
-  const globalSearch = document.getElementById('globalSearch');
-  const searchResults = document.getElementById('searchResults');
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const navbar = $('navbar');
+  if (!navbar) return;
 
-  let isMobileMenuOpen = false;
-  let isSearchOpen = false;
+  const mobileToggle = $('mobileToggle');
+  const navMenu = $('navMenu');
+  const navOverlay = $('navOverlay');
+  const searchToggle = $('searchToggle');
+  const navSearch = $('navSearch');
+  const searchClose = $('searchClose');
+  const themeToggle = $('themeToggle');
+  const userBtn = $('userBtn');
+  const userMenu = $('userMenu');
+  const navLogoutBtn = $('navLogoutBtn');
+  const globalSearch = $('globalSearch');
+  const searchResults = $('searchResults');
+  const dropdownToggles = document.querySelectorAll('.navbar .dropdown-toggle');
+
+  const AUTH_HINT_KEY = 'acevarsityAuthHint';
+  const MOBILE_MAX = 1024;
+  let menuOpen = false;
+  let searchOpen = false;
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } }
+  };
 
   // ------------------------------------------------------------
-  // Mobile menu
+  // Auth state → one switch on .navbar[data-auth]. CSS does the rest,
+  // so every page renders the same bar for the same state.
+  // The cached hint applies the right state on the first frame; the
+  // real session check below then confirms or corrects it.
   // ------------------------------------------------------------
-  function toggleMobileMenu() {
-    isMobileMenuOpen = !isMobileMenuOpen;
-    mobileToggle.classList.toggle('active', isMobileMenuOpen);
-    navMenu.classList.toggle('active', isMobileMenuOpen);
-    navOverlay.classList.toggle('active', isMobileMenuOpen);
-    mobileToggle.setAttribute('aria-expanded', isMobileMenuOpen);
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
+  function setAuthState(state) {
+    navbar.setAttribute('data-auth', state);
+    const logo = $('navLogoLink');
+    if (logo) logo.setAttribute('href', state === 'user' ? '/pages/auth/dashboard.html' : '/');
+    markActive();
+  }
+  setAuthState(store.get(AUTH_HINT_KEY) === '1' ? 'user' : 'guest');
+
+  // ------------------------------------------------------------
+  // Active link — derived from the URL, not hard-coded in the markup.
+  // ------------------------------------------------------------
+  function normPath(p) {
+    p = (p || '').toLowerCase().replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    return p.length > 1 ? p.replace(/\/$/, '') : p;
+  }
+  function markActive() {
+    const here = normPath(window.location.pathname);
+    navbar.querySelectorAll('.nav-link.active, [aria-current="page"]').forEach((el) => {
+      el.classList.remove('active');
+      el.removeAttribute('aria-current');
+    });
+    navbar.querySelectorAll('a[href^="/"]').forEach((a) => {
+      const target = normPath(a.getAttribute('href').split(/[?#]/)[0]);
+      if (target !== here) return;
+      a.setAttribute('aria-current', 'page');
+      if (a.classList.contains('nav-link')) a.classList.add('active');
+      const dd = a.closest('.dropdown');
+      if (dd) dd.querySelector('.dropdown-toggle')?.classList.add('active');
+    });
   }
 
-  function closeMobileMenu() {
-    if (isMobileMenuOpen) {
-      isMobileMenuOpen = false;
-      mobileToggle.classList.remove('active');
-      navMenu.classList.remove('active');
-      navOverlay.classList.remove('active');
-      mobileToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }
+  // ------------------------------------------------------------
+  // Mobile drawer
+  // ------------------------------------------------------------
+  function setMenu(open) {
+    menuOpen = open;
+    mobileToggle?.classList.toggle('active', open);
+    navMenu?.classList.toggle('active', open);
+    navOverlay?.classList.toggle('active', open);
+    mobileToggle?.setAttribute('aria-expanded', String(open));
+    mobileToggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) closeSearch();
   }
-
-  mobileToggle?.addEventListener('click', toggleMobileMenu);
-  navOverlay?.addEventListener('click', closeMobileMenu);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeMobileMenu();
-      closeAllDropdowns();
-      closeSearch();
-    }
-  });
+  mobileToggle?.addEventListener('click', () => setMenu(!menuOpen));
+  navOverlay?.addEventListener('click', () => setMenu(false));
 
   // ------------------------------------------------------------
-  // Dropdowns (Resources menu)
+  // Dropdowns (Resources + account). Click/keyboard works at every
+  // width; hover still opens the Resources menu on desktop via CSS.
   // ------------------------------------------------------------
-  dropdownToggles.forEach(toggle => {
-    toggle.addEventListener('click', (e) => {
-      if (window.innerWidth <= 1024) {
-        e.preventDefault();
-        const dropdown = toggle.closest('.dropdown');
-        dropdown.classList.toggle('active');
-        dropdownToggles.forEach(otherToggle => {
-          const otherDropdown = otherToggle.closest('.dropdown');
-          if (otherDropdown !== dropdown) otherDropdown?.classList.remove('active');
-        });
+  function closeDropdowns(except) {
+    document.querySelectorAll('.navbar .dropdown.active').forEach((d) => {
+      if (d !== except) {
+        d.classList.remove('active');
+        d.querySelector('.dropdown-toggle')?.setAttribute('aria-expanded', 'false');
       }
+    });
+    if (userMenu && userMenu !== except) {
+      userMenu.classList.remove('active');
+      userBtn?.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  dropdownToggles.forEach((toggle) => {
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const dd = toggle.closest('.dropdown');
+      const open = !dd.classList.contains('active');
+      closeDropdowns(dd);
+      dd.classList.toggle('active', open);
+      toggle.setAttribute('aria-expanded', String(open));
     });
   });
 
-  function closeAllDropdowns() {
-    document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
-    userMenu?.classList.remove('active');
-  }
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.user-menu')) userMenu?.classList.remove('active');
-    if (!e.target.closest('.dropdown')) document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
-  });
-
-  // ------------------------------------------------------------
-  // User account menu (dropdown open/close only — visibility of
-  // guest vs. signed-in state is handled by initAuthState below)
-  // ------------------------------------------------------------
   userBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
-    userMenu?.classList.toggle('active');
-    userBtn.setAttribute('aria-expanded', userMenu?.classList.contains('active') ? 'true' : 'false');
+    const open = !userMenu.classList.contains('active');
+    closeDropdowns(userMenu);
+    userMenu.classList.toggle('active', open);
+    userBtn.setAttribute('aria-expanded', String(open));
   });
 
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.navbar .dropdown, .navbar .user-menu')) closeDropdowns();
+    if (searchOpen && !e.target.closest('.nav-search, .search-toggle')) closeSearch();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    setMenu(false);
+    closeDropdowns();
+    closeSearch();
+  });
+
+  // Close the drawer when a destination link is chosen
+  navMenu?.addEventListener('click', (e) => {
+    if (window.innerWidth <= MOBILE_MAX && e.target.closest('a[href]:not([href="#"])')) setMenu(false);
+  });
+
+  // Focus trap while the drawer is open
+  navMenu?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !menuOpen) return;
+    const focusable = [...navMenu.querySelectorAll('a[href], button, input')].filter((el) => el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > MOBILE_MAX) { setMenu(false); closeDropdowns(); }
+  });
+
+  // ------------------------------------------------------------
+  // Logout
+  // ------------------------------------------------------------
   navLogoutBtn?.addEventListener('click', async (e) => {
     e.preventDefault();
     try {
@@ -98,6 +159,7 @@
         await window.logoutAndRedirect('/index.html');
       } else if (typeof window.signOut === 'function') {
         await window.signOut();
+        store.del(AUTH_HINT_KEY);
         window.location.href = '/index.html';
       }
     } catch (err) {
@@ -106,199 +168,119 @@
   });
 
   // ------------------------------------------------------------
-  // Search
+  // Search (client-side index until a real endpoint exists)
   // ------------------------------------------------------------
   function closeSearch() {
-    isSearchOpen = false;
+    searchOpen = false;
     navSearch?.classList.remove('active');
     searchToggle?.setAttribute('aria-expanded', 'false');
     if (globalSearch) globalSearch.value = '';
-    if (searchResults) {
-      searchResults.classList.remove('active');
-      searchResults.innerHTML = '';
-    }
+    if (searchResults) { searchResults.classList.remove('active'); searchResults.innerHTML = ''; }
   }
 
-  searchToggle?.addEventListener('click', () => {
-    isSearchOpen = !isSearchOpen;
-    navSearch?.classList.toggle('active', isSearchOpen);
-    searchToggle.setAttribute('aria-expanded', String(isSearchOpen));
-    if (isSearchOpen) globalSearch?.focus();
+  searchToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (searchOpen) { closeSearch(); return; }
+    if (menuOpen) setMenu(false);
+    searchOpen = true;
+    navSearch?.classList.add('active');
+    searchToggle.setAttribute('aria-expanded', 'true');
+    setTimeout(() => globalSearch?.focus(), 50);
   });
-
   searchClose?.addEventListener('click', closeSearch);
 
-  function debounce(func, wait) {
-    let timeout;
-    return function(...args) {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => func.apply(this, args), wait);
-    };
+  const SEARCH_INDEX = [
+    { title: 'Course Library & Past Questions', url: '/pages/tools/resources.html', icon: 'fa-book-open' },
+    { title: 'GST CBT Practice', url: '/cbt/GST-cbt.html', icon: 'fa-laptop-code' },
+    { title: 'CBT Practice', url: '/cbt/cbt-practice.html', icon: 'fa-pen-to-square' },
+    { title: 'JAMB', url: 'https://jamb.acevarsity.com.ng', icon: 'fa-pen-to-square' },
+    { title: 'Academic Calendar', url: '/pages/tools/academic-calendar.html', icon: 'fa-calendar-days' },
+    { title: 'Newspaper & Current Affairs', url: '/pages/content/newspaper.html', icon: 'fa-newspaper' },
+    { title: 'Blog', url: 'https://blog.acevarsity.com.ng', icon: 'fa-blog' },
+    { title: 'GPA Calculator', url: '/pages/tools/gpa-calculator.html', icon: 'fa-calculator' },
+    { title: 'Help Center', url: '/pages/support/help.html', icon: 'fa-circle-question' }
+  ];
+
+  function debounce(fn, wait) {
+    let t;
+    return function (...args) { clearTimeout(t); t = setTimeout(() => fn.apply(this, args), wait); };
   }
 
-  globalSearch?.addEventListener('input', debounce(function(e) {
-    const query = e.target.value.trim().toLowerCase();
-    if (query.length < 2) {
-      searchResults?.classList.remove('active');
-      if (searchResults) searchResults.innerHTML = '';
-      return;
-    }
-    // Lightweight client-side index of the site's main sections.
-    // This is a placeholder search surface until a real search
-    // endpoint is wired up against the Supabase content tables.
-    // Root-relative URLs (/pages/...): this navbar (and this search box) is
-    // injected on every page at every folder depth, so a page-relative href
-    // here would only resolve correctly when the visitor happens to already
-    // be in pages/tools/ — everywhere else (home, auth, company, legal,
-    // cbt...) it 404s. Root-relative works from any depth and matches how
-    // the rest of the site's cross-page nav links resolve.
-    const index = [
-      { title: 'Past Questions', url: '/pages/tools/resources.html', icon: 'fa-file-alt' },
-      { title: 'GST CBT Practice', url: '/cbt/GST-cbt.html', icon: 'fa-laptop' },
-      { title: 'JAMB', url: 'https://jamb.acevarsity.com.ng', icon: 'fa-book' },
-      { title: 'Academic Calendar', url: '/pages/tools/academic-calendar.html', icon: 'fa-graduation-cap' },
-      { title: 'Newspaper & Current Affairs', url: '/pages/content/newspaper.html', icon: 'fa-newspaper' },
-      { title: 'Blog', url: 'https://blog.acevarsity.com.ng', icon: 'fa-blog' },
-      { title: 'GPA Calculator', url: '/pages/tools/gpa-calculator.html', icon: 'fa-calculator' },
-    ].filter(item => item.title.toLowerCase().includes(query));
-
-    if (searchResults) {
-      if (index.length === 0) {
-        searchResults.innerHTML = '<div class="search-empty">No matches yet. Try a different keyword.</div>';
-      } else {
-        searchResults.innerHTML = index.map(r => `
-          <a class="search-result-item" href="${r.url}">
-            <i class="fas ${r.icon}"></i>
-            <span>${r.title}</span>
-          </a>
-        `).join('');
-      }
-      searchResults.classList.add('active');
-    }
-  }, 250));
+  globalSearch?.addEventListener('input', debounce((e) => {
+    const q = e.target.value.trim().toLowerCase();
+    if (q.length < 2) { searchResults.classList.remove('active'); searchResults.innerHTML = ''; return; }
+    const hits = SEARCH_INDEX.filter((r) => r.title.toLowerCase().includes(q));
+    searchResults.innerHTML = hits.length
+      ? hits.map((r) => `<a class="search-result-item" href="${r.url}"><i class="fas ${r.icon}" aria-hidden="true"></i><span>${r.title}</span></a>`).join('')
+      : '<div class="search-empty">No matches yet. Try a different keyword.</div>';
+    searchResults.classList.add('active');
+  }, 200));
 
   // ------------------------------------------------------------
   // Scroll shadow
   // ------------------------------------------------------------
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) navbar?.classList.add('scrolled');
-    else navbar?.classList.remove('scrolled');
-  });
+  const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // ------------------------------------------------------------
-  // Theme toggle
+  // Theme
   // ------------------------------------------------------------
   function setTheme(isDark) {
-    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
-    const themeIcon = themeToggle?.querySelector('.theme-icon');
-    const themeText = themeToggle?.querySelector('.theme-text');
-    if (themeIcon) themeIcon.className = `fas ${isDark ? 'fa-sun' : 'fa-moon'} theme-icon`;
-    if (themeText) themeText.textContent = isDark ? 'Light' : 'Dark';
+    if (isDark) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    const icon = themeToggle?.querySelector('.theme-icon');
+    const text = themeToggle?.querySelector('.theme-text');
+    if (icon) icon.className = `fas ${isDark ? 'fa-sun' : 'fa-moon'} theme-icon`;
+    if (text) text.textContent = isDark ? 'Light mode' : 'Dark mode';
     themeToggle?.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    localStorage.setItem('acevarsityDarkMode', isDark ? 'enabled' : 'disabled');
+    store.set('acevarsityDarkMode', isDark ? 'enabled' : 'disabled');
   }
-  function toggleTheme() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    setTheme(!isDark);
-  }
-  themeToggle?.addEventListener('click', toggleTheme);
-  const savedTheme = localStorage.getItem('acevarsityDarkMode');
-  setTheme(savedTheme === 'enabled');
-
-  // ------------------------------------------------------------
-  // Active link highlighting + mobile menu close on navigation
-  // ------------------------------------------------------------
-  const navLinks = document.querySelectorAll('.nav-link[data-page]');
-  navLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      navLinks.forEach(l => l.classList.remove('active'));
-      this.classList.add('active');
-      if (window.innerWidth <= 1024) closeMobileMenu();
-    });
+  themeToggle?.addEventListener('click', () => {
+    setTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
   });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 1024) {
-      closeMobileMenu();
-      closeAllDropdowns();
-    }
-  });
-
-  navMenu?.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && isMobileMenuOpen) {
-      const focusable = navMenu.querySelectorAll('a[href], button, input');
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first) { e.preventDefault(); last?.focus(); }
-      } else {
-        if (document.activeElement === last) { e.preventDefault(); first?.focus(); }
-      }
-    }
-  });
+  setTheme(store.get('acevarsityDarkMode') === 'enabled');
 
   // ------------------------------------------------------------
-  // App mode: pages that are part of the learning experience
-  // (CBT, dashboard, profile, PDF viewer, quizzes) get a
-  // simplified nav — marketing links hidden, app links shown.
+  // Confirm the session and fill in the account menu.
+  // On pages without auth.js the hint-based state simply stays.
   // ------------------------------------------------------------
-  const APP_PATH_MARKERS = [
-    '/cbt/', '/pages/auth/dashboard', '/pages/auth/profile',
-    '/pages/auth/settings', '/view-pdf', '/quiz', '/gpa-calculator'
-  ];
-  const path = window.location.pathname.toLowerCase();
-  if (APP_PATH_MARKERS.some(marker => path.includes(marker))) {
-    navbar?.classList.add('app-mode');
-  }
-
-  // ------------------------------------------------------------
-  // Auth state: show Login/Sign Up for guests, or the account
-  // menu for signed-in users. Degrades gracefully on pages that
-  // haven't loaded the Supabase auth scripts yet.
-  // ------------------------------------------------------------
-  async function initAuthState() {
-    if (typeof window.getCurrentUser !== 'function') return; // auth.js not loaded on this page
+  async function confirmAuth() {
+    if (typeof window.getCurrentUser !== 'function') return;
     try {
       const result = await window.getCurrentUser();
-      if (result && result.success && result.user) {
-        guestActions?.setAttribute('hidden', '');
-        userMenu?.removeAttribute('hidden');
+      const user = result && result.success ? result.user : null;
 
-        // A logged-in user gets the simplified "app" navigation
-        // (marketing links hidden, Dashboard/Profile shown) everywhere,
-        // not just on specific paths like /cbt/ or /pages/auth/dashboard.
-        navbar?.classList.add('app-mode');
-
-        // Logged-in users shouldn't be able to navigate back to the
-        // marketing homepage via the logo or "Home" link — both now
-        // point to the dashboard instead.
-        const logoLink = document.getElementById('navLogoLink');
-        const homeLink = document.getElementById('navHomeLink');
-        if (logoLink) logoLink.setAttribute('href', '/pages/auth/dashboard.html');
-        if (homeLink) homeLink.setAttribute('href', '/pages/auth/dashboard.html');
-
-        let displayName = result.user.email || 'Account';
-        if (typeof window.getUserProfile === 'function') {
-          const profileResult = await window.getUserProfile(result.user.id);
-          if (profileResult && profileResult.success && profileResult.profile?.full_name) {
-            displayName = profileResult.profile.full_name;
-          }
-          const role = profileResult && profileResult.success && profileResult.profile ? profileResult.profile.role : null;
-          const adminLink = document.getElementById('navAdminLink');
-          if (adminLink) {
-            if (role === 'admin' || role === 'moderator') {
-              adminLink.removeAttribute('hidden');
-            } else {
-              adminLink.setAttribute('hidden', '');
-            }
-          }
-        }
-        if (userName) userName.textContent = displayName.split(' ')[0];
-        if (userAvatar) userAvatar.textContent = displayName.trim().charAt(0).toUpperCase() || 'A';
+      if (!user) {
+        store.del(AUTH_HINT_KEY);
+        setAuthState('guest');
+        return;
       }
+
+      store.set(AUTH_HINT_KEY, '1');
+      setAuthState('user');
+
+      let displayName = user.email || 'Account';
+      let role = null;
+      if (typeof window.getUserProfile === 'function') {
+        const p = await window.getUserProfile(user.id);
+        if (p && p.success && p.profile) {
+          if (p.profile.full_name) displayName = p.profile.full_name;
+          role = p.profile.role || null;
+        }
+      }
+      const first = displayName.trim().split(/\s+/)[0] || 'Account';
+      const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+      set('userName', first);
+      set('userAvatar', first.charAt(0).toUpperCase() || 'A');
+      set('userFullName', displayName);
+      set('userEmail', user.email || '');
+
+      const admin = $('navAdminLink');
+      if (admin) admin.hidden = !(role === 'admin' || role === 'moderator');
     } catch (err) {
       console.error('Nav auth state check failed:', err);
     }
   }
-  initAuthState();
+  confirmAuth();
 })();
