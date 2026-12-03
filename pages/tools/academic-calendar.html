@@ -12,7 +12,7 @@
 <link rel="manifest" href="/images/favicon/site.webmanifest">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
 
   <!-- Page Title -->
   <title>Academic Calendar - University Dates & Schedules | Ace Varsity</title>
@@ -95,13 +95,13 @@
 
     <!-- Filters & Actions -->
     <div class="calendar-controls">
-      <div class="filter-group"><label><i class="fas fa-calendar-week"></i> Academic Session</label>
+      <div class="filter-group"><label for="sessionFilter"><i class="fas fa-calendar-week"></i> Academic Session</label>
         <select id="sessionFilter">
           <option value="2025/2026">2025/2026 Session</option>
           <option value="2026/2027">2026/2027 Coming Soon</option>
         </select>
       </div>
-      <div class="filter-group"><label><i class="fas fa-tag"></i> Event Type</label>
+      <div class="filter-group"><label for="typeFilter"><i class="fas fa-tag"></i> Event Type</label>
         <select id="typeFilter">
           <option value="all">All Events</option>
           <option value="Registration">Registration</option>
@@ -111,7 +111,7 @@
           <option value="Deadline">Deadline</option>
         </select>
       </div>
-      <div class="filter-group"><label><i class="fas fa-search"></i> Search Event</label>
+      <div class="filter-group"><label for="searchEvent"><i class="fas fa-search"></i> Search Event</label>
         <input type="text" id="searchEvent" placeholder="e.g., registration, exam...">
       </div>
       <button id="resetCalendarBtn" class="btn btn-outline"><i class="fas fa-undo-alt"></i> Reset</button>
@@ -142,7 +142,7 @@
 </main>
  
 
-<button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+<button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
 
  <!-- footer -->
   <div id="footer"></div>
