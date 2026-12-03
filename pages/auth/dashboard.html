@@ -1,1082 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-<!-- Favicon -->
+<meta charset="UTF-8">
 <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/images/favicon/site.webmanifest">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Dashboard | Ace Varsity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dashboard | Ace Varsity</title>
+<meta name="description" content="Your Ace Varsity student dashboard.">
 <link rel="canonical" href="https://acevarsity.com.ng/pages/auth/dashboard.html">
 <meta name="robots" content="noindex, follow">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="/css/main-style.css">
-    <link rel="stylesheet" href="/css/components/navbar.css">
-    <link rel="stylesheet" href="/css/components/footer.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        /* ============================================
-       DASHBOARD - COMPLETE UI/UX
-       ============================================ */
-        
-        .dashboard-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 1.5rem 3rem;
-        }
-        /* ===== WELCOME SECTION ===== */
-        
-        .welcome-section {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, #2b4a9e 100%);
-            color: white;
-            padding: var(--space-2xl) var(--space-xl);
-            border-radius: var(--radius-xl);
-            margin-bottom: var(--space-xl);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .welcome-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 60%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(245, 166, 35, 0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        
-        .welcome-section h1 {
-            color: white;
-            font-size: 1.8rem;
-            margin-bottom: 4px;
-        }
-        
-        .welcome-section p {
-            color: rgba(255, 255, 255, 0.85);
-        }
-        
-        .welcome-badge {
-            display: inline-block;
-            background: rgba(245, 166, 35, 0.15);
-            padding: 4px 14px;
-            border-radius: var(--radius-full);
-            font-size: 0.7rem;
-            color: var(--primary-gold);
-            margin-top: 8px;
-        }
-        
-        .welcome-stats-mini {
-            display: flex;
-            gap: 2rem;
-            margin-top: var(--space-md);
-            flex-wrap: wrap;
-        }
-        
-        .welcome-stats-mini .stat {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.85);
-        }
-        
-        .welcome-stats-mini .stat i {
-            color: var(--primary-gold);
-        }
-        /* ===== STATS GRID ===== */
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--space-lg);
-            margin-bottom: var(--space-xl);
-        }
-        
-        .stat-card {
-            background: var(--bg-white);
-            border-radius: var(--radius-lg);
-            padding: var(--space-lg);
-            border: 1px solid var(--border-light);
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-gold), var(--primary-gold-light));
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-        
-        .stat-card:hover::before {
-            transform: scaleX(1);
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--primary-gold);
-        }
-        
-        .stat-icon {
-            font-size: 2rem;
-            color: var(--primary-gold);
-            margin-bottom: var(--space-sm);
-            display: block;
-        }
-        
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary-blue);
-            line-height: 1.2;
-        }
-        
-        .stat-label {
-            font-size: 0.75rem;
-            color: var(--slate-light);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 4px;
-        }
-        /* ===== FEATURES ROW ===== */
-        
-        .features-row {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: var(--space-xl);
-            margin-bottom: var(--space-xl);
-        }
-        
-        @media (max-width: 1024px) {
-            .features-row {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* ===== MAIN CONTENT ===== */
-        
-        .main-content {
-            background: var(--bg-white);
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--border-light);
-            padding: var(--space-xl);
-        }
-        
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--space-lg);
-        }
-        
-        .section-header h2 {
-            font-size: 1.2rem;
-            margin-bottom: 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .section-header h2 i {
-            color: var(--primary-gold);
-        }
-        
-        .section-header a {
-            color: var(--primary-gold);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-        /* ===== ACTIVITY LIST ===== */
-        
-        .activity-list {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-md);
-        }
-        
-        .activity-item {
-            display: flex;
-            align-items: center;
-            gap: var(--space-md);
-            padding: var(--space-md);
-            background: var(--bg-light);
-            border-radius: var(--radius-md);
-            transition: all 0.2s;
-        }
-        
-        .activity-item:hover {
-            background: var(--soft-blue);
-            transform: translateX(5px);
-        }
-        
-        .activity-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--soft-blue);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        
-        .activity-icon i {
-            color: var(--primary-gold);
-            font-size: 1rem;
-        }
-        
-        .activity-info {
-            flex: 1;
-        }
-        
-        .activity-info h4 {
-            font-size: 0.9rem;
-            margin-bottom: 2px;
-        }
-        
-        .activity-info p {
-            font-size: 0.75rem;
-            color: var(--slate-light);
-            margin: 0;
-        }
-        
-        .activity-time {
-            font-size: 0.7rem;
-            color: var(--slate-light);
-        }
-        /* ===== SIDEBAR ===== */
-        
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-lg);
-        }
-        
-        .sidebar-card {
-            background: var(--bg-white);
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--border-light);
-            padding: var(--space-xl);
-        }
-        
-        .sidebar-card h3 {
-            font-size: 1rem;
-            margin-bottom: var(--space-md);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .sidebar-card h3 i {
-            color: var(--primary-gold);
-        }
-        /* ===== STUDY STREAK ===== */
-        
-        .streak-display {
-            text-align: center;
-            padding: var(--space-md) 0;
-        }
-        
-        .streak-number {
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--primary-gold);
-            line-height: 1;
-        }
-        
-        .streak-label {
-            color: var(--slate-light);
-            font-size: 0.85rem;
-        }
-        /* ===== QUICK ACTIONS ===== */
-        
-        .quick-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-sm);
-        }
-        
-        .action-btn {
-            background: var(--bg-light);
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-md);
-            padding: var(--space-md);
-            text-align: center;
-            text-decoration: none;
-            color: var(--slate);
-            transition: all 0.2s;
-        }
-        
-        .action-btn:hover {
-            background: var(--soft-blue);
-            border-color: var(--primary-gold);
-            transform: translateY(-2px);
-        }
-        
-        .action-btn i {
-            font-size: 1.3rem;
-            color: var(--primary-gold);
-            display: block;
-            margin-bottom: 4px;
-        }
-        
-        .action-btn span {
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-        /* ===== CBT HISTORY ===== */
-        
-        .cbt-list {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-sm);
-        }
-        
-        .cbt-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: var(--space-sm) 0;
-            border-bottom: 1px solid var(--border-light);
-        }
-        
-        .cbt-item:last-child {
-            border-bottom: none;
-        }
-        
-        .cbt-info {
-            font-size: 0.85rem;
-        }
-        
-        .cbt-score {
-            font-weight: 700;
-            color: var(--primary-gold);
-        }
-        /* ===== PROGRESS BAR ===== */
-        
-        .progress-track {
-            margin-top: var(--space-md);
-        }
-        
-        .progress-track .label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            margin-bottom: 4px;
-        }
-        
-        .progress-bar {
-            height: 6px;
-            background: var(--border-light);
-            border-radius: var(--radius-full);
-            overflow: hidden;
-        }
-        
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary-gold), var(--primary-gold-light));
-            border-radius: var(--radius-full);
-            transition: width 1s ease;
-        }
-        /* ===== NEW: UPCOMING DEADLINES ===== */
-        
-        .deadline-item {
-            display: flex;
-            align-items: center;
-            gap: var(--space-md);
-            padding: var(--space-sm) 0;
-            border-bottom: 1px solid var(--border-light);
-        }
-        
-        .deadline-item:last-child {
-            border-bottom: none;
-        }
-        
-        .deadline-date {
-            background: var(--soft-blue);
-            padding: 4px 10px;
-            border-radius: var(--radius-md);
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--primary-blue);
-            min-width: 60px;
-            text-align: center;
-        }
-        
-        .deadline-info {
-            flex: 1;
-            font-size: 0.85rem;
-        }
-        
-        .deadline-info .title {
-            font-weight: 600;
-        }
-        
-        .deadline-info .desc {
-            font-size: 0.7rem;
-            color: var(--slate-light);
-        }
-        /* ===== NEW: RECOMMENDED RESOURCES ===== */
-        
-        .recommended-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-sm);
-        }
-        
-        .rec-item {
-            background: var(--bg-light);
-            border-radius: var(--radius-md);
-            padding: var(--space-md);
-            text-align: center;
-            transition: all 0.2s;
-            text-decoration: none;
-            color: var(--slate);
-        }
-        
-        .rec-item:hover {
-            background: var(--soft-blue);
-            transform: translateY(-2px);
-            border-color: var(--primary-gold);
-        }
-        
-        .rec-item i {
-            font-size: 1.5rem;
-            color: var(--primary-gold);
-            display: block;
-            margin-bottom: 4px;
-        }
-        
-        .rec-item .label {
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-        /* ===== NEW: NOTIFICATIONS ===== */
-        
-        .notification-item {
-            display: flex;
-            align-items: center;
-            gap: var(--space-md);
-            padding: var(--space-sm) 0;
-            border-bottom: 1px solid var(--border-light);
-        }
-        
-        .notification-item:last-child {
-            border-bottom: none;
-        }
-        
-        .notification-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--primary-gold);
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-        
-        .notification-item .content {
-            flex: 1;
-            font-size: 0.85rem;
-        }
-        
-        .notification-item .content .title {
-            font-weight: 600;
-        }
-        
-        .notification-item .content .desc {
-            font-size: 0.7rem;
-            color: var(--slate-light);
-        }
-        
-        .notification-item .time {
-            font-size: 0.65rem;
-            color: var(--slate-light);
-        }
-        /* ===== NEW: STUDY STATS ===== */
-        
-        .study-stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-sm);
-        }
-        
-        .study-stat {
-            background: var(--bg-light);
-            border-radius: var(--radius-md);
-            padding: var(--space-md);
-            text-align: center;
-        }
-        
-        .study-stat .number {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary-gold);
-        }
-        
-        .study-stat .label {
-            font-size: 0.65rem;
-            color: var(--slate-light);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        /* ===== LOGOUT ===== */
-        
-        .btn-logout {
-            width: 100%;
-            padding: 12px;
-            background: var(--error-red);
-            color: white;
-            border: none;
-            border-radius: var(--radius-full);
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
-        
-        .btn-logout:hover {
-            background: #DC2626;
-            transform: translateY(-2px);
-        }
-        /* ===== RESPONSIVE ===== */
-        
-        @media (max-width: 768px) {
-            .quick-actions {
-                grid-template-columns: 1fr 1fr;
-            }
-            .welcome-section {
-                padding: var(--space-xl);
-            }
-            .features-row {
-                gap: var(--space-lg);
-            }
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .recommended-grid {
-                grid-template-columns: 1fr;
-            }
-            .study-stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .quick-actions {
-                grid-template-columns: 1fr;
-            }
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            .stat-number {
-                font-size: 1.5rem;
-            }
-            .welcome-stats-mini {
-                gap: 1rem;
-            }
-        }
-    </style>
+<script>try{if(localStorage.getItem('acevarsityDarkMode')==='enabled')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/pages/dashboard-app.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+<body class="app-body">
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="side" id="side" aria-label="Dashboard menu">
+    <a class="brand" href="/" aria-label="Ace Varsity home">Ace<span>Varsity</span></a>
+    <nav aria-label="Main">
+      <div class="nav-group">
+        <a class="nav-link" href="#overview" aria-current="page"><i class="fas fa-house" aria-hidden="true"></i> Overview</a>
+        <a class="nav-link" href="#notifications"><i class="fas fa-bell" aria-hidden="true"></i> Notifications <span class="nav-pill" id="navPill" hidden>0</span></a>
+      </div>
+      <div class="nav-group"><div class="nav-label">Study</div>
+        <a class="nav-link" href="/cbt/cbt-practice.html"><i class="fas fa-pen-to-square" aria-hidden="true"></i> CBT Practice</a>
+        <a class="nav-link" href="/pages/auth/cbt-history.html"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> My CBT History</a>
+        <a class="nav-link" href="/pages/tools/resources.html"><i class="fas fa-book-open" aria-hidden="true"></i> Course Library</a>
+        <a class="nav-link" href="#saved"><i class="fas fa-bookmark" aria-hidden="true"></i> Saved Resources</a>
+        <a class="nav-link" href="#goals"><i class="fas fa-bullseye" aria-hidden="true"></i> Study Goals</a>
+      </div>
+      <div class="nav-group"><div class="nav-label">Tools</div>
+        <a class="nav-link" href="/pages/tools/gpa-calculator.html"><i class="fas fa-calculator" aria-hidden="true"></i> GPA Calculator</a>
+        <a class="nav-link" href="/pages/tools/academic-calendar.html"><i class="fas fa-calendar-days" aria-hidden="true"></i> Academic Calendar</a>
+      </div>
+      <div class="nav-group"><div class="nav-label">Account</div>
+        <a class="nav-link" href="/pages/auth/profile.html"><i class="fas fa-user" aria-hidden="true"></i> My Profile</a>
+        <a class="nav-link" href="/pages/premium/billing.html"><i class="fas fa-crown" aria-hidden="true"></i> Premium &amp; Billing</a>
+        <a class="nav-link" href="/pages/auth/settings.html"><i class="fas fa-gear" aria-hidden="true"></i> Account Settings</a>
+        <a class="nav-link" href="/pages/support/help.html"><i class="fas fa-circle-question" aria-hidden="true"></i> Help &amp; Support</a>
+      </div>
+    </nav>
+    <div class="side-foot"><button type="button" class="nav-link" id="logoutBtn"><i class="fas fa-right-from-bracket" aria-hidden="true"></i> Log out</button></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
 
-<body>
-
-    <!-- nav-bar -->
-    <div id="nav-bar"></div>
-
-    <main>
-        <div class="dashboard-container">
-            <!-- ===== WELCOME SECTION ===== -->
-            <div class="welcome-section" id="welcomeSection">
-                <h1 id="welcomeTitle">Welcome back!</h1>
-                <p id="welcomeSubtitle">Track your progress, access your resources, and continue learning.</p>
-                <span class="welcome-badge" id="membershipBadge">🎓 Free Member</span>
-                <div class="welcome-stats-mini">
-                    <span class="stat"><i class="fas fa-calendar-check"></i> <span id="todayDate">Today</span></span>
-                    <span class="stat"><i class="fas fa-fire"></i> <span id="streakMini">0</span> day streak</span>
-                    <span class="stat"><i class="fas fa-trophy"></i> <span id="cbtMini">0</span> exams done</span>
-                </div>
-            </div>
-
-            <!-- ===== STATS GRID ===== -->
-            <div class="stats-grid" id="statsGrid">
-                <div class="stat-card">
-                    <span class="stat-icon"><i class="fas fa-file-alt"></i></span>
-                    <div class="stat-number" id="totalResources">0</div>
-                    <div class="stat-label">Resources Accessed</div>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-icon"><i class="fas fa-check-circle"></i></span>
-                    <div class="stat-number" id="cbtCompleted">0</div>
-                    <div class="stat-label">CBT Completed</div>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-icon"><i class="fas fa-fire"></i></span>
-                    <div class="stat-number" id="studyStreak">0</div>
-                    <div class="stat-label">Day Streak</div>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-icon"><i class="fas fa-star"></i></span>
-                    <div class="stat-number" id="avgScore">0%</div>
-                    <div class="stat-label">Average Score</div>
-                </div>
-            </div>
-
-            <!-- ===== FEATURES ROW ===== -->
-            <div class="features-row">
-                <!-- ===== MAIN CONTENT ===== -->
-                <div class="main-content">
-                    <!-- Recent Activity -->
-                    <div class="section-header">
-                        <h2><i class="fas fa-clock"></i> Recent Activity</h2>
-                        <a href="#">View All →</a>
-                    </div>
-                    <div class="activity-list" id="activityList">
-                        <div class="activity-item">
-                            <div class="activity-icon"><i class="fas fa-book"></i></div>
-                            <div class="activity-info">
-                                <h4>CSC 101 Past Questions</h4>
-                                <p>You viewed this resource</p>
-                            </div>
-                            <span class="activity-time">2 hours ago</span>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon"><i class="fas fa-laptop-code"></i></div>
-                            <div class="activity-info">
-                                <h4>GST CBT Practice</h4>
-                                <p>You scored 85%</p>
-                            </div>
-                            <span class="activity-time">Yesterday</span>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon"><i class="fas fa-users"></i></div>
-                            <div class="activity-info">
-                                <h4>Joined Study Group</h4>
-                                <p>Computer Science 200 Level</p>
-                            </div>
-                            <span class="activity-time">2 days ago</span>
-                        </div>
-                    </div>
-
-                    <!-- Progress Section -->
-                    <div style="margin-top: var(--space-xl);">
-                        <div class="section-header">
-                            <h2><i class="fas fa-chart-line"></i> Your Progress</h2>
-                        </div>
-                        <div class="progress-track">
-                            <div class="label"><span>Overall Completion</span><span id="progressPercent">0%</span></div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" id="progressFill" style="width:0%;"></div>
-                            </div>
-                        </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); margin-top: var(--space-md);">
-                            <div class="progress-track">
-                                <div class="label"><span>📚 Past Questions</span><span id="pqProgress">0%</span></div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill" id="pqFill" style="width:0%;"></div>
-                                </div>
-                            </div>
-                            <div class="progress-track">
-                                <div class="label"><span>💻 CBT Exams</span><span id="cbtProgress">0%</span></div>
-                                <div class="progress-bar">
-                                    <div class="progress-fill" id="cbtFill" style="width:0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ===== NEW: STUDY STATS ===== -->
-                    <div style="margin-top: var(--space-xl);">
-                        <div class="section-header">
-                            <h2><i class="fas fa-chart-simple"></i> Study Insights</h2>
-                        </div>
-                        <div class="study-stats-grid">
-                            <div class="study-stat">
-                                <div class="number" id="studyHours">12.5</div>
-                                <div class="label">Hours Spent</div>
-                            </div>
-                            <div class="study-stat">
-                                <div class="number" id="studyTopics">8</div>
-                                <div class="label">Topics Covered</div>
-                            </div>
-                            <div class="study-stat">
-                                <div class="number" id="studyAccuracy">76%</div>
-                                <div class="label">Accuracy Rate</div>
-                            </div>
-                            <div class="study-stat">
-                                <div class="number" id="studyRank">#247</div>
-                                <div class="label">Your Rank</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ===== NEW: RECOMMENDED RESOURCES ===== -->
-                    <div style="margin-top: var(--space-xl);">
-                        <div class="section-header">
-                            <h2><i class="fas fa-lightbulb"></i> Recommended For You</h2>
-                            <a href="/pages/tools/resources.html">View All →</a>
-                        </div>
-                        <div class="recommended-grid">
-                            <a href="#" class="rec-item">
-                                <i class="fas fa-scroll"></i>
-                                <span class="label">CSC 201 Past Q</span>
-                            </a>
-                            <a href="#" class="rec-item">
-                                <i class="fas fa-flask"></i>
-                                <span class="label">PHY 101 Practice</span>
-                            </a>
-                            <a href="#" class="rec-item">
-                                <i class="fas fa-calculator"></i>
-                                <span class="label">MTH 201 Quiz</span>
-                            </a>
-                            <a href="#" class="rec-item">
-                                <i class="fas fa-book-open"></i>
-                                <span class="label">Study Guide</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== SIDEBAR ===== -->
-                <div class="sidebar">
-                    <!-- Study Streak -->
-                    <div class="sidebar-card">
-                        <h3><i class="fas fa-fire"></i> Study Streak</h3>
-                        <div class="streak-display">
-                            <div class="streak-number" id="streakNumber">0</div>
-                            <div class="streak-label">days in a row</div>
-                            <div style="margin-top: var(--space-sm); display: flex; gap: 4px; justify-content: center;">
-                                <span style="font-size: 1.5rem;">🔥</span>
-                                <span style="font-size: 1.5rem;">🔥</span>
-                                <span style="font-size: 1.5rem;">🔥</span>
-                                <span style="font-size: 1.5rem; opacity:0.3;">🔥</span>
-                                <span style="font-size: 1.5rem; opacity:0.3;">🔥</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Quick Actions -->
-                    <div class="sidebar-card">
-                        <h3><i class="fas fa-rocket"></i> Quick Actions</h3>
-                        <div class="quick-actions">
-                            <a href="/pages/tools/resources.html" class="action-btn">
-                                <i class="fas fa-book-open"></i>
-                                <span>Resources</span>
-                            </a>
-                            <a href="/cbt/cbt-practice.html" class="action-btn">
-                                <i class="fas fa-laptop-code"></i>
-                                <span>CBT Exam</span>
-                            </a>
-                            <a href="/pages/auth/profile.html" class="action-btn">
-                                <i class="fas fa-user"></i>
-                                <span>Profile</span>
-                            </a>
-                            <a href="/pages/company/contribute.html" class="action-btn">
-                                <i class="fas fa-hands-helping"></i>
-                                <span>Contribute</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Recent CBT Scores -->
-                    <div class="sidebar-card">
-                        <h3><i class="fas fa-chart-simple"></i> Recent CBT Scores</h3>
-                        <div class="cbt-list" id="cbtHistoryList">
-                            <div class="cbt-item"><span class="cbt-info">GST English</span><span class="cbt-score">85%</span></div>
-                            <div class="cbt-item"><span class="cbt-info">CSC 101</span><span class="cbt-score">72%</span></div>
-                            <div class="cbt-item"><span class="cbt-info">MTH 101</span><span class="cbt-score">68%</span></div>
-                            <div class="cbt-item"><span class="cbt-info">GST 202</span><span class="cbt-score">90%</span></div>
-                        </div>
-                    </div>
-
-                    <!-- ===== NEW: UPCOMING DEADLINES ===== -->
-                    <div class="sidebar-card">
-                        <h3><i class="fas fa-calendar-alt"></i> Upcoming Deadlines</h3>
-                        <div class="deadline-item">
-                            <span class="deadline-date">Jun 25</span>
-                            <div class="deadline-info">
-                                <div class="title">MTH 101 Quiz</div>
-                                <div class="desc">Chapter 5-7</div>
-                            </div>
-                        </div>
-                        <div class="deadline-item">
-                            <span class="deadline-date">Jun 28</span>
-                            <div class="deadline-info">
-                                <div class="title">CSC 201 Project</div>
-                                <div class="desc">Final submission</div>
-                            </div>
-                        </div>
-                        <div class="deadline-item">
-                            <span class="deadline-date">Jul 2</span>
-                            <div class="deadline-info">
-                                <div class="title">GST Exam</div>
-                                <div class="desc">Practice CBT</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ===== NEW: NOTIFICATIONS ===== -->
-                    <div class="sidebar-card">
-                        <h3><i class="fas fa-bell"></i> Notifications</h3>
-                        <div class="notification-item">
-                            <span class="notification-dot"></span>
-                            <div class="content">
-                                <div class="title">New resource added</div>
-                                <div class="desc">CSC 301 Past Questions</div>
-                            </div>
-                            <span class="time">2h ago</span>
-                        </div>
-                        <div class="notification-item">
-                            <span class="notification-dot"></span>
-                            <div class="content">
-                                <div class="title">CBT result ready</div>
-                                <div class="desc">GST Exam score available</div>
-                            </div>
-                            <span class="time">5h ago</span>
-                        </div>
-                        <div class="notification-item">
-                            <span class="notification-dot" style="background:var(--soft-blue);"></span>
-                            <div class="content">
-                                <div class="title">Study reminder</div>
-                                <div class="desc">Set a study goal for today</div>
-                            </div>
-                            <span class="time">1d ago</span>
-                        </div>
-                    </div>
-
-                    <!-- Logout -->
-                    <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
-                </div>
-            </div>
+  <div class="col">
+    <header class="top">
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="side"><i class="fas fa-bars" aria-hidden="true"></i></button>
+      <h1>Overview</h1>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Dark mode" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <a class="icon-btn" href="#notifications" aria-label="Notifications"><i class="fas fa-bell" aria-hidden="true"></i><span class="badge-dot" id="bellBadge" hidden>0</span></a>
+      <div class="menu">
+        <button type="button" class="avatar" id="avatarBtn" aria-label="Account menu" aria-haspopup="true" aria-expanded="false">&nbsp;</button>
+        <div class="dropdown" id="avatarMenu" hidden>
+          <div class="who"><strong id="whoName">Student</strong><span id="whoEmail"></span></div>
+          <a href="/pages/auth/profile.html"><i class="fas fa-user" aria-hidden="true"></i> My profile</a>
+          <a href="/pages/auth/cbt-history.html"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> CBT history</a>
+          <a href="/pages/premium/billing.html"><i class="fas fa-crown" aria-hidden="true"></i> Premium &amp; billing</a>
+          <a href="/pages/auth/settings.html"><i class="fas fa-gear" aria-hidden="true"></i> Account settings</a>
+          <button type="button" id="logoutBtn2"><i class="fas fa-right-from-bracket" aria-hidden="true"></i> Log out</button>
         </div>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="err" id="loadErr" role="alert" hidden>Some of your information could not be loaded. Refresh the page to try again.</div>
+
+      <section class="card welcome" id="overview" aria-labelledby="welcomeTitle">
+        <div>
+          <h2 id="welcomeTitle">Welcome back.</h2>
+          <p id="welcomeSub">Loading your study space&hellip;</p>
+          <a class="chip" id="planChip" href="/pages/premium/pricing.html">Free plan</a>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="/cbt/GST-cbt.html"><i class="fas fa-play" aria-hidden="true"></i> Start CBT practice</a>
+          <a class="btn btn-ghost" href="/pages/tools/resources.html">Browse library</a>
+        </div>
+      </section>
+
+      <div class="nudge" id="nudge" hidden><span><i class="fas fa-user-pen" aria-hidden="true"></i> Add your university, faculty, department and level so your profile is complete.</span><a class="btn btn-blue" href="/pages/auth/profile.html">Complete profile</a></div>
+
+      <section class="stats" aria-label="Your progress">
+        <div class="stat "><span class="ico"><i class="fas fa-pen-to-square" aria-hidden="true"></i></span><div><b id="stExams" class="skel">000</b><small id="stExamsSub" class="skel">Exams completed</small></div></div>
+        <div class="stat "><span class="ico"><i class="fas fa-bullseye" aria-hidden="true"></i></span><div><b id="stAvg" class="skel">000</b><small id="stAvgSub" class="skel">Average score</small></div></div>
+        <div class="stat gold"><span class="ico"><i class="fas fa-fire" aria-hidden="true"></i></span><div><b id="stStreak" class="skel">000</b><small id="stStreakSub" class="skel">Day streak</small></div></div>
+        <div class="stat gold"><span class="ico"><i class="fas fa-bolt" aria-hidden="true"></i></span><div><b id="stXp" class="skel">000</b><small id="stXpSub" class="skel">XP points</small></div></div>
+        <div class="stat "><span class="ico"><i class="fas fa-ranking-star" aria-hidden="true"></i></span><div><b id="stRank" class="skel">000</b><small id="stRankSub" class="skel">Rank</small></div></div>
+        <div class="stat gold"><span class="ico"><i class="fas fa-trophy" aria-hidden="true"></i></span><div><b id="stAch" class="skel">000</b><small id="stAchSub" class="skel">Achievements</small></div></div>
+        <div class="stat"><span class="ico"><i class="fas fa-book-open-reader" aria-hidden="true"></i></span><div><b id="stViews" class="skel">000</b><small id="stViewsSub" class="skel">Resources viewed</small></div></div>
+        <div class="stat gold"><span class="ico"><i class="fas fa-bookmark" aria-hidden="true"></i></span><div><b id="stSaved" class="skel">000</b><small id="stSavedSub" class="skel">Saved resources</small></div></div>
+      </section>
+
+      <div class="two">
+        <section class="card" aria-labelledby="recentH"><h2 id="recentH">Recent exams <a href="/pages/auth/cbt-history.html">View all</a></h2><div id="recent"><div class="skel" style="height:120px"></div></div></section>
+        <section class="card" aria-labelledby="insH"><h2 id="insH">Score trend</h2><div id="insights"><div class="skel" style="height:120px"></div></div></section>
+      </div>
+
+      <div class="two">
+        <section class="card" aria-labelledby="contH"><h2 id="contH">Continue learning <a href="/pages/tools/resources.html">Library</a></h2><div id="continue"><div class="skel" style="height:90px"></div></div></section>
+        <section class="card" id="goals" aria-labelledby="goalH" tabindex="-1"><h2 id="goalH">Study goals <span id="goalCount" style="font:500 .8rem var(--font-body);color:var(--slate-light)"></span></h2>
+          <form class="goal-form" id="goalForm"><label class="sr-only" for="goalTitle">New study goal</label><input id="goalTitle" type="text" maxlength="200" required placeholder="e.g. Finish GST 101 past questions"><label class="sr-only" for="goalDate">Target date (optional)</label><input id="goalDate" type="date"><button class="btn btn-blue" type="submit">Add</button></form>
+          <div id="goalList" aria-live="polite"><div class="skel" style="height:60px"></div></div></section>
+      </div>
+
+      <div class="two">
+        <section class="card" id="saved" aria-labelledby="savedH" tabindex="-1"><h2 id="savedH">Saved resources</h2><div id="savedList"><div class="skel" style="height:90px"></div></div></section>
+        <section class="card" aria-labelledby="achH"><h2 id="achH">Latest achievements</h2><div id="achList"><div class="skel" style="height:60px"></div></div></section>
+      </div>
+
+      <section aria-labelledby="qaH"><h2 id="qaH" style="font:600 1.05rem var(--font-heading);color:var(--primary-blue);margin:0 0 .75rem">Quick actions</h2>
+        <div class="actions">
+        <a class="action" href="/cbt/GST-cbt.html"><i class="fas fa-play" aria-hidden="true"></i>Start CBT practice</a>
+        <a class="action" href="/pages/tools/resources.html"><i class="fas fa-book-open" aria-hidden="true"></i>Browse course library</a>
+        <a class="action" href="/pages/tools/gpa-calculator.html"><i class="fas fa-calculator" aria-hidden="true"></i>GPA calculator</a>
+        <a class="action" href="/pages/tools/academic-calendar.html"><i class="fas fa-calendar-days" aria-hidden="true"></i>Academic calendar</a>
+        <a class="action" href="/pages/auth/profile.html"><i class="fas fa-user-pen" aria-hidden="true"></i>Update profile</a>
+        <a class="action" href="/pages/company/contribute.html"><i class="fas fa-file-arrow-up" aria-hidden="true"></i>Contribute a resource</a>
+        </div>
+      </section>
+
+      <section class="card" id="notifications" aria-labelledby="notH" tabindex="-1">
+        <h2 id="notH">Notifications <button type="button" class="linkbtn" id="markAll" hidden>Mark all as read</button></h2>
+        <div id="notifList" aria-live="polite"><div class="skel" style="height:80px"></div></div>
+      </section>
     </main>
+  </div>
+</div>
 
-    <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
-
-    <!-- footer -->
-    <div id="footer"></div>
+<nav class="tabbar" aria-label="Quick navigation">
+  <a class="tab" href="#overview" aria-current="page"><i class="fas fa-house" aria-hidden="true"></i>Home</a>
+  <a class="tab" href="/cbt/GST-cbt.html"><i class="fas fa-pen-to-square" aria-hidden="true"></i>Practice</a>
+  <a class="tab" href="/pages/tools/resources.html"><i class="fas fa-book-open" aria-hidden="true"></i>Library</a>
+  <a class="tab" href="#notifications"><i class="fas fa-bell" aria-hidden="true"></i>Alerts<span class="badge-dot" id="tabBadge" hidden>0</span></a>
+  <button type="button" class="tab" id="tabMore"><i class="fas fa-ellipsis" aria-hidden="true"></i>More</button>
+</nav>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script src="/js/core/supabase-config.js"></script>
-    <script src="/js/core/auth.js"></script>
-    <script src="/js/core/auth-guard.js"></script>
- <script>
-    // ============================================================
-    // LOAD COMPONENTS
-    // ============================================================
-    fetch("/components/navbar.html")
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById("nav-bar").innerHTML = data;
-            const navScript = document.createElement('script');
-            navScript.src = "/js/components/navbar.js";
-            document.body.appendChild(navScript);
-        })
-        .catch(err => console.error('Navbar load error:', err));
-
-    fetch("/components/footer.html")
-        .then(res => res.text())
-        .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="/js/components/footer.js";document.body.appendChild(s);})())
-        .catch(err => console.error('Footer load error:', err));
-
-    // ============================================================
-    // DASHBOARD LOGIC
-    // ============================================================
-    const welcomeTitle = document.getElementById('welcomeTitle');
-    const welcomeSubtitle = document.getElementById('welcomeSubtitle');
-    const membershipBadge = document.getElementById('membershipBadge');
-
-    // Real per-user stats, replacing what was previously hardcoded
-    // placeholder data (the code even said "Simulate dynamic data" —
-    // resourcesAccessed, cbtCompleted, studyStreak, avgScore, progress,
-    // and studyStats.rank were all fixed fake numbers shown to every
-    // user regardless of their actual activity).
-    const TOTAL_CBT_SUBJECTS = 10; // GST 111–331, matches cbt_questions coverage
-
-    async function loadDashboard() {
-        try {
-            const userResult = await getCurrentUser();
-            if (!userResult.success || !userResult.user) {
-                window.location.href = '/pages/auth/login.html';
-                return;
-            }
-            const userId = userResult.user.id;
-
-            const profileResult = await getUserProfile(userId);
-            if (profileResult.success && profileResult.profile) {
-                const name = profileResult.profile.full_name || userResult.user.email.split('@')[0];
-                welcomeTitle.textContent = `Welcome back, ${name}! 👋`;
-                
-                if (profileResult.profile.is_premium) {
-                    membershipBadge.textContent = '⭐ Premium Member';
-                    membershipBadge.style.background = 'rgba(245,166,35,0.25)';
-                }
-                
-                // Update subtitle with university if available
-                if (profileResult.profile.university) {
-                    welcomeSubtitle.textContent = `${profileResult.profile.university} • Track your progress, access resources, and continue learning.`;
-                }
-            } else {
-                welcomeTitle.textContent = `Welcome back! 👋`;
-            }
-
-            // Fetch real activity data
-            const [downloadsRes, attemptsRes, rankRes] = await Promise.all([
-                supabase.from('download_history').select('id', { count: 'exact', head: true }).eq('user_id', userId),
-                supabase.from('cbt_attempts').select('subject, score, total_questions, created_at').eq('user_id', userId).order('created_at', { ascending: false }),
-                supabase.rpc('get_my_cbt_rank').maybeSingle()
-            ]);
-
-            const attempts = attemptsRes.data || [];
-            const resourcesAccessed = downloadsRes.count ?? 0;
-            const cbtCompleted = attempts.length;
-            const avgScorePct = attempts.length > 0
-                ? Math.round(attempts.reduce((sum, a) => sum + (a.total_questions > 0 ? (a.score / a.total_questions) * 100 : 0), 0) / attempts.length)
-                : 0;
-            const distinctSubjects = new Set(attempts.map(a => a.subject)).size;
-
-            // past_questions has no uploaded content yet, so progress
-            // against it is honestly 0 rather than a fabricated number —
-            // this will start reflecting real progress once real files
-            // exist in that table.
-            const pqProgressPct = 0;
-            const cbtProgressPct = Math.round((distinctSubjects / TOTAL_CBT_SUBJECTS) * 100);
-            const overallProgressPct = Math.round((pqProgressPct + cbtProgressPct) / 2);
-
-            // Update stats
-            document.getElementById('totalResources').textContent = resourcesAccessed;
-            document.getElementById('cbtCompleted').textContent = cbtCompleted;
-            // NOTE: no real day-streak tracking exists yet (would require
-            // a daily-activity log, which isn't implemented) — shown as
-            // 0 rather than a fabricated number.
-            document.getElementById('studyStreak').textContent = 0;
-            document.getElementById('avgScore').textContent = `${avgScorePct}%`;
-            document.getElementById('streakNumber').textContent = 0;
-            document.getElementById('streakMini').textContent = 0;
-            document.getElementById('cbtMini').textContent = cbtCompleted;
-
-            // Progress
-            document.getElementById('progressPercent').textContent = `${overallProgressPct}%`;
-            document.getElementById('progressFill').style.width = `${overallProgressPct}%`;
-            document.getElementById('pqProgress').textContent = `${pqProgressPct}%`;
-            document.getElementById('pqFill').style.width = `${pqProgressPct}%`;
-            document.getElementById('cbtProgress').textContent = `${cbtProgressPct}%`;
-            document.getElementById('cbtFill').style.width = `${cbtProgressPct}%`;
-
-            // Study stats
-            document.getElementById('studyHours').textContent = '—'; // not tracked
-            document.getElementById('studyTopics').textContent = distinctSubjects;
-            document.getElementById('studyAccuracy').textContent = `${avgScorePct}%`;
-            const rankData = rankRes.data;
-            document.getElementById('studyRank').textContent = (rankData && rankData.my_rank)
-                ? `#${rankData.my_rank} of ${rankData.total_ranked}`
-                : '—';
-
-            // Recent CBT Scores — real attempts, not hardcoded examples
-            const recentList = document.getElementById('cbtHistoryList');
-            if (recentList) {
-                recentList.innerHTML = '';
-                if (attempts.length === 0) {
-                    const empty = document.createElement('p');
-                    empty.style.color = 'var(--text-secondary, #667)';
-                    empty.style.fontSize = '0.9rem';
-                    empty.textContent = 'No CBT attempts yet — take a practice test to see your scores here.';
-                    recentList.appendChild(empty);
-                } else {
-                    attempts.slice(0, 4).forEach(a => {
-                        const row = document.createElement('div');
-                        row.className = 'cbt-item';
-                        const info = document.createElement('span');
-                        info.className = 'cbt-info';
-                        info.textContent = a.subject;
-                        const score = document.createElement('span');
-                        score.className = 'cbt-score';
-                        score.textContent = a.total_questions > 0 ? `${Math.round((a.score / a.total_questions) * 100)}%` : '—';
-                        row.appendChild(info);
-                        row.appendChild(score);
-                        recentList.appendChild(row);
-                    });
-                }
-            }
-
-            // Today's date
-            const today = new Date();
-            document.getElementById('todayDate').textContent = today.toLocaleDateString('en-NG', {
-                weekday: 'short',
-                day: 'numeric',
-                month: 'short'
-            });
-        } catch (error) {
-            console.error('Dashboard load error:', error);
-        }
-    }
-
-    loadDashboard();
-
-    // ============================================================
-    // LOGOUT
-    // ============================================================
-    document.getElementById('logoutBtn').addEventListener('click', async function() {
-        if (confirm('Are you sure you want to sign out?')) {
-            try {
-                const result = await signOut();
-                if (result.success) {
-                    window.location.href = '/';
-                } else {
-                    alert('Error signing out. Please try again.');
-                }
-            } catch (error) {
-                console.error('Logout error:', error);
-                alert('Error signing out. Please try again.');
-            }
-        }
-    });
-
-    // ============================================================
-    // BACK TO TOP
-    // ============================================================
-    const backBtn = document.getElementById('backToTopBtn');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) backBtn.classList.add('visible');
-        else backBtn.classList.remove('visible');
-    });
-    backBtn.addEventListener('click', () => window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    }));
-
-    // ============================================================
-    // DARK MODE
-    // ============================================================
-    const darkToggle = document.getElementById('darkModeToggle');
-
-    function setDarkMode(isDark) {
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
-        if (darkToggle) darkToggle.innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
-        localStorage.setItem('aceVarsityAuthDark', isDark ? 'enabled' : 'disabled');
-    }
-    if (darkToggle) {
-        const saved = localStorage.getItem('aceVarsityAuthDark');
-        if (saved === 'enabled') setDarkMode(true);
-        darkToggle.addEventListener('click', () => {
-            const current = document.documentElement.getAttribute('data-theme') === 'dark';
-            setDarkMode(!current);
-        });
-    }
-</script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/core/auth-guard.js"></script>
+<script src="/js/core/premium.js"></script>
+<script src="/js/pages/dashboard-app.js"></script>
 </body>
-
 </html>
