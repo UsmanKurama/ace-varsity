@@ -894,6 +894,17 @@
         // =============== APP STATE ==============
         let step = "modeSelect";
         let chosenMode = "easy"; // 'easy' | 'moderate' | 'advanced' — controls when explanations are revealed
+        // Explanations are a Premium feature, enforced by the database: free accounts receive
+        // explanation = null and explanation_locked = true from the RPCs.
+        function explanationHtml(text, locked) {
+          if (text) {
+            return `<div class="explanation-box"><i class="fas fa-lightbulb"></i> <strong>Explanation:</strong> ${text}</div>`;
+          }
+          if (locked) {
+            return `<div class="explanation-box"><i class="fas fa-lock"></i> Explanations are included with <a href="/pages/premium/pricing.html" style="font-weight:600;">Ace Varsity Premium</a>.</div>`;
+          }
+          return '';
+        }
         let revealCache = {}; // question id -> { correct_index, explanation }, once fetched
         let selectedCourses = [];
         let chosenQuestionCount = 15;
@@ -1269,11 +1280,7 @@
               ${(() => {
                 const reveal = revealCache[q.id];
                 if (reveal) {
-                  return `
-                    <div class="explanation-box">
-                      <i class="fas fa-lightbulb"></i> <strong>Explanation:</strong> ${reveal.explanation}
-                    </div>
-                  `;
+                  return explanationHtml(reveal.explanation, reveal.explanation_locked);
                 }
                 if (selected === null) {
                   return `<div style="margin-top: 10px;"><i class="fas fa-info-circle"></i> Select an answer to continue</div>`;
@@ -1420,6 +1427,7 @@
               userAnswer: (row.selected_index !== null && row.selected_index >= 0) ? row.options[row.selected_index] : "Not answered",
               correctAnswer: row.options[row.correct_index],
               explanation: row.explanation,
+              explanationLocked: row.explanation_locked === true,
               isCorrect: row.is_correct,
               course: course
             });
@@ -1469,7 +1477,7 @@
           <h3><i class="fas fa-trophy" style="color: var(--primary-gold);"></i> ${earned.length} New Achievement${earned.length > 1 ? 's' : ''} Unlocked!</h3>
           <div id="achievementUnlockList" style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin: 0.75rem 0;"></div>
           <p style="color: var(--primary-gold); font-weight: 700;">+${totalXp} XP</p>
-          <a href="/pages/rewards.html" class="btn-outline" style="margin-top:0.5rem;"><i class="fas fa-medal"></i> View All Achievements</a>
+          <a href="/pages/auth/dashboard.html" class="btn-outline" style="margin-top:0.5rem;"><i class="fas fa-medal"></i> Go to your dashboard</a>
         </div>
       ` : '';
 
@@ -1498,9 +1506,7 @@
               <div><strong>Q${idx + 1} [${item.course}]: ${item.question}</strong></div>
               <div><i class="fas fa-user-check"></i> Your answer: <span style="color: ${item.isCorrect ? 'var(--success-green)' : 'var(--error-red)'}; font-weight: 600;">${item.userAnswer}</span></div>
               <div><i class="fas fa-check-circle"></i> Correct answer: <span style="font-weight: 600;">${item.correctAnswer}</span></div>
-              <div class="explanation-box">
-                <i class="fas fa-lightbulb"></i> <strong>Explanation:</strong> ${item.explanation}
-              </div>
+              ${explanationHtml(item.explanation, item.explanationLocked)}
             </div>
           `).join('')}
         </div>
@@ -1566,7 +1572,7 @@
                 <strong>Q${idx + 1} (${item.course}): ${item.question}</strong><br/>
                 Your answer: <span class="${item.isCorrect ? 'correct' : 'wrong'}">${item.userAnswer}</span><br/>
                 Correct answer: <strong>${item.correctAnswer}</strong>
-                <div class="explanation"><strong>Explanation:</strong> ${item.explanation}</div>
+                ${item.explanation ? `<div class="explanation"><strong>Explanation:</strong> ${item.explanation}</div>` : ''}
               </div>
               <hr/>
             `).join('')}
