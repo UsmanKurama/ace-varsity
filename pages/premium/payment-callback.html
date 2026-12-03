@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Confirmation | Ace Varsity</title>
+<meta name="description" content="Confirming your Ace Varsity Premium payment.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://acevarsity.com.ng/pages/premium/payment-callback.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/pages/premium.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="nav-bar"></div>
+<main class="pv-main" id="main">
+
+<div class="pv-center">
+  <section class="pv-card" id="cbCard" aria-live="polite">
+    <div class="pv-icon" style="color:var(--primary-blue)"><i class="fas fa-spinner fa-pulse" aria-hidden="true"></i></div>
+    <h1 style="font:600 1.4rem var(--font-heading);color:var(--primary-blue)">Confirming your payment</h1>
+    <p class="pv-note">This usually takes a few seconds. Please keep this page open.</p>
+  </section>
+</div>
+
+</main>
+<div id="footer"></div>
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/core/auth-guard.js"></script>
+<script src="/js/core/premium.js"></script>
+<script>
+fetch("/components/navbar.html").then(r => r.text()).then(h => {
+  document.getElementById("nav-bar").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
+});
+fetch("/components/footer.html").then(r => r.text()).then(h => {
+  document.getElementById("footer").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
+});
+</script>
+<script>
+(async function () {
+  const card = document.getElementById('cbCard');
+  function show(icon, color, title, text, links) {
+    card.innerHTML = '<div class="pv-icon" style="color:' + color + '"><i class="fas ' + icon + '" aria-hidden="true"></i></div>' +
+      '<h1 style="font:600 1.4rem var(--font-heading);color:var(--primary-blue)">' + title + '</h1>' +
+      '<p class="pv-note">' + text + '</p><div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1rem">' + links + '</div>';
+  }
+  const params = new URLSearchParams(location.search);
+  const ref = params.get('reference') || params.get('trxref');
+  if (!ref) return show('fa-circle-exclamation', 'var(--error-red)', 'No payment found', 'This page needs a payment reference. Start from the Premium page.', '<a class="pv-btn pv-btn-blue" href="/pages/premium/pricing.html">View Premium</a>');
+  const status = await AVPremium.getStatus().catch(() => null);
+  if (!status) return AVPremium.goLogin();
+  for (let i = 0; i < 6; i++) {
+    try {
+      const r = await AVPremium.verify(ref);
+      if (r.status === 'success') {
+        return show('fa-circle-check', 'var(--success)', 'Premium is active',
+          'Thank you. ' + (r.premium_until ? 'Your Premium runs until ' + AVPremium.dateText(r.premium_until) + '.' : 'Your Premium is now active.'),
+          '<a class="pv-btn pv-btn-gold" href="/pages/auth/dashboard.html">Go to dashboard</a><a class="pv-btn pv-btn-outline" href="/pages/premium/billing.html">View billing</a>');
+      }
+      if (r.status === 'failed') {
+        return show('fa-circle-xmark', 'var(--error-red)', 'Payment not completed',
+          'No money was taken, or the payment did not go through. You can try again.',
+          '<a class="pv-btn pv-btn-gold" href="/pages/premium/pricing.html">Try again</a>');
+      }
+    } catch (e) {
+      if (e.code === 'not_found') break;
+    }
+    await new Promise(res => setTimeout(res, 3000));
+  }
+  show('fa-hourglass-half', 'var(--primary-gold-dark)', 'Still waiting for confirmation',
+    'Your bank has not confirmed the payment yet. If you were charged, Premium will activate automatically once it is confirmed. Check Billing in a few minutes, and contact us with reference <strong>' + AVPremium.esc(ref) + '</strong> if it does not appear.',
+    '<a class="pv-btn pv-btn-blue" href="/pages/premium/billing.html">Open billing</a><a class="pv-btn pv-btn-outline" href="/pages/company/contact.html">Contact us</a>');
+})();
+</script>
+</body>
+</html>
