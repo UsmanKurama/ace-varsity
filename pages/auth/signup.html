@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/images/favicon/site.webmanifest">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>Sign Up | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/pages/auth/signup.html">
     <meta name="description" content="Create your free Ace Varsity account. Access past questions, CBT exams, and study resources.">
@@ -42,28 +42,28 @@
 
                 <form id="signupForm" novalidate>
                     <div class="form-group">
-                        <label>Full Name <span style="color: var(--error-red);">*</span></label>
+                        <label for="fullName">Full Name <span style="color: var(--error-red);">*</span></label>
                         <div class="input-with-icon">
                             <i class="fas fa-user field-icon"></i>
                             <input type="text" id="fullName" placeholder="e.g., Aisha Bello" required minlength="2" maxlength="100">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Email Address <span style="color: var(--error-red);">*</span></label>
+                        <label for="email">Email Address <span style="color: var(--error-red);">*</span></label>
                         <div class="input-with-icon">
                             <i class="fas fa-envelope field-icon"></i>
                             <input type="email" id="email" placeholder="youremail@example.com" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>University</label>
+                        <label for="university">University</label>
                         <div class="input-with-icon">
                             <i class="fas fa-university field-icon"></i>
                             <input type="text" id="university" placeholder="e.g., University of Maiduguri" maxlength="200">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Password <span style="color: var(--error-red);">*</span></label>
+                        <label for="password">Password <span style="color: var(--error-red);">*</span></label>
                         <div class="password-wrapper input-with-icon">
                             <i class="fas fa-lock field-icon"></i>
                             <input type="password" id="password" placeholder="Create a strong password (min 6 characters)" required minlength="6">
@@ -72,7 +72,7 @@
                         <div id="passwordStrength" class="password-strength"></div>
                     </div>
                     <div class="form-group">
-                        <label>Confirm Password <span style="color: var(--error-red);">*</span></label>
+                        <label for="confirmPassword">Confirm Password <span style="color: var(--error-red);">*</span></label>
                         <div class="password-wrapper input-with-icon">
                             <i class="fas fa-lock field-icon"></i>
                             <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
@@ -81,7 +81,7 @@
                     </div>
 
                     <div class="checkbox-group">
-                        <input type="checkbox" id="termsCheckbox" required>
+                        <input aria-label="Terms Checkbox" type="checkbox" id="termsCheckbox" required>
                         <label>I agree to the <a href="/pages/legal/terms.html" style="color: var(--primary-gold);">Terms of Service</a> and <a href="/pages/legal/Policy.html" style="color: var(--primary-gold);">Privacy Policy</a></label>
                     </div>
 
@@ -111,7 +111,7 @@
       </div>
     </main>
 
-    <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+    <button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
 
     <!-- footer -->
     <div id="footer"></div>
