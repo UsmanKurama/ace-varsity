@@ -254,6 +254,7 @@
 <body>
 
     <div id="nav-bar"></div>
+    <main id="main">
 
     <div class="tool-subheader" style="max-width:1280px; margin: 0 auto; padding: var(--space-md) var(--space-xl) 0; display:flex; justify-content:flex-end;">
         <div class="university-badge" style="background: var(--soft-blue); padding: 0.3rem 1rem; border-radius: var(--radius-full); font-size: 0.8rem;">
@@ -275,7 +276,7 @@
             <div class="card" style="background: var(--bg-white); border-radius: var(--radius-lg); padding: var(--space-lg);">
                 <div class="card-title" style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
                     <i class="fas fa-pen-ruler" style="color: var(--primary-gold);"></i>
-                    <h3 style="margin-bottom: 0;">Semester GPA Calculator</h3>
+                    <h1 style="margin-bottom: 0; font-size: 1.25rem;">Semester GPA Calculator</h1>
                     <span class="grade-scale-badge" style="background: var(--soft-blue); padding: 0.2rem 0.8rem; border-radius: var(--radius-full); font-size: 0.7rem;">5.0 System</span>
                 </div>
                 <div id="courses-container"></div>
@@ -301,11 +302,11 @@
                 </div>
                 <div id="manual-cgpa-section" style="display: none; margin-top: var(--space-md);">
                     <div class="input-group" style="margin-bottom: var(--space-md);">
-                        <label>Total Grade Points Earned (Sum of all semesters)</label>
+                        <label for="manual-total-points">Total Grade Points Earned (Sum of all semesters)</label>
                         <input type="number" id="manual-total-points" step="0.01" placeholder="e.g., 425.5">
                     </div>
                     <div class="input-group" style="margin-bottom: var(--space-md);">
-                        <label>Total Credit Units Attempted</label>
+                        <label for="manual-total-credits">Total Credit Units Attempted</label>
                         <input type="number" id="manual-total-credits" step="0.5" placeholder="e.g., 120">
                     </div>
                     <button id="compute-manual-cgpa" class="btn btn-primary"><i class="fas fa-sync-alt"></i> Compute CGPA</button>
@@ -374,6 +375,7 @@
         </div>
     </div>
 
+    </main>
     <div id="footer"></div>
 
     <!-- Back to Top Button (adheres to main-style.css) -->
@@ -450,15 +452,15 @@
                 courseDiv.innerHTML = `
         <div class="input-group">
           <label>Course Title / Code</label>
-          <input type="text" class="course-title-input" value="${escapeHtml(course.title)}" placeholder="e.g., CSC 101">
+          <input aria-label="Course code or title" type="text" class="course-title-input" value="${escapeHtml(course.title)}" placeholder="e.g., CSC 101">
         </div>
         <div class="input-group">
           <label>Credit Units</label>
-          <input type="number" step="0.5" class="course-credits-input" value="${course.credits}" placeholder="3">
+          <input aria-label="Credit units" type="number" step="0.5" class="course-credits-input" value="${course.credits}" placeholder="3">
         </div>
         <div class="input-group">
           <label>Score (%)</label>
-          <input type="number" step="0.01" class="course-score-input" value="${course.score}" placeholder="0-100">
+          <input aria-label="Score" type="number" step="0.01" class="course-score-input" value="${course.score}" placeholder="0-100">
         </div>
         <button class="btn-remove remove-course-btn" data-id="${course.id}"><i class="fas fa-trash"></i> Remove</button>
       `;
