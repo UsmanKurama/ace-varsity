@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Achievements | Ace Varsity</title>
+<meta name="description" content="Track the achievements you have earned and the ones still to unlock on Ace Varsity.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://acevarsity.com.ng/pages/auth/achievements.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('acevarsityDarkMode')==='enabled')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/pages/achievements.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="nav-bar"></div>
+
+<main class="ach-main" id="main">
+  <div class="ach-wrap">
+
+    <nav class="ach-crumbs" aria-label="Breadcrumb">
+      <a href="/pages/auth/dashboard.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Dashboard</a>
+    </nav>
+
+    <header class="ach-hero">
+      <div class="ach-hero-text">
+        <h1>Achievements</h1>
+        <p id="heroSub">Milestones you earn by practising, studying and keeping a streak.</p>
+        <div class="ach-meta" id="heroMeta" aria-live="polite"></div>
+      </div>
+      <div class="ach-ring" id="ring" role="img" aria-label="Achievement progress">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+        </svg>
+        <div class="ring-label"><b id="ringNum">&ndash;</b><small id="ringSub">earned</small></div>
+      </div>
+    </header>
+
+    <div class="ach-error" id="loadErr" role="alert" hidden>We could not load your achievements. Refresh the page to try again.</div>
+
+    <div class="ach-toolbar" id="toolbar" hidden>
+      <div class="ach-tabs" role="tablist" aria-label="Filter achievements">
+        <button type="button" class="ach-tab" role="tab" aria-selected="true" data-filter="all">All <span id="cAll">0</span></button>
+        <button type="button" class="ach-tab" role="tab" aria-selected="false" data-filter="earned">Earned <span id="cEarned">0</span></button>
+        <button type="button" class="ach-tab" role="tab" aria-selected="false" data-filter="locked">Locked <span id="cLocked">0</span></button>
+      </div>
+    </div>
+
+    <div id="groups" aria-live="polite">
+      <div class="ach-grid" aria-hidden="true">
+        <div class="ach-skel"></div><div class="ach-skel"></div><div class="ach-skel"></div>
+        <div class="ach-skel"></div><div class="ach-skel"></div><div class="ach-skel"></div>
+      </div>
+    </div>
+
+    <section class="ach-cta" id="cta" hidden>
+      <div>
+        <h2>Keep going</h2>
+        <p>Practice exams, daily study and goals all count towards new achievements.</p>
+      </div>
+      <div class="ach-cta-actions">
+        <a class="ach-btn ach-btn-gold" href="/cbt/cbt-practice.html"><i class="fas fa-pen-to-square" aria-hidden="true"></i> Start CBT practice</a>
+        <a class="ach-btn ach-btn-line" href="/pages/auth/dashboard.html#goals"><i class="fas fa-bullseye" aria-hidden="true"></i> Set a study goal</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/core/auth-guard.js"></script>
+<script src="/js/core/premium.js"></script>
+<script>
+fetch("/components/navbar.html").then(r => r.text()).then(h => {
+  document.getElementById("nav-bar").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
+});
+fetch("/components/footer.html").then(r => r.text()).then(h => {
+  document.getElementById("footer").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
+});
+</script>
+<script src="/js/pages/achievements.js"></script>
+</body>
+</html>
