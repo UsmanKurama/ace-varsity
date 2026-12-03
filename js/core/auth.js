@@ -123,6 +123,7 @@ async function signIn(email, password) {
       throw error;
     }
 
+    try { localStorage.setItem('acevarsityAuthHint', '1'); } catch (e) { /* storage unavailable */ }
     return {
       success: true,
       user: data.user,
@@ -142,6 +143,7 @@ async function signOut() {
     await ensureSupabaseReady();
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
+    try { localStorage.removeItem('acevarsityAuthHint'); } catch (e) { /* storage unavailable */ }
     return { success: true };
   } catch (error) {
     console.error('Sign out error:', error);
@@ -155,8 +157,13 @@ async function getCurrentUser() {
     const { data: { user }, error } = await supabase.auth.getUser();
     if (error) {
       console.log('User check:', error.message);
+      try { localStorage.removeItem('acevarsityAuthHint'); } catch (e) { /* storage unavailable */ }
       return { success: false, user: null };
     }
+    try {
+      if (user) localStorage.setItem('acevarsityAuthHint', '1');
+      else localStorage.removeItem('acevarsityAuthHint');
+    } catch (e) { /* storage unavailable */ }
     return { success: true, user };
   } catch (error) {
     console.error('Get user error:', error);
