@@ -13,43 +13,158 @@
 <link rel="stylesheet" href="/css/main-style.css">
 <link rel="stylesheet" href="/css/components/navbar.css">
 <link rel="stylesheet" href="/css/components/footer.css">
-<link rel="stylesheet" href="/css/pages/premium.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  .st { --line: var(--border-light); --muted: var(--slate-light); --ink: var(--primary-blue); --surface: var(--bg-white);
+        max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  [data-theme="dark"] .st { --ink: #E2E8F0; }
+  .st *:focus-visible { outline: 2px solid var(--primary-gold); outline-offset: 2px; }
+  .st-title { font-family: var(--font-heading); font-size: 1.7rem; color: var(--ink); margin: 0; }
+  .st-sub { color: var(--muted); margin: .3rem 0 1.5rem; }
+  .st-layout { display: grid; grid-template-columns: 210px minmax(0,1fr); gap: 1.5rem; align-items: start; }
+  .st-nav { position: sticky; top: 92px; display: flex; flex-direction: column; gap: .15rem; }
+  .st-nav a { display: flex; align-items: center; gap: .7rem; padding: .65rem .85rem; border-radius: 10px; color: var(--slate); text-decoration: none; font-weight: 500; font-size: .92rem; border-left: 3px solid transparent; }
+  .st-nav a i { width: 18px; text-align: center; color: var(--muted); }
+  .st-nav a:hover { background: rgba(100,116,139,.1); }
+  .st-nav a.active { background: rgba(30,58,138,.08); color: var(--ink); border-left-color: var(--primary-gold); font-weight: 600; }
+  [data-theme="dark"] .st-nav a.active { background: rgba(148,163,184,.12); }
+  .st-stack { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+  .st-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 96px; box-shadow: 0 1px 2px rgb(15 23 42 / .03); }
+  .st-head { padding: 1.25rem 1.5rem .9rem; border-bottom: 1px solid var(--line); }
+  .st-head h2 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--ink); margin: 0; scroll-margin-top: 96px; }
+  .st-head p { color: var(--muted); font-size: .86rem; margin: .25rem 0 0; }
+  .st-body { padding: 1.25rem 1.5rem; }
+  .st-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.5rem; border-top: 1px solid var(--line); background: rgba(100,116,139,.05); border-radius: 0 0 16px 16px; flex-wrap: wrap; }
+  .st-field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1.1rem; }
+  .st-field:last-child { margin-bottom: 0; }
+  .st-field label { font-size: .84rem; font-weight: 600; color: var(--ink); }
+  .st-input-wrap { position: relative; }
+  .st-input { width: 100%; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-white); color: var(--slate); font: inherit; font-size: .95rem; margin: 0; transition: border-color .15s, box-shadow .15s; }
+  [data-theme="dark"] .st-input { background: #0F172A; }
+  .st-input:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(30,58,138,.15); }
+  [data-theme="dark"] .st-input:focus { border-color: #60A5FA; box-shadow: 0 0 0 3px rgba(96,165,250,.2); }
+  .st-input.invalid { border-color: #EF4444; box-shadow: 0 0 0 3px rgba(239,68,68,.12); }
+  .st-input-wrap .st-input { padding-right: 2.8rem; }
+  .st-eye { position: absolute; right: .35rem; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); cursor: pointer; width: 36px; height: 36px; border-radius: 8px; }
+  .st-eye:hover { background: rgba(100,116,139,.12); }
+  .st-hint { font-size: .78rem; color: var(--muted); min-height: 1.1em; }
+  .st-hint.err { color: #DC2626; } .st-hint.ok { color: #059669; }
+  .st-meter { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; margin-top: .15rem; }
+  .st-meter span { height: 4px; border-radius: 4px; background: rgba(100,116,139,.2); transition: background .2s; }
+  .st-meter[data-s="1"] span:nth-child(-n+1) { background: #EF4444; }
+  .st-meter[data-s="2"] span:nth-child(-n+2) { background: #F59E0B; }
+  .st-meter[data-s="3"] span:nth-child(-n+3) { background: #84CC16; }
+  .st-meter[data-s="4"] span:nth-child(-n+4) { background: #10B981; }
+  .st-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font: inherit; font-weight: 600; font-size: .9rem; padding: .65rem 1.1rem; border-radius: 10px; border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: background .15s, box-shadow .15s; line-height: 1.2; white-space: nowrap; }
+  .st-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .st-btn.primary { background: var(--primary-blue); color: #fff; } .st-btn.primary:hover:not(:disabled) { background: #17307a; }
+  [data-theme="dark"] .st-btn.primary { background: #3b63d1; }
+  .st-btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); } .st-btn.ghost:hover:not(:disabled) { background: rgba(100,116,139,.1); }
+  .st-btn.gold { background: var(--primary-gold); color: #1f2937; } .st-btn.gold:hover:not(:disabled) { background: var(--primary-gold-light); }
+  .st-btn.danger { background: #DC2626; color: #fff; } .st-btn.danger:hover:not(:disabled) { background: #B91C1C; }
+  .spin { width: 15px; height: 15px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; display: inline-block; animation: stspin .7s linear infinite; }
+  @keyframes stspin { to { transform: rotate(360deg); } }
+  .st-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .st-row:first-child { border-top: 0; padding-top: 0; } .st-row:last-child { padding-bottom: 0; }
+  .st-row h3 { font-size: .95rem; color: var(--ink); margin: 0 0 .15rem; font-family: var(--font-body); font-weight: 600; }
+  .st-row p { font-size: .84rem; color: var(--muted); margin: 0; word-break: break-word; }
+  .st-chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 600; padding: .3rem .75rem; border-radius: 999px; background: rgba(100,116,139,.14); color: var(--slate); }
+  .st-chip.gold { background: rgba(245,158,11,.15); color: #B45309; } [data-theme="dark"] .st-chip.gold { color: #FBBF24; }
+  .st-plan { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(100,116,139,.05); }
+  .st-plan.premium { background: linear-gradient(135deg, rgba(245,158,11,.12), rgba(245,158,11,.03)); border-color: rgba(245,158,11,.35); }
+  .st-plan-ico { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(30,58,138,.09); color: #1E3A8A; flex: none; }
+  .st-plan.premium .st-plan-ico { background: var(--primary-gold); color: #1f2937; }
+  .st-plan strong { display: block; color: var(--ink); } .st-plan span { font-size: .86rem; color: var(--muted); }
+  .st-danger { border-color: rgba(239,68,68,.3); } .st-danger .st-head h2 { color: #DC2626; }
+  .st-list { margin: .6rem 0 1.1rem; padding-left: 1.1rem; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+  .st-list a { color: var(--ink); text-decoration: underline; }
+  .st-alert { display: flex; gap: .7rem; padding: .85rem 1rem; border-radius: 12px; background: rgba(239,68,68,.07); border: 1px solid rgba(239,68,68,.25); color: var(--slate); font-size: .88rem; line-height: 1.55; margin-bottom: 1rem; }
+  .st-alert i { color: #DC2626; margin-top: .2rem; }
+  .st-toasts { position: fixed; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; gap: .6rem; z-index: 3000; max-width: calc(100vw - 2.5rem); }
+  .st-toast { display: flex; gap: .7rem; padding: .8rem 1rem; border-radius: 12px; background: #0F172A; color: #F8FAFC; font-size: .9rem; box-shadow: 0 12px 30px -10px rgb(0 0 0 / .45); border-left: 4px solid #10B981; min-width: 240px; animation: sttoast .2s ease-out; }
+  .st-toast.error { border-left-color: #EF4444; }
+  @keyframes sttoast { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 860px) {
+    .st-layout { grid-template-columns: 1fr; gap: 1rem; }
+    .st-nav { position: sticky; top: 64px; z-index: 50; flex-direction: row; overflow-x: auto; background: var(--bg-light); padding: .5rem 1.25rem; margin: 0 -1.25rem; gap: .4rem; scrollbar-width: none; }
+    .st-nav::-webkit-scrollbar { display: none; }
+    .st-nav a { white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .9rem; background: var(--surface); font-size: .85rem; }
+    .st-nav a.active { border-color: var(--primary-gold); }
+  }
+  @media (max-width: 560px) {
+    .st { padding: 1.25rem .9rem 3rem; } .st-nav { margin: 0 -.9rem; padding-inline: .9rem; }
+    .st-head, .st-body, .st-foot { padding-inline: 1.1rem; } .st-foot .st-btn { width: 100%; }
+    .st-toasts { left: .9rem; right: .9rem; } .st-plan { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .st *, .st-toast { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
 <div id="nav-bar"></div>
-<main class="pv-main" id="main">
+<main class="st" id="main">
+  <h1 class="st-title">Account settings</h1>
+  <p class="st-sub" id="who">Manage your sign-in, plan and account.</p>
 
-<div class="pv-wrap">
-  <div class="pv-head" style="text-align:left;margin-bottom:var(--space-lg)"><h1>Account settings</h1><p id="who">Manage your password and account.</p></div>
-  <div class="pv-stack">
-    <section class="pv-card" aria-labelledby="pwH">
-      <h2 id="pwH">Change password</h2>
-      <form id="pwForm" novalidate>
-        <div class="pv-field"><label for="newPw">New password</label><input id="newPw" type="password" autocomplete="new-password" minlength="8" required><small>At least 8 characters.</small></div>
-        <div class="pv-field"><label for="newPw2">Confirm new password</label><input id="newPw2" type="password" autocomplete="new-password" required></div>
-        <label style="display:flex;gap:.5rem;align-items:center;margin-bottom:var(--space-md)"><input type="checkbox" id="showPw"> Show passwords</label>
-        <button type="submit" class="pv-btn pv-btn-blue" id="pwBtn">Update password</button>
-        <div id="pwErr" class="pv-msg" role="alert" hidden></div><div id="pwOk" class="pv-ok" role="status" hidden></div>
+  <div class="st-layout">
+    <nav class="st-nav" id="stNav" aria-label="Settings sections">
+      <a href="#accH" class="active"><i class="fas fa-user-shield"></i> Account</a>
+      <a href="#pwH"><i class="fas fa-key"></i> Password</a>
+      <a href="#planH"><i class="fas fa-crown"></i> Plan &amp; billing</a>
+      <a href="#delH"><i class="fas fa-triangle-exclamation"></i> Delete account</a>
+    </nav>
+
+    <div class="st-stack">
+      <section class="st-card" aria-labelledby="accH">
+        <div class="st-head"><h2 id="accH">Account</h2><p>Your sign-in details and sessions.</p></div>
+        <div class="st-body">
+          <div class="st-row"><div><h3>Email</h3><p id="accEmail">Loading…</p></div><a class="st-btn ghost" href="/pages/auth/profile.html"><i class="fas fa-user-pen"></i> Edit profile</a></div>
+          <div class="st-row"><div><h3>Sign out everywhere else</h3><p>Ends your sessions on all other devices. You stay signed in here.</p></div><button type="button" class="st-btn ghost" id="othersBtn"><i class="fas fa-laptop"></i> Sign out other devices</button></div>
+        </div>
+      </section>
+
+      <form class="st-card" id="pwForm" novalidate aria-labelledby="pwH">
+        <div class="st-head"><h2 id="pwH">Change password</h2><p>Choose a strong password you don’t use anywhere else.</p></div>
+        <div class="st-body">
+          <input type="text" name="username" autocomplete="username" hidden aria-hidden="true" tabindex="-1" id="pwUser">
+          <div class="st-field">
+            <label for="newPw">New password</label>
+            <div class="st-input-wrap"><input class="st-input" id="newPw" type="password" autocomplete="new-password" minlength="8" required>
+              <button type="button" class="st-eye" data-eye="newPw" aria-label="Show password"><i class="fas fa-eye"></i></button></div>
+            <div class="st-meter" id="meter" data-s="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="st-hint" id="pwHint">At least 8 characters. A mix of letters, numbers and symbols is stronger.</div>
+          </div>
+          <div class="st-field">
+            <label for="newPw2">Confirm new password</label>
+            <div class="st-input-wrap"><input class="st-input" id="newPw2" type="password" autocomplete="new-password" required>
+              <button type="button" class="st-eye" data-eye="newPw2" aria-label="Show password"><i class="fas fa-eye"></i></button></div>
+            <div class="st-hint" id="pw2Hint"></div>
+          </div>
+        </div>
+        <div class="st-foot"><span class="st-hint" id="pwMsg" role="status"></span><button type="submit" class="st-btn primary" id="pwBtn" disabled><i class="fas fa-lock"></i> Update password</button></div>
       </form>
-    </section>
-    <section class="pv-card" aria-labelledby="planH">
-      <h2 id="planH">Plan &amp; billing</h2>
-      <p id="planText" class="pv-note" style="margin:0 0 1rem">Loading&hellip;</p>
-      <a class="pv-btn pv-btn-outline" href="/pages/premium/billing.html">Premium &amp; billing</a>
-    </section>
-    <section class="pv-card pv-danger" aria-labelledby="delH">
-      <h2 id="delH">Delete account</h2>
-      <p class="pv-note" style="margin:0 0 .6rem">This permanently deletes your profile, CBT results, saved resources, study goals, achievements and notifications. It cannot be undone.</p>
-      <ul class="pv-note" style="margin:0 0 1rem;padding-left:1.1rem"><li>Any remaining Premium time is forfeited and not refunded.</li><li>Payment records are kept, without your name or profile link, for accounting as described in our <a class="pv-link" href="/pages/legal/Policy.html">Privacy Policy</a>.</li></ul>
-      <div class="pv-field"><label for="delConfirm">Type DELETE to confirm</label><input id="delConfirm" type="text" autocomplete="off" autocapitalize="characters"></div>
-      <button type="button" class="pv-btn pv-btn-danger" id="delBtn" disabled>Delete my account</button>
-      <div id="delErr" class="pv-msg" role="alert" hidden></div>
-    </section>
-  </div>
-</div>
 
+      <section class="st-card" aria-labelledby="planH">
+        <div class="st-head"><h2 id="planH">Plan &amp; billing</h2><p>Your current subscription.</p></div>
+        <div class="st-body">
+          <div class="st-plan" id="planBox"><div class="st-plan-ico"><i class="fas fa-graduation-cap"></i></div><div style="flex:1"><strong id="planName">Loading…</strong><span id="planText"></span></div>
+            <a class="st-btn ghost" id="planBtn" href="/pages/premium/billing.html">Billing</a></div>
+        </div>
+      </section>
+
+      <section class="st-card st-danger" aria-labelledby="delH">
+        <div class="st-head"><h2 id="delH">Delete account</h2><p>Permanently remove your account and data.</p></div>
+        <div class="st-body">
+          <div class="st-alert"><i class="fas fa-triangle-exclamation"></i><div>This permanently deletes your profile, CBT results, saved resources, study goals, achievements and notifications. <strong>It cannot be undone.</strong></div></div>
+          <ul class="st-list" style="margin-top:0"><li>Any remaining Premium time is forfeited and not refunded.</li><li>Payment records are kept, without your name or profile link, for accounting as described in our <a href="/pages/legal/Policy.html">Privacy Policy</a>.</li></ul>
+          <div class="st-field"><label for="delConfirm">Type <strong>DELETE</strong> to confirm</label><input class="st-input" id="delConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE"></div>
+          <div class="st-hint err" id="delErr" role="alert"></div>
+        </div>
+        <div class="st-foot"><span class="st-hint">Staff accounts must be removed by another administrator.</span><button type="button" class="st-btn danger" id="delBtn" disabled><i class="fas fa-trash-can"></i> Delete my account</button></div>
+      </section>
+    </div>
+  </div>
 </main>
+<div class="st-toasts" id="toasts" aria-live="polite"></div>
 <div id="footer"></div>
 <script src="/js/core/supabase-config.js"></script>
 <script src="/js/core/auth.js"></script>
@@ -59,50 +174,120 @@
 fetch("/components/navbar.html").then(r => r.text()).then(h => {
   document.getElementById("nav-bar").innerHTML = h;
   const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
-});
+}).catch(() => {});
 fetch("/components/footer.html").then(r => r.text()).then(h => {
   document.getElementById("footer").innerHTML = h;
   const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
-});
+}).catch(() => {});
+try { if (localStorage.getItem('aceVarsityAuthDark') === 'enabled') document.documentElement.setAttribute('data-theme', 'dark'); } catch (_) {}
 </script>
 <script>
 (async function () {
+  const $ = (id) => document.getElementById(id);
+  function toast(msg, type) {
+    const t = document.createElement('div'); t.className = 'st-toast ' + (type || ''); t.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    const i = document.createElement('i'); i.className = 'fas ' + (type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check');
+    const s = document.createElement('span'); s.textContent = msg; t.append(i, s); $('toasts').appendChild(t);
+    setTimeout(() => { t.style.transition = 'opacity .3s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, type === 'error' ? 6000 : 3500);
+  }
+  function busy(btn, on, label) {
+    if (on) { btn.dataset.h = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> ' + label; }
+    else if (btn.dataset.h) { btn.innerHTML = btn.dataset.h; delete btn.dataset.h; }
+  }
+
+  // section nav scroll-spy (runs even before auth resolves)
+  const links = [...document.querySelectorAll('#stNav a')], targets = links.map(a => $(a.getAttribute('href').slice(1)));
+  function spy() {
+    let idx = 0; const y = window.scrollY + 150;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = targets.length - 1;
+    links.forEach((a, i) => a.classList.toggle('active', i === idx));
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+
   if (!(await requireAuth())) return;
   const c = await AVPremium.sb();
   const u = (await getCurrentUser()).user;
-  if (u && u.email) document.getElementById('who').textContent = 'Signed in as ' + u.email;
-  const st = await AVPremium.getStatus().catch(() => null);
-  document.getElementById('planText').textContent = st && st.active
-    ? 'You have Premium' + (st.expiresAt ? ' until ' + AVPremium.dateText(st.expiresAt) : '') + '.' : 'You are on the free plan.';
+  if (u && u.email) { $('who').textContent = 'Signed in as ' + u.email; $('accEmail').textContent = u.email; $('pwUser').value = u.email; }
 
-  const f = document.getElementById('pwForm'), err = document.getElementById('pwErr'), ok = document.getElementById('pwOk');
-  document.getElementById('showPw').addEventListener('change', function () { ['newPw', 'newPw2'].forEach(id => { document.getElementById(id).type = this.checked ? 'text' : 'password'; }); });
-  f.addEventListener('submit', async function (e) {
-    e.preventDefault(); err.hidden = true; ok.hidden = true;
-    const a = document.getElementById('newPw').value, b = document.getElementById('newPw2').value;
-    if (a.length < 8) { err.textContent = 'Your password must be at least 8 characters.'; err.hidden = false; return; }
-    if (a !== b) { err.textContent = 'The two passwords do not match.'; err.hidden = false; return; }
-    const btn = document.getElementById('pwBtn'); btn.disabled = true;
-    const r = await c.auth.updateUser({ password: a });
-    btn.disabled = false;
-    if (r.error) { err.textContent = /same|different/i.test(r.error.message) ? 'Choose a password you have not used before.' : 'We could not change your password. Log out, log in again, then retry.'; err.hidden = false; return; }
-    f.reset(); ok.textContent = 'Your password has been updated.'; ok.hidden = false;
+  // ---- plan ----
+  const st = await AVPremium.getStatus().catch(() => null);
+  const box = $('planBox');
+  if (st && st.active) {
+    box.classList.add('premium'); box.querySelector('.st-plan-ico i').className = 'fas fa-crown';
+    $('planName').textContent = 'Ace Varsity Premium';
+    $('planText').textContent = st.expiresAt ? 'Active until ' + AVPremium.dateText(st.expiresAt) : 'Active';
+    $('planBtn').textContent = 'Manage billing';
+  } else {
+    $('planName').textContent = 'Free plan';
+    $('planText').textContent = 'Upgrade for unlimited access to premium resources and CBT.';
+    $('planBtn').className = 'st-btn gold'; $('planBtn').innerHTML = '<i class="fas fa-crown"></i> Go Premium'; $('planBtn').href = '/pages/premium/pricing.html';
+  }
+
+  // ---- other devices ----
+  $('othersBtn').addEventListener('click', async function () {
+    busy(this, true, 'Signing out…');
+    try { const r = await c.auth.signOut({ scope: 'others' }); if (r.error) throw r.error; toast('Signed out of all other devices'); }
+    catch (_) { toast('We could not sign out other devices. Please try again.', 'error'); }
+    finally { busy(this, false); }
   });
 
-  const conf = document.getElementById('delConfirm'), del = document.getElementById('delBtn'), dErr = document.getElementById('delErr');
-  conf.addEventListener('input', () => { del.disabled = conf.value.trim() !== 'DELETE'; });
+  // ---- password ----
+  const f = $('pwForm'), p1 = $('newPw'), p2 = $('newPw2'), btn = $('pwBtn');
+  document.querySelectorAll('.st-eye').forEach(b => b.addEventListener('click', () => {
+    const inp = $(b.dataset.eye), show = inp.type === 'password'; inp.type = show ? 'text' : 'password';
+    b.querySelector('i').className = 'fas ' + (show ? 'fa-eye-slash' : 'fa-eye'); b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  }));
+  function score(v) {
+    if (!v) return 0; let s = 0;
+    if (v.length >= 8) s++; if (v.length >= 12) s++;
+    if (/[a-z]/.test(v) && /[A-Z]/.test(v)) s++; if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) s++;
+    return v.length < 8 ? Math.min(s, 1) : Math.max(1, Math.min(4, s));
+  }
+  function check() {
+    const a = p1.value, b = p2.value;
+    $('meter').dataset.s = String(score(a));
+    const hint = $('pwHint'), h2 = $('pw2Hint');
+    hint.className = 'st-hint'; h2.className = 'st-hint'; p1.classList.remove('invalid'); p2.classList.remove('invalid');
+    if (a && a.length < 8) { hint.className = 'st-hint err'; hint.textContent = 'Use at least 8 characters (' + a.length + '/8).'; }
+    else hint.textContent = 'At least 8 characters. A mix of letters, numbers and symbols is stronger.';
+    if (b && a !== b) { h2.className = 'st-hint err'; h2.textContent = 'Passwords do not match yet.'; }
+    else if (b && a === b) { h2.className = 'st-hint ok'; h2.textContent = 'Passwords match.'; } else h2.textContent = '';
+    btn.disabled = !(a.length >= 8 && a === b);
+  }
+  p1.addEventListener('input', check); p2.addEventListener('input', check);
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const a = p1.value, b = p2.value, msg = $('pwMsg');
+    msg.className = 'st-hint'; msg.textContent = '';
+    if (a.length < 8) { p1.classList.add('invalid'); p1.focus(); return; }
+    if (a !== b) { p2.classList.add('invalid'); p2.focus(); return; }
+    busy(btn, true, 'Updating…');
+    const r = await c.auth.updateUser({ password: a }).catch(() => ({ error: { message: 'network' } }));
+    busy(btn, false);
+    if (r.error) {
+      const m = /same|different/i.test(r.error.message) ? 'Choose a password you have not used before.' : 'We could not change your password. Log out, log in again, then retry.';
+      msg.className = 'st-hint err'; msg.textContent = m; toast(m, 'error'); check(); return;
+    }
+    f.reset(); check(); toast('Your password has been updated');
+  });
+
+  // ---- delete ----
+  const conf = $('delConfirm'), del = $('delBtn'), dErr = $('delErr');
+  conf.addEventListener('input', () => { del.disabled = conf.value.trim() !== 'DELETE'; dErr.textContent = ''; });
   del.addEventListener('click', async function () {
-    dErr.hidden = true; del.disabled = true; del.textContent = 'Deleting\u2026';
+    if (conf.value.trim() !== 'DELETE') return;
+    dErr.textContent = ''; busy(del, true, 'Deleting…');
     try {
       await AVPremium.invoke('delete-account', { confirm: 'DELETE' });
       await c.auth.signOut().catch(() => {});
       location.href = '/?account_deleted=1';
     } catch (e) {
-      del.textContent = 'Delete my account'; del.disabled = false;
+      busy(del, false); del.disabled = conf.value.trim() !== 'DELETE';
       dErr.textContent = e.code === 'staff_account' ? 'Staff accounts must be removed by another administrator.' : 'We could not delete your account. Please try again or contact support.';
-      dErr.hidden = false;
     }
   });
+  spy();
 })();
 </script>
 </body>
