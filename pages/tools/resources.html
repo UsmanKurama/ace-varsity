@@ -12,6 +12,7 @@
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A8A">
   <!-- Page Title -->
 <title>Free Past Questions & Study Resources | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/pages/tools/resources.html">
@@ -37,282 +38,7 @@
   <link rel="stylesheet" href="../../css/main-style.css">
   <link rel="stylesheet" href="../../css/components/navbar.css">
   <link rel="stylesheet" href="../../css/components/footer.css">
-  <style>
-    /* ============================================
-       RESOURCE LIBRARY PAGE STYLES
-       ============================================ */
-    
-    /* Hero */
-    .library-hero {
-      background: linear-gradient(135deg, var(--primary-blue) 0%, #2b4a9e 100%);
-      color: white;
-      padding: var(--space-2xl) 0;
-      text-align: center;
-      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-      margin-bottom: var(--space-xl);
-    }
-    .library-hero h1 { color: white; margin-bottom: var(--space-sm); }
-    .library-hero h1 i { color: var(--primary-gold); margin-right: 10px; }
-    .library-hero p { color: rgba(255,255,255,0.85); max-width: 700px; margin: 0 auto; }
-
-    /* Stats Banner */
-    .stats-banner {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: var(--space-md);
-      background: var(--bg-white);
-      border-radius: var(--radius-lg);
-      padding: var(--space-lg);
-      margin-bottom: var(--space-xl);
-      border: 1px solid var(--border-light);
-      text-align: center;
-    }
-    .stats-banner .stat-number {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--primary-gold);
-    }
-    .stats-banner .stat-label {
-      font-size: 0.75rem;
-      color: var(--slate-light);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    /* Filter & Search */
-    .filter-section {
-      background: var(--bg-white);
-      border-radius: var(--radius-lg);
-      padding: var(--space-lg);
-      margin-bottom: var(--space-xl);
-      border: 1px solid var(--border-light);
-    }
-    .filter-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr auto;
-      gap: var(--space-md);
-      align-items: end;
-    }
-    @media (max-width: 768px) {
-      .filter-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: var(--space-sm);
-      }
-    }
-    @media (max-width: 480px) {
-      .filter-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .filter-group label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.8rem;
-      margin-bottom: 6px;
-      color: var(--slate);
-    }
-    .filter-group input,
-    .filter-group select {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      background: var(--bg-white);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      transition: 0.2s;
-    }
-    .filter-group input:focus,
-    .filter-group select:focus {
-      outline: none;
-      border-color: var(--primary-gold);
-      box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
-    }
-    .filter-group .btn-reset {
-      background: transparent;
-      border: 1px solid var(--primary-gold);
-      color: var(--primary-gold);
-      padding: 10px 20px;
-      border-radius: var(--radius-full);
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-      white-space: nowrap;
-    }
-    .filter-group .btn-reset:hover {
-      background: var(--primary-gold);
-      color: var(--primary-blue);
-    }
-
-    /* Resources Grid - 2 on mobile, 3 on tablet, 4 on desktop */
-    .resources-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--space-lg);
-      margin-top: var(--space-xl);
-    }
-    @media (min-width: 768px) {
-      .resources-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-    @media (min-width: 1024px) {
-      .resources-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    /* Resource Card */
-    .resource-card {
-      background: var(--bg-white);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-light);
-      padding: var(--space-lg);
-      transition: all 0.3s;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-    }
-    .resource-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary-gold), var(--primary-gold-light));
-      transform: scaleX(0);
-      transition: transform 0.3s;
-    }
-    .resource-card:hover::before {
-      transform: scaleX(1);
-    }
-    .resource-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--primary-gold);
-    }
-    .resource-code {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--primary-gold);
-      background: rgba(245,158,11,0.1);
-      padding: 0.2rem 0.8rem;
-      border-radius: var(--radius-full);
-      display: inline-block;
-      margin-bottom: var(--space-sm);
-      align-self: flex-start;
-    }
-    .resource-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primary-blue);
-      margin-bottom: var(--space-xs);
-      line-height: 1.3;
-    }
-    .resource-level {
-      font-size: 0.7rem;
-      color: var(--slate-light);
-      margin-bottom: var(--space-sm);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .resource-level i { color: var(--primary-gold); }
-    .resource-desc {
-      font-size: 0.8rem;
-      color: var(--slate-light);
-      margin-bottom: var(--space-md);
-      line-height: 1.5;
-      flex: 1;
-    }
-    .resource-actions {
-      display: flex;
-      justify-content: center;
-      margin-top: auto;
-    }
-    .resource-actions .btn-view {
-      padding: 0.5rem 1.2rem;
-      border-radius: var(--radius-full);
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--primary-gold);
-      color: var(--primary-blue);
-      width: 100%;
-      justify-content: center;
-      text-decoration: none;
-    }
-    .resource-actions .btn-view:hover {
-      background: var(--primary-gold-dark);
-      transform: translateY(-2px);
-    }
-    .resource-actions .btn-view i { font-size: 0.8rem; }
-
-    /* No Results */
-    .no-results {
-      text-align: center;
-      padding: var(--space-2xl);
-      background: var(--bg-white);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-light);
-      grid-column: 1 / -1;
-    }
-    .no-results i {
-      font-size: 2.5rem;
-      color: var(--primary-gold);
-      opacity: 0.4;
-      margin-bottom: var(--space-md);
-    }
-    .no-results h3 { margin-bottom: var(--space-sm); }
-    .no-results p { color: var(--slate-light); }
-
-    /* Note Banner */
-    .note-banner {
-      background: linear-gradient(135deg, var(--soft-blue) 0%, rgba(245,158,11,0.08) 100%);
-      border-radius: var(--radius-lg);
-      padding: var(--space-lg);
-      margin-top: var(--space-xl);
-      border: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-    }
-    .note-banner i {
-      font-size: 2rem;
-      color: var(--primary-gold);
-    }
-    .note-banner h4 { margin-bottom: 0.2rem; }
-    .note-banner p { font-size: 0.85rem; color: var(--slate-light); margin: 0; }
-    .note-banner .btn {
-      margin-left: auto;
-      background: var(--primary-gold);
-      color: var(--primary-blue);
-      padding: 0.5rem 1.5rem;
-      border-radius: var(--radius-full);
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .note-banner .btn:hover {
-      background: var(--primary-gold-dark);
-      transform: translateY(-2px);
-    }
-    @media (max-width: 640px) {
-      .note-banner { flex-direction: column; text-align: center; }
-      .note-banner .btn { margin-left: 0; }
-    }
-
-    /* No generic footer style here – relies on footer.css */
-  </style>
+  <link rel="stylesheet" href="../../css/pages/tools/resources.css">
   
   <script type="application/ld+json">
 {
@@ -336,72 +62,78 @@
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body class="res">
 
   <!-- nav-bar -->
   <div id="nav-bar"></div>
 
-  <main>
-    <!-- Hero -->
-    <section class="library-hero">
+  <main id="main">
+    <!-- Hero with primary search -->
+    <section class="rs-hero" aria-labelledby="res-title">
       <div class="container">
-        <h1><i class="fas fa-book-open"></i> Academic Resource Library</h1>
-        <p>Access complete course materials, past questions, handouts, and lecture notes for all UNIMAID faculties and departments.</p>
+        <nav class="rs-crumbs" aria-label="Breadcrumb">
+          <a href="/index.html">Home</a><i class="fas fa-chevron-right" aria-hidden="true" style="font-size:.6rem"></i><span aria-current="page">Resources</span>
+        </nav>
+        <h1 id="res-title">Find study materials for <em>your course</em></h1>
+        <p class="rs-hero__lead">Browse the course library for UNIMAID faculties and departments. Search by course code or title, then narrow by faculty and level.</p>
+        <div class="rs-search" role="search">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <label for="searchInput" class="rs-sr">Search courses</label>
+          <input type="search" id="searchInput" placeholder="Course code or title, e.g. CSC 101" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="rs-search__clear" id="clearSearchBtn" aria-label="Clear search" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <div class="rs-stats" id="statsRow" hidden aria-label="Library summary">
+          <span class="rs-stat"><b id="totalCourses">0</b> courses</span>
+          <span class="rs-stat"><b id="totalFaculties">0</b> faculties</span>
+          <span class="rs-stat"><b id="totalDepartments">0</b> departments</span>
+          <span class="rs-stat"><b id="totalLevels">0</b> levels</span>
+        </div>
       </div>
     </section>
 
+    <!-- Sticky filters -->
+    <div class="rs-toolbar">
+      <div class="container">
+        <div class="rs-toolbar__row">
+          <div class="rs-select">
+            <label for="facultyFilter" class="rs-sr">Faculty</label>
+            <select id="facultyFilter"><option value="all">All faculties</option></select>
+          </div>
+          <div class="rs-levels" id="levelChips" role="group" aria-label="Filter by level">
+            <button type="button" class="rs-chip" data-level="all" aria-pressed="true">All levels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="container">
-      <!-- Stats Banner -->
-      <div class="stats-banner">
-        <div><div class="stat-number" id="totalCourses">0</div><div class="stat-label">Total Courses</div></div>
-        <div><div class="stat-number" id="totalFaculties">0</div><div class="stat-label">Faculties</div></div>
-        <div><div class="stat-number" id="totalLevels">0</div><div class="stat-label">Levels</div></div>
-        <div><div class="stat-number" id="totalDepartments">0</div><div class="stat-label">Departments</div></div>
+      <div class="rs-meta">
+        <p class="rs-count" id="resultCount" role="status" aria-live="polite">Loading courses…</p>
+        <button type="button" class="rs-reset" id="resetFiltersBtn" hidden>Clear all filters</button>
       </div>
 
-      <!-- Filter Section -->
-      <div class="filter-section">
-        <div class="filter-grid">
-          <div class="filter-group">
-            <label for="searchInput"><i class="fas fa-search"></i> Search Course</label>
-            <input type="text" id="searchInput" placeholder="e.g., CSC 101 or Python">
-          </div>
-          <div class="filter-group">
-            <label for="facultyFilter"><i class="fas fa-building"></i> Faculty</label>
-            <select id="facultyFilter">
-              <option value="all">All Faculties</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="levelFilter"><i class="fas fa-layer-group"></i> Level</label>
-            <select id="levelFilter">
-              <option value="all">All Levels</option>
-              <option value="100">100 Level</option>
-              <option value="200">200 Level</option>
-              <option value="300">300 Level</option>
-              <option value="400">400 Level</option>
-              <option value="500">500 Level</option>
-              <option value="600">600 Level</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <button id="resetFiltersBtn" class="btn-reset"><i class="fas fa-undo-alt"></i> Reset</button>
-          </div>
+      <div class="rs-notice" id="materialsNotice" hidden>
+        <i class="fas fa-circle-info" aria-hidden="true"></i>
+        <div>Course materials are being added gradually. You can already find your course below; if you have past questions or notes to share, <a href="/pages/company/contribute.html">contribute materials</a>.</div>
+      </div>
+
+      <section class="rs-results" aria-label="Courses">
+        <div id="resourcesGrid" class="rs-grid" aria-busy="true"></div>
+        <div class="rs-more" id="moreWrap" hidden>
+          <button type="button" class="rs-btn" id="loadMoreBtn"></button>
         </div>
-      </div>
 
-      <!-- Resources Grid -->
-      <div id="resourcesGrid" class="resources-grid"></div>
-
-      <!-- Note Banner for Missing Materials -->
-      <div class="note-banner">
-        <i class="fas fa-info-circle"></i>
-        <div>
-          <h4>📚 Don't See Your Course?</h4>
-          <p>We're continuously adding new materials. If your course isn't listed, let us know and we'll prioritize it.</p>
-        </div>
-        <button class="btn" id="requestCourseBtn"><i class="fas fa-paper-plane"></i> Request Course</button>
-      </div>
+        <aside class="rs-cta" aria-labelledby="cta-title">
+          <div>
+            <h2 id="cta-title">Don&rsquo;t see your course?</h2>
+            <p>Tell us what you need and we&rsquo;ll prioritise it, or help the community by contributing your own materials.</p>
+          </div>
+          <div class="rs-cta__actions">
+            <a class="rs-btn rs-btn--gold" href="/pages/company/course-request.html"><i class="fas fa-paper-plane" aria-hidden="true"></i> Request a course</a>
+            <a class="rs-btn" href="/pages/company/contribute.html"><i class="fas fa-upload" aria-hidden="true"></i> Contribute</a>
+          </div>
+        </aside>
+      </section>
     </div>
   </main>
 
@@ -413,6 +145,7 @@
   <script src="../../js/core/supabase-config.js"></script>
   <script src="../../js/core/auth.js"></script>
   <script>
+    // ---------- Shared components ----------
     fetch("../../components/navbar.html")
       .then(res => res.text())
       .then(data => {
@@ -421,20 +154,62 @@
         navScript.src = "../../js/components/navbar.js";
         document.body.appendChild(navScript);
       });
-
     fetch("../../components/footer.html")
       .then(res => res.text())
-      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
-    // ============================================================
-    // COMPLETE UNIMAID COURSES DATABASE WITH FULL PARAMETERS
-    // ============================================================
+      .then(data => {
+        document.getElementById("footer").innerHTML = data;
+        const s = document.createElement('script');
+        s.src = "../../js/components/footer.js";
+        document.body.appendChild(s);
+      });
 
-    // Course data now lives in Supabase (courses/academic_departments/
-    // faculties tables) instead of being hardcoded here.
+    // ---------- State & elements ----------
+    const PAGE_SIZE = 24;
+    const ACCENTS = ['#1E3A8A', '#6D28D9', '#0F766E', '#B45309', '#BE123C', '#0369A1', '#4D7C0F'];
     let courses = [];
+    let visible = PAGE_SIZE;
+    let activeLevel = 'all';
+
+    const grid = document.getElementById('resourcesGrid');
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const facultyFilter = document.getElementById('facultyFilter');
+    const levelChips = document.getElementById('levelChips');
+    const resetBtn = document.getElementById('resetFiltersBtn');
+    const countEl = document.getElementById('resultCount');
+    const moreWrap = document.getElementById('moreWrap');
+    const moreBtn = document.getElementById('loadMoreBtn');
+
+    // Course data comes from the database, so always escape before
+    // putting it into markup.
+    const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, ch => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+    ));
+    const accentFor = name => {
+      let h = 0;
+      for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      return ACCENTS[h % ACCENTS.length];
+    };
+
+    // ---------- Loading / error / empty states ----------
+    function showSkeleton() {
+      grid.setAttribute('aria-busy', 'true');
+      grid.innerHTML = Array.from({ length: 8 }, () => '<div class="rs-skel" aria-hidden="true"></div>').join('');
+    }
+    function showState(icon, title, text, actionsHtml) {
+      grid.setAttribute('aria-busy', 'false');
+      grid.innerHTML = `
+        <div class="rs-state">
+          <div class="rs-state__ico"><i class="fas ${icon}" aria-hidden="true"></i></div>
+          <h3>${title}</h3>
+          <p>${text}</p>
+          ${actionsHtml ? `<div class="rs-actions">${actionsHtml}</div>` : ''}
+        </div>`;
+      moreWrap.hidden = true;
+    }
 
     async function loadCourses() {
-      resourceGrid.innerHTML = '<div class="no-results"><i class="fas fa-spinner fa-pulse"></i><p>Loading course library…</p></div>';
+      showSkeleton();
       try {
         await window.supabaseReady.catch(() => {});
         if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
@@ -451,173 +226,148 @@
           .order('code', { ascending: true });
         if (error) throw error;
 
-        courses = (data || []).map(c => {
-          const faculty = c.department?.faculty?.name || 'General';
-          const dept = c.department?.name || '';
-          const level = c.level?.name || '';
-          return {
-            code: c.code,
-            title: c.title,
-            faculty: faculty,
-            level: level,
-            dept: dept,
-            desc: c.description || '',
-            // NOTE: real per-course files (past_questions/lecture_notes/
-            // handouts) haven't been uploaded yet for any course. This
-            // used to link every single course to the same unrelated
-            // placeholder PDF (a JAMB Art syllabus with uncertain
-            // copyright provenance) — misleading, since e.g. clicking
-            // "View" on a Law course returned an Art syllabus. Now
-            // honestly shows a "not yet available" state until real
-            // files exist.
-            hasMaterial: false
-          };
-        });
-
-        initCourseLibraryUI();
+        courses = (data || []).map(c => ({
+          code: c.code || '',
+          title: c.title || '',
+          faculty: c.department?.faculty?.name || 'General',
+          level: c.level?.name || '',
+          dept: c.department?.name || '',
+          desc: c.description || '',
+          // Real per-course files have not been uploaded yet, so every
+          // course honestly shows "coming soon" instead of linking to
+          // an unrelated placeholder file.
+          hasMaterial: false
+        }));
+        initUI();
       } catch (err) {
         console.error('Error loading course library:', err);
-        resourceGrid.innerHTML = '<div class="no-results"><i class="fas fa-triangle-exclamation"></i><p>Could not load the course library. Please refresh the page.</p></div>';
+        countEl.textContent = '';
+        showState('fa-triangle-exclamation', 'Could not load the course library',
+          'Check your connection and try again.',
+          '<button type="button" class="rs-btn rs-btn--gold" id="retryBtn"><i class="fas fa-rotate-right" aria-hidden="true"></i> Try again</button>');
+        document.getElementById('retryBtn').addEventListener('click', loadCourses);
       }
     }
 
-    // ============================================================
-    // RENDER FUNCTIONS
-    // ============================================================
-
-    const resourceGrid = document.getElementById('resourcesGrid');
-    const searchInput = document.getElementById('searchInput');
-    const facultyFilter = document.getElementById('facultyFilter');
-    const levelFilter = document.getElementById('levelFilter');
-    const resetBtn = document.getElementById('resetFiltersBtn');
-
-    // Called once courses[] has been fetched from Supabase — populates
-    // the faculty filter and stats banner, then does the first render.
-    function initCourseLibraryUI() {
-      facultyFilter.querySelectorAll('option:not([value="all"])').forEach(opt => opt.remove());
+    function initUI() {
       const faculties = [...new Set(courses.map(c => c.faculty))].sort();
+      facultyFilter.querySelectorAll('option:not([value="all"])').forEach(o => o.remove());
       faculties.forEach(f => {
-        const opt = document.createElement('option');
-        opt.value = f;
-        opt.textContent = f;
-        facultyFilter.appendChild(opt);
+        const o = document.createElement('option');
+        o.value = f; o.textContent = f;
+        facultyFilter.appendChild(o);
       });
 
-      document.getElementById('totalCourses').textContent = courses.length;
-      document.getElementById('totalFaculties').textContent = faculties.length;
-      const levels = [...new Set(courses.map(c => c.level))];
-      document.getElementById('totalLevels').textContent = levels.length;
-      const depts = [...new Set(courses.map(c => c.dept))];
-      document.getElementById('totalDepartments').textContent = depts.length;
+      const levels = [...new Set(courses.map(c => c.level).filter(Boolean))]
+        .sort((a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0));
+      levelChips.innerHTML = '<button type="button" class="rs-chip" data-level="all" aria-pressed="true">All levels</button>' +
+        levels.map(l => `<button type="button" class="rs-chip" data-level="${esc(l)}" aria-pressed="false">${esc(l)}${/^\d+$/.test(l) ? ' L' : ''}</button>`).join('');
 
+      document.getElementById('totalCourses').textContent = courses.length.toLocaleString();
+      document.getElementById('totalFaculties').textContent = faculties.length;
+      document.getElementById('totalLevels').textContent = levels.length;
+      document.getElementById('totalDepartments').textContent = new Set(courses.map(c => c.dept).filter(Boolean)).size;
+      document.getElementById('statsRow').hidden = courses.length === 0;
+      document.getElementById('materialsNotice').hidden = courses.some(c => c.hasMaterial);
+
+      // Support deep links like ?q=csc
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) searchInput.value = q;
       applyFilters();
     }
 
-    // Render cards
-    function renderCourses(filtered) {
-      if (filtered.length === 0) {
-        resourceGrid.innerHTML = `
-          <div class="no-results">
-            <i class="fas fa-search"></i>
-            <h3>No courses found</h3>
-            <p>Try adjusting your search or filters. We're adding new materials regularly.</p>
+    // ---------- Rendering ----------
+    function cardHtml(c) {
+      const status = c.hasMaterial
+        ? '<span class="rs-status rs-status--ready">Materials available</span>'
+        : '<span class="rs-status">Materials coming soon</span>';
+      const action = c.hasMaterial
+        ? `<a class="rs-link rs-link--primary" href="${esc(c.link)}">Open <i class="fas fa-arrow-right" aria-hidden="true"></i></a>`
+        : `<a class="rs-link" href="/pages/company/contribute.html" aria-label="Contribute materials for ${esc(c.code)}"><i class="fas fa-upload" aria-hidden="true"></i> Contribute</a>`;
+      return `
+        <article class="rs-card" style="--accent:${accentFor(c.faculty)}">
+          <div class="rs-card__top">
+            <span class="rs-code">${esc(c.code)}</span>
+            ${c.level ? `<span class="rs-level">${esc(c.level)} Level</span>` : ''}
           </div>
-        `;
+          <h3>${esc(c.title)}</h3>
+          <p class="rs-card__dept">${esc(c.dept || c.faculty)}</p>
+          ${c.desc ? `<p class="rs-card__desc">${esc(c.desc)}</p>` : ''}
+          <div class="rs-card__foot">${status}${action}</div>
+        </article>`;
+    }
+
+    let filtered = [];
+    function render() {
+      grid.setAttribute('aria-busy', 'false');
+      const shown = filtered.slice(0, visible);
+      const total = courses.length;
+      const isFiltered = searchInput.value.trim() || facultyFilter.value !== 'all' || activeLevel !== 'all';
+      resetBtn.hidden = !isFiltered;
+      clearBtn.hidden = !searchInput.value;
+
+      if (filtered.length === 0) {
+        countEl.textContent = 'No matching courses';
+        showState('fa-magnifying-glass', 'No courses found',
+          'Try a different code or keyword, or clear your filters. If your course is missing, you can request it.',
+          '<button type="button" class="rs-btn" id="emptyReset">Clear filters</button><a class="rs-btn rs-btn--gold" href="/pages/company/course-request.html">Request a course</a>');
+        document.getElementById('emptyReset').addEventListener('click', resetFilters);
         return;
       }
 
-      resourceGrid.innerHTML = filtered.map(course => `
-        <div class="resource-card">
-          <span class="resource-code">${course.code}</span>
-          <h4 class="resource-title">${course.title}</h4>
-          <div class="resource-level"><i class="fas fa-layer-group"></i> ${course.level} Level · ${course.dept}</div>
-          <p class="resource-desc">${course.desc}</p>
-          <div class="resource-actions">
-            ${course.hasMaterial
-              ? `<a href="${course.link}" class="btn-view"><i class="fas fa-eye"></i> View</a>`
-              : `<span class="btn-view" style="opacity:0.6;cursor:default;pointer-events:none;"><i class="fas fa-clock"></i> Materials coming soon</span>
-                 <a href="/pages/company/contribute.html" class="btn-view" style="margin-left:0.4rem;"><i class="fas fa-upload"></i> Contribute this</a>`
-            }
-          </div>
-        </div>
-      `).join('');
+      countEl.innerHTML = `Showing <b>${shown.length.toLocaleString()}</b> of <b>${filtered.length.toLocaleString()}</b> ${filtered.length === 1 ? 'course' : 'courses'}` +
+        (isFiltered && filtered.length !== total ? ` (from ${total.toLocaleString()})` : '');
+      grid.innerHTML = shown.map(cardHtml).join('');
+      const remaining = filtered.length - shown.length;
+      moreWrap.hidden = remaining <= 0;
+      if (remaining > 0) moreBtn.textContent = `Show ${Math.min(PAGE_SIZE, remaining)} more`;
     }
 
-    // Filter logic
     function applyFilters() {
-      const search = searchInput.value.toLowerCase().trim();
+      const q = searchInput.value.toLowerCase().trim();
       const faculty = facultyFilter.value;
-      const level = levelFilter.value;
-
-      const filtered = courses.filter(c => {
-        const matchSearch = search === '' || 
-          c.code.toLowerCase().includes(search) || 
-          c.title.toLowerCase().includes(search) ||
-          c.desc.toLowerCase().includes(search);
-        const matchFaculty = faculty === 'all' || c.faculty === faculty;
-        const matchLevel = level === 'all' || c.level === level;
-        return matchSearch && matchFaculty && matchLevel;
-      });
-
-      renderCourses(filtered);
+      filtered = courses.filter(c =>
+        (q === '' || c.code.toLowerCase().includes(q) || c.title.toLowerCase().includes(q) ||
+          c.dept.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)) &&
+        (faculty === 'all' || c.faculty === faculty) &&
+        (activeLevel === 'all' || c.level === activeLevel)
+      );
+      visible = PAGE_SIZE;
+      render();
     }
 
-    // Event listeners
-    searchInput.addEventListener('input', applyFilters);
-    facultyFilter.addEventListener('change', applyFilters);
-    levelFilter.addEventListener('change', applyFilters);
-    resetBtn.addEventListener('click', () => {
+    function resetFilters() {
       searchInput.value = '';
       facultyFilter.value = 'all';
-      levelFilter.value = 'all';
+      setLevel('all');
+      applyFilters();
+      searchInput.focus();
+    }
+    function setLevel(level) {
+      activeLevel = level;
+      levelChips.querySelectorAll('.rs-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === level)));
+    }
+
+    // ---------- Events ----------
+    let t;
+    searchInput.addEventListener('input', () => { clearTimeout(t); t = setTimeout(applyFilters, 150); clearBtn.hidden = !searchInput.value; });
+    clearBtn.addEventListener('click', () => { searchInput.value = ''; applyFilters(); searchInput.focus(); });
+    facultyFilter.addEventListener('change', applyFilters);
+    levelChips.addEventListener('click', e => {
+      const b = e.target.closest('.rs-chip');
+      if (!b) return;
+      setLevel(b.dataset.level);
       applyFilters();
     });
+    resetBtn.addEventListener('click', resetFilters);
+    moreBtn.addEventListener('click', () => { visible += PAGE_SIZE; render(); });
 
-    // Request course button
-    document.getElementById('requestCourseBtn').addEventListener('click', () => {
-      alert('📝 Course request submitted! We\'ll notify you when materials are added. Visit the Contact page for specific requests.');
-    });
-
-    // Initial load (async — fetches from Supabase, then calls initCourseLibraryUI())
-    loadCourses();
-
-    // Load components
-    fetch("../../components/navbar.html")
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById("nav-bar").innerHTML = data;
-        const navScript = document.createElement('script');
-        navScript.src = "../../js/components/navbar.js";
-        document.body.appendChild(navScript);
-      });
-
-    fetch("../../components/footer.html")
-      .then(res => res.text())
-      .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
-
-    // Back to Top
+    // Back to top
     const backBtn = document.getElementById('backToTopBtn');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) backBtn.classList.add('visible');
-      else backBtn.classList.remove('visible');
-    });
+    window.addEventListener('scroll', () => backBtn.classList.toggle('visible', window.scrollY > 300));
     backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Dark Mode
-    const darkToggle = document.getElementById('darkModeToggle');
-    function setDarkMode(isDark) {
-      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
-      if (darkToggle) darkToggle.innerHTML = isDark ? '☀️ Light' : '🌙 Dark';
-      localStorage.setItem('aceVarsityResourceDark', isDark ? 'enabled' : 'disabled');
-    }
-    if (darkToggle) {
-      const saved = localStorage.getItem('aceVarsityResourceDark');
-      if (saved === 'enabled') setDarkMode(true);
-      darkToggle.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') === 'dark';
-        setDarkMode(!current);
-      });
-    }
+    loadCourses();
   </script>
 </body>
 </html>
