@@ -363,12 +363,12 @@
                             <span class="pf-chip ok" id="emailVerifiedChip" hidden><i class="fas fa-circle-check"></i> Verified</span>
                         </div>
                         <div class="pf-row">
-                            <div><h3>Password</h3><p>Send a secure reset link to your email.</p></div>
-                            <button type="button" class="pf-btn ghost sm" id="changePasswordLink"><i class="fas fa-key"></i> Change password</button>
+                            <div><h3>Password</h3><p>Update your password in account settings.</p></div>
+                            <a class="pf-btn ghost sm" href="/pages/auth/settings.html#pwH"><i class="fas fa-key"></i> Change password</a>
                         </div>
                         <div class="pf-row">
-                            <div><h3>Dashboard</h3><p>Return to your study dashboard.</p></div>
-                            <a class="pf-btn ghost sm" href="/pages/auth/dashboard.html"><i class="fas fa-arrow-left"></i> Back to dashboard</a>
+                            <div><h3>Plan &amp; billing</h3><p>Manage Premium and billing.</p></div>
+                            <a class="pf-btn ghost sm" href="/pages/auth/settings.html#planH"><i class="fas fa-credit-card"></i> Manage plan</a>
                         </div>
                     </div>
                 </section>
@@ -412,8 +412,8 @@
                     <div class="pf-card-head"><h2>Danger zone</h2><p>Irreversible actions for your account.</p></div>
                     <div class="pf-card-body">
                         <div class="pf-row">
-                            <div><h3>Delete account</h3><p>Permanently remove your account and all associated data.</p></div>
-                            <button type="button" class="pf-btn danger sm" id="deleteAccountBtn"><i class="fas fa-trash-can"></i> Delete account</button>
+                            <div><h3>Delete account</h3><p>Permanently remove your account and all associated data. You will confirm in account settings.</p></div>
+                            <a class="pf-btn danger sm" href="/pages/auth/settings.html#delH"><i class="fas fa-trash-can"></i> Delete account</a>
                         </div>
                     </div>
                 </section>
@@ -422,17 +422,6 @@
     </main>
 
     <div class="pf-toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
-
-    <div class="pf-modal" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="delTitle">
-        <div class="pf-modal-box">
-            <h3 id="delTitle">Delete your account?</h3>
-            <p>This permanently removes your profile, progress, XP and history, and cannot be undone. For your security, account deletion is handled by our support team — we'll verify the request came from you and process it promptly.</p>
-            <div class="pf-modal-actions">
-                <button type="button" class="pf-btn ghost" id="delCancel">Cancel</button>
-                <a class="pf-btn danger-solid" id="delConfirm" href="mailto:acevarsityng@gmail.com?subject=Account%20deletion%20request"><i class="fas fa-envelope"></i> Email support</a>
-            </div>
-        </div>
-    </div>
 
     <button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
     <div id="footer"></div>
@@ -775,21 +764,6 @@
     });
 
     // ---------- Account actions ----------
-    $('changePasswordLink').addEventListener('click', async function () {
-        const email = userData.email || el.displayEmail.textContent;
-        setBusy(this, true, 'Sending…');
-        try {
-            const r = await resetPassword(email);
-            toast(r.success ? 'Password reset link sent to ' + email : (r.error || 'Could not send the reset link.'), r.success ? 'success' : 'error');
-        } catch (_) { toast('Could not send the reset link.', 'error'); }
-        finally { setBusy(this, false); }
-    });
-    const modal = $('deleteModal');
-    $('deleteAccountBtn').addEventListener('click', () => { modal.classList.add('open'); $('delCancel').focus(); });
-    $('delCancel').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
-
     // ---------- Section nav scroll-spy ----------
     const links = [...document.querySelectorAll('#pfNav a')];
     const targets = links.map(a => $(a.getAttribute('href').slice(1)));
