@@ -14,6 +14,7 @@
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#1E3A8A">
    <!-- Page Title -->
 <title>Free Past Questions, CBT Practice & Study Resources | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/index.html">
@@ -39,35 +40,13 @@
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="css/components/navbar.css">
-    <link rel="stylesheet" href="css/pages/root/index.css">
     <link rel="stylesheet" href="css/main-style.css">
     <link rel="stylesheet" href="css/components/footer.css">
     <link rel="stylesheet" href="css/pages/public-extras.css">
+    <link rel="stylesheet" href="css/pages/root/home.css">
 
     <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <style>
-        /* Additional styles for streamlined landing */
-        
-        .hero .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        @media (max-width: 640px) {
-            .hero .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            .hero .cta-buttons a {
-                width: 100%;
-                max-width: 280px;
-                justify-content: center;
-            }
-        }
-    </style>
 
     <script type="application/ld+json">
         {
@@ -141,198 +120,220 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
-<body>
+<body class="home">
 
     <!-- nav-bar -->
     <div id="nav-bar"></div>
 
-    <main>
-        <!-- ========== HERO SECTION ========== -->
-        <section class="hero">
-            <div class="hero-grid-pattern"></div>
+    <main id="main">
+        <!-- ========== HERO ========== -->
+        <section class="hm-hero" aria-labelledby="hero-title">
             <div class="container">
-                <span class="brand-status-badge brand-status-badge--hero"><span class="dot" aria-hidden="true"></span>Early Access &bull; 2026</span>
-                <span class="hero-badge"><i class="fas fa-star"></i> Built for Nigerian University Students</span>
-                <h1><i class="fas fa-graduation-cap"></i> Your Gateway to <span class="headline-accent">Academic Excellence</span></h1>
-                <p>Practise CBT exams, read study materials and track your progress, all in one place. Free to start, and currently piloting at the University of Maiduguri (UNIMAID).</p>
-                <div class="cta-buttons">
-                    <a href="/pages/auth/signup.html" class="btn-primary"><i class="fas fa-rocket"></i> Get Started</a>
-                    <a href="/pages/tools/resources.html" class="btn-outline"><i class="fas fa-book-open"></i> Explore Resources</a>
+                <div class="hm-hero__grid">
+                    <div class="hm-hero__copy">
+                        <div class="hm-pills">
+                            <span class="hm-pill"><span class="dot" aria-hidden="true"></span>Early Access &bull; 2026</span>
+                            <span class="hm-pill"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Built for Nigerian university students</span>
+                        </div>
+                        <h1 id="hero-title">Study smarter. Practise harder. <em>Pass with confidence.</em></h1>
+                        <p class="hm-hero__lead">Practise timed CBT exams, read study materials and track your progress, all in one place. Free to start, and currently piloting at the University of Maiduguri (UNIMAID).</p>
+                        <div class="hm-hero__cta">
+                            <a href="/pages/auth/signup.html" class="hm-btn hm-btn--gold">Get started free <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="/pages/tools/resources.html" class="hm-btn hm-btn--ghost"><i class="fas fa-book-open" aria-hidden="true"></i> Explore resources</a>
+                        </div>
+                        <p class="hm-hero__note">Preparing for JAMB? <a href="https://jamb.acevarsity.com.ng">Visit our JAMB portal</a></p>
+                    </div>
+
+                    <!-- Illustrative product preview -->
+                    <div class="hm-preview" aria-hidden="true">
+                        <div class="hm-float hm-float--saved">
+                            <span class="hm-float__icon"><i class="fas fa-chart-line"></i></span>
+                            <span>Saved to dashboard<small>Track every attempt</small></span>
+                        </div>
+                        <div class="hm-exam">
+                            <div class="hm-exam__bar">
+                                <div>
+                                    <div class="hm-exam__title">GST CBT Practice</div>
+                                    <div class="hm-exam__sub">Question 18 of 40</div>
+                                </div>
+                                <span class="hm-exam__timer"><i class="fas fa-clock"></i> 12:34</span>
+                            </div>
+                            <div class="hm-exam__progress"><span></span></div>
+                            <p class="hm-exam__q">Sample question: choose the best answer from the options below.</p>
+                            <div class="hm-opt"><b>A</b> First option</div>
+                            <div class="hm-opt is-selected"><b>B</b> Second option</div>
+                            <div class="hm-opt"><b>C</b> Third option</div>
+                            <div class="hm-opt"><b>D</b> Fourth option</div>
+                            <div class="hm-exam__foot"><span>Timed &bull; Instant scoring</span><span class="hm-exam__next">Next <i class="fas fa-arrow-right"></i></span></div>
+                        </div>
+                        <div class="hm-float hm-float--score">
+                            <span class="hm-float__icon"><i class="fas fa-check"></i></span>
+                            <span>Instant results<small>See your score straight away</small></span>
+                        </div>
+                    </div>
                 </div>
-                <p style="margin-top:1rem;font-size:.95rem"><a href="https://jamb.acevarsity.com.ng" style="color:inherit;text-decoration:underline">Preparing for JAMB? Visit our JAMB portal</a></p>
             </div>
         </section>
 
-        <!-- ========== TRUST BANNER ========== -->
-        <div class="trust-banner">
+        <!-- ========== TRUST STRIP ========== -->
+        <div class="hm-trust">
             <div class="container">
-                <div class="trust-items">
-                    <span class="trust-item" id="trustStudentItem" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> <span id="trustStudentCount"></span> already using Ace Varsity</span>
-                    <span class="trust-item"><i class="fas fa-tag"></i> Free to Start</span>
-                    <span class="trust-item"><i class="fas fa-headset"></i> WhatsApp Support</span>
-                    <span class="trust-item"><i class="fas fa-mobile-alt"></i> Mobile Friendly</span>
-                </div>
+                <ul class="hm-trust__list">
+                    <li id="trustStudentItem" hidden><i class="fas fa-check-circle" aria-hidden="true"></i> <span id="trustStudentCount"></span> already using Ace Varsity</li>
+                    <li><i class="fas fa-tag" aria-hidden="true"></i> Free to start</li>
+                    <li><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp support</li>
+                    <li><i class="fas fa-mobile-alt" aria-hidden="true"></i> Mobile friendly</li>
+                </ul>
             </div>
         </div>
 
-        <!-- ========== FEATURES SHOWCASE ========== -->
-        <div class="container">
-            <div class="marketing-section-header" data-aos="fade-up">
-                <h2><i class="fas fa-gem"></i> What You Can Do on Ace Varsity</h2>
-                <p>The tools that are available today</p>
-            </div>
-            <div class="marketing-features-grid">
-                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="0">
-                    <div class="marketing-feature-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
-                    <h3>CBT Practice</h3>
-                    <p>Timed GST practice exams with instant scoring. Signed-in students get their results saved.</p>
+        <!-- ========== FEATURES ========== -->
+        <section class="hm-section" aria-labelledby="features-title">
+            <div class="container">
+                <div class="hm-head" data-aos="fade-up">
+                    <span class="hm-eyebrow">What you get</span>
+                    <h2 id="features-title">Everything you need to prepare, in one place</h2>
+                    <p>The tools that are available today.</p>
                 </div>
-                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="50">
-                    <div class="marketing-feature-icon"><i class="fas fa-book-open" aria-hidden="true"></i></div>
-                    <h3>Study Library</h3>
-                    <p>Browse past questions, handouts and study materials, and save the ones you want to come back to.</p>
-                </div>
-                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="marketing-feature-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
-                    <h3>Student Dashboard</h3>
-                    <p>See your exam scores, study streak, goals and achievements in one place.</p>
-                </div>
-                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="0">
-                    <div class="marketing-feature-icon"><i class="fas fa-calculator" aria-hidden="true"></i></div>
-                    <h3>Academic Tools</h3>
-                    <p>A GPA calculator and an academic calendar to help you plan your semester.</p>
-                </div>
-                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="50">
-                    <div class="marketing-feature-icon"><i class="fas fa-crown" aria-hidden="true"></i></div>
-                    <h3>Optional Premium</h3>
-                    <p>Add explanations for every question, full attempt review and performance analytics. <a href="/pages/premium/pricing.html">See pricing</a>.</p>
-                </div>
-                <div class="marketing-feature-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="marketing-feature-icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div>
-                    <h3>Mobile Friendly</h3>
-                    <p>Built to work well on your phone, so you can study anywhere.</p>
-                </div>
-            </div>
-        </div>
-        <!-- ========== STATS COUNTER ========== -->
-        <div class="container">
-            <div class="marketing-stats" id="statsBand" data-aos="fade-up" hidden>
-                <div class="marketing-stat">
-                    <i class="fas fa-database"></i>
-                    <h3 class="counter" id="statPracticeQuestions" data-target="0">0</h3>
-                    <p>Practice Questions</p>
-                </div>
-                <div class="marketing-stat">
-                    <i class="fas fa-book-open"></i>
-                    <h3 class="counter" id="statCourses" data-target="0">0</h3>
-                    <p>Courses Covered</p>
-                </div>
-                <div class="marketing-stat">
-                    <i class="fas fa-layer-group"></i>
-                    <h3 class="counter" id="statFaculties" data-target="0">0</h3>
-                    <p>Faculties</p>
-                </div>
-                <div class="marketing-stat">
-                    <i class="fas fa-user-graduate"></i>
-                    <h3 class="counter" id="statStudents" data-target="0">0</h3>
-                    <p>Registered Students</p>
-                </div>
-                <div class="marketing-stat">
-                    <i class="fas fa-university"></i>
-                    <h3 class="counter" id="statUniversities" data-target="0">0</h3>
-                    <p>Universities Represented</p>
+                <div class="hm-bento">
+                    <article class="hm-card hm-card--wide hm-card--feature" data-aos="fade-up">
+                        <span class="hm-ico"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
+                        <h3>CBT Practice</h3>
+                        <p>Timed GST practice exams with instant scoring. Signed-in students get their results saved to their dashboard.</p>
+                        <div class="hm-tags"><span class="hm-tag">Timed</span><span class="hm-tag">Instant scoring</span><span class="hm-tag">Try without an account</span></div>
+                    </article>
+                    <article class="hm-card" data-aos="fade-up" data-aos-delay="50">
+                        <span class="hm-ico hm-ico--gold"><i class="fas fa-book-open" aria-hidden="true"></i></span>
+                        <h3>Study Library</h3>
+                        <p>Browse past questions, handouts and study materials, and save the ones you want to come back to.</p>
+                    </article>
+                    <article class="hm-card" data-aos="fade-up">
+                        <span class="hm-ico hm-ico--purple"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+                        <h3>Student Dashboard</h3>
+                        <p>See your exam scores, study streak, goals and achievements in one place.</p>
+                    </article>
+                    <article class="hm-card" data-aos="fade-up" data-aos-delay="50">
+                        <span class="hm-ico hm-ico--teal"><i class="fas fa-calculator" aria-hidden="true"></i></span>
+                        <h3>Academic Tools</h3>
+                        <p>A GPA calculator and an academic calendar to help you plan your semester.</p>
+                    </article>
+                    <article class="hm-card" data-aos="fade-up" data-aos-delay="100">
+                        <span class="hm-ico hm-ico--rose"><i class="fas fa-crown" aria-hidden="true"></i></span>
+                        <h3>Optional Premium</h3>
+                        <p>Explanations for every question, full attempt review and performance analytics. <a href="/pages/premium/pricing.html">See pricing</a>.</p>
+                    </article>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ========== TESTIMONIALS ========== -->
-        <div class="container" id="testimonialsSection" style="display:none;">
-            <div class="marketing-section-header" data-aos="fade-up">
-                <h2><i class="fas fa-comments"></i> What Our Students Say</h2>
-                <p>Real feedback from real Ace Varsity users</p>
+        <!-- ========== STATS (shown only when real figures exist) ========== -->
+        <section class="hm-stats-wrap" id="statsBand" data-aos="fade-up" hidden aria-label="Ace Varsity in numbers">
+            <div class="container">
+                <div class="hm-stats">
+                    <div class="hm-stat"><h3 class="counter" id="statPracticeQuestions" data-target="0">0</h3><p>Practice questions</p></div>
+                    <div class="hm-stat"><h3 class="counter" id="statCourses" data-target="0">0</h3><p>Courses covered</p></div>
+                    <div class="hm-stat"><h3 class="counter" id="statFaculties" data-target="0">0</h3><p>Faculties</p></div>
+                    <div class="hm-stat"><h3 class="counter" id="statStudents" data-target="0">0</h3><p>Registered students</p></div>
+                    <div class="hm-stat"><h3 class="counter" id="statUniversities" data-target="0">0</h3><p>Universities represented</p></div>
+                </div>
             </div>
-            <div class="marketing-testimonials" id="testimonialsGrid"></div>
-        </div>
+        </section>
+
+        <!-- ========== TESTIMONIALS (shown only when approved ones exist) ========== -->
+        <section class="hm-section" id="testimonialsSection" style="display:none;" aria-labelledby="quotes-title">
+            <div class="container">
+                <div class="hm-head" data-aos="fade-up">
+                    <span class="hm-eyebrow">Student voices</span>
+                    <h2 id="quotes-title">What our students say</h2>
+                    <p>Real feedback from real Ace Varsity users.</p>
+                </div>
+                <div class="hm-quotes" id="testimonialsGrid"></div>
+            </div>
+        </section>
 
         <!-- ========== ESSENTIAL TOOLS ========== -->
-        <div class="container">
-            <div class="quick-section">
-                <div class="marketing-section-header" data-aos="fade-up">
-                    <h2><i class="fas fa-star-of-life"></i> Essential Tools & Materials</h2>
-                    <p>Fast access to the resources students reach for most</p>
+        <section class="hm-section hm-section--alt" aria-labelledby="tools-title">
+            <div class="container">
+                <div class="hm-head" data-aos="fade-up">
+                    <span class="hm-eyebrow">Quick access</span>
+                    <h2 id="tools-title">Essential tools &amp; materials</h2>
+                    <p>Fast access to the resources students reach for most.</p>
                 </div>
-                <div class="quick-grid" id="quickAccessGrid"></div>
+                <div class="hm-tools" id="quickAccessGrid"></div>
             </div>
-        </div>
+        </section>
 
         <!-- ========== HOW IT WORKS ========== -->
-        <div class="container">
-            <div class="marketing-section-header" data-aos="fade-up">
-                <h2><i class="fas fa-route"></i> How It Works</h2>
-                <p>Three simple steps</p>
+        <section class="hm-section" aria-labelledby="how-title">
+            <div class="container">
+                <div class="hm-head" data-aos="fade-up">
+                    <span class="hm-eyebrow">How it works</span>
+                    <h2 id="how-title">Up and running in three steps</h2>
+                </div>
+                <ol class="hm-steps">
+                    <li class="hm-step" data-aos="fade-up"><span class="hm-step__n">1</span><h3>Create a free account</h3><p>Sign up in a minute, or try CBT practice first without one.</p></li>
+                    <li class="hm-step" data-aos="fade-up" data-aos-delay="60"><span class="hm-step__n">2</span><h3>Practise and study</h3><p>Take CBT exams and open study materials from the library.</p></li>
+                    <li class="hm-step" data-aos="fade-up" data-aos-delay="120"><span class="hm-step__n">3</span><h3>Track your progress</h3><p>Watch your scores, streak and goals build up on your dashboard.</p></li>
+                </ol>
             </div>
-            <ol class="how-grid">
-                <li><span class="how-n">1</span><h3>Create a free account</h3><p>Sign up in a minute, or try CBT practice first without one.</p></li>
-                <li><span class="how-n">2</span><h3>Practise and study</h3><p>Take CBT exams and open study materials from the library.</p></li>
-                <li><span class="how-n">3</span><h3>Track your progress</h3><p>Watch your scores, streak and goals build up on your dashboard.</p></li>
-            </ol>
-        </div>
+        </section>
 
         <!-- ========== FAQ ========== -->
-        <div class="container">
-            <div class="marketing-section-header" data-aos="fade-up">
-                <h2><i class="fas fa-circle-question"></i> Frequently Asked Questions</h2>
-            </div>
-            <div class="faq-list">
-                <details><summary>Is Ace Varsity free?</summary><p>Yes, to start. Creating an account, GST CBT practice and the study library are free. Optional Premium adds explanations, attempt review and performance analytics. The current price is on the <a href="/pages/premium/pricing.html">Premium page</a>.</p></details>
-                <details><summary>Which universities does it support?</summary><p>Ace Varsity is currently piloting at the University of Maiduguri (UNIMAID). Students from other universities can use the CBT practice and tools, and we are working towards adding more institutions. You can <a href="/pages/company/course-request.html">request a course</a> or <a href="/pages/company/contribute.html">contribute materials</a>.</p></details>
-                <details><summary>How does CBT practice work?</summary><p>Choose a course, answer the timed questions, submit, and see your score straight away. If you are signed in, your result is saved to your dashboard.</p></details>
-                <details><summary>Do I need an account?</summary><p>You can try CBT practice without one. To save results, resources and study goals, and to earn achievements, create a free account.</p></details>
-                <details><summary>How can I get help?</summary><p>Visit the <a href="/pages/support/help.html">Help &amp; Support page</a> or reach us through the <a href="/pages/company/contact.html">contact page</a>.</p></details>
-            </div>
-        </div>
-
-        <!-- ========== NEWSLETTER ========== -->
-        <div class="container">
-            <div class="marketing-newsletter" data-aos="fade-up">
-                <h3><i class="fas fa-envelope"></i> Get Study Tips & Updates</h3>
-                <p>Subscribe for exam tips, scholarship alerts, and new resources</p>
-                <form class="newsletter-form-group" id="heroNewsletterForm">
-                    <input aria-label="Your email address" type="email" id="heroNewsletterEmail" placeholder="Your email address" required>
-                    <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
-                </form>
-            </div>
-        </div>
-
-
-        <!-- ========== AUDIENCE MARQUEE ========== -->
-        <section id="universities" class="universities-section" data-aos="fade-up">
-            <h2 class="section-title">Built for Nigerian Students Everywhere</h2>
-            <div class="marquee-wrapper">
-                <div class="marquee">
-                    <span class="marquee-item"><i class="fas fa-graduation-cap"></i> JAMB Candidates</span>
-                    <span class="marquee-item"><i class="fas fa-university"></i> University Students</span>
-                    <span class="marquee-item"><i class="fas fa-book-open"></i> GST Course Takers</span>
-                    <span class="marquee-item"><i class="fas fa-user-graduate"></i> Undergraduates</span>
-                    <span class="marquee-item"><i class="fas fa-chalkboard-teacher"></i> Educators</span>
-                    <!-- Duplicate for seamless loop -->
-                    <span class="marquee-item"><i class="fas fa-graduation-cap"></i> JAMB Candidates</span>
-                    <span class="marquee-item"><i class="fas fa-university"></i> University Students</span>
-                    <span class="marquee-item"><i class="fas fa-book-open"></i> GST Course Takers</span>
-                    <span class="marquee-item"><i class="fas fa-user-graduate"></i> Undergraduates</span>
-                    <span class="marquee-item"><i class="fas fa-chalkboard-teacher"></i> Educators</span>
+        <section class="hm-section hm-section--alt" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="hm-faq">
+                    <div class="hm-faq__intro" data-aos="fade-up">
+                        <span class="hm-eyebrow">FAQ</span>
+                        <h2 id="faq-title">Frequently asked questions</h2>
+                        <p>Can&rsquo;t find what you&rsquo;re looking for? Visit our <a href="/pages/support/help.html">Help &amp; Support page</a> or <a href="/pages/company/contact.html">contact us</a>.</p>
+                    </div>
+                    <div class="hm-faq__list" data-aos="fade-up" data-aos-delay="60">
+                        <details><summary>Is Ace Varsity free?</summary><p>Yes, to start. Creating an account, GST CBT practice and the study library are free. Optional Premium adds explanations, attempt review and performance analytics. The current price is on the <a href="/pages/premium/pricing.html">Premium page</a>.</p></details>
+                        <details><summary>Which universities does it support?</summary><p>Ace Varsity is currently piloting at the University of Maiduguri (UNIMAID). Students from other universities can use the CBT practice and tools, and we are working towards adding more institutions. You can <a href="/pages/company/course-request.html">request a course</a> or <a href="/pages/company/contribute.html">contribute materials</a>.</p></details>
+                        <details><summary>How does CBT practice work?</summary><p>Choose a course, answer the timed questions, submit, and see your score straight away. If you are signed in, your result is saved to your dashboard.</p></details>
+                        <details><summary>Do I need an account?</summary><p>You can try CBT practice without one. To save results, resources and study goals, and to earn achievements, create a free account.</p></details>
+                        <details><summary>How can I get help?</summary><p>Visit the <a href="/pages/support/help.html">Help &amp; Support page</a> or reach us through the <a href="/pages/company/contact.html">contact page</a>.</p></details>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ========== FINAL CTA ========== -->
-        <div class="container">
-            <div class="marketing-cta" data-aos="zoom-in">
-                <h2><i class="fas fa-rocket"></i> Ready to Ace Your Exams?</h2>
-                <p>Create a free account and start practicing today — it's free to get started.</p>
-                <a href="/pages/auth/signup.html" class="btn-primary"><i class="fas fa-user-plus"></i> Create Free Account</a>
+        <!-- ========== AUDIENCE ========== -->
+        <section id="universities" class="hm-section hm-audience" aria-label="Who Ace Varsity is for">
+            <div class="container" data-aos="fade-up">
+                <p class="hm-audience__label">Built for Nigerian students everywhere</p>
+                <ul class="hm-audience__list">
+                    <li><i class="fas fa-graduation-cap" aria-hidden="true"></i> JAMB candidates</li>
+                    <li><i class="fas fa-university" aria-hidden="true"></i> University students</li>
+                    <li><i class="fas fa-book-open" aria-hidden="true"></i> GST course takers</li>
+                    <li><i class="fas fa-user-graduate" aria-hidden="true"></i> Undergraduates</li>
+                    <li><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Educators</li>
+                </ul>
             </div>
-        </div>
+        </section>
+
+        <!-- ========== FINAL CTA + NEWSLETTER ========== -->
+        <section class="hm-section" style="padding-top:0" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="hm-cta" data-aos="zoom-in">
+                    <h2 id="cta-title">Ready to ace your exams?</h2>
+                    <p>Create a free account and start practising today. It&rsquo;s free to get started.</p>
+                    <a href="/pages/auth/signup.html" class="hm-btn hm-btn--gold">Create free account <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="hm-news" data-aos="fade-up">
+                    <div>
+                        <h3>Get study tips &amp; updates</h3>
+                        <p>Exam tips, scholarship alerts and new resources, straight to your inbox.</p>
+                    </div>
+                    <form class="hm-news__form" id="heroNewsletterForm" novalidate>
+                        <input aria-label="Your email address" type="email" id="heroNewsletterEmail" placeholder="Your email address" autocomplete="email" required>
+                        <button type="submit" class="hm-btn hm-btn--solid">Subscribe</button>
+                    </form>
+                    <p class="hm-news__status" id="heroNewsletterStatus" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
@@ -416,7 +417,7 @@
                     const el = document.getElementById(id);
                     if (!el) return;
                     if (typeof value === 'number' && value > 0) { el.setAttribute('data-target', value); shown++; }
-                    else if (el.closest('.marketing-stat')) el.closest('.marketing-stat').hidden = true;
+                    else if (el.closest('.hm-stat')) el.closest('.hm-stat').hidden = true;
                 });
                 if (shown > 0) document.getElementById('statsBand').hidden = false;
 
@@ -470,31 +471,31 @@
                 const section = document.getElementById('testimonialsSection');
                 grid.innerHTML = '';
                 data.forEach((t, i) => {
-                    const card = document.createElement('div');
-                    card.className = 'marketing-testimonial-card';
+                    const card = document.createElement('figure');
+                    card.className = 'hm-quote';
                     card.setAttribute('data-aos', 'fade-up');
                     card.setAttribute('data-aos-delay', String(i * 80));
 
                     const quoteEl = document.createElement('p');
-                    quoteEl.className = 'testimonial-text';
+                    quoteEl.className = 'hm-quote__text';
                     quoteEl.textContent = `"${t.quote}"`; // textContent — never innerHTML for user-submitted text
                     card.appendChild(quoteEl);
 
                     const authorRow = document.createElement('div');
-                    authorRow.className = 'testimonial-author';
+                    authorRow.className = 'hm-quote__who';
                     const avatar = document.createElement('div');
-                    avatar.className = 'testimonial-avatar';
+                    avatar.className = 'hm-quote__avatar';
                     avatar.innerHTML = '<i class="fas fa-user-graduate"></i>';
                     authorRow.appendChild(avatar);
 
                     const nameBlock = document.createElement('div');
                     const nameEl = document.createElement('div');
-                    nameEl.className = 'testimonial-name';
+                    nameEl.className = 'hm-quote__name';
                     nameEl.textContent = t.display_name;
                     nameBlock.appendChild(nameEl);
                     if (t.context) {
                         const contextEl = document.createElement('div');
-                        contextEl.className = 'testimonial-title';
+                        contextEl.className = 'hm-quote__ctx';
                         contextEl.textContent = t.context;
                         nameBlock.appendChild(contextEl);
                     }
@@ -539,7 +540,7 @@
         }, {
             threshold: 0.3
         });
-        const statsSection = document.querySelector('.marketing-stats');
+        const statsSection = document.querySelector('.hm-stats');
         if (statsSection) statsObserver.observe(statsSection);
 
         // Newsletter Form (hero section) — backed by Supabase
@@ -557,13 +558,18 @@
                 const btn = heroNewsletterForm.querySelector('button[type="submit"]');
                 const originalBtnHtml = btn.innerHTML;
 
-                if (!email || !email.includes('@')) {
-                    alert('Please enter a valid email address.');
+                const statusEl = document.getElementById('heroNewsletterStatus');
+                const setStatus = (msg, cls) => { statusEl.textContent = msg; statusEl.className = 'hm-news__status' + (cls ? ' ' + cls : ''); };
+                setStatus('');
+
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    setStatus('Please enter a valid email address.', 'is-err');
+                    emailInput.focus();
                     return;
                 }
 
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i>';
+                btn.innerHTML = '<i class="fas fa-spinner fa-pulse" aria-hidden="true"></i> Subscribing';
 
                 try {
                     await window.supabaseReady.catch(() => {});
@@ -572,11 +578,11 @@
                     }
                     const { error } = await supabase.from('newsletter_subscribers').insert({ email: email });
                     if (error && error.code !== '23505') throw error; // 23505 = already subscribed, treat as success
-                    alert('📣 Thanks for subscribing! You\'ll receive study tips and updates from Ace Varsity.');
+                    setStatus('Thanks for subscribing! You\'ll receive study tips and updates from Ace Varsity.', 'is-ok');
                     heroNewsletterForm.reset();
                 } catch (err) {
                     console.error('Newsletter subscription error:', err);
-                    alert('Something went wrong. Please try again.');
+                    setStatus('Something went wrong. Please try again.', 'is-err');
                 } finally {
                     btn.disabled = false;
                     btn.innerHTML = originalBtnHtml;
@@ -596,13 +602,13 @@
                 icon: "fas fa-scroll",
                 desc: "Syllabus, past questions & CBT practice for UTME.",
                 link: "https://jamb.acevarsity.com.ng",
-                color: "#F59E0B"
+                color: "#B45309"
             }, {
                 title: "GST Study Pack",
                 icon: "fas fa-university",
                 desc: "GST 101-202: Nigerian peoples & Culture.",
                 link: "/cbt/GST-cbt.html",
-                color: "#8B5CF6"
+                color: "#6D28D9"
             }, {
                 title: "Self Improvement",
                 icon: "fas fa-brain",
@@ -619,13 +625,11 @@
             const quickGrid = document.getElementById('quickAccessGrid');
             if (quickGrid) {
                 quickGrid.innerHTML = quickResources.map((r, i) => `
-          <a href="${r.link}" style="text-decoration: none; color: inherit; display: block;" data-aos="fade-up" data-aos-delay="${(i % 3) * 60}">
-            <div class="quick-card" style="--quick-glow: ${r.color}33;">
-              <div class="quick-icon" style="color:${r.color}; background: linear-gradient(135deg, ${r.color}1f, ${r.color}0d);"><i class="${r.icon}" style="font-size:1.6rem;"></i></div>
-              <h3>${r.title}</h3>
-              <p>${r.desc}</p>
-              <div class="quick-link" style="color:${r.color};">Explore <i class="fas fa-arrow-right"></i></div>
-            </div>
+          <a class="hm-tool" href="${r.link}" style="--tool-c:${r.color}" data-aos="fade-up" data-aos-delay="${(i % 3) * 60}">
+            <span class="hm-tool__ico"><i class="${r.icon}" aria-hidden="true"></i></span>
+            <h3>${r.title}</h3>
+            <p>${r.desc}</p>
+            <span class="hm-tool__go">Explore <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           </a>
         `).join('');
                 if (window.AOS) AOS.refreshHard();
