@@ -1,6 +1,6 @@
-// Premium helper. Talks to the premium-checkout edge function; never sees the Paystack secret.
+// Premium helper. Talks to the flw-checkout edge function; never sees the Flutterwave secret.
 (function () {
-  var FN_URL = 'https://tdxvvurjzajilfltqrqj.supabase.co/functions/v1/premium-checkout';
+  var FN_URL = 'https://tdxvvurjzajilfltqrqj.supabase.co/functions/v1/flw-checkout';
   async function sb() { await window.supabaseReady; return window.supabase; }
   function naira(kobo) { return '\u20A6' + (kobo / 100).toLocaleString('en-NG', { maximumFractionDigits: 0 }); }
   function dateText(iso) {
@@ -36,7 +36,7 @@
     if (!token) { var e = new Error('not_authenticated'); e.code = 'not_authenticated'; throw e; }
     var res;
     try {
-      res = await fetch(fnName ? FN_URL.replace('premium-checkout', fnName) : FN_URL, {
+      res = await fetch(fnName ? FN_URL.replace('flw-checkout', fnName) : FN_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token,
                    apikey: typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : '' },
