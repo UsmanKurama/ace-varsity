@@ -96,23 +96,28 @@
 }
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="../../css/pages/shared/page-shell.css">
+  <script src="../../js/components/page-shell.js" defer></script>
 </head>
-<body>
+<body class="pg" data-pg="legal">
 
    <!-- nav-bar -->
   <div id="nav-bar"></div>
 
 <main>
-  <section class="disclaimer-hero">
-    <div class="container" style="max-width:1280px; margin:0 auto; padding:0 1.5rem;">
+  <section class="disclaimer-hero pg-hero">
+    <div class="container pg-hero-inner">
+      <nav class="pg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span>Legal</span></li><li><span aria-current="page">Disclaimer</span></li></ol></nav>
+      <div class="pg-eyebrow">Legal</div>
       <h1><i class="fas fa-exclamation-triangle"></i> Disclaimer</h1>
       <p>Please read this disclaimer carefully before using Ace Varsity. By accessing our platform, you acknowledge and agree to the terms below.</p>
+      <div class="pg-meta"><span class="pg-chip"><i class="fas fa-clock" aria-hidden="true"></i> Updated June 21, 2025</span><span class="pg-chip"><i class="fas fa-code-branch" aria-hidden="true"></i> Version 2.0</span><span class="pg-chip"><i class="fas fa-calendar-check" aria-hidden="true"></i> Effective June 21, 2025</span></div>
     </div>
   </section>
 
-  <div class="disclaimer-container">
-    <div class="disclaimer-card">
-      <div class="disclaimer-section">
+  <div class="disclaimer-container legal-wrap pg-wrap">
+    <div class="disclaimer-card legal-doc">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-info-circle"></i> General Information</h2>
         <p>The information provided on Ace Varsity ("the Platform", "we", "us", or "our") is for general informational and educational purposes only. While we strive to keep the information accurate and up-to-date, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the information, products, services, or related graphics contained on the Platform.</p>
         <div class="warning-box">
@@ -121,7 +126,7 @@
         </div>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-graduation-cap"></i> Educational Purpose Only</h2>
         <p>Ace Varsity is an educational technology platform designed to supplement your learning and exam preparation. The past questions, CBT exams, handouts, and other materials are provided as study aids only.</p>
         <ul>
@@ -135,7 +140,7 @@
         </div>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-database"></i> Content Accuracy</h2>
         <p>We compile past questions, answers, and handouts from various sources including student submissions, publicly available materials, and expert contributions. While we strive for accuracy:</p>
         <ul>
@@ -147,7 +152,7 @@
         <p>If you identify an error in any of our materials, please <a href="/pages/support/report.html">report it to us</a> so we can correct it promptly.</p>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-external-link-alt"></i> External Links Disclaimer</h2>
         <p>Our Platform may contain links to external websites that are not provided or maintained by us. These links are provided for your convenience and reference only.</p>
         <ul>
@@ -158,7 +163,7 @@
         <p>We encourage you to read the terms and privacy policies of any external sites you visit.</p>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-file-alt"></i> User-Generated Content Disclaimer</h2>
         <p>Ace Varsity may allow users to submit comments, feedback, or resource contributions. We do not endorse, verify, or guarantee the accuracy of user-generated content.</p>
         <ul>
@@ -168,7 +173,7 @@
         </ul>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-chart-line"></i> Financial & Career Advice Disclaimer</h2>
         <p>Any information provided regarding financial literacy, career guidance, or self-improvement is for general educational purposes only and does not constitute professional financial, legal, or career advice.</p>
         <ul>
@@ -178,7 +183,7 @@
         </ul>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-mobile-alt"></i> Technical Disclaimer</h2>
         <p>While we strive to keep the Platform running smoothly and securely:</p>
         <ul>
@@ -193,7 +198,7 @@
         </div>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-balance-scale"></i> Limitation of Liability</h2>
         <p>To the fullest extent permitted by applicable law, Ace Varsity, its founders, employees, affiliates, and contributors shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to:</p>
         <ul>
@@ -206,7 +211,7 @@
         <p>If you are dissatisfied with any portion of the Platform or with these terms, your sole and exclusive remedy is to discontinue using the Platform.</p>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-copyright"></i> Intellectual Property Disclaimer</h2>
         <p>Ace Varsity respects the intellectual property rights of others. Some materials on our Platform may be sourced from publicly available documents, student contributions, or fair use educational exceptions.</p>
         <ul>
@@ -217,28 +222,28 @@
         <p>For copyright concerns, email: <a href="mailto:legal@acevarsity.com">legal@acevarsity.com</a></p>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-users"></i> No Endorsement Disclaimer</h2>
         <p>Reference to any specific commercial product, process, or service by trade name, trademark, manufacturer, or otherwise does not necessarily constitute or imply endorsement, recommendation, or favoring by Ace Varsity. Any views or opinions expressed by third parties are solely those of the individuals expressing them and do not necessarily reflect our views.</p>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-child"></i> Age Restriction Disclaimer</h2>
         <p>Ace Varsity is intended for users aged 16 and above. If you are under 16, you may only use the Platform with the involvement and consent of a parent or legal guardian. We do not knowingly collect personal information from children under 16.</p>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-globe"></i> Jurisdiction Disclaimer</h2>
         <p>Ace Varsity is operated from Nigeria. If you access the Platform from other locations, you are responsible for compliance with local laws. We make no representation that the Platform is appropriate or available for use in other jurisdictions.</p>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-sync-alt"></i> Changes to This Disclaimer</h2>
         <p>We may update this Disclaimer from time to time. Any changes will be posted on this page with an updated "Last Updated" date. We encourage you to review this page periodically to stay informed about our disclaimers.</p>
         <p>Your continued use of the Platform after any changes constitutes your acceptance of the revised Disclaimer.</p>
       </div>
 
-      <div class="disclaimer-section">
+      <div class="disclaimer-section legal-section">
         <h2><i class="fas fa-envelope"></i> Contact Us</h2>
         <p>If you have any questions, concerns, or requests regarding this Disclaimer, please contact us:</p>
         <ul>
@@ -248,9 +253,7 @@
         </ul>
       </div>
 
-      <div class="last-updated">
-        <i class="fas fa-clock"></i> Last Updated: June 21, 2025 | Version 2.0 | Effective Date: June 21, 2025
-      </div>
+      <div class="last-updated"><span><i class="fas fa-clock" aria-hidden="true"></i> Last Updated: June 21, 2025</span><span>Version 2.0</span><span>Effective Date: June 21, 2025</span></div>
     </div>
   </div>
 </main>
