@@ -61,31 +61,36 @@
 }
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="../../css/pages/shared/page-shell.css">
+  <script src="../../js/components/page-shell.js" defer></script>
 </head>
-<body>
+<body class="pg" data-pg="legal">
 
      <!-- nav-bar -->
   <div id="nav-bar"></div>
 
 <main>
-  <section class="terms-hero">
-    <div class="container" style="max-width:1280px; margin:0 auto; padding:0 1.5rem;">
+  <section class="terms-hero pg-hero">
+    <div class="container pg-hero-inner">
+      <nav class="pg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span>Legal</span></li><li><span aria-current="page">Terms of Service</span></li></ol></nav>
+      <div class="pg-eyebrow">Legal</div>
       <h1><i class="fas fa-file-contract"></i> Terms of Service</h1>
-      <p>Please read these terms carefully before using Ace varsity. By accessing our platform, you agree to be bound by these terms.</p>
+      <p>Please read these terms carefully before using Ace Varsity. By accessing our platform, you agree to be bound by these terms.</p>
+      <div class="pg-meta"><span class="pg-chip"><i class="fas fa-clock" aria-hidden="true"></i> Updated December 1, 2026</span><span class="pg-chip"><i class="fas fa-code-branch" aria-hidden="true"></i> Version 1.3</span></div>
     </div>
   </section>
 
-  <div class="terms-container">
-    <div class="terms-card">
-      <div class="terms-section">
+  <div class="terms-container legal-wrap pg-wrap">
+    <div class="terms-card legal-doc">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-handshake"></i> 1. Acceptance of Terms</h2>
-        <p>Welcome to Ace varsity ("we," "our," or "us"). By accessing or using our website, web application, CBT platform, and any associated services (collectively, the "Platform"), you agree to comply with and be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Platform.</p>
-        <p>These Terms apply to all users, including students, aspirants, tutors, and visitors. Ace varsity is an EdTech platform dedicated to students and aspirants of the Nigerian University and JAMB candidates targeting the any Nigerian University.</p>
+        <p>Welcome to Ace Varsity ("we," "our," or "us"). By accessing or using our website, web application, CBT platform, and any associated services (collectively, the "Platform"), you agree to comply with and be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Platform.</p>
+        <p>These Terms apply to all users, including students, aspirants, tutors, and visitors. Ace Varsity is an EdTech platform dedicated to students and aspirants of the Nigerian University and JAMB candidates targeting the any Nigerian University.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-user-graduate"></i> 2. Eligibility</h2>
-        <p>By using Ace varsity, you represent and warrant that:</p>
+        <p>By using Ace Varsity, you represent and warrant that:</p>
         <ul>
           <li>You are at least 16 years of age (or the age of digital consent in your jurisdiction).</li>
           <li>You are a student, aspirant, or educator in any Nigerian University or a JAMB candidate.</li>
@@ -98,7 +103,7 @@
         </div>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-database"></i> 3. Account Registration & Responsibilities</h2>
         <p>Access to certain features of the Platform (such as personalized dashboards, progress tracking and saved resources) may require you to create an account. You agree to:</p>
         <ul>
@@ -110,7 +115,7 @@
         <p>We reserve the right to suspend or terminate accounts that violate these Terms or for extended inactivity.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-gavel"></i> 4. Prohibited Conduct</h2>
         <p>You agree NOT to engage in any of the following prohibited activities:</p>
         <ul>
@@ -119,12 +124,12 @@
           <li><strong>Uploading malicious code, viruses, or harmful content.</strong></li>
           <li><strong>Harassing, abusing, or threatening</strong> other users or staff members.</li>
           <li><strong>Using automated scripts or bots</strong> to access or scrape content from the Platform.</li>
-          <li><strong>Impersonating any person or entity</strong> or falsely stating affiliation with Ace varsity.</li>
+          <li><strong>Impersonating any person or entity</strong> or falsely stating affiliation with Ace Varsity.</li>
         </ul>
         <p>Violation of these rules may result in immediate account termination and legal action where applicable.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-credit-card"></i> 5. Payments & Premium</h2>
         <p>Ace Varsity offers a free plan and a paid Premium plan.</p>
         <ul>
@@ -139,9 +144,9 @@
         </ul>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-copyright"></i> 6. Intellectual Property Rights</h2>
-        <p>All content on Ace varsity — including but not limited to past questions, handouts, CBT question banks, video tutorials, logos, designs, text, graphics, and software — is the property of Ace varsity or its content suppliers and is protected by Nigerian and international copyright laws.</p>
+        <p>All content on Ace Varsity — including but not limited to past questions, handouts, CBT question banks, video tutorials, logos, designs, text, graphics, and software — is the property of Ace Varsity or its content suppliers and is protected by Nigerian and international copyright laws.</p>
         <p><strong>Limited License:</strong> We grant you a non-exclusive, non-transferable, revocable license to access and use the Platform for personal, non-commercial educational purposes only. You may not reproduce, distribute, modify, create derivative works of, or publicly display any content without our prior written consent.</p>
         <div class="highlight-box">
           <i class="fas fa-exclamation-triangle" style="color: var(--primary-gold); margin-right: 8px;"></i>
@@ -149,25 +154,25 @@
         </div>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-user-secret"></i> 7. Privacy & Data Protection</h2>
         <p>Your privacy is important to us. Our collection and use of personal data is governed by our <a href="/pages/legal/Policy.html" style="color: var(--primary-gold);">Privacy Policy</a>, which is incorporated into these Terms. By using the Platform, you consent to the collection and use of your information as described in the Privacy Policy.</p>
         <p>We use industry-standard security measures to protect your data. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-comment-dots"></i> 8. User-Generated Content & Feedback</h2>
-        <p>You may have the opportunity to submit feedback, comments, or suggestions ("User Content"). By submitting User Content, you grant Ace varsity a perpetual, irrevocable, royalty-free license to use, modify, and incorporate such content into the Platform without compensation.</p>
+        <p>You may have the opportunity to submit feedback, comments, or suggestions ("User Content"). By submitting User Content, you grant Ace Varsity a perpetual, irrevocable, royalty-free license to use, modify, and incorporate such content into the Platform without compensation.</p>
         <p>You represent that you own or have the necessary rights to any User Content you submit. We are not responsible for the accuracy or reliability of User Content posted by other users.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-ban"></i> 9. Termination & Suspension</h2>
         <p>We reserve the right to suspend or terminate your access to the Platform at our sole discretion, without notice, for conduct that violates these Terms or that we believe is harmful to other users or the Platform.</p>
         <p>Upon termination, your right to use the Platform will immediately cease. Sections regarding intellectual property, disclaimers, and limitation of liability shall survive termination.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-exclamation-circle"></i> 10. Disclaimer of Warranties</h2>
         <p><strong>THE PLATFORM IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT ANY WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED.</strong> We do not warrant that:</p>
         <ul>
@@ -179,9 +184,9 @@
         <p>Past questions and answers are compiled from available sources. While we strive for accuracy, we do not guarantee that all content is 100% correct or reflects the exact exam patterns.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-balance-scale"></i> 11. Limitation of Liability</h2>
-        <p>To the maximum extent permitted by law, Ace varsity and its founders, employees, or affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation loss of profits, data, use, goodwill, or other intangible losses, resulting from:</p>
+        <p>To the maximum extent permitted by law, Ace Varsity and its founders, employees, or affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation loss of profits, data, use, goodwill, or other intangible losses, resulting from:</p>
         <ul>
           <li>Your use or inability to use the Platform.</li>
           <li>Any unauthorized access to or use of our servers and/or personal information.</li>
@@ -191,22 +196,22 @@
         <p>Our total liability to you for any claims arising from these Terms shall not exceed the amount you paid us, if any, in the preceding 12 months.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-link"></i> 12. Third-Party Links</h2>
-        <p>The Platform may contain links to third-party websites or services that are not owned or controlled by Ace varsity. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party websites. You acknowledge and agree that we shall not be responsible for any damage or loss caused by your use of such third-party services.</p>
+        <p>The Platform may contain links to third-party websites or services that are not owned or controlled by Ace Varsity. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party websites. You acknowledge and agree that we shall not be responsible for any damage or loss caused by your use of such third-party services.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-edit"></i> 13. Modifications to Terms</h2>
         <p>We reserve the right to modify or replace these Terms at any time. If a revision is material, we will provide at least 30 days' notice prior to any new terms taking effect, either by posting on the Platform or via email. By continuing to access or use the Platform after revisions become effective, you agree to be bound by the revised Terms.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-gavel"></i> 14. Governing Law</h2>
         <p>These Terms shall be governed and construed in accordance with the laws of the Federal Republic of Nigeria. Any disputes arising under or in connection with these Terms shall be subject to the exclusive jurisdiction of the courts located in Maiduguri, Borno State, Nigeria.</p>
       </div>
 
-      <div class="terms-section">
+      <div class="terms-section legal-section">
         <h2><i class="fas fa-envelope"></i> 15. Contact Information</h2>
         <p>If you have any questions about these Terms, please contact us:</p>
         <ul>
@@ -215,9 +220,7 @@
         </ul>
       </div>
 
-      <div class="last-updated">
-        <i class="fas fa-clock"></i> Last Updated: December 1, 2026 | Version 1.3
-      </div>
+      <div class="last-updated"><span><i class="fas fa-clock" aria-hidden="true"></i> Last Updated: December 1, 2026</span><span>Version 1.3</span></div>
     </div>
   </div>
 </main>
