@@ -61,8 +61,10 @@
 }
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="../../css/pages/shared/page-shell.css">
+  <script src="../../js/components/page-shell.js" defer></script>
 </head>
-<body>
+<body class="pg" data-pg="legal">
 
   <!-- nav-bar-->
   <div id="nav-bar"></div>
@@ -71,25 +73,29 @@
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
   <main id="main-content">
-    <section class="accessibility-hero">
-      <div class="container" style="max-width:1280px; margin:0 auto; padding:0 1.5rem;">
-        <h1><i class="fas fa-universal-access"></i> Accessibility Statement</h1>
-        <p>Ace varsity is committed to ensuring digital accessibility for all users, including people with disabilities. We continuously improve the user experience for everyone.</p>
-      </div>
-    </section>
+    <section class="accessibility-hero pg-hero">
+    <div class="container pg-hero-inner">
+      <nav class="pg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span>Legal</span></li><li><span aria-current="page">Accessibility</span></li></ol></nav>
+      <div class="pg-eyebrow">Legal</div>
+      <h1><i class="fas fa-universal-access"></i> Accessibility Statement</h1>
+      <p>Ace Varsity is committed to ensuring digital accessibility for all users, including people with disabilities. We continuously improve the user experience for everyone.</p>
+      <div class="pg-meta"><span class="pg-chip"><i class="fas fa-clock" aria-hidden="true"></i> Updated May 5, 2025</span><span class="pg-chip"><i class="fas fa-code-branch" aria-hidden="true"></i> Version 2.0</span><span class="pg-chip"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Reviewed May 5, 2025</span></div>
+    </div>
+  </section>
 
 
-      <div class="accessibility-card">
-        <div class="accessibility-section">
+      <div class="accessibility-container legal-wrap pg-wrap">
+      <div class="accessibility-card legal-doc">
+        <div class="accessibility-section legal-section">
           <h2><i class="fas fa-bullhorn"></i> Our Commitment</h2>
-          <p>At Ace varsity, we believe education should be accessible to everyone, regardless of ability or circumstance. We are dedicated to making our platform usable by people with diverse abilities, including those with visual, auditory, motor, and cognitive disabilities.</p>
+          <p>At Ace Varsity, we believe education should be accessible to everyone, regardless of ability or circumstance. We are dedicated to making our platform usable by people with diverse abilities, including those with visual, auditory, motor, and cognitive disabilities.</p>
           <div class="highlight-box">
             <i class="fas fa-check-circle" style="color: var(--success-green);"></i>
             <strong>Our Goal:</strong> Achieve WCAG 2.1 Level AA compliance across all pages and features by the end of 2025.
           </div>
         </div>
 
-        <div class="accessibility-section">
+        <div class="accessibility-section legal-section">
           <h2><i class="fas fa-clipboard-list"></i> Accessibility Features</h2>
           <p>We have implemented the following accessibility features to enhance user experience:</p>
           <ul>
@@ -103,9 +109,9 @@
            </ul>
         </div>
 
-        <div class="accessibility-section">
+        <div class="accessibility-section legal-section">
           <h2><i class="fas fa-wheelchair"></i> Assistive Technology Compatibility</h2>
-          <p>Ace varsity is designed to be compatible with:</p>
+          <p>Ace Varsity is designed to be compatible with:</p>
           <ul>
             <li><strong>Screen Readers:</strong> NVDA, JAWS, VoiceOver (macOS/iOS), TalkBack (Android)</li>
             <li><strong>Speech Recognition:</strong> Dragon NaturallySpeaking, Windows Speech Recognition</li>
@@ -115,7 +121,7 @@
           <p>Our platform uses standard HTML, CSS, and JavaScript that work with these assistive technologies.</p>
         </div>
 
-        <div class="accessibility-section">
+        <div class="accessibility-section legal-section">
           <h2><i class="fas fa-tachometer-alt"></i> Accessibility Standards</h2>
           <p>We strive to conform to the <strong>Web Content Accessibility Guidelines (WCAG) 2.1</strong> at Level AA. These guidelines explain how to make web content more accessible for people with disabilities.</p>
           
@@ -131,7 +137,7 @@
           </div>
         </div>
 
-        <div class="accessibility-section">
+        <div class="accessibility-section legal-section">
           <h2><i class="fas fa-mobile-alt"></i> Platform-Specific Accessibility</h2>
           
           <h3><i class="fas fa-laptop-code"></i> CBT Exam Module</h3>
@@ -156,7 +162,7 @@
           </ul>
         </div>
 
-        <div class="accessibility-section">
+        <div class="accessibility-section legal-section">
           <h2><i class="fas fa-clipboard-list"></i> Known Limitations</h2>
           <p>Despite our best efforts, some content may have limitations:</p>
           <ul>
@@ -167,9 +173,9 @@
           <p>We are actively working to address these issues. If you encounter any barrier, please <a href="/pages/company/contact.html" style="color: var(--primary-gold)">Contact us.</a></p>
         </div>
 
-        <div class="accessibility-section">
+        <div class="accessibility-section legal-section">
           <h2><i class="fas fa-comments"></i> Feedback & Assistance</h2>
-          <p>We welcome your feedback on the accessibility of Ace varsity. If you encounter accessibility barriers or need assistance accessing any content:</p>
+          <p>We welcome your feedback on the accessibility of Ace Varsity. If you encounter accessibility barriers or need assistance accessing any content:</p>
           <ul>
             <li><i class="fas fa-envelope"></i> <strong>Email:</strong> <a href="mailto:acevarsityng@gmail.com" style="color: var(--primary-gold);">acevarsityng@gmail.com</a></li>
             <li><i class="fas fa-phone-alt"></i> <strong>Phone:</strong> +234 903 436 3005 </li>
@@ -178,7 +184,7 @@
           <p>We aim to respond to accessibility feedback within 2 business days and resolve issues as quickly as possible.</p>
         </div>
 
-        <div class="accessibility-section">
+        <div class="accessibility-section legal-section">
           <h2><i class="fas fa-handshake"></i> Commitment to Continuous Improvement</h2>
           <p>Accessibility is an ongoing journey, not a destination. We:</p>
           <ul>
@@ -193,7 +199,7 @@
           </div>
         </div>
 
-        <div class="accessibility-section">
+        <div class="accessibility-section legal-section">
           <h2><i class="fas fa-globe"></i> Legal Framework</h2>
           <p>This accessibility statement aligns with:</p>
           <ul>
@@ -203,9 +209,7 @@
           </ul>
         </div>
 
-        <div class="last-updated">
-          <i class="fas fa-clock"></i> Last Updated: May 5, 2025 | Version 2.0 | Reviewed: May 5, 2025
-        </div>
+        <div class="last-updated"><span><i class="fas fa-clock" aria-hidden="true"></i> Last Updated: May 5, 2025</span><span>Version 2.0</span><span>Reviewed: May 5, 2025</span></div>
       </div>
     </div>
   </main>
