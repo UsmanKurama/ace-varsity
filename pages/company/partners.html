@@ -150,20 +150,25 @@
 }
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="../../css/pages/shared/page-shell.css">
+  <script src="../../js/components/page-shell.js" defer></script>
 </head>
-<body>
+<body class="pg" data-pg="company">
 
   <!-- nav-bar -->
   <div id="nav-bar"></div>
 
   <main>
     <!-- Hero -->
-    <section class="partners-hero">
-      <div class="container">
-        <h1><i class="fas fa-handshake"></i> Partners &amp; Collaborators</h1>
-        <p>Ace Varsity is an early-access product. We welcome institutions, organisations and student groups who want to make quality study resources easier to reach.</p>
-      </div>
-    </section>
+    <section class="partners-hero pg-hero">
+    <div class="container pg-hero-inner">
+      <nav class="pg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span>Company</span></li><li><span aria-current="page">Partners</span></li></ol></nav>
+      <div class="pg-eyebrow">Company</div>
+      <h1><i class="fas fa-handshake"></i> Partners &amp; Collaborators</h1>
+      <p>Ace Varsity is an early-access product. We welcome institutions, organisations and student groups who want to make quality study resources easier to reach.</p>
+      
+    </div>
+  </section>
 
     <div class="container">
       <!-- Partners Grid -->
