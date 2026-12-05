@@ -63,19 +63,24 @@
 </script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="../../css/pages/shared/page-shell.css">
+  <script src="../../js/components/page-shell.js" defer></script>
 </head>
-<body>
+<body class="pg" data-pg="company">
    <!-- nav-bar -->
   <div id="nav-bar"></div>
 
   <main>
     <!-- Hero intro -->
-    <section class="about-hero">
-      <div class="container">
-        <h1><i class="fas fa-chalkboard-user"></i> About Ace Varsity</h1>
-        <p>Ace Varsity is an EdTech platform that brings CBT practice, study materials and personal progress tracking together for Nigerian university students. We are an early-access product, currently piloting at the <strong>University of Maiduguri (UNIMAID)</strong>, and we are building it with student feedback.</p>
-      </div>
-    </section>
+    <section class="about-hero pg-hero">
+    <div class="container pg-hero-inner">
+      <nav class="pg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span>Company</span></li><li><span aria-current="page">About</span></li></ol></nav>
+      <div class="pg-eyebrow">Company</div>
+      <h1><i class="fas fa-chalkboard-user"></i> About Ace Varsity</h1>
+      <p>Ace Varsity is an EdTech platform that brings CBT practice, study materials and personal progress tracking together for Nigerian university students. We are an early-access product, currently piloting at the <strong>University of Maiduguri (UNIMAID)</strong>, and we are building it with student feedback.</p>
+      
+    </div>
+  </section>
 
     <div class="container">
       <!-- Impact stats with animations -->
@@ -145,6 +150,7 @@
       <!-- Team / Founder Spotlight — loaded from Supabase so new team
            members can be added without editing this page. -->
       <div id="teamContainer"></div>
+    </div>
   </main>
 
 <button aria-label="Back to top" class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
