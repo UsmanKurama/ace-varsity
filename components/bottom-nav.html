@@ -1,0 +1,65 @@
+<!--
+  Ace Varsity bottom navigation (fragment — injected into <div id="bottom-nav"> by bottom-nav.js).
+  Signed-in, phone/tablet only. Shown on every page that loads js/components/bottom-nav.js.
+  Primary tabs live in the bar; everything else is in the "More" sheet, so the
+  bar and the sheet together cover every signed-in destination.
+-->
+<nav class="bottom-nav" id="bottomNav" data-auth="pending" aria-label="Quick navigation">
+  <a class="bn-item" href="/pages/auth/dashboard.html" data-bn="home" data-match="/pages/auth/dashboard" data-hash="">
+    <i class="fas fa-house" aria-hidden="true"></i><span>Home</span>
+  </a>
+  <a class="bn-item" href="/pages/tools/resources.html" data-bn="library" data-match="/pages/tools/resources">
+    <i class="fas fa-book-open" aria-hidden="true"></i><span>Library</span>
+  </a>
+  <a class="bn-item bn-fab" href="/cbt/cbt-practice.html" data-bn="practice" data-match="/cbt/cbt-practice,/cbt/gst-cbt" aria-label="CBT Practice">
+    <span class="bn-fab-disc"><i class="fas fa-pen-to-square" aria-hidden="true"></i></span><span>Practice</span>
+  </a>
+  <a class="bn-item" href="/pages/auth/notifications.html" data-bn="alerts" data-match="/pages/auth/notifications">
+    <i class="fas fa-bell" aria-hidden="true"></i><span>Alerts</span>
+    <span class="bn-badge" id="bnBadge" hidden>0</span>
+  </a>
+  <button type="button" class="bn-item" id="bnMore" data-bn="more" aria-haspopup="dialog" aria-expanded="false" aria-controls="bnSheet">
+    <i class="fas fa-grip" aria-hidden="true"></i><span>More</span>
+  </button>
+</nav>
+
+<div class="bn-scrim" id="bnScrim" hidden></div>
+<div class="bn-sheet" id="bnSheet" role="dialog" aria-modal="true" aria-labelledby="bnSheetTitle" hidden>
+  <div class="bn-grab" aria-hidden="true"></div>
+  <div class="bn-sheet-head">
+    <h2 id="bnSheetTitle">Menu</h2>
+    <button type="button" class="bn-close" id="bnClose" aria-label="Close menu"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+  </div>
+
+  <div class="bn-group">
+    <p class="bn-label">Study</p>
+    <div class="bn-grid">
+      <a class="bn-tile" href="/pages/auth/cbt-history.html"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i><span>CBT History</span></a>
+      <a class="bn-tile" href="/pages/auth/achievements.html"><i class="fas fa-trophy" aria-hidden="true"></i><span>Achievements</span></a>
+      <a class="bn-tile" href="/pages/auth/dashboard.html#saved" data-match="/pages/auth/dashboard" data-hash="#saved"><i class="fas fa-bookmark" aria-hidden="true"></i><span>Saved</span></a>
+      <a class="bn-tile" href="/pages/auth/dashboard.html#goals" data-match="/pages/auth/dashboard" data-hash="#goals"><i class="fas fa-bullseye" aria-hidden="true"></i><span>Goals</span></a>
+    </div>
+  </div>
+
+  <div class="bn-group">
+    <p class="bn-label">Tools</p>
+    <div class="bn-grid">
+      <a class="bn-tile" href="/pages/tools/gpa-calculator.html"><i class="fas fa-calculator" aria-hidden="true"></i><span>GPA Calc</span></a>
+      <a class="bn-tile" href="/pages/tools/academic-calendar.html"><i class="fas fa-calendar-days" aria-hidden="true"></i><span>Calendar</span></a>
+      <a class="bn-tile" href="/pages/content/newspaper.html"><i class="fas fa-newspaper" aria-hidden="true"></i><span>Current Affairs</span></a>
+      <a class="bn-tile" href="/pages/company/contribute.html"><i class="fas fa-file-arrow-up" aria-hidden="true"></i><span>Contribute</span></a>
+    </div>
+  </div>
+
+  <div class="bn-group">
+    <p class="bn-label">Account</p>
+    <div class="bn-grid">
+      <a class="bn-tile" href="/pages/auth/profile.html"><i class="fas fa-user" aria-hidden="true"></i><span>Profile</span></a>
+      <a class="bn-tile" href="/pages/premium/billing.html"><i class="fas fa-crown" aria-hidden="true"></i><span>Premium</span></a>
+      <a class="bn-tile" href="/pages/auth/settings.html"><i class="fas fa-gear" aria-hidden="true"></i><span>Settings</span></a>
+      <a class="bn-tile" href="/pages/support/help.html"><i class="fas fa-circle-question" aria-hidden="true"></i><span>Help</span></a>
+    </div>
+  </div>
+
+  <button type="button" class="bn-logout" id="bnLogout"><i class="fas fa-right-from-bracket" aria-hidden="true"></i>Log out</button>
+</div>
