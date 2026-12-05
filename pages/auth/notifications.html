@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Notifications | Ace Varsity</title>
+<meta name="description" content="Your Ace Varsity notifications and alerts.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://acevarsity.com.ng/pages/auth/notifications.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('acevarsityDarkMode')==='enabled')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/components/bottom-nav.css">
+<link rel="stylesheet" href="/css/pages/notifications.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="nav-bar"></div>
+
+<main class="nt" id="main">
+  <div class="nt-wrap">
+
+    <nav class="nt-crumbs" aria-label="Breadcrumb">
+      <a href="/pages/auth/dashboard.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Dashboard</a>
+    </nav>
+
+    <header class="nt-head">
+      <div>
+        <h1>Notifications</h1>
+        <p id="ntSummary">Loading your notifications&hellip;</p>
+      </div>
+      <button type="button" class="nt-btn" id="ntMarkAll" hidden><i class="fas fa-check-double" aria-hidden="true"></i> Mark all as read</button>
+    </header>
+
+    <div class="err" id="ntErr" role="alert" hidden>Notifications could not be loaded. Refresh the page to try again.</div>
+
+    <div class="nt-tabs" role="tablist" aria-label="Filter notifications">
+      <button type="button" role="tab" class="nt-tab" data-filter="all" aria-selected="true">All <span id="cntAll"></span></button>
+      <button type="button" role="tab" class="nt-tab" data-filter="unread" aria-selected="false">Unread <span id="cntUnread"></span></button>
+      <button type="button" role="tab" class="nt-tab" data-filter="read" aria-selected="false">Read</button>
+    </div>
+
+    <section id="ntList" class="nt-list" aria-live="polite" aria-busy="true">
+      <div class="skel" style="height:84px"></div>
+      <div class="skel" style="height:84px"></div>
+      <div class="skel" style="height:84px"></div>
+    </section>
+
+    <div class="nt-more"><button type="button" class="nt-btn" id="ntMore" hidden>Load older notifications</button></div>
+  </div>
+</main>
+
+<div id="footer"></div>
+<div id="bottom-nav"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/core/auth-guard.js"></script>
+<script src="/js/core/premium.js"></script>
+<script>
+fetch("/components/navbar.html").then(r => r.text()).then(h => {
+  document.getElementById("nav-bar").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
+});
+fetch("/components/footer.html").then(r => r.text()).then(h => {
+  document.getElementById("footer").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
+});
+</script>
+<script src="/js/components/bottom-nav.js" defer></script>
+<script src="/js/pages/notifications.js"></script>
+</body>
+</html>
