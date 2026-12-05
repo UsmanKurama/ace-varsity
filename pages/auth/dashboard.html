@@ -16,139 +16,120 @@
 <script>try{if(localStorage.getItem('acevarsityDarkMode')==='enabled')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/components/bottom-nav.css">
 <link rel="stylesheet" href="/css/pages/dashboard-app.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="app-body">
-<a class="skip" href="#main">Skip to content</a>
-<div class="app">
-  <aside class="side" id="side" aria-label="Dashboard menu">
-    <a class="brand" href="/" aria-label="Ace Varsity home">Ace<span>Varsity</span></a>
-    <nav aria-label="Main">
-      <div class="nav-group">
-        <a class="nav-link" href="#overview" aria-current="page"><i class="fas fa-house" aria-hidden="true"></i> Overview</a>
-        <a class="nav-link" href="#notifications"><i class="fas fa-bell" aria-hidden="true"></i> Notifications <span class="nav-pill" id="navPill" hidden>0</span></a>
+<body>
+<div id="nav-bar"></div>
+
+<main class="dash" id="main">
+  <div class="dash-wrap">
+
+    <div class="err" id="loadErr" role="alert" hidden>Some of your information could not be loaded. Refresh the page to try again.</div>
+
+    <!-- Hero -->
+    <section class="hero" id="overview" aria-labelledby="welcomeTitle">
+      <div class="hero-copy">
+        <p class="hero-eyebrow" id="heroDate"></p>
+        <h1 id="welcomeTitle">Welcome back.</h1>
+        <p class="hero-sub" id="welcomeSub">Loading your study space&hellip;</p>
+        <a class="chip" id="planChip" href="/pages/premium/pricing.html">Free plan</a>
       </div>
-      <div class="nav-group"><div class="nav-label">Study</div>
-        <a class="nav-link" href="/cbt/cbt-practice.html"><i class="fas fa-pen-to-square" aria-hidden="true"></i> CBT Practice</a>
-        <a class="nav-link" href="/pages/auth/cbt-history.html"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> My CBT History</a>
-        <a class="nav-link" href="/pages/auth/achievements.html"><i class="fas fa-trophy" aria-hidden="true"></i> Achievements</a>
-        <a class="nav-link" href="/pages/tools/resources.html"><i class="fas fa-book-open" aria-hidden="true"></i> Course Library</a>
-        <a class="nav-link" href="#saved"><i class="fas fa-bookmark" aria-hidden="true"></i> Saved Resources</a>
-        <a class="nav-link" href="#goals"><i class="fas fa-bullseye" aria-hidden="true"></i> Study Goals</a>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="/cbt/GST-cbt.html"><i class="fas fa-play" aria-hidden="true"></i> Start CBT practice</a>
+        <a class="btn btn-ghost" href="/pages/tools/resources.html"><i class="fas fa-book-open" aria-hidden="true"></i> Browse library</a>
       </div>
-      <div class="nav-group"><div class="nav-label">Tools</div>
-        <a class="nav-link" href="/pages/tools/gpa-calculator.html"><i class="fas fa-calculator" aria-hidden="true"></i> GPA Calculator</a>
-        <a class="nav-link" href="/pages/tools/academic-calendar.html"><i class="fas fa-calendar-days" aria-hidden="true"></i> Academic Calendar</a>
-      </div>
-      <div class="nav-group"><div class="nav-label">Account</div>
-        <a class="nav-link" href="/pages/auth/profile.html"><i class="fas fa-user" aria-hidden="true"></i> My Profile</a>
-        <a class="nav-link" href="/pages/premium/billing.html"><i class="fas fa-crown" aria-hidden="true"></i> Premium &amp; Billing</a>
-        <a class="nav-link" href="/pages/auth/settings.html"><i class="fas fa-gear" aria-hidden="true"></i> Account Settings</a>
-        <a class="nav-link" href="/pages/support/help.html"><i class="fas fa-circle-question" aria-hidden="true"></i> Help &amp; Support</a>
-      </div>
+    </section>
+
+    <!-- In-page section jump bar (replaces the old sidebar anchors) -->
+    <nav class="jump" id="jump" aria-label="Jump to a section">
+      <a href="#overview" data-sec="overview" aria-current="true"><i class="fas fa-house" aria-hidden="true"></i>Overview</a>
+      <a href="#progress" data-sec="progress"><i class="fas fa-chart-simple" aria-hidden="true"></i>Progress</a>
+      <a href="#learning" data-sec="learning"><i class="fas fa-book-open-reader" aria-hidden="true"></i>Learning</a>
+      <a href="#goals" data-sec="goals"><i class="fas fa-bullseye" aria-hidden="true"></i>Goals</a>
+      <a href="#saved" data-sec="saved"><i class="fas fa-bookmark" aria-hidden="true"></i>Saved</a>
+      <a href="/pages/auth/notifications.html"><i class="fas fa-bell" aria-hidden="true"></i>Notifications<span class="jump-pill" id="jumpPill" hidden>0</span></a>
     </nav>
-    <div class="side-foot"><button type="button" class="nav-link" id="logoutBtn"><i class="fas fa-right-from-bracket" aria-hidden="true"></i> Log out</button></div>
-  </aside>
-  <div class="scrim" id="scrim"></div>
 
-  <div class="col">
-    <header class="top">
-      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="side"><i class="fas fa-bars" aria-hidden="true"></i></button>
-      <h1>Overview</h1>
-      <button type="button" class="icon-btn" id="themeBtn" aria-label="Dark mode" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i></button>
-      <a class="icon-btn" href="#notifications" aria-label="Notifications"><i class="fas fa-bell" aria-hidden="true"></i><span class="badge-dot" id="bellBadge" hidden>0</span></a>
-      <div class="menu">
-        <button type="button" class="avatar" id="avatarBtn" aria-label="Account menu" aria-haspopup="true" aria-expanded="false">&nbsp;</button>
-        <div class="dropdown" id="avatarMenu" hidden>
-          <div class="who"><strong id="whoName">Student</strong><span id="whoEmail"></span></div>
-          <a href="/pages/auth/profile.html"><i class="fas fa-user" aria-hidden="true"></i> My profile</a>
-          <a href="/pages/auth/cbt-history.html"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> CBT history</a>
-          <a href="/pages/premium/billing.html"><i class="fas fa-crown" aria-hidden="true"></i> Premium &amp; billing</a>
-          <a href="/pages/auth/settings.html"><i class="fas fa-gear" aria-hidden="true"></i> Account settings</a>
-          <button type="button" id="logoutBtn2"><i class="fas fa-right-from-bracket" aria-hidden="true"></i> Log out</button>
-        </div>
-      </div>
-    </header>
+    <div class="nudge" id="nudge" hidden><span><i class="fas fa-user-pen" aria-hidden="true"></i> Add your university, faculty, department and level so your profile is complete.</span><a class="btn btn-blue" href="/pages/auth/profile.html">Complete profile</a></div>
 
-    <main class="content" id="main">
-      <div class="err" id="loadErr" role="alert" hidden>Some of your information could not be loaded. Refresh the page to try again.</div>
-
-      <section class="card welcome" id="overview" aria-labelledby="welcomeTitle">
-        <div>
-          <h2 id="welcomeTitle">Welcome back.</h2>
-          <p id="welcomeSub">Loading your study space&hellip;</p>
-          <a class="chip" id="planChip" href="/pages/premium/pricing.html">Free plan</a>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-gold" href="/cbt/GST-cbt.html"><i class="fas fa-play" aria-hidden="true"></i> Start CBT practice</a>
-          <a class="btn btn-ghost" href="/pages/tools/resources.html">Browse library</a>
-        </div>
-      </section>
-
-      <div class="nudge" id="nudge" hidden><span><i class="fas fa-user-pen" aria-hidden="true"></i> Add your university, faculty, department and level so your profile is complete.</span><a class="btn btn-blue" href="/pages/auth/profile.html">Complete profile</a></div>
-
-      <section class="stats" aria-label="Your progress">
-        <div class="stat "><span class="ico"><i class="fas fa-pen-to-square" aria-hidden="true"></i></span><div><b id="stExams" class="skel">000</b><small id="stExamsSub" class="skel">Exams completed</small></div></div>
-        <div class="stat "><span class="ico"><i class="fas fa-bullseye" aria-hidden="true"></i></span><div><b id="stAvg" class="skel">000</b><small id="stAvgSub" class="skel">Average score</small></div></div>
+    <!-- Progress -->
+    <section id="progress" class="sec" aria-labelledby="progH" tabindex="-1">
+      <h2 class="sec-title" id="progH">Your progress</h2>
+      <div class="stats">
+        <div class="stat"><span class="ico"><i class="fas fa-pen-to-square" aria-hidden="true"></i></span><div><b id="stExams" class="skel">000</b><small id="stExamsSub" class="skel">Exams completed</small></div></div>
+        <div class="stat"><span class="ico"><i class="fas fa-bullseye" aria-hidden="true"></i></span><div><b id="stAvg" class="skel">000</b><small id="stAvgSub" class="skel">Average score</small></div></div>
         <div class="stat gold"><span class="ico"><i class="fas fa-fire" aria-hidden="true"></i></span><div><b id="stStreak" class="skel">000</b><small id="stStreakSub" class="skel">Day streak</small></div></div>
         <div class="stat gold"><span class="ico"><i class="fas fa-bolt" aria-hidden="true"></i></span><div><b id="stXp" class="skel">000</b><small id="stXpSub" class="skel">XP points</small></div></div>
-        <div class="stat "><span class="ico"><i class="fas fa-ranking-star" aria-hidden="true"></i></span><div><b id="stRank" class="skel">000</b><small id="stRankSub" class="skel">Rank</small></div></div>
-        <a class="stat gold stat-link" href="/pages/auth/achievements.html" aria-label="View all achievements"><span class="ico"><i class="fas fa-trophy" aria-hidden="true"></i></span><div><b id="stAch" class="skel">000</b><small id="stAchSub" class="skel">Achievements</small></div></a>
+        <div class="stat"><span class="ico"><i class="fas fa-ranking-star" aria-hidden="true"></i></span><div><b id="stRank" class="skel">000</b><small id="stRankSub" class="skel">Rank</small></div></div>
+        <a class="stat gold stat-link" href="/pages/auth/achievements.html" aria-label="View all achievements"><span class="ico"><i class="fas fa-trophy" aria-hidden="true"></i></span><div><b id="stAch" class="skel">000</b><small id="stAchSub" class="skel">Achievements</small></div><i class="fas fa-arrow-right stat-go" aria-hidden="true"></i></a>
         <div class="stat"><span class="ico"><i class="fas fa-book-open-reader" aria-hidden="true"></i></span><div><b id="stViews" class="skel">000</b><small id="stViewsSub" class="skel">Resources viewed</small></div></div>
         <div class="stat gold"><span class="ico"><i class="fas fa-bookmark" aria-hidden="true"></i></span><div><b id="stSaved" class="skel">000</b><small id="stSavedSub" class="skel">Saved resources</small></div></div>
-      </section>
-
-      <div class="two">
-        <section class="card" aria-labelledby="recentH"><h2 id="recentH">Recent exams <a href="/pages/auth/cbt-history.html">View all</a></h2><div id="recent"><div class="skel" style="height:120px"></div></div></section>
-        <section class="card" aria-labelledby="insH"><h2 id="insH">Score trend</h2><div id="insights"><div class="skel" style="height:120px"></div></div></section>
       </div>
+    </section>
 
-      <div class="two">
-        <section class="card" aria-labelledby="contH"><h2 id="contH">Continue learning <a href="/pages/tools/resources.html">Library</a></h2><div id="continue"><div class="skel" style="height:90px"></div></div></section>
-        <section class="card" id="goals" aria-labelledby="goalH" tabindex="-1"><h2 id="goalH">Study goals <span id="goalCount" style="font:500 .8rem var(--font-body);color:var(--slate-light)"></span></h2>
-          <form class="goal-form" id="goalForm"><label class="sr-only" for="goalTitle">New study goal</label><input id="goalTitle" type="text" maxlength="200" required placeholder="e.g. Finish GST 101 past questions"><label class="sr-only" for="goalDate">Target date (optional)</label><input id="goalDate" type="date"><button class="btn btn-blue" type="submit">Add</button></form>
-          <div id="goalList" aria-live="polite"><div class="skel" style="height:60px"></div></div></section>
+    <div class="two">
+      <section class="card" aria-labelledby="recentH"><h2 id="recentH"><span class="h-ico"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i></span>Recent exams <a href="/pages/auth/cbt-history.html">View all</a></h2><div id="recent"><div class="skel" style="height:120px"></div></div></section>
+      <section class="card" aria-labelledby="insH"><h2 id="insH"><span class="h-ico"><i class="fas fa-chart-line" aria-hidden="true"></i></span>Score trend</h2><div id="insights"><div class="skel" style="height:120px"></div></div></section>
+    </div>
+
+    <div class="two" id="learning" tabindex="-1">
+      <section class="card" aria-labelledby="contH"><h2 id="contH"><span class="h-ico"><i class="fas fa-book-open-reader" aria-hidden="true"></i></span>Continue learning <a href="/pages/tools/resources.html">Library</a></h2><div id="continue"><div class="skel" style="height:90px"></div></div></section>
+      <section class="card" id="goals" aria-labelledby="goalH" tabindex="-1"><h2 id="goalH"><span class="h-ico"><i class="fas fa-bullseye" aria-hidden="true"></i></span>Study goals <span class="h-meta" id="goalCount"></span></h2>
+        <form class="goal-form" id="goalForm"><label class="sr-only" for="goalTitle">New study goal</label><input id="goalTitle" type="text" maxlength="200" required placeholder="e.g. Finish GST 101 past questions"><label class="sr-only" for="goalDate">Target date (optional)</label><input id="goalDate" type="date"><button class="btn btn-blue" type="submit">Add goal</button></form>
+        <div id="goalList" aria-live="polite"><div class="skel" style="height:60px"></div></div></section>
+    </div>
+
+    <div class="two">
+      <section class="card" id="saved" aria-labelledby="savedH" tabindex="-1"><h2 id="savedH"><span class="h-ico"><i class="fas fa-bookmark" aria-hidden="true"></i></span>Saved resources</h2><div id="savedList"><div class="skel" style="height:90px"></div></div></section>
+      <section class="card" aria-labelledby="achH"><h2 id="achH"><span class="h-ico"><i class="fas fa-trophy" aria-hidden="true"></i></span>Latest achievements <a href="/pages/auth/achievements.html">View all</a></h2><div id="achList"><div class="skel" style="height:60px"></div></div></section>
+    </div>
+
+    <!-- Quick actions -->
+    <section class="sec" aria-labelledby="qaH"><h2 class="sec-title" id="qaH">Quick actions</h2>
+      <div class="actions">
+        <a class="action" href="/cbt/GST-cbt.html"><span class="a-ico"><i class="fas fa-play" aria-hidden="true"></i></span>Start CBT practice</a>
+        <a class="action" href="/pages/tools/resources.html"><span class="a-ico"><i class="fas fa-book-open" aria-hidden="true"></i></span>Browse course library</a>
+        <a class="action" href="/pages/tools/gpa-calculator.html"><span class="a-ico"><i class="fas fa-calculator" aria-hidden="true"></i></span>GPA calculator</a>
+        <a class="action" href="/pages/tools/academic-calendar.html"><span class="a-ico"><i class="fas fa-calendar-days" aria-hidden="true"></i></span>Academic calendar</a>
+        <a class="action" href="/pages/auth/achievements.html"><span class="a-ico"><i class="fas fa-trophy" aria-hidden="true"></i></span>View achievements</a>
+        <a class="action" href="/pages/auth/profile.html"><span class="a-ico"><i class="fas fa-user-pen" aria-hidden="true"></i></span>Update profile</a>
+        <a class="action" href="/pages/company/contribute.html"><span class="a-ico"><i class="fas fa-file-arrow-up" aria-hidden="true"></i></span>Contribute a resource</a>
       </div>
+    </section>
 
-      <div class="two">
-        <section class="card" id="saved" aria-labelledby="savedH" tabindex="-1"><h2 id="savedH">Saved resources</h2><div id="savedList"><div class="skel" style="height:90px"></div></div></section>
-        <section class="card" aria-labelledby="achH"><h2 id="achH">Latest achievements <a href="/pages/auth/achievements.html">View all</a></h2><div id="achList"><div class="skel" style="height:60px"></div></div></section>
-      </div>
+    <!-- Notifications -->
+    <section class="card" id="notifications" aria-labelledby="notH" tabindex="-1">
+      <h2 id="notH"><span class="h-ico"><i class="fas fa-bell" aria-hidden="true"></i></span>Latest notifications <button type="button" class="linkbtn" id="markAll" hidden>Mark all as read</button></h2>
+      <div id="notifList" aria-live="polite"><div class="skel" style="height:80px"></div></div>
+      <a class="btn btn-line notif-all" href="/pages/auth/notifications.html">View all notifications <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </section>
 
-      <section aria-labelledby="qaH"><h2 id="qaH" style="font:600 1.05rem var(--font-heading);color:var(--primary-blue);margin:0 0 .75rem">Quick actions</h2>
-        <div class="actions">
-        <a class="action" href="/cbt/GST-cbt.html"><i class="fas fa-play" aria-hidden="true"></i>Start CBT practice</a>
-        <a class="action" href="/pages/tools/resources.html"><i class="fas fa-book-open" aria-hidden="true"></i>Browse course library</a>
-        <a class="action" href="/pages/tools/gpa-calculator.html"><i class="fas fa-calculator" aria-hidden="true"></i>GPA calculator</a>
-        <a class="action" href="/pages/tools/academic-calendar.html"><i class="fas fa-calendar-days" aria-hidden="true"></i>Academic calendar</a>
-        <a class="action" href="/pages/auth/achievements.html"><i class="fas fa-trophy" aria-hidden="true"></i>View achievements</a>
-        <a class="action" href="/pages/auth/profile.html"><i class="fas fa-user-pen" aria-hidden="true"></i>Update profile</a>
-        <a class="action" href="/pages/company/contribute.html"><i class="fas fa-file-arrow-up" aria-hidden="true"></i>Contribute a resource</a>
-        </div>
-      </section>
-
-      <section class="card" id="notifications" aria-labelledby="notH" tabindex="-1">
-        <h2 id="notH">Notifications <button type="button" class="linkbtn" id="markAll" hidden>Mark all as read</button></h2>
-        <div id="notifList" aria-live="polite"><div class="skel" style="height:80px"></div></div>
-      </section>
-    </main>
   </div>
-</div>
+</main>
 
-<nav class="tabbar" aria-label="Quick navigation">
-  <a class="tab" href="#overview" aria-current="page"><i class="fas fa-house" aria-hidden="true"></i>Home</a>
-  <a class="tab" href="/cbt/GST-cbt.html"><i class="fas fa-pen-to-square" aria-hidden="true"></i>Practice</a>
-  <a class="tab" href="/pages/tools/resources.html"><i class="fas fa-book-open" aria-hidden="true"></i>Library</a>
-  <a class="tab" href="#notifications"><i class="fas fa-bell" aria-hidden="true"></i>Alerts<span class="badge-dot" id="tabBadge" hidden>0</span></a>
-  <button type="button" class="tab" id="tabMore"><i class="fas fa-ellipsis" aria-hidden="true"></i>More</button>
-</nav>
+<div id="footer"></div>
+<div id="bottom-nav"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="/js/core/supabase-config.js"></script>
 <script src="/js/core/auth.js"></script>
 <script src="/js/core/auth-guard.js"></script>
 <script src="/js/core/premium.js"></script>
+<script>
+fetch("/components/navbar.html").then(r => r.text()).then(h => {
+  document.getElementById("nav-bar").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
+});
+fetch("/components/footer.html").then(r => r.text()).then(h => {
+  document.getElementById("footer").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
+});
+</script>
+<script src="/js/components/bottom-nav.js" defer></script>
 <script src="/js/pages/dashboard-app.js"></script>
 </body>
 </html>
