@@ -12,35 +12,43 @@
   function when(iso) { return new Date(iso).toLocaleString('en-NG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); }
   function pct(a) { return a.total_questions ? Math.round(a.score / a.total_questions * 100) : 0; }
 
-  // ---------- Theme, drawer, menus ----------
-  function setTheme(dark) {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
-    localStorage.setItem('acevarsityDarkMode', dark ? 'enabled' : 'disabled');
-    $('themeBtn').setAttribute('aria-pressed', dark ? 'true' : 'false');
-    $('themeBtn').firstElementChild.className = 'fas ' + (dark ? 'fa-sun' : 'fa-moon');
-  }
-  function drawer(open) {
-    $('side').classList.toggle('open', open); $('scrim').classList.toggle('show', open);
-    $('menuBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) $('side').querySelector('a,button').focus(); else if (window.innerWidth <= 960) $('menuBtn').focus();
-  }
+  // ---------- Page chrome ----------
+  // Navigation, theme, account menu and logout live in the shared navbar,
+  // footer and bottom bar. Here we only wire page-local behaviour.
   function wireChrome() {
-    setTheme(document.documentElement.getAttribute('data-theme') === 'dark');
-    $('themeBtn').addEventListener('click', function () { setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'); });
-    $('menuBtn').addEventListener('click', function () { drawer(!$('side').classList.contains('open')); });
-    $('tabMore').addEventListener('click', function () { drawer(true); });
-    $('scrim').addEventListener('click', function () { drawer(false); });
-    $('side').addEventListener('click', function (e) { if (e.target.closest('a') && window.innerWidth <= 960) drawer(false); });
-    var dd = $('avatarMenu'), ab = $('avatarBtn');
-    ab.addEventListener('click', function (e) { e.stopPropagation(); dd.hidden = !dd.hidden; ab.setAttribute('aria-expanded', dd.hidden ? 'false' : 'true'); });
-    document.addEventListener('click', function (e) { if (!dd.hidden && !dd.contains(e.target)) { dd.hidden = true; ab.setAttribute('aria-expanded', 'false'); } });
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      if (!dd.hidden) { dd.hidden = true; ab.setAttribute('aria-expanded', 'false'); ab.focus(); }
-      if ($('side').classList.contains('open')) drawer(false);
-    });
-    ['logoutBtn', 'logoutBtn2'].forEach(function (id) { $(id).addEventListener('click', function () { logoutAndRedirect('/'); }); });
     $('markAll').addEventListener('click', markAllRead);
+    wireJumpBar();
+    // Landing on /dashboard.html#saved etc.: move focus to the section for keyboard + screen-reader users
+    if (location.hash.length > 1) {
+      var t = document.getElementById(location.hash.slice(1));
+      if (t && t.hasAttribute('tabindex')) setTimeout(function () { t.focus({ preventScroll: true }); }, 400);
+    }
+  }
+  // Highlights the jump-bar chip for the section currently in view.
+  function wireJumpBar() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#jump a[data-sec]'));
+    if (!links.length) return;
+    var map = {};
+    links.forEach(function (a) { map[a.dataset.sec] = a; });
+    function mark(id) {
+      links.forEach(function (a) {
+        var on = a.dataset.sec === id;
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      var cur = map[id];
+      if (cur && cur.scrollIntoView && window.innerWidth <= 960) {
+        var bar = cur.parentNode;
+        bar.scrollTo({ left: cur.offsetLeft - 16, behavior: 'smooth' });
+      }
+    }
+    if (!('IntersectionObserver' in window)) return;
+    var seen = {};
+    var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 64;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
+      for (var i = 0; i < links.length; i++) { if (seen[links[i].dataset.sec]) { mark(links[i].dataset.sec); return; } }
+    }, { rootMargin: '-' + (navH + 70) + 'px 0px -55% 0px' });
+    links.forEach(function (a) { var t = document.getElementById(a.dataset.sec); if (t) io.observe(t); });
   }
 
   // ---------- Rendering ----------
@@ -48,15 +56,9 @@
     var n = (profile && profile.full_name) || (user.user_metadata && user.user_metadata.full_name) || (user.email || '').split('@')[0] || 'Student';
     return n.trim();
   }
-  function renderChrome() {
-    var name = displayName(), btn = $('avatarBtn');
-    var url = profile && profile.avatar_url;
-    if (url && /^https:\/\//.test(url)) { var img = document.createElement('img'); img.alt = ''; img.src = url; btn.textContent = ''; btn.appendChild(img); }
-    else btn.textContent = name.split(/\s+/).slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join('');
-    $('whoName').textContent = name; $('whoEmail').textContent = user.email || '';
-  }
   function renderWelcome() {
     var h = new Date().getHours(), g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    $('heroDate').textContent = new Date().toLocaleDateString('en-NG', { weekday: 'long', day: 'numeric', month: 'long' });
     $('welcomeTitle').textContent = g + ', ' + displayName().split(/\s+/)[0] + '.';
     var bits = profile ? [profile.university, profile.faculty, profile.level && ('Level ' + String(profile.level).replace(/^Level\s*/i, ''))].filter(Boolean) : [];
     var line = bits.length ? bits.join(' \u2022 ') : 'Welcome to your study space.';
@@ -227,11 +229,12 @@
   function unreadCount() { return notifs.filter(function (n) { return n.user_id && !n.is_read; }).length; }
   function renderNotifs() {
     var u = unreadCount();
-    ['bellBadge', 'tabBadge', 'navPill'].forEach(function (id) { var b = $(id); b.textContent = u > 99 ? '99+' : u; b.hidden = u === 0; });
+    var pill = $('jumpPill'); pill.textContent = u > 99 ? '99+' : u; pill.hidden = u === 0;
+    document.dispatchEvent(new CustomEvent('av:unread', { detail: { count: u } }));   // navbar bell + bottom bar listen
     $('markAll').hidden = u === 0;
     var box = $('notifList'); box.textContent = '';
     if (!notifs.length) { var e = el('div', 'empty'); e.appendChild(el('i', 'fas fa-bell')); e.appendChild(el('p', null, 'You are all caught up. New notifications will appear here.')); box.appendChild(e); return; }
-    notifs.forEach(function (n) {
+    notifs.slice(0, 4).forEach(function (n) {
       var own = !!n.user_id, row = el('div', 'notif ' + (own && !n.is_read ? 'unread' : 'read'));
       row.appendChild(el('span', 'dot')); var b = el('div', 'b');
       b.appendChild(el('div', 't', n.title));
@@ -286,7 +289,7 @@
     saved = res[8].error ? [] : (res[8].data || []); savedCount = res[8].error ? null : (res[8].count != null ? res[8].count : saved.length);
     goals = res[9].error ? [] : (res[9].data || []);
     if (!profile || res[1].error) $('loadErr').hidden = false;
-    renderChrome(); renderWelcome(); renderStats(rank, achTotal, achEarned);
+    renderWelcome(); renderStats(rank, achTotal, achEarned);
     renderAttempts(); renderInsights(); renderAchievements(ua.error ? null : ua.data); renderNotifs();
     setStat('stViews', viewsCount === null ? '\u2014' : viewsCount, 'Resources viewed'); setStat('stSaved', savedCount === null ? '\u2014' : savedCount, 'Saved resources');
     renderContinue(); renderSaved(); renderGoals(); wireStudyTools();
