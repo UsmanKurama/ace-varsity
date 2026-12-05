@@ -260,20 +260,25 @@
 }
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="../../css/pages/shared/page-shell.css">
+  <script src="../../js/components/page-shell.js" defer></script>
 </head>
-<body>
+<body class="pg" data-pg="company">
 
   <!-- nav-bar -->
   <div id="nav-bar"></div>
 
   <main>
     <!-- Hero Section -->
-    <section class="social-hero">
-      <div class="container">
-        <h1><i class="fas fa-share-alt"></i> Connect With Ace Varsity</h1>
-        <p>Follow Ace Varsity on the platforms below to stay up to date with new resources, exam tips and community news.</p>
-      </div>
-    </section>
+    <section class="social-hero pg-hero">
+    <div class="container pg-hero-inner">
+      <nav class="pg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span>Company</span></li><li><span aria-current="page">Community</span></li></ol></nav>
+      <div class="pg-eyebrow">Company</div>
+      <h1><i class="fas fa-share-alt"></i> Connect With Ace Varsity</h1>
+      <p>Follow Ace Varsity on the platforms below to stay up to date with new resources, exam tips and community news.</p>
+      
+    </div>
+  </section>
 
     <div class="container">
       <!-- Social Media Grid -->
