@@ -51,19 +51,27 @@
   }
   function markActive() {
     const here = normPath(window.location.pathname);
+    const hash = window.location.hash || '';
+    const links = [...navbar.querySelectorAll('a[href^="/"]')].map((a) => {
+      const raw = a.getAttribute('href');
+      return { a, path: normPath(raw.split(/[?#]/)[0]), hash: raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '' };
+    });
+    // Hashes that some nav link on this page claims (e.g. dashboard #saved)
+    const claimed = links.filter((l) => l.path === here && l.hash).map((l) => l.hash);
     navbar.querySelectorAll('.nav-link.active, [aria-current="page"]').forEach((el) => {
       el.classList.remove('active');
       el.removeAttribute('aria-current');
     });
-    navbar.querySelectorAll('a[href^="/"]').forEach((a) => {
-      const target = normPath(a.getAttribute('href').split(/[?#]/)[0]);
-      if (target !== here) return;
+    links.forEach(({ a, path, hash: h }) => {
+      if (path !== here) return;
+      if (h ? h !== hash : claimed.indexOf(hash) > -1) return; // wrong section of the same page
       a.setAttribute('aria-current', 'page');
       if (a.classList.contains('nav-link')) a.classList.add('active');
       const dd = a.closest('.dropdown');
       if (dd) dd.querySelector('.dropdown-toggle')?.classList.add('active');
     });
   }
+  window.addEventListener('hashchange', markActive);
 
   // ------------------------------------------------------------
   // Mobile drawer
@@ -123,6 +131,12 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA|SELECT/.test(tag) && !(e.target && e.target.isContentEditable)) {
+      e.preventDefault();
+      if (!searchOpen) searchToggle?.click();
+      return;
+    }
     if (e.key !== 'Escape') return;
     setMenu(false);
     closeDropdowns();
@@ -198,7 +212,18 @@
     { title: 'Newspaper & Current Affairs', url: '/pages/content/newspaper.html', icon: 'fa-newspaper' },
     { title: 'Blog', url: 'https://blog.acevarsity.com.ng', icon: 'fa-blog' },
     { title: 'GPA Calculator', url: '/pages/tools/gpa-calculator.html', icon: 'fa-calculator' },
-    { title: 'Help Center', url: '/pages/support/help.html', icon: 'fa-circle-question' }
+    { title: 'Help Center', url: '/pages/support/help.html', icon: 'fa-circle-question' },
+    // Signed-in destinations (hidden from guests)
+    { title: 'Dashboard', url: '/pages/auth/dashboard.html', icon: 'fa-gauge', user: true },
+    { title: 'My CBT History', url: '/pages/auth/cbt-history.html', icon: 'fa-clock-rotate-left', user: true },
+    { title: 'Achievements', url: '/pages/auth/achievements.html', icon: 'fa-trophy', user: true },
+    { title: 'Saved Resources', url: '/pages/auth/dashboard.html#saved', icon: 'fa-bookmark', user: true },
+    { title: 'Study Goals', url: '/pages/auth/dashboard.html#goals', icon: 'fa-bullseye', user: true },
+    { title: 'Notifications', url: '/pages/auth/notifications.html', icon: 'fa-bell', user: true },
+    { title: 'My Profile', url: '/pages/auth/profile.html', icon: 'fa-user', user: true },
+    { title: 'Premium & Billing', url: '/pages/premium/billing.html', icon: 'fa-crown', user: true },
+    { title: 'Account Settings', url: '/pages/auth/settings.html', icon: 'fa-gear', user: true },
+    { title: 'Contribute a Resource', url: '/pages/company/contribute.html', icon: 'fa-file-arrow-up', user: true }
   ];
 
   function debounce(fn, wait) {
@@ -209,7 +234,8 @@
   globalSearch?.addEventListener('input', debounce((e) => {
     const q = e.target.value.trim().toLowerCase();
     if (q.length < 2) { searchResults.classList.remove('active'); searchResults.innerHTML = ''; return; }
-    const hits = SEARCH_INDEX.filter((r) => r.title.toLowerCase().includes(q));
+    const signedIn = navbar.getAttribute('data-auth') === 'user';
+    const hits = SEARCH_INDEX.filter((r) => (signedIn || !r.user) && r.title.toLowerCase().includes(q));
     searchResults.innerHTML = hits.length
       ? hits.map((r) => `<a class="search-result-item" href="${r.url}"><i class="fas ${r.icon}" aria-hidden="true"></i><span>${r.title}</span></a>`).join('')
       : '<div class="search-empty">No matches yet. Try a different keyword.</div>';
@@ -242,6 +268,39 @@
   setTheme(store.get('acevarsityDarkMode') === 'enabled');
 
   // ------------------------------------------------------------
+  // Unread notifications. One source of truth shared by the bell here
+  // and the bottom bar: anyone can announce a count with
+  //   document.dispatchEvent(new CustomEvent('av:unread', { detail: { count } }))
+  // ------------------------------------------------------------
+  const UNREAD_KEY = 'avUnreadCount';
+  function paintUnread(n) {
+    const badge = $('navNotifBadge');
+    const bell = $('navNotif');
+    if (badge) { badge.textContent = n > 99 ? '99+' : String(n); badge.hidden = !(n > 0); }
+    if (bell) bell.setAttribute('aria-label', n > 0 ? `Notifications, ${n} unread` : 'Notifications');
+  }
+  document.addEventListener('av:unread', (e) => {
+    const n = Math.max(0, parseInt(e.detail && e.detail.count, 10) || 0);
+    window.__avUnread = n;
+    try { sessionStorage.setItem(UNREAD_KEY, String(n)); } catch (err) { /* storage unavailable */ }
+    paintUnread(n);
+  });
+  async function refreshUnread(user) {
+    try {
+      let client = window.supabase && typeof window.supabase.from === 'function' ? window.supabase : null;
+      if (!client && window.AVPremium && typeof window.AVPremium.sb === 'function') client = await window.AVPremium.sb();
+      if (!client) return;
+      const r = await client.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', user.id).eq('is_read', false);
+      if (r.error || r.count == null) return;
+      document.dispatchEvent(new CustomEvent('av:unread', { detail: { count: r.count } }));
+    } catch (err) { /* badge is a nicety; never break the bar */ }
+  }
+  try {
+    const cached = parseInt(sessionStorage.getItem(UNREAD_KEY), 10);
+    if (store.get(AUTH_HINT_KEY) === '1' && cached > 0) { window.__avUnread = cached; paintUnread(cached); }
+  } catch (e) { /* storage unavailable */ }
+
+  // ------------------------------------------------------------
   // Confirm the session and fill in the account menu.
   // On pages without auth.js the hint-based state simply stays.
   // ------------------------------------------------------------
@@ -253,6 +312,7 @@
 
       if (!user) {
         store.del(AUTH_HINT_KEY);
+        try { sessionStorage.removeItem('avUnreadCount'); } catch (e) { /* storage unavailable */ }
         setAuthState('guest');
         return;
       }
@@ -273,11 +333,14 @@
       const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
       set('userName', first);
       set('userAvatar', first.charAt(0).toUpperCase() || 'A');
+      set('userAvatarLg', first.charAt(0).toUpperCase() || 'A');
       set('userFullName', displayName);
       set('userEmail', user.email || '');
 
       const admin = $('navAdminLink');
       if (admin) admin.hidden = !(role === 'admin' || role === 'moderator');
+
+      refreshUnread(user);
     } catch (err) {
       console.error('Nav auth state check failed:', err);
     }
