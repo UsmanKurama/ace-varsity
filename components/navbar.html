@@ -29,6 +29,27 @@
             <a href="/pages/auth/dashboard.html" class="nav-link" data-page="dashboard"><i class="fas fa-gauge nav-icon" aria-hidden="true"></i><span>Dashboard</span></a>
           </li>
 
+          <!-- Signed-in-only app links -->
+          <li class="nav-item" data-show="user">
+            <a href="/cbt/cbt-practice.html" class="nav-link" data-page="practice"><i class="fas fa-pen-to-square nav-icon" aria-hidden="true"></i><span>CBT Practice</span></a>
+          </li>
+          <li class="nav-item dropdown" id="navStudyDropdown" data-show="user">
+            <button type="button" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+              <i class="fas fa-graduation-cap nav-icon" aria-hidden="true"></i>
+              <span>My Study</span>
+              <i class="fas fa-chevron-down dropdown-arrow" aria-hidden="true"></i>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <a href="/pages/auth/cbt-history.html" class="dropdown-item" role="menuitem"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i>My CBT History</a>
+              <a href="/pages/auth/achievements.html" class="dropdown-item" role="menuitem"><i class="fas fa-trophy" aria-hidden="true"></i>Achievements</a>
+              <a href="/pages/auth/dashboard.html#saved" class="dropdown-item" role="menuitem"><i class="fas fa-bookmark" aria-hidden="true"></i>Saved Resources</a>
+              <a href="/pages/auth/dashboard.html#goals" class="dropdown-item" role="menuitem"><i class="fas fa-bullseye" aria-hidden="true"></i>Study Goals</a>
+              <a href="/pages/auth/notifications.html" class="dropdown-item" role="menuitem"><i class="fas fa-bell" aria-hidden="true"></i>Notifications</a>
+              <a href="/pages/profile/connections.html" class="dropdown-item" role="menuitem"><i class="fas fa-user-group" aria-hidden="true"></i>Connections</a>
+              <a href="/pages/profile/find-students.html" class="dropdown-item" role="menuitem"><i class="fas fa-user-plus" aria-hidden="true"></i>Find Students</a>
+            </div>
+          </li>
+
           <li class="nav-item dropdown" id="navResourcesDropdown">
             <button type="button" class="nav-link dropdown-toggle" aria-expanded="false" aria-haspopup="true">
               <i class="fas fa-layer-group nav-icon" aria-hidden="true"></i>
@@ -60,10 +81,6 @@
             <a href="/pages/company/about.html" class="nav-link" data-page="about"><i class="fas fa-circle-info nav-icon" aria-hidden="true"></i><span>About</span></a>
           </li>
 
-          <!-- Signed-in-only app links -->
-          <li class="nav-item" data-show="user">
-            <a href="/cbt/cbt-practice.html" class="nav-link" data-page="practice"><i class="fas fa-pen-to-square nav-icon" aria-hidden="true"></i><span>CBT Practice</span></a>
-          </li>
           <li class="nav-item" data-show="user">
             <a href="/pages/support/help.html" class="nav-link" data-page="help"><i class="fas fa-circle-question nav-icon" aria-hidden="true"></i><span>Help</span></a>
           </li>
@@ -74,6 +91,12 @@
             <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
             <span class="action-label">Search</span>
           </button>
+
+          <a href="/pages/auth/notifications.html" class="action-btn notif-btn" id="navNotif" data-show="user" aria-label="Notifications">
+            <i class="fas fa-bell" aria-hidden="true"></i>
+            <span class="action-label">Notifications</span>
+            <span class="notif-badge" id="navNotifBadge" hidden>0</span>
+          </a>
 
           <button type="button" class="action-btn theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
             <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
@@ -97,15 +120,23 @@
             </button>
             <div class="user-dropdown" role="menu">
               <div class="user-dropdown-head">
-                <strong id="userFullName">Your account</strong>
-                <span id="userEmail"></span>
+                <span class="ud-avatar" id="userAvatarLg" aria-hidden="true">A</span>
+                <span class="ud-text">
+                  <strong id="userFullName">Your account</strong>
+                  <span id="userEmail"></span>
+                </span>
               </div>
               <a href="/pages/auth/dashboard.html" role="menuitem"><i class="fas fa-gauge" aria-hidden="true"></i>Dashboard</a>
-              <a href="/pages/auth/profile.html" role="menuitem"><i class="fas fa-user" aria-hidden="true"></i>Profile</a>
-              <a href="/pages/auth/cbt-history.html" role="menuitem"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i>CBT History</a>
+              <a href="/pages/auth/profile.html" role="menuitem"><i class="fas fa-user" aria-hidden="true"></i>My Profile</a>
+              <a href="/pages/auth/cbt-history.html" role="menuitem"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i>My CBT History</a>
               <a href="/pages/auth/achievements.html" role="menuitem"><i class="fas fa-trophy" aria-hidden="true"></i>Achievements</a>
+              <a href="/pages/auth/dashboard.html#saved" role="menuitem"><i class="fas fa-bookmark" aria-hidden="true"></i>Saved Resources</a>
+              <a href="/pages/auth/dashboard.html#goals" role="menuitem"><i class="fas fa-bullseye" aria-hidden="true"></i>Study Goals</a>
+              <a href="/pages/company/contribute.html" role="menuitem"><i class="fas fa-file-arrow-up" aria-hidden="true"></i>Contribute a Resource</a>
+              <hr class="dropdown-divider">
               <a href="/pages/premium/billing.html" role="menuitem"><i class="fas fa-crown" aria-hidden="true"></i>Premium &amp; Billing</a>
-              <a href="/pages/auth/settings.html" role="menuitem"><i class="fas fa-gear" aria-hidden="true"></i>Settings</a>
+              <a href="/pages/auth/settings.html" role="menuitem"><i class="fas fa-gear" aria-hidden="true"></i>Account Settings</a>
+              <a href="/pages/support/help.html" role="menuitem"><i class="fas fa-circle-question" aria-hidden="true"></i>Help &amp; Support</a>
               <a href="/pages/admin/admin-dashboard.html" role="menuitem" id="navAdminLink" hidden><i class="fas fa-shield-halved" aria-hidden="true"></i>Admin Dashboard</a>
               <hr class="dropdown-divider">
               <a href="#" id="navLogoutBtn" role="menuitem" class="is-danger"><i class="fas fa-right-from-bracket" aria-hidden="true"></i>Log out</a>
