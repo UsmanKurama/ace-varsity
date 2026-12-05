@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ace Varsity | GPA & CGPA Calculator – UNIMAID Scale</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/tools/gpa-calculator.html">
+    <meta name="description" content="Free online GPA and CGPA calculator for Nigerian university students, built on the UNIMAID grading scale. Calculate your semester and cumulative GPA instantly.">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="GPA & CGPA Calculator – UNIMAID Scale | Ace Varsity">
+    <meta property="og:description" content="Free online GPA and CGPA calculator for Nigerian university students, built on the UNIMAID grading scale.">
+    <meta property="og:url" content="https://acevarsity.com.ng/pages/tools/gpa-calculator.html">
+    <meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ace Varsity">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GPA & CGPA Calculator – UNIMAID Scale | Ace Varsity">
+    <meta name="twitter:description" content="Free online GPA and CGPA calculator for Nigerian university students.">
+    <meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://acevarsity.com.ng/" },
+                { "@type": "ListItem", "position": 2, "name": "GPA Calculator", "item": "https://acevarsity.com.ng/pages/tools/gpa-calculator.html" }
+            ]
+        }
+    </script>
+    <script>try{if(localStorage.getItem('acevarsityDarkMode')==='enabled')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+    <link rel="stylesheet" href="/css/main-style.css">
+    <link rel="stylesheet" href="/css/components/navbar.css">
+    <link rel="stylesheet" href="/css/components/footer.css">
+    <link rel="stylesheet" href="/css/components/bottom-nav.css">
+    <link rel="stylesheet" href="/css/pages/gpa-calculator.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+<div id="nav-bar"></div>
+
+<main class="gc" id="main">
+
+  <!-- Hero -->
+  <header class="gc-hero">
+    <div class="gc-wrap">
+      <nav class="gc-crumbs" aria-label="Breadcrumb"><a href="/index.html">Home</a><i class="fas fa-chevron-right" aria-hidden="true"></i><span>GPA Calculator</span></nav>
+      <div class="gc-hero-row">
+        <span class="gc-hero-ico" aria-hidden="true"><i class="fas fa-calculator"></i></span>
+        <div>
+          <h1>GPA &amp; CGPA Calculator</h1>
+          <p>Work out your semester GPA as you type, track every semester, and see what it takes to reach your target class of degree.</p>
+        </div>
+      </div>
+      <ul class="gc-chips">
+        <li><i class="fas fa-building-columns" aria-hidden="true"></i> UNIMAID 5.0 scale</li>
+        <li><i class="fas fa-bolt" aria-hidden="true"></i> Live results</li>
+        <li><i class="fas fa-lock" aria-hidden="true"></i> Saved privately on this device</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="gc-wrap gc-body">
+
+    <div class="gc-tabs" role="tablist" aria-label="Calculator sections">
+      <button type="button" role="tab" class="gc-tab" id="tab-gpa" data-tab="gpa" aria-controls="gpa-panel" aria-selected="true"><i class="fas fa-pen-ruler" aria-hidden="true"></i><span>Semester GPA</span></button>
+      <button type="button" role="tab" class="gc-tab" id="tab-cgpa" data-tab="cgpa" aria-controls="cgpa-panel" aria-selected="false"><i class="fas fa-chart-line" aria-hidden="true"></i><span>CGPA</span></button>
+      <button type="button" role="tab" class="gc-tab" id="tab-history" data-tab="history" aria-controls="history-panel" aria-selected="false"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i><span>History</span><b class="gc-count" id="historyCount" hidden>0</b></button>
+      <button type="button" role="tab" class="gc-tab" id="tab-guide" data-tab="guide" aria-controls="guide-panel" aria-selected="false"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guide</span></button>
+    </div>
+
+    <!-- ============ SEMESTER GPA ============ -->
+    <section id="gpa-panel" class="gc-panel" role="tabpanel" aria-labelledby="tab-gpa">
+      <div class="gc-live" id="liveBar" aria-live="polite"><span class="gc-live-gpa" id="liveGpa">&mdash;</span><span class="gc-live-txt" id="liveTxt">Add a course to begin</span></div>
+      <div class="gc-grid">
+        <div class="gc-card">
+          <div class="gc-card-head">
+            <h2><span class="gc-h-ico"><i class="fas fa-list-check" aria-hidden="true"></i></span>Your courses</h2>
+            <span class="gc-meta" id="courseMeta"></span>
+          </div>
+          <div class="gc-chead" aria-hidden="true"><span></span><span>Course code / title</span><span>Credit units</span><span>Score (%)</span><span>Grade</span><span></span></div>
+          <div id="courses-container" class="gc-courses"></div>
+          <div class="gc-actions">
+            <button id="add-course-btn" type="button" class="gc-btn gc-btn-soft"><i class="fas fa-plus" aria-hidden="true"></i> Add course</button>
+            <button id="reset-courses-btn" type="button" class="gc-btn gc-btn-ghost"><i class="fas fa-rotate-left" aria-hidden="true"></i> Reset</button>
+          </div>
+        </div>
+
+        <aside class="gc-aside" aria-label="Result">
+          <div class="gc-card gc-result" id="gpaResult" data-tone="none">
+            <div class="gc-gauge" id="gpaGauge">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gc-track" cx="60" cy="60" r="52"/><circle class="gc-arc" id="gpaArc" cx="60" cy="60" r="52"/></svg>
+              <div class="gc-gauge-txt"><b id="gpaValue">&mdash;</b><small>out of 5.00</small></div>
+            </div>
+            <div class="gc-badge" id="gpaBadge"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Enter your scores</span></div>
+            <p class="gc-next" id="gpaNext"></p>
+            <dl class="gc-stats">
+              <div><dt><i class="fas fa-layer-group" aria-hidden="true"></i> Credits</dt><dd id="sCredits">0</dd></div>
+              <div><dt><i class="fas fa-star" aria-hidden="true"></i> Grade points</dt><dd id="sPoints">0.00</dd></div>
+              <div><dt><i class="fas fa-book" aria-hidden="true"></i> Courses</dt><dd id="sCourses">0</dd></div>
+            </dl>
+            <div class="gc-mix" id="gpaMix" hidden>
+              <p class="gc-mix-title">Grade mix (by credits)</p>
+              <div class="gc-mix-bar" id="mixBar" role="img" aria-label="Grade mix"></div>
+              <ul class="gc-mix-legend" id="mixLegend"></ul>
+            </div>
+            <div class="gc-save">
+              <label for="semName">Semester name</label>
+              <input id="semName" type="text" maxlength="60" placeholder="e.g. 200 Level – First Semester" autocomplete="off">
+              <button id="save-semester-btn" type="button" class="gc-btn gc-btn-primary" disabled><i class="fas fa-floppy-disk" aria-hidden="true"></i> Save semester</button>
+              <button id="new-semester-btn" type="button" class="gc-btn gc-btn-ghost" hidden><i class="fas fa-file-circle-plus" aria-hidden="true"></i> Start new semester</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ CGPA ============ -->
+    <section id="cgpa-panel" class="gc-panel" role="tabpanel" aria-labelledby="tab-cgpa" hidden>
+      <div class="gc-grid">
+        <div class="gc-stack">
+          <div class="gc-card">
+            <div class="gc-card-head"><h2><span class="gc-h-ico"><i class="fas fa-chart-simple" aria-hidden="true"></i></span>Cumulative GPA</h2></div>
+            <div class="gc-seg" role="group" aria-label="CGPA source">
+              <button type="button" class="gc-seg-btn" id="cgpa-from-history" data-mode="history" aria-pressed="true"><i class="fas fa-database" aria-hidden="true"></i> Saved semesters</button>
+              <button type="button" class="gc-seg-btn" id="cgpa-manual-mode" data-mode="manual" aria-pressed="false"><i class="fas fa-keyboard" aria-hidden="true"></i> Enter manually</button>
+            </div>
+
+            <div id="manual-cgpa-section" hidden>
+              <div class="gc-fields">
+                <div class="gc-field"><label for="manual-total-points">Total grade points earned</label><input type="number" id="manual-total-points" step="0.01" min="0" inputmode="decimal" placeholder="e.g. 425.5"><small>Sum of (grade point × credit units) across all semesters.</small></div>
+                <div class="gc-field"><label for="manual-total-credits">Total credit units attempted</label><input type="number" id="manual-total-credits" step="0.5" min="0" inputmode="decimal" placeholder="e.g. 120"></div>
+              </div>
+              <p class="gc-inline-err" id="manualErr" hidden></p>
+            </div>
+
+            <div id="cgpaSummary" class="gc-hint"></div>
+            <div class="gc-trend" id="cgpaTrend" hidden>
+              <p class="gc-mix-title">GPA by semester</p>
+              <div class="gc-bars" id="trendBars"></div>
+            </div>
+          </div>
+
+          <div class="gc-card" id="plannerCard" hidden>
+            <div class="gc-card-head"><h2><span class="gc-h-ico"><i class="fas fa-bullseye" aria-hidden="true"></i></span>Target planner</h2></div>
+            <p class="gc-hint">What GPA do you need next semester to reach your target CGPA?</p>
+            <div class="gc-fields">
+              <div class="gc-field"><label for="targetCgpa">Target CGPA</label><input type="number" id="targetCgpa" step="0.01" min="0" max="5" inputmode="decimal" placeholder="e.g. 4.50"></div>
+              <div class="gc-field"><label for="nextCredits">Credit units next semester</label><input type="number" id="nextCredits" step="0.5" min="1" inputmode="decimal" placeholder="e.g. 20"></div>
+            </div>
+            <div class="gc-plan" id="planOut" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <aside class="gc-aside" aria-label="CGPA result">
+          <div class="gc-card gc-result" id="cgpaResult" data-tone="none">
+            <div class="gc-gauge">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gc-track" cx="60" cy="60" r="52"/><circle class="gc-arc" id="cgpaArc" cx="60" cy="60" r="52"/></svg>
+              <div class="gc-gauge-txt"><b id="cgpaValue">&mdash;</b><small>CGPA / 5.00</small></div>
+            </div>
+            <div class="gc-badge" id="cgpaBadge"><i class="fas fa-circle-info" aria-hidden="true"></i><span>No data yet</span></div>
+            <p class="gc-next" id="cgpaNext"></p>
+            <dl class="gc-stats">
+              <div><dt><i class="fas fa-calendar-days" aria-hidden="true"></i> Semesters</dt><dd id="cSems">0</dd></div>
+              <div><dt><i class="fas fa-layer-group" aria-hidden="true"></i> Credits</dt><dd id="cCredits">0</dd></div>
+              <div><dt><i class="fas fa-star" aria-hidden="true"></i> Points</dt><dd id="cPoints">0.00</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section id="history-panel" class="gc-panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <div class="gc-card">
+        <div class="gc-card-head">
+          <h2><span class="gc-h-ico"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i></span>Saved semesters</h2>
+          <span class="gc-meta" id="historyMeta"></span>
+        </div>
+        <div id="history-list-container" class="gc-history"></div>
+        <div class="gc-actions">
+          <button id="print-history" type="button" class="gc-btn gc-btn-soft"><i class="fas fa-print" aria-hidden="true"></i> Print / Save as PDF</button>
+          <button id="clear-all-history" type="button" class="gc-btn gc-btn-danger"><i class="fas fa-trash-can" aria-hidden="true"></i> Clear all</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GUIDE ============ -->
+    <section id="guide-panel" class="gc-panel" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <div class="gc-guide">
+        <div class="gc-card">
+          <div class="gc-card-head"><h2><span class="gc-h-ico"><i class="fas fa-star" aria-hidden="true"></i></span>UNIMAID 5.0 scale</h2></div>
+          <table class="gc-table">
+            <thead><tr><th scope="col">Grade</th><th scope="col">Score</th><th scope="col">Points</th></tr></thead>
+            <tbody>
+              <tr><td><span class="gchip g-A">A</span></td><td>70 – 100</td><td>5.0</td></tr>
+              <tr><td><span class="gchip g-B">B</span></td><td>60 – 69</td><td>4.0</td></tr>
+              <tr><td><span class="gchip g-C">C</span></td><td>50 – 59</td><td>3.0</td></tr>
+              <tr><td><span class="gchip g-D">D</span></td><td>45 – 49</td><td>2.0</td></tr>
+              <tr><td><span class="gchip g-E">E</span></td><td>40 – 44</td><td>1.0</td></tr>
+              <tr><td><span class="gchip g-F">F</span></td><td>0 – 39</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gc-card">
+          <div class="gc-card-head"><h2><span class="gc-h-ico"><i class="fas fa-trophy" aria-hidden="true"></i></span>Degree classification</h2></div>
+          <ul class="gc-classes" id="classList"></ul>
+        </div>
+        <div class="gc-card">
+          <div class="gc-card-head"><h2><span class="gc-h-ico"><i class="fas fa-compass" aria-hidden="true"></i></span>How it works</h2></div>
+          <ol class="gc-steps">
+            <li><span>1</span><div><b>Add your courses</b><p>Enter each course&rsquo;s credit units and score. The grade appears instantly.</p></div></li>
+            <li><span>2</span><div><b>Read your GPA</b><p>The result updates as you type &mdash; no button to press.</p></div></li>
+            <li><span>3</span><div><b>Save the semester</b><p>Give it a name and save it to History on this device.</p></div></li>
+            <li><span>4</span><div><b>Track your CGPA</b><p>Open the CGPA tab to combine saved semesters and plan your target.</p></div></li>
+          </ol>
+          <p class="gc-formula"><i class="fas fa-square-root-variable" aria-hidden="true"></i> GPA = &Sigma;(grade point &times; credit units) &divide; &Sigma;(credit units)</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<dialog class="gc-dialog" id="gcDialog" aria-labelledby="gcDialogTitle">
+  <form method="dialog">
+    <span class="gc-dialog-ico"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></span>
+    <h2 id="gcDialogTitle">Are you sure?</h2>
+    <p id="gcDialogText"></p>
+    <div class="gc-dialog-actions">
+      <button value="cancel" class="gc-btn gc-btn-ghost">Cancel</button>
+      <button value="ok" class="gc-btn gc-btn-danger" id="gcDialogOk">Delete</button>
+    </div>
+  </form>
+</dialog>
+<div class="gc-toast" id="gcToast" role="status" hidden></div>
+
+<div id="footer"></div>
+<div id="bottom-nav"></div>
+
+<button id="backToTopBtn" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script>
+fetch("/components/navbar.html").then(r => r.text()).then(h => {
+  document.getElementById("nav-bar").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
+});
+fetch("/components/footer.html").then(r => r.text()).then(h => {
+  document.getElementById("footer").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
+});
+</script>
+<script src="/js/components/bottom-nav.js" defer></script>
+<script src="/js/pages/gpa-calculator.js"></script>
+</body>
+</html>
