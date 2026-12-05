@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Find Students | Ace Varsity</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/css/main-style.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/pages/profile/connections.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="nav-bar"></div>
+
+  <main class="av-wrap" id="main-content">
+    <div class="av-card">
+      <div class="av-head">
+        <a class="av-back" href="/pages/auth/profile.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to your profile</a>
+        <h1 class="av-title">Find students</h1>
+        <p class="av-sub">Search by name or @username, and follow classmates to build your study network.</p>
+      </div>
+      <div class="av-search">
+        <label for="q" class="sr-only">Search students by name or username</label>
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="q" type="search" placeholder="Search name or @username" autocomplete="off" maxlength="40" disabled>
+      </div>
+      <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+      <div id="results"><div class="av-state"><i class="fas fa-spinner fa-pulse" aria-hidden="true"></i><p>Loading…</p></div></div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="/js/core/supabase-config.js"></script>
+  <script src="/js/core/auth.js"></script>
+  <script src="/js/components/follow.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var F = window.AceFollow, esc = F.esc;
+    F.mountChrome();
+
+    var PAGE = 20;
+    var ctx = null;
+    var input = document.getElementById('q');
+    var results = document.getElementById('results');
+    var status = document.getElementById('status');
+    var s = { term: '', offset: 0, done: false, token: 0, loading: false };
+
+    function box(icon, title, text, action) {
+      return '<div class="av-state"><i class="fas ' + icon + '" aria-hidden="true"></i><h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (action || '') + '</div>';
+    }
+    function skeleton(n) { return new Array(n + 1).join('<div class="av-skel"><i></i><div><i></i><i></i></div></div>'); }
+
+    async function run(reset) {
+      if (reset) { s.offset = 0; s.done = false; s.loading = false; }
+      if (s.loading || s.done) return;
+      s.loading = true;
+      var token = ++s.token;
+      var searching = s.term.length >= 2;
+      if (reset) results.innerHTML = '<div role="status" aria-label="Loading">' + skeleton(4) + '</div>';
+      try {
+        var res = searching
+          ? await ctx.sb.rpc('search_students', { p_query: s.term, p_limit: PAGE, p_offset: s.offset })
+          : await ctx.sb.rpc('suggested_students', { p_limit: 12 });
+        if (token !== s.token) return;                 // a newer search superseded this one
+        if (res.error) throw res.error;
+        var rows = res.data || [];
+
+        if (reset) {
+          if (!rows.length) {
+            results.innerHTML = searching
+              ? box('fa-user-slash', 'No students found', 'Try a different name or username.')
+              : box('fa-user-group', 'No suggestions right now', 'Search for classmates by name or @username.');
+            status.textContent = searching ? 'No students found' : '';
+            s.done = true; return;
+          }
+          results.innerHTML = (searching ? '' : '<div class="av-section-label">Suggested for you</div>') +
+            '<ul class="av-list" id="list"></ul>' +
+            '<div class="av-more-wrap" id="moreWrap" hidden><button class="av-more" id="moreBtn" type="button">Load more</button></div>';
+          document.getElementById('moreBtn').addEventListener('click', function () { run(false); });
+          status.textContent = rows.length + (searching ? ' result' : ' suggestion') + (rows.length === 1 ? '' : 's');
+        }
+        document.getElementById('list').insertAdjacentHTML('beforeend',
+          rows.map(function (u) { return F.userCard(u, { myId: ctx.userId }); }).join(''));
+        s.offset += rows.length;
+        if (!searching || rows.length < PAGE) s.done = true;   // suggestions are a single page
+        document.getElementById('moreWrap').hidden = s.done;
+      } catch (err) {
+        console.error('find-students error', err);
+        if (token === s.token) {
+          results.innerHTML = box('fa-circle-exclamation', 'Could not load results', 'Check your connection and try again.',
+            '<button class="av-btn ghost" id="retry" type="button">Try again</button>');
+          document.getElementById('retry').addEventListener('click', function () { run(true); });
+        }
+      } finally {
+        if (token === s.token) s.loading = false;
+      }
+    }
+
+    var timer;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      var v = input.value.trim().replace(/^@/, '');
+      timer = setTimeout(function () {
+        if (v === s.term) return;
+        s.term = v;
+        s.loading = false;
+        run(true);
+      }, 350);
+    });
+
+    (async function init() {
+      try {
+        ctx = await F.ready();
+        if (!ctx.userId) {
+          results.innerHTML = box('fa-lock', 'Log in to find students', 'Student search is available to signed-in students.',
+            '<a class="av-btn" href="/pages/auth/login.html">Log in</a>');
+          return;
+        }
+        F.bind(results, ctx);
+        input.disabled = false;
+        run(true);
+      } catch (e) {
+        console.error(e);
+        results.innerHTML = box('fa-circle-exclamation', 'Something went wrong', 'Please refresh the page and try again.',
+          '<button class="av-btn ghost" onclick="location.reload()">Refresh</button>');
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>

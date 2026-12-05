@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Followers &amp; Following | Ace Varsity</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/css/main-style.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <link rel="stylesheet" href="/css/pages/profile/connections.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="nav-bar"></div>
+
+  <main class="av-wrap" id="main-content">
+    <div class="av-card" id="app">
+      <div class="av-state"><i class="fas fa-spinner fa-pulse" aria-hidden="true"></i><p>Loading…</p></div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="/js/core/supabase-config.js"></script>
+  <script src="/js/core/auth.js"></script>
+  <script src="/js/components/follow.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var F = window.AceFollow, esc = F.esc;
+    F.mountChrome();
+
+    var PAGE = 30;
+    var app = document.getElementById('app');
+    var params = new URLSearchParams(location.search);
+    var tab = params.get('tab') === 'following' ? 'following' : 'followers';
+    var ctx = null, profile = null, counts = { followers_count: 0, following_count: 0 };
+    var state = { offset: 0, done: false, loading: false, token: 0 };
+
+    function skeleton(n) {
+      var row = '<div class="av-skel"><i></i><div><i></i><i></i></div></div>';
+      return new Array(n + 1).join(row);
+    }
+
+    function stateBox(icon, title, text, actionHTML) {
+      return '<div class="av-state"><i class="fas ' + icon + '" aria-hidden="true"></i><h2>' + esc(title) + '</h2><p>' +
+             esc(text) + '</p>' + (actionHTML || '') + '</div>';
+    }
+
+    function shell() {
+      var isMe = ctx.userId && ctx.userId === profile.id;
+      var name = isMe ? 'Your connections' : (profile.full_name || '@' + profile.username);
+      var back = isMe ? '/pages/auth/profile.html'
+                      : '/pages/profile/view.html?u=' + encodeURIComponent(profile.username || '');
+      app.innerHTML =
+        '<div class="av-head">' +
+          '<a class="av-back" href="' + esc(back) + '"><i class="fas fa-arrow-left" aria-hidden="true"></i> ' +
+            (isMe ? 'Back to your profile' : 'Back to profile') + '</a>' +
+          '<h1 class="av-title">' + esc(name) + '</h1>' +
+          (profile.username ? '<p class="av-sub">@' + esc(profile.username) + '</p>' : '') +
+        '</div>' +
+        '<div class="av-tabs" role="tablist" aria-label="Connections">' +
+          '<button class="av-tab" role="tab" id="tab-followers" data-tab="followers" aria-controls="panel"><b id="cntFollowers">' + counts.followers_count + '</b>Followers</button>' +
+          '<button class="av-tab" role="tab" id="tab-following" data-tab="following" aria-controls="panel"><b id="cntFollowing">' + counts.following_count + '</b>Following</button>' +
+        '</div>' +
+        '<div id="panel" role="tabpanel" tabindex="-1" aria-live="polite"></div>';
+      app.querySelectorAll('.av-tab').forEach(function (b) {
+        b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+        b.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            switchTab(b.getAttribute('data-tab') === 'followers' ? 'following' : 'followers', true);
+          }
+        });
+      });
+      F.bind(document.getElementById('panel'), ctx);
+    }
+
+    function paintTabs() {
+      app.querySelectorAll('.av-tab').forEach(function (b) {
+        var on = b.getAttribute('data-tab') === tab;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.getElementById('panel').setAttribute('aria-labelledby', 'tab-' + tab);
+    }
+
+    function switchTab(next, focus) {
+      if (next === tab && !focus) return;
+      tab = next;
+      params.set('tab', tab);
+      history.replaceState(null, '', location.pathname + '?' + params.toString());
+      paintTabs();
+      if (focus) document.getElementById('tab-' + tab).focus();
+      load(true);
+    }
+
+    async function load(reset) {
+      var panel = document.getElementById('panel');
+      if (reset) { state.offset = 0; state.done = false; state.loading = false; panel.innerHTML = '<div role="status" aria-label="Loading">' + skeleton(4) + '</div>'; }
+      if (state.loading || state.done) return;
+      state.loading = true;
+      var token = ++state.token;
+      try {
+        var fn = tab === 'followers' ? 'get_followers' : 'get_following';
+        var res = await ctx.sb.rpc(fn, { p_user_id: profile.id, p_limit: PAGE, p_offset: state.offset });
+        if (token !== state.token) return;            // user switched tabs; ignore stale response
+        if (res.error) throw res.error;
+        var rows = res.data || [];
+        var isMe = ctx.userId === profile.id;
+
+        if (reset) {
+          if (!rows.length) {
+            panel.innerHTML = tab === 'followers'
+              ? stateBox('fa-user-group', isMe ? 'No followers yet' : 'No followers yet',
+                  isMe ? 'Complete your profile and follow classmates. People often follow back.' : 'Be the first to follow them.',
+                  isMe ? '<a class="av-btn" href="/pages/profile/find-students.html"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Find students</a>' : '')
+              : stateBox('fa-user-plus', isMe ? 'You are not following anyone yet' : 'Not following anyone yet',
+                  isMe ? 'Follow classmates to build your study network.' : '',
+                  isMe ? '<a class="av-btn" href="/pages/profile/find-students.html"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Find students</a>' : '');
+            state.done = true; return;
+          }
+          panel.innerHTML = '<ul class="av-list" id="list"></ul><div class="av-more-wrap" id="moreWrap" hidden><button class="av-more" id="moreBtn" type="button">Load more</button></div>';
+          document.getElementById('moreBtn').addEventListener('click', function () { load(false); });
+        }
+        var list = document.getElementById('list');
+        list.insertAdjacentHTML('beforeend', rows.map(function (u) { return F.userCard(u, { myId: ctx.userId }); }).join(''));
+        state.offset += rows.length;
+        if (rows.length < PAGE) state.done = true;
+        document.getElementById('moreWrap').hidden = state.done;
+      } catch (err) {
+        console.error('connections load error', err);
+        if (token === state.token) {
+          panel.innerHTML = stateBox('fa-circle-exclamation', 'Could not load this list', 'Check your connection and try again.',
+            '<button class="av-btn ghost" id="retryBtn" type="button">Try again</button>');
+          document.getElementById('retryBtn').addEventListener('click', function () { load(true); });
+        }
+      } finally {
+        if (token === state.token) state.loading = false;
+        var mb = document.getElementById('moreBtn'); if (mb) mb.disabled = false;
+      }
+    }
+
+    // Keep the tab counts honest when someone follows/unfollows from this page.
+    document.addEventListener('acefollow:change', async function () {
+      if (ctx.userId !== profile.id) return;
+      var r = await ctx.sb.rpc('get_follow_counts', { p_user_id: profile.id }).single();
+      if (r.data) {
+        document.getElementById('cntFollowers').textContent = r.data.followers_count;
+        document.getElementById('cntFollowing').textContent = r.data.following_count;
+      }
+    });
+
+    async function init() {
+      try {
+        ctx = await F.ready();
+        var u = params.get('u');
+        var q = ctx.sb.from('public_profiles').select('id, full_name, username');
+        if (u) q = q.eq('username', u);
+        else if (ctx.userId) q = q.eq('id', ctx.userId);
+        else { location.href = '/pages/auth/login.html'; return; }
+        var pr = await q.maybeSingle();
+        if (pr.error) throw pr.error;
+        if (!pr.data) { app.innerHTML = stateBox('fa-user-slash', 'Student not found', 'We could not find that profile.', '<a class="av-btn ghost" href="/">Go home</a>'); return; }
+        profile = pr.data;
+        document.title = (profile.full_name || profile.username || 'Connections') + ' · Connections | Ace Varsity';
+
+        var c = await ctx.sb.rpc('get_follow_counts', { p_user_id: profile.id }).single();
+        if (c.data) counts = c.data;
+        shell(); paintTabs();
+
+        if (!ctx.userId) {   // lists are for signed-in students only
+          document.getElementById('panel').innerHTML = stateBox('fa-lock', 'Log in to see connections',
+            'Followers and following lists are visible to signed-in students.',
+            '<a class="av-btn" href="/pages/auth/login.html">Log in</a>');
+          return;
+        }
+        load(true);
+      } catch (err) {
+        console.error(err);
+        app.innerHTML = stateBox('fa-circle-exclamation', 'Something went wrong', 'Please refresh the page and try again.',
+          '<button class="av-btn ghost" onclick="location.reload()">Refresh</button>');
+      }
+    }
+    init();
+  })();
+  </script>
+</body>
+</html>
