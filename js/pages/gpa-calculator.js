@@ -1,0 +1,403 @@
+/* Ace Varsity — GPA & CGPA calculator (UNIMAID 5.0 scale).
+ * Saved semesters stay in localStorage under the original key and shape
+ * ({ id, name, gpa, totalPoints, totalCredits, date }); new saves also keep an
+ * optional `courses` array so a semester can be reopened in the calculator. */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'acevarsity_gpa_history';
+  var DRAFT_KEY = 'acevarsity_gpa_draft';
+  var CIRC = 2 * Math.PI * 52;
+
+  // ---------- grading ----------
+  var SCALE = [
+    { letter: 'A', min: 70, point: 5 }, { letter: 'B', min: 60, point: 4 }, { letter: 'C', min: 50, point: 3 },
+    { letter: 'D', min: 45, point: 2 }, { letter: 'E', min: 40, point: 1 }, { letter: 'F', min: 0, point: 0 }
+  ];
+  var CLASSES = [
+    { key: 'first', min: 4.5, label: 'First Class', range: '4.50 – 5.00', icon: 'fa-trophy' },
+    { key: 'upper', min: 3.5, label: 'Second Class Upper', range: '3.50 – 4.49', icon: 'fa-medal' },
+    { key: 'lower', min: 2.4, label: 'Second Class Lower', range: '2.40 – 3.49', icon: 'fa-award' },
+    { key: 'third', min: 1.5, label: 'Third Class', range: '1.50 – 2.39', icon: 'fa-book' },
+    { key: 'pass', min: 1.0, label: 'Pass', range: '1.00 – 1.49', icon: 'fa-circle-check' },
+    { key: 'fail', min: 0, label: 'Probation / Failed', range: 'Below 1.00', icon: 'fa-circle-xmark' }
+  ];
+  function grade(score) {
+    for (var i = 0; i < SCALE.length; i++) if (score >= SCALE[i].min) return SCALE[i];
+    return SCALE[SCALE.length - 1];
+  }
+  function classify(g) {
+    for (var i = 0; i < CLASSES.length; i++) if (g >= CLASSES[i].min) return { cls: CLASSES[i], above: i > 0 ? CLASSES[i - 1] : null };
+    return { cls: CLASSES[CLASSES.length - 1], above: CLASSES[CLASSES.length - 2] };
+  }
+
+  // ---------- helpers ----------
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function icon(name) { var i = document.createElement('i'); i.className = 'fas ' + name; i.setAttribute('aria-hidden', 'true'); return i; }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : NaN; }
+  function f2(n) { return n.toFixed(2); }
+  function trim(n) { return String(Math.round(n * 100) / 100); }
+  function uid() { return Date.now() + Math.floor(Math.random() * 1000); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function read(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; } }
+  function write(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+  function toast(msg) {
+    var t = $('gcToast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toast.h); toast.h = setTimeout(function () { t.hidden = true; }, 3000);
+  }
+  function confirmBox(title, text, okLabel) {
+    var d = $('gcDialog');
+    if (!d || typeof d.showModal !== 'function') return Promise.resolve(window.confirm(text));
+    $('gcDialogTitle').textContent = title; $('gcDialogText').textContent = text; $('gcDialogOk').textContent = okLabel || 'Delete';
+    return new Promise(function (resolve) {
+      d.addEventListener('close', function once() { d.removeEventListener('close', once); resolve(d.returnValue === 'ok'); });
+      d.showModal();
+    });
+  }
+
+  // ---------- state ----------
+  var courses = [], dirty = true, savedOnce = false;
+  var cgpaMode = 'history', cgpaBase = null;
+  var semesters = function () { var s = read(STORAGE_KEY, []); return Array.isArray(s) ? s : []; };
+
+  function blank() { return { id: uid(), title: '', credits: '', score: '' }; }
+  function persistDraft() { write(DRAFT_KEY, courses); }
+
+  // ---------- ring + result painting ----------
+  function paintGauge(arcId, value) {
+    var arc = $(arcId);
+    arc.style.strokeDasharray = CIRC;
+    arc.style.strokeDashoffset = CIRC * (1 - Math.min(Math.max(value, 0), 5) / 5);
+  }
+  function paintBadge(badgeId, nextId, cardId, value, hasData) {
+    var badge = $(badgeId), next = $(nextId), card = $(cardId);
+    badge.textContent = '';
+    if (!hasData) {
+      card.setAttribute('data-tone', 'none');
+      badge.appendChild(icon('fa-circle-info')); badge.appendChild(el('span', null, nextId === 'gpaNext' ? 'Enter your scores' : 'No data yet'));
+      next.textContent = ''; return;
+    }
+    var c = classify(value);
+    card.setAttribute('data-tone', c.cls.key);
+    badge.appendChild(icon(c.cls.icon)); badge.appendChild(el('span', null, c.cls.label));
+    if (c.above) next.textContent = f2(c.above.min - value) + ' more to reach ' + c.above.label + '.';
+    else next.textContent = 'Top of the scale. Outstanding work.';
+  }
+
+  // ---------- semester GPA ----------
+  function validRows() {
+    return courses.filter(function (c) { var cr = num(c.credits), sc = num(c.score); return cr > 0 && sc >= 0 && sc <= 100; });
+  }
+  function computeGPA() {
+    var pts = 0, cr = 0, mix = {};
+    validRows().forEach(function (c) {
+      var g = grade(num(c.score)), u = num(c.credits);
+      pts += g.point * u; cr += u; mix[g.letter] = (mix[g.letter] || 0) + u;
+    });
+    return cr > 0 ? { gpa: pts / cr, points: pts, credits: cr, count: validRows().length, mix: mix } : null;
+  }
+
+  function renderCourses() {
+    var box = $('courses-container'); box.textContent = '';
+    courses.forEach(function (c, i) {
+      var row = el('div', 'crow'); row.dataset.id = c.id;
+      row.appendChild(el('span', 'cnum', String(i + 1)));
+      row.appendChild(field('Course code / title', 'text', c, 'title', 'cf cf-title', { placeholder: 'e.g. CSC 101', maxlength: 60, autocomplete: 'off' }));
+      row.appendChild(field('Credit units', 'number', c, 'credits', 'cf', { placeholder: '3', min: 0, step: 0.5, inputmode: 'decimal' }));
+      row.appendChild(field('Score (%)', 'number', c, 'score', 'cf', { placeholder: '0 – 100', min: 0, max: 100, step: 0.01, inputmode: 'decimal' }));
+      var g = el('div', 'cgrade'); g.appendChild(el('span', 'gchip g-none', '—')); g.appendChild(el('small', null, ''));
+      row.appendChild(g);
+      var del = el('button', 'cdel'); del.type = 'button'; del.appendChild(icon('fa-trash-can'));
+      del.setAttribute('aria-label', 'Remove course ' + (i + 1));
+      del.addEventListener('click', function () { removeCourse(c.id); });
+      row.appendChild(del);
+      var err = el('p', 'cerr'); err.hidden = true; row.appendChild(err);
+      box.appendChild(row);
+      paintRow(row, c);
+    });
+    $('courseMeta').textContent = courses.length + (courses.length === 1 ? ' course' : ' courses');
+    update();
+  }
+  function field(label, type, course, key, cls, attrs) {
+    var wrap = el('div', cls), id = 'f-' + key + '-' + course.id;
+    var lb = el('label', 'lbl', label); lb.setAttribute('for', id);
+    var inp = el('input'); inp.type = type; inp.id = id; inp.value = course[key];
+    Object.keys(attrs).forEach(function (k) { inp.setAttribute(k, attrs[k]); });
+    inp.setAttribute('aria-label', label + ' for course');
+    inp.addEventListener('input', function () {
+      course[key] = inp.value; dirty = true; persistDraft();
+      paintRow(inp.closest('.crow'), course); update();
+    });
+    if (key === 'score') inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); var last = courses[courses.length - 1] === course; if (last) addCourse(true); else { var n = inp.closest('.crow').nextElementSibling; if (n) n.querySelector('input').focus(); } }
+    });
+    wrap.appendChild(lb); wrap.appendChild(inp);
+    return wrap;
+  }
+  function paintRow(row, c) {
+    var chip = row.querySelector('.gchip'), pts = row.querySelector('.cgrade small'), err = row.querySelector('.cerr');
+    var sc = num(c.score), cr = num(c.credits), msg = '';
+    if (c.score !== '' && (isNaN(sc) || sc < 0 || sc > 100)) msg = 'Score must be between 0 and 100.';
+    else if (c.credits !== '' && (isNaN(cr) || cr <= 0)) msg = 'Credit units must be greater than 0.';
+    row.classList.toggle('bad', !!msg); err.hidden = !msg; err.textContent = msg;
+    row.querySelector('.c-score, [id^="f-score"]').setAttribute('aria-invalid', msg && /Score/.test(msg) ? 'true' : 'false');
+    if (c.score !== '' && !msg && !isNaN(sc)) { var g = grade(sc); chip.className = 'gchip g-' + g.letter; chip.textContent = g.letter; pts.textContent = g.point.toFixed(1) + ' pts'; }
+    else { chip.className = 'gchip g-none'; chip.textContent = '—'; pts.textContent = ''; }
+  }
+
+  function update() {
+    var r = computeGPA();
+    var has = !!r;
+    $('gpaValue').textContent = has ? f2(r.gpa) : '—';
+    paintGauge('gpaArc', has ? r.gpa : 0);
+    paintBadge('gpaBadge', 'gpaNext', 'gpaResult', has ? r.gpa : 0, has);
+    $('sCredits').textContent = has ? trim(r.credits) : '0';
+    $('sPoints').textContent = has ? f2(r.points) : '0.00';
+    $('sCourses').textContent = has ? r.count : '0';
+    var c = has ? classify(r.gpa).cls : null;
+    $('liveGpa').textContent = has ? f2(r.gpa) : '—';
+    $('liveTxt').textContent = has ? c.label + ' · ' + trim(r.credits) + ' units' : 'Add a course to begin';
+    $('liveBar').setAttribute('data-tone', has ? c.key : 'none');
+    renderMix(r);
+    var save = $('save-semester-btn');
+    save.disabled = !has || (!dirty && savedOnce);
+    save.lastChild.textContent = !dirty && savedOnce ? ' Saved' : ' Save semester';
+    $('new-semester-btn').hidden = !savedOnce || dirty;
+  }
+  function renderMix(r) {
+    var wrap = $('gpaMix'); wrap.hidden = !r;
+    if (!r) return;
+    var bar = $('mixBar'), leg = $('mixLegend'); bar.textContent = ''; leg.textContent = '';
+    SCALE.forEach(function (s) {
+      var u = r.mix[s.letter]; if (!u) return;
+      var seg = el('span', 'g-' + s.letter); seg.style.flexGrow = u; seg.title = s.letter + ': ' + trim(u) + ' units'; bar.appendChild(seg);
+      var li = el('li'); li.appendChild(el('span', 'gchip g-' + s.letter, s.letter)); li.appendChild(document.createTextNode(' ' + trim(u) + ' units')); leg.appendChild(li);
+    });
+  }
+
+  function addCourse(focus) {
+    courses.push(blank()); persistDraft(); renderCourses();
+    if (focus) { var rows = document.querySelectorAll('.crow'); var last = rows[rows.length - 1]; if (last) last.querySelector('input').focus(); }
+  }
+  function removeCourse(id) {
+    courses = courses.filter(function (c) { return c.id !== id; });
+    if (!courses.length) courses = [blank()];
+    dirty = true; persistDraft(); renderCourses();
+  }
+  function resetCourses() {
+    courses = [blank()]; dirty = true; savedOnce = false; $('semName').value = ''; persistDraft(); renderCourses();
+  }
+
+  function saveSemester() {
+    var r = computeGPA(); if (!r) return;
+    var list = semesters();
+    var name = $('semName').value.trim() || ('Semester ' + (list.length + 1));
+    list.push({
+      id: uid(), name: name, gpa: r.gpa, totalPoints: r.points, totalCredits: r.credits, date: new Date().toISOString(),
+      courses: validRows().map(function (c) { return { title: String(c.title || ''), credits: num(c.credits), score: num(c.score) }; })
+    });
+    if (!write(STORAGE_KEY, list)) { toast('Could not save — browser storage is unavailable.'); return; }
+    dirty = false; savedOnce = true; renderHistory(); update();
+    toast('Saved “' + name + '” — GPA ' + f2(r.gpa));
+  }
+
+  // ---------- history ----------
+  function renderHistory() {
+    var list = semesters(), box = $('history-list-container'); box.textContent = '';
+    var badge = $('historyCount'); badge.hidden = !list.length; badge.textContent = list.length;
+    $('historyMeta').textContent = list.length ? list.length + (list.length === 1 ? ' semester' : ' semesters') : '';
+    $('print-history').disabled = $('clear-all-history').disabled = !list.length;
+    if (!list.length) {
+      var e = el('div', 'gc-empty'); e.appendChild(el('span', 'gc-empty-ico')); e.firstChild.appendChild(icon('fa-box-open'));
+      e.appendChild(el('h3', null, 'No saved semesters yet'));
+      e.appendChild(el('p', null, 'Calculate a semester GPA and save it — it will show up here and feed your CGPA.'));
+      var go = el('button', 'gc-btn gc-btn-primary', 'Calculate a semester'); go.type = 'button'; go.prepend(icon('fa-calculator'), ' ');
+      go.addEventListener('click', function () { switchTab('gpa'); });
+      e.appendChild(go); box.appendChild(e); return;
+    }
+    list.slice().reverse().forEach(function (s) {
+      var c = classify(s.gpa).cls;
+      var card = el('article', 'hcard'); card.setAttribute('data-tone', c.key);
+      var gp = el('div', 'hgpa'); gp.appendChild(el('b', null, f2(s.gpa))); gp.appendChild(el('small', null, '/ 5.00')); card.appendChild(gp);
+      var body = el('div', 'hbody');
+      body.appendChild(el('h3', null, s.name));
+      var meta = el('p', 'hmeta');
+      meta.appendChild(el('span', 'hclass')); meta.firstChild.appendChild(icon(c.icon)); meta.firstChild.appendChild(document.createTextNode(' ' + c.label));
+      meta.appendChild(el('span', null, trim(s.totalCredits) + ' credits'));
+      meta.appendChild(el('span', null, f2(s.totalPoints) + ' points'));
+      meta.appendChild(el('span', null, new Date(s.date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })));
+      body.appendChild(meta); card.appendChild(body);
+      var act = el('div', 'hact');
+      if (Array.isArray(s.courses) && s.courses.length) {
+        var open = el('button', 'gc-icon-btn'); open.type = 'button'; open.appendChild(icon('fa-pen-to-square')); open.setAttribute('aria-label', 'Open ' + s.name + ' in calculator'); open.title = 'Open in calculator';
+        open.addEventListener('click', function () { loadIntoCalculator(s); }); act.appendChild(open);
+      }
+      var del = el('button', 'gc-icon-btn danger'); del.type = 'button'; del.appendChild(icon('fa-trash-can')); del.setAttribute('aria-label', 'Delete ' + s.name); del.title = 'Delete';
+      del.addEventListener('click', function () {
+        confirmBox('Delete this semester?', '“' + s.name + '” will be removed from your history and CGPA.', 'Delete').then(function (ok) {
+          if (!ok) return;
+          write(STORAGE_KEY, semesters().filter(function (x) { return x.id !== s.id; }));
+          renderHistory(); refreshCgpa(); toast('Semester deleted.');
+        });
+      });
+      act.appendChild(del); card.appendChild(act); box.appendChild(card);
+    });
+  }
+  function loadIntoCalculator(s) {
+    courses = s.courses.map(function (c) { return { id: uid() + Math.random(), title: c.title || '', credits: String(c.credits), score: String(c.score) }; });
+    $('semName').value = s.name; dirty = true; savedOnce = false; persistDraft(); renderCourses(); switchTab('gpa');
+    toast('Opened “' + s.name + '”. Saving again adds it as a new entry.');
+  }
+
+  function printHistory() {
+    var list = semesters(); if (!list.length) return;
+    var rows = list.map(function (s) {
+      return '<tr><td>' + esc(s.name) + '</td><td>' + f2(s.gpa) + '</td><td>' + trim(s.totalCredits) + '</td><td>' + f2(s.totalPoints) + '</td><td>' + esc(new Date(s.date).toLocaleDateString('en-NG')) + '</td></tr>';
+    }).join('');
+    var tp = 0, tc = 0; list.forEach(function (s) { tp += s.totalPoints; tc += s.totalCredits; });
+    var cg = tc ? tp / tc : 0, c = classify(cg).cls;
+    var w = window.open('', '_blank'); if (!w) { toast('Allow pop-ups to print your history.'); return; }
+    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Ace Varsity – Semester History</title><style>body{font:14px/1.5 Arial,sans-serif;color:#0f172a;padding:32px}h1{color:#1e3a8a;margin:0 0 4px}p{margin:0 0 16px;color:#475569}table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:left}th{background:#eef2ff;color:#1e3a8a}.cg{margin-top:20px;padding:14px;border:2px solid #f59e0b;border-radius:10px;font-size:16px}</style></head><body><h1>Ace Varsity – Semester History</h1><p>UNIMAID 5.0 scale · printed ' + esc(new Date().toLocaleDateString('en-NG')) + '</p><table><thead><tr><th>Semester</th><th>GPA</th><th>Credits</th><th>Points</th><th>Date</th></tr></thead><tbody>' + rows + '</tbody></table><div class="cg"><b>CGPA: ' + f2(cg) + ' / 5.00</b> — ' + esc(c.label) + ' (' + trim(tc) + ' credits)</div></body></html>');
+    w.document.close(); w.focus(); w.print();
+  }
+
+  // ---------- CGPA ----------
+  function cgpaFromHistory() {
+    var list = semesters(), p = 0, c = 0;
+    list.forEach(function (s) { p += s.totalPoints; c += s.totalCredits; });
+    return c > 0 ? { points: p, credits: c, count: list.length } : null;
+  }
+  function cgpaFromManual() {
+    var p = num($('manual-total-points').value), c = num($('manual-total-credits').value);
+    var err = $('manualErr'), raw = $('manual-total-points').value !== '' && $('manual-total-credits').value !== '';
+    var msg = '';
+    if (raw && (isNaN(p) || isNaN(c) || c <= 0 || p < 0)) msg = 'Enter valid grade points and total credit units.';
+    else if (raw && p > c * 5) msg = 'Grade points cannot exceed 5 × your credit units (' + trim(c * 5) + ').';
+    err.hidden = !msg; err.textContent = msg;
+    return raw && !msg ? { points: p, credits: c, count: 0 } : null;
+  }
+  function refreshCgpa() {
+    var d = cgpaMode === 'history' ? cgpaFromHistory() : cgpaFromManual();
+    cgpaBase = d;
+    var has = !!d, v = has ? d.points / d.credits : 0;
+    $('cgpaValue').textContent = has ? f2(v) : '—';
+    paintGauge('cgpaArc', v);
+    paintBadge('cgpaBadge', 'cgpaNext', 'cgpaResult', v, has);
+    $('cSems').textContent = has && cgpaMode === 'history' ? d.count : '—';
+    $('cCredits').textContent = has ? trim(d.credits) : '0';
+    $('cPoints').textContent = has ? f2(d.points) : '0.00';
+    var sum = $('cgpaSummary'); sum.textContent = '';
+    if (cgpaMode === 'history') {
+      sum.appendChild(icon(has ? 'fa-circle-check' : 'fa-circle-info'));
+      sum.appendChild(document.createTextNode(has ? ' Combined from ' + d.count + ' saved semester' + (d.count === 1 ? '' : 's') + '.' : ' No saved semesters yet — save one from the Semester GPA tab, or enter your totals manually.'));
+    } else { sum.appendChild(icon('fa-circle-info')); sum.appendChild(document.createTextNode(' Type your totals and the result updates instantly.')); }
+    renderTrend();
+    $('plannerCard').hidden = !has;
+    renderPlan();
+  }
+  function renderTrend() {
+    var list = cgpaMode === 'history' ? semesters() : [], wrap = $('cgpaTrend'), box = $('trendBars');
+    wrap.hidden = list.length < 2; box.textContent = '';
+    if (list.length < 2) return;
+    list.forEach(function (s, i) {
+      var col = el('div', 'tbar'), bar = el('span'); bar.style.height = Math.max(4, s.gpa / 5 * 100) + '%';
+      bar.setAttribute('data-tone', classify(s.gpa).cls.key); bar.title = s.name + ': ' + f2(s.gpa);
+      col.appendChild(el('b', null, f2(s.gpa))); col.appendChild(bar); col.appendChild(el('small', null, 'S' + (i + 1)));
+      box.appendChild(col);
+    });
+  }
+  function renderPlan() {
+    var out = $('planOut'); out.textContent = ''; out.removeAttribute('data-state');
+    if (!cgpaBase) return;
+    var t = num($('targetCgpa').value), n = num($('nextCredits').value);
+    if (isNaN(t) || isNaN(n) || t < 0 || t > 5 || n <= 0) { out.appendChild(el('p', 'gc-hint', 'Enter a target CGPA and next semester’s credit units to see the GPA you need.')); return; }
+    var P = cgpaBase.points, C = cgpaBase.credits;
+    var need = (t * (C + n) - P) / n, max = (P + 5 * n) / (C + n);
+    var big = el('b'), msg = el('p');
+    if (need > 5) {
+      out.setAttribute('data-state', 'no'); big.textContent = '> 5.00';
+      msg.textContent = 'Not reachable in one semester. Even a perfect 5.00 would bring your CGPA to ' + f2(max) + '. Try a lower target or spread it over more semesters.';
+    } else if (need <= 0) {
+      out.setAttribute('data-state', 'yes'); big.textContent = 'Already there';
+      msg.textContent = 'Your current CGPA already beats this target, and it stays above it even if you score 0.00 next semester.';
+    } else {
+      out.setAttribute('data-state', need > 4.5 ? 'hard' : 'yes'); big.textContent = f2(need);
+      msg.textContent = 'You need a semester GPA of at least ' + f2(need) + ' over ' + trim(n) + ' credit units to reach a CGPA of ' + f2(t) + '.';
+    }
+    out.appendChild(el('span', 'gc-plan-lbl', 'Required semester GPA')); out.appendChild(big); out.appendChild(msg);
+  }
+  function setMode(m) {
+    cgpaMode = m;
+    document.querySelectorAll('.gc-seg-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
+    $('manual-cgpa-section').hidden = m !== 'manual';
+    refreshCgpa();
+  }
+
+  // ---------- tabs ----------
+  var TABS = ['gpa', 'cgpa', 'history', 'guide'];
+  function switchTab(id, fromHash) {
+    if (TABS.indexOf(id) < 0) id = 'gpa';
+    TABS.forEach(function (t) {
+      var on = t === id;
+      $(t + '-panel').hidden = !on;
+      var b = $('tab-' + t); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+    });
+    if (id === 'history') renderHistory();
+    if (id === 'cgpa') { if (cgpaMode === 'history' && !cgpaFromHistory() && !$('manual-total-points').value) { /* stay on history view with hint */ } refreshCgpa(); }
+    if (!fromHash) { try { history.replaceState(null, '', id === 'gpa' ? location.pathname : '#' + id); } catch (e) { /* file:// */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+
+  function renderClassList() {
+    var ul = $('classList');
+    CLASSES.forEach(function (c) {
+      var li = el('li'); li.setAttribute('data-tone', c.key);
+      var ic = el('span', 'ci'); ic.appendChild(icon(c.icon)); li.appendChild(ic);
+      var tx = el('div'); tx.appendChild(el('b', null, c.label)); tx.appendChild(el('small', null, c.range)); li.appendChild(tx);
+      ul.appendChild(li);
+    });
+  }
+
+  // ---------- back to top ----------
+  function initBackToTop() {
+    var b = $('backToTopBtn'); if (!b) return;
+    window.addEventListener('scroll', function () { b.classList.toggle('visible', window.scrollY > 300); }, { passive: true });
+    b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
+  // ---------- init ----------
+  document.addEventListener('DOMContentLoaded', function () {
+    var draft = read(DRAFT_KEY, null);
+    courses = Array.isArray(draft) && draft.length ? draft.map(function (c) { return { id: c.id || uid(), title: c.title || '', credits: c.credits == null ? '' : String(c.credits), score: c.score == null ? '' : String(c.score) }; }) : [blank()];
+    renderCourses(); renderHistory(); renderClassList(); initBackToTop();
+
+    $('add-course-btn').addEventListener('click', function () { addCourse(true); });
+    $('reset-courses-btn').addEventListener('click', function () {
+      if (!courses.some(function (c) { return c.title || c.credits || c.score; })) return resetCourses();
+      confirmBox('Reset all courses?', 'Everything you have typed for this semester will be cleared. Saved semesters are not affected.', 'Reset').then(function (ok) { if (ok) resetCourses(); });
+    });
+    $('save-semester-btn').addEventListener('click', saveSemester);
+    $('new-semester-btn').addEventListener('click', function () { resetCourses(); $('semName').focus(); });
+    $('semName').addEventListener('input', function () { if (savedOnce) { dirty = true; update(); } });
+    $('print-history').addEventListener('click', printHistory);
+    $('clear-all-history').addEventListener('click', function () {
+      confirmBox('Delete all history?', 'Every saved semester will be permanently removed. This cannot be undone.', 'Delete all').then(function (ok) {
+        if (!ok) return; write(STORAGE_KEY, []); renderHistory(); refreshCgpa(); toast('History cleared.');
+      });
+    });
+    document.querySelectorAll('.gc-seg-btn').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+    ['manual-total-points', 'manual-total-credits'].forEach(function (id) { $(id).addEventListener('input', refreshCgpa); });
+    ['targetCgpa', 'nextCredits'].forEach(function (id) { $(id).addEventListener('input', renderPlan); });
+
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.gc-tab'));
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { switchTab(t.dataset.tab); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click();
+      });
+    });
+    window.addEventListener('hashchange', function () { switchTab(location.hash.slice(1), true); });
+    switchTab(location.hash.slice(1) || 'gpa', true);
+  });
+})();
