@@ -81,17 +81,16 @@ body.dark-mode .navbar {
   flex-shrink: 0;
 }
 
-.logo-mark {
-  font-family: var(--font-heading, 'Poppins', sans-serif);
-  font-weight: 700;
-  font-size: 1.4rem;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: var(--nv-accent);
+.logo-img { display: block; height: 38px; width: auto; }
+/* Dark-blue "Ace" needs a light backing on dark surfaces */
+[data-theme="dark"] .navbar .logo-img,
+body.dark-mode .navbar .logo-img {
+  background: #fff;
+  padding: 4px 10px;
+  border-radius: 10px;
+  height: 40px;
+  box-sizing: border-box;
 }
-.logo-mark span { color: var(--primary-gold, #F59E0B); }
-[data-theme="dark"] .logo-mark,
-body.dark-mode .logo-mark { color: #fff; }
 
 .navbar .brand-status-badge { color: var(--nv-muted); border-color: var(--nv-line); }
 
@@ -520,7 +519,7 @@ body.dark-mode .logo-mark { color: #fff; }
 
 @media (max-width: 420px) {
   .navbar .brand-status-badge { display: none; }
-  .logo-mark { font-size: 1.25rem; }
+  .logo-img { height: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
