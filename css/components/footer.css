@@ -33,14 +33,14 @@
 
 /* ---------- Wordmark ---------- */
 .footer-wordmark {
-  font-family: var(--font-heading, 'Poppins', sans-serif);
-  font-weight: 700;
-  font-size: 1.4rem;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: var(--ft-strong) !important;
+  display: inline-block;
+  line-height: 0;
+  background: #fff;
+  padding: 6px 12px;
+  border-radius: 10px;
+  vertical-align: middle;
 }
-.footer-wordmark span { color: var(--primary-gold, #F59E0B); }
+.footer-wordmark img { display: block; height: 34px; width: auto; }
 
 .site-footer .brand-status-badge { color: rgba(255, 255, 255, 0.7); border-color: var(--ft-line); }
 
