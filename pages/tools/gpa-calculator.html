@@ -126,6 +126,7 @@
               <input id="semName" type="text" maxlength="60" placeholder="e.g. 200 Level – First Semester" autocomplete="off">
               <button id="save-semester-btn" type="button" class="gc-btn gc-btn-primary" disabled><i class="fas fa-floppy-disk" aria-hidden="true"></i> Save semester</button>
               <button id="new-semester-btn" type="button" class="gc-btn gc-btn-ghost" hidden><i class="fas fa-file-circle-plus" aria-hidden="true"></i> Start new semester</button>
+              <p class="gc-save-note" id="saveNote"></p>
             </div>
           </div>
         </aside>
@@ -193,7 +194,9 @@
         <div class="gc-card-head">
           <h2><span class="gc-h-ico"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i></span>Saved semesters</h2>
           <span class="gc-meta" id="historyMeta"></span>
+          <span class="gc-sync" id="syncStatus"></span>
         </div>
+        <div id="historyBanner"></div>
         <div id="history-list-container" class="gc-history"></div>
         <div class="gc-actions">
           <button id="print-history" type="button" class="gc-btn gc-btn-soft"><i class="fas fa-print" aria-hidden="true"></i> Print / Save as PDF</button>
