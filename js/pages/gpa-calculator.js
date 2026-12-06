@@ -1,11 +1,17 @@
 /* Ace Varsity — GPA & CGPA calculator (UNIMAID 5.0 scale).
- * Saved semesters stay in localStorage under the original key and shape
- * ({ id, name, gpa, totalPoints, totalCredits, date }); new saves also keep an
- * optional `courses` array so a semester can be reopened in the calculator. */
+ *
+ * Saved semesters live in the student's account (Supabase table
+ * `gpa_semesters`, see docs/migrations/006_gpa_semesters.sql) so they follow
+ * them across devices. Visitors who are not logged in can still calculate and
+ * save on this device only; when they log in, that on-device history is
+ * imported into their account once and then removed from the browser. */
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'acevarsity_gpa_history';
+  var STORAGE_KEY = 'acevarsity_gpa_history';       // legacy / guest, on-device history
+  var BACKUP_KEY = 'acevarsity_gpa_history_imported'; // copy kept after importing into the account
+  var TABLE = 'gpa_semesters';
+  var MAX_SEMESTERS = 100;
   var DRAFT_KEY = 'acevarsity_gpa_draft';
   var CIRC = 2 * Math.PI * 52;
 
@@ -59,7 +65,68 @@
   // ---------- state ----------
   var courses = [], dirty = true, savedOnce = false;
   var cgpaMode = 'history', cgpaBase = null;
-  var semesters = function () { var s = read(STORAGE_KEY, []); return Array.isArray(s) ? s : []; };
+  // ---------- storage: account (Supabase) when signed in, this device otherwise ----------
+  var cache = [];                 // semesters on screen, oldest first
+  var account = { user: null, sb: null };
+  var historyLoading = true, historyError = false, lastFetch = 0;
+  var semesters = function () { return cache; };
+
+  function localList() { var s = read(STORAGE_KEY, []); return Array.isArray(s) ? s : []; }
+  function r2(n) { return Math.round(n * 100) / 100; }
+  function fromRow(r) {
+    return { id: r.id, name: r.name, gpa: Number(r.gpa), totalPoints: Number(r.total_points), totalCredits: Number(r.total_credits), date: r.created_at, courses: Array.isArray(r.courses) ? r.courses : [] };
+  }
+  function toRow(s, extra) {
+    var row = {
+      user_id: account.user.id, name: String(s.name).trim().slice(0, 60),
+      gpa: r2(s.gpa), total_points: r2(s.totalPoints), total_credits: r2(s.totalCredits),
+      courses: (s.courses || []).slice(0, 40).map(function (c) { return { title: String(c.title || '').slice(0, 60), credits: num(c.credits), score: num(c.score) }; })
+    };
+    if (extra) Object.keys(extra).forEach(function (k) { row[k] = extra[k]; });
+    return row;
+  }
+  function importable(s) {
+    return s && typeof s.name === 'string' && s.name.trim() && isFinite(s.gpa) && s.gpa >= 0 && s.gpa <= 5 &&
+      isFinite(s.totalPoints) && s.totalPoints >= 0 && isFinite(s.totalCredits) && s.totalCredits > 0 && s.totalCredits <= 200 &&
+      Math.abs(r2(s.gpa) - r2(s.totalPoints) / r2(s.totalCredits)) < 0.02;
+  }
+  function errText(e, what) {
+    var m = String((e && (e.message || e.code)) || '');
+    if (/Semester limit/i.test(m)) return 'You have reached the ' + MAX_SEMESTERS + '-semester limit. Delete an old one first.';
+    if (/JWT|expired|42501|401|not authenticated/i.test(m)) return 'Your session has expired. Please log in again.';
+    return 'Could not ' + what + '. Check your connection and try again.';
+  }
+
+  function initAccount() {
+    var get = typeof window.getCurrentUser === 'function' ? Promise.resolve(window.getCurrentUser()) : Promise.resolve(null);
+    return get.then(function (r) {
+      account.user = r && r.success && r.user ? r.user : null;
+      if (!account.user) return;
+      var ready = window.supabaseReady && window.supabaseReady.catch ? window.supabaseReady.catch(function () {}) : Promise.resolve();
+      return ready.then(function () { account.sb = window.supabase && typeof window.supabase.from === 'function' ? window.supabase : null; });
+    }).catch(function () { account.user = null; });
+  }
+  function inAccount() { return !!(account.user && account.sb); }
+
+  function loadHistory() {
+    if (!inAccount()) { cache = localList(); lastFetch = Date.now(); return Promise.resolve(); }
+    return account.sb.from(TABLE).select('id, name, gpa, total_points, total_credits, courses, created_at')
+      .order('created_at', { ascending: true }).limit(200).then(function (r) {
+        if (r.error) throw r.error;
+        cache = (r.data || []).map(fromRow); lastFetch = Date.now();
+      });
+  }
+  // One-time move of this device's old history into the account (idempotent via local_id)
+  function importLocal() {
+    var local = localList().filter(importable).slice(0, MAX_SEMESTERS);
+    if (!local.length) { if (localList().length) { try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ } } return Promise.resolve(0); }
+    var rows = local.map(function (s) { return toRow(s, { local_id: s.id, created_at: s.date && !isNaN(new Date(s.date)) ? new Date(s.date).toISOString() : new Date().toISOString() }); });
+    return account.sb.from(TABLE).upsert(rows, { onConflict: 'user_id,local_id', ignoreDuplicates: true }).select('id').then(function (r) {
+      if (r.error) throw r.error;
+      try { localStorage.setItem(BACKUP_KEY, localStorage.getItem(STORAGE_KEY)); localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+      return local.length;
+    });
+  }
 
   function blank() { return { id: uid(), title: '', credits: '', score: '' }; }
   function persistDraft() { write(DRAFT_KEY, courses); }
@@ -191,20 +258,64 @@
 
   function saveSemester() {
     var r = computeGPA(); if (!r) return;
-    var list = semesters();
-    var name = $('semName').value.trim() || ('Semester ' + (list.length + 1));
-    list.push({
-      id: uid(), name: name, gpa: r.gpa, totalPoints: r.points, totalCredits: r.credits, date: new Date().toISOString(),
+    var name = $('semName').value.trim() || ('Semester ' + (cache.length + 1));
+    var entry = {
+      name: name, gpa: r.gpa, totalPoints: r.points, totalCredits: r.credits,
       courses: validRows().map(function (c) { return { title: String(c.title || ''), credits: num(c.credits), score: num(c.score) }; })
-    });
-    if (!write(STORAGE_KEY, list)) { toast('Could not save — browser storage is unavailable.'); return; }
-    dirty = false; savedOnce = true; renderHistory(); update();
-    toast('Saved “' + name + '” — GPA ' + f2(r.gpa));
+    };
+    var btn = $('save-semester-btn'); btn.disabled = true; btn.lastChild.textContent = ' Saving…';
+    var done = function (msg) { dirty = false; savedOnce = true; renderHistory(); refreshCgpa(); update(); toast(msg); };
+    var fail = function (e) { console.error('Save semester failed:', e); update(); toast(errText(e, 'save to your account')); };
+
+    if (inAccount()) {
+      if (cache.length >= MAX_SEMESTERS) return fail({ message: 'Semester limit' });
+      account.sb.from(TABLE).insert(toRow(entry)).select('id, name, gpa, total_points, total_credits, courses, created_at').single().then(function (res) {
+        if (res.error) throw res.error;
+        cache.push(fromRow(res.data));
+        done('Saved “' + name + '” to your account — GPA ' + f2(r.gpa));
+      }).catch(fail);
+      return;
+    }
+    // Not logged in: keep it on this device and say so
+    var list = localList(); entry.id = uid(); entry.date = new Date().toISOString(); list.push(entry);
+    if (!write(STORAGE_KEY, list)) { update(); toast('Could not save — browser storage is unavailable.'); return; }
+    cache = list;
+    done('Saved on this device only. Log in to keep it in your account.');
   }
 
   // ---------- history ----------
+  function paintSync() {
+    var st = $('syncStatus'), banner = $('historyBanner'), note = $('saveNote');
+    if (!st) return;
+    st.textContent = ''; banner.textContent = ''; note.textContent = '';
+    if (historyLoading) return;
+    if (inAccount()) {
+      st.className = 'gc-sync ok'; st.appendChild(icon('fa-cloud-arrow-up')); st.appendChild(document.createTextNode(' Synced to your account'));
+      note.className = 'gc-save-note ok'; note.appendChild(icon('fa-cloud-arrow-up')); note.appendChild(document.createTextNode(' Saved to your account — available on any device.'));
+    } else {
+      st.className = 'gc-sync local'; st.appendChild(icon('fa-laptop')); st.appendChild(document.createTextNode(' This device only'));
+      note.className = 'gc-save-note'; note.appendChild(icon('fa-laptop')); note.appendChild(document.createTextNode(' Not logged in — saves stay on this device.'));
+      var b = el('div', 'gc-banner'); b.appendChild(icon('fa-circle-info'));
+      var t = el('span'); t.appendChild(document.createTextNode('Your history is only stored in this browser. '));
+      var a = el('a', null, 'Log in'); a.href = '/pages/auth/login.html'; t.appendChild(a);
+      t.appendChild(document.createTextNode(' to keep it in your account and see it on every device.')); b.appendChild(t); banner.appendChild(b);
+    }
+  }
   function renderHistory() {
     var list = semesters(), box = $('history-list-container'); box.textContent = '';
+    paintSync();
+    if (historyLoading) {
+      for (var k = 0; k < 3; k++) box.appendChild(el('div', 'gc-skel'));
+      $('print-history').disabled = $('clear-all-history').disabled = true; return;
+    }
+    if (historyError) {
+      var er = el('div', 'gc-empty'); er.appendChild(el('span', 'gc-empty-ico')); er.firstChild.appendChild(icon('fa-cloud-bolt'));
+      er.appendChild(el('h3', null, 'Could not load your history'));
+      er.appendChild(el('p', null, 'We could not reach your account right now. Check your connection and try again.'));
+      var rt = el('button', 'gc-btn gc-btn-primary', 'Try again'); rt.type = 'button'; rt.prepend(icon('fa-rotate-right'), ' ');
+      rt.addEventListener('click', reloadHistory); er.appendChild(rt); box.appendChild(er);
+      $('print-history').disabled = $('clear-all-history').disabled = true; return;
+    }
     var badge = $('historyCount'); badge.hidden = !list.length; badge.textContent = list.length;
     $('historyMeta').textContent = list.length ? list.length + (list.length === 1 ? ' semester' : ' semesters') : '';
     $('print-history').disabled = $('clear-all-history').disabled = !list.length;
@@ -237,8 +348,13 @@
       del.addEventListener('click', function () {
         confirmBox('Delete this semester?', '“' + s.name + '” will be removed from your history and CGPA.', 'Delete').then(function (ok) {
           if (!ok) return;
-          write(STORAGE_KEY, semesters().filter(function (x) { return x.id !== s.id; }));
-          renderHistory(); refreshCgpa(); toast('Semester deleted.');
+          var finish = function () { cache = cache.filter(function (x) { return x.id !== s.id; }); renderHistory(); refreshCgpa(); toast('Semester deleted.'); };
+          if (!inAccount()) { write(STORAGE_KEY, localList().filter(function (x) { return x.id !== s.id; })); return finish(); }
+          account.sb.from(TABLE).delete().eq('id', s.id).eq('user_id', account.user.id).select('id').then(function (r) {
+            if (r.error) throw r.error;
+            if (!r.data || !r.data.length) throw new Error('Nothing was deleted');
+            finish();
+          }).catch(function (e) { console.error('Delete failed:', e); toast(errText(e, 'delete that semester')); });
         });
       });
       act.appendChild(del); card.appendChild(act); box.appendChild(card);
@@ -288,7 +404,11 @@
     $('cCredits').textContent = has ? trim(d.credits) : '0';
     $('cPoints').textContent = has ? f2(d.points) : '0.00';
     var sum = $('cgpaSummary'); sum.textContent = '';
-    if (cgpaMode === 'history') {
+    if (cgpaMode === 'history' && historyLoading) {
+      sum.appendChild(icon('fa-spinner')); sum.appendChild(document.createTextNode(' Loading your saved semesters…'));
+    } else if (cgpaMode === 'history' && historyError) {
+      sum.appendChild(icon('fa-cloud-bolt')); sum.appendChild(document.createTextNode(' Could not load your saved semesters. Open the History tab to try again.'));
+    } else if (cgpaMode === 'history') {
       sum.appendChild(icon(has ? 'fa-circle-check' : 'fa-circle-info'));
       sum.appendChild(document.createTextNode(has ? ' Combined from ' + d.count + ' saved semester' + (d.count === 1 ? '' : 's') + '.' : ' No saved semesters yet — save one from the Semester GPA tab, or enter your totals manually.'));
     } else { sum.appendChild(icon('fa-circle-info')); sum.appendChild(document.createTextNode(' Type your totals and the result updates instantly.')); }
@@ -334,6 +454,12 @@
     refreshCgpa();
   }
 
+  function reloadHistory() {
+    historyLoading = true; historyError = false; renderHistory(); refreshCgpa();
+    return loadHistory().catch(function (e) { console.error('History load failed:', e); historyError = true; })
+      .then(function () { historyLoading = false; renderHistory(); refreshCgpa(); });
+  }
+
   // ---------- tabs ----------
   var TABS = ['gpa', 'cgpa', 'history', 'guide'];
   function switchTab(id, fromHash) {
@@ -343,6 +469,9 @@
       $(t + '-panel').hidden = !on;
       var b = $('tab-' + t); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
     });
+    if ((id === 'history' || id === 'cgpa') && inAccount() && !historyLoading && Date.now() - lastFetch > 30000) {
+      loadHistory().then(function () { historyError = false; renderHistory(); refreshCgpa(); }).catch(function () { /* keep what is shown */ });
+    }
     if (id === 'history') renderHistory();
     if (id === 'cgpa') { if (cgpaMode === 'history' && !cgpaFromHistory() && !$('manual-total-points').value) { /* stay on history view with hint */ } refreshCgpa(); }
     if (!fromHash) { try { history.replaceState(null, '', id === 'gpa' ? location.pathname : '#' + id); } catch (e) { /* file:// */ } window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -370,6 +499,13 @@
     var draft = read(DRAFT_KEY, null);
     courses = Array.isArray(draft) && draft.length ? draft.map(function (c) { return { id: c.id || uid(), title: c.title || '', credits: c.credits == null ? '' : String(c.credits), score: c.score == null ? '' : String(c.score) }; }) : [blank()];
     renderCourses(); renderHistory(); renderClassList(); initBackToTop();
+    initAccount().then(function () {
+      var importing = inAccount() ? importLocal().catch(function (e) { console.error('Importing device history failed:', e); return 0; }) : Promise.resolve(0);
+      return importing.then(function (n) {
+        return loadHistory().then(function () { if (n) toast('Moved ' + n + ' saved semester' + (n === 1 ? '' : 's') + ' from this device into your account.'); });
+      });
+    }).catch(function (e) { console.error('History load failed:', e); historyError = true; })
+      .then(function () { historyLoading = false; renderHistory(); refreshCgpa(); update(); });
 
     $('add-course-btn').addEventListener('click', function () { addCourse(true); });
     $('reset-courses-btn').addEventListener('click', function () {
@@ -382,7 +518,12 @@
     $('print-history').addEventListener('click', printHistory);
     $('clear-all-history').addEventListener('click', function () {
       confirmBox('Delete all history?', 'Every saved semester will be permanently removed. This cannot be undone.', 'Delete all').then(function (ok) {
-        if (!ok) return; write(STORAGE_KEY, []); renderHistory(); refreshCgpa(); toast('History cleared.');
+        if (!ok) return;
+        var finish = function () { cache = []; renderHistory(); refreshCgpa(); toast('History cleared.'); };
+        if (!inAccount()) { write(STORAGE_KEY, []); return finish(); }
+        account.sb.from(TABLE).delete().eq('user_id', account.user.id).select('id').then(function (r) {
+          if (r.error) throw r.error; finish();
+        }).catch(function (e) { console.error('Clear failed:', e); toast(errText(e, 'clear your history')); });
       });
     });
     document.querySelectorAll('.gc-seg-btn').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
