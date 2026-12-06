@@ -362,8 +362,9 @@
       });
     }
     
-    // Initial render
-    renderFAQs();
+    // Initial render (supports deep links from global search: ?q=...)
+    const deepQ = new URLSearchParams(window.location.search).get('q');
+    if (deepQ) { setSearch(deepQ.trim()); } else { renderFAQs(); }
     
     // Update active nav link
     const currentPath = window.location.pathname.split('/').pop() || 'faq.html';
