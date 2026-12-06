@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="/css/components/footer.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="/css/pages/auth.css">
+    <script src="/js/pages/auth-ui.js" defer></script>
 </head>
 
 <body>
@@ -30,83 +31,84 @@
 
     <main>
       <div class="auth-page-bg">
-        <div class="auth-container">
-            <div class="auth-card">
-                <div class="auth-badge"><i class="fas fa-user-plus"></i></div>
-                <div class="auth-header">
-                    <h1>Create Account</h1>
-                    <p>Start practicing for free — no card required</p>
+        <div class="auth-shell">
+            <aside class="auth-aside" aria-label="About Ace Varsity">
+                <a href="/" class="auth-brand" aria-label="Ace Varsity home"><img src="/images/wordmark-logo-web.png" alt="Ace Varsity" width="640" height="227"></a>
+                <div class="auth-aside-body">
+                    <div class="auth-eyebrow">Free to start</div>
+                    <h2>Study smarter. Pass with confidence.</h2>
+                    <p class="auth-aside-lead">Create a free account to practise timed CBT exams, read study materials and track your progress.</p>
+                    <ul class="auth-points"><li><span class="pt-icon" aria-hidden="true"><i class="fas fa-file-pen"></i></span><div><strong>Past questions &amp; CBT practice</strong><span class="pt-sub">Timed GST CBT exams to sharpen your speed.</span></div></li><li><span class="pt-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></span><div><strong>Track your progress</strong><span class="pt-sub">Review your CBT history and achievements.</span></div></li><li><span class="pt-icon" aria-hidden="true"><i class="fas fa-calculator"></i></span><div><strong>Handy study tools</strong><span class="pt-sub">GPA calculator and academic calendar.</span></div></li><li><span class="pt-icon" aria-hidden="true"><i class="fas fa-mobile-screen"></i></span><div><strong>Built for your phone</strong><span class="pt-sub">Study anywhere, on any device.</span></div></li></ul>
                 </div>
-
-                <div id="formMessage" class="form-message"></div>
-
-                <form id="signupForm" novalidate>
-                    <div class="form-group">
-                        <label for="fullName">Full Name <span style="color: var(--error-red);">*</span></label>
-                        <div class="input-with-icon">
-                            <i class="fas fa-user field-icon"></i>
-                            <input type="text" id="fullName" placeholder="e.g., Aisha Bello" required minlength="2" maxlength="100">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Address <span style="color: var(--error-red);">*</span></label>
-                        <div class="input-with-icon">
-                            <i class="fas fa-envelope field-icon"></i>
-                            <input type="email" id="email" placeholder="youremail@example.com" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="university">University</label>
-                        <div class="input-with-icon">
-                            <i class="fas fa-university field-icon"></i>
-                            <input type="text" id="university" placeholder="e.g., University of Maiduguri" maxlength="200">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="password">Password <span style="color: var(--error-red);">*</span></label>
-                        <div class="password-wrapper input-with-icon">
-                            <i class="fas fa-lock field-icon"></i>
-                            <input type="password" id="password" placeholder="Create a strong password (min 6 characters)" required minlength="6">
-                            <i class="fas fa-eye toggle-password" id="togglePassword"></i>
-                        </div>
-                        <div id="passwordStrength" class="password-strength"></div>
-                    </div>
-                    <div class="form-group">
-                        <label for="confirmPassword">Confirm Password <span style="color: var(--error-red);">*</span></label>
-                        <div class="password-wrapper input-with-icon">
-                            <i class="fas fa-lock field-icon"></i>
-                            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
-                            <i class="fas fa-eye toggle-password" id="toggleConfirmPassword"></i>
-                        </div>
+                <div class="auth-aside-foot"><span class="dot" aria-hidden="true"></span><span>Early Access &bull; 2026 &mdash; currently piloting at the University of Maiduguri (UNIMAID)</span></div>
+            </aside>
+            <section class="auth-panel">
+                <div class="auth-panel-inner">
+                    <div class="auth-header" id="authHeader">
+                        <h1>Create your account</h1>
+                        <p>Start practising for free &mdash; no card required.</p>
                     </div>
 
-                    <div class="checkbox-group">
-                        <input aria-label="Terms Checkbox" type="checkbox" id="termsCheckbox" required>
-                        <label>I agree to the <a href="/pages/legal/terms.html" style="color: var(--primary-gold);">Terms of Service</a> and <a href="/pages/legal/Policy.html" style="color: var(--primary-gold);">Privacy Policy</a></label>
+                    <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
+
+                    <form id="signupForm" novalidate>
+                        <div class="form-group">
+                            <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user field-icon" aria-hidden="true"></i>
+                                <input type="text" id="fullName" placeholder="e.g. Aisha Bello" required minlength="2" maxlength="100" autocomplete="name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope field-icon" aria-hidden="true"></i>
+                                <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="university">University <span class="opt">(optional)</span></label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-university field-icon" aria-hidden="true"></i>
+                                <input type="text" id="university" placeholder="e.g. University of Maiduguri" maxlength="200" autocomplete="organization">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+                            <div class="password-wrapper input-with-icon">
+                                <i class="fas fa-lock field-icon" aria-hidden="true"></i>
+                                <input type="password" id="password" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password">
+                                <button type="button" class="toggle-password" id="togglePassword" data-target="password" aria-label="Show password" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="pw-meter" id="pwMeter" data-level="0" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                            <div id="passwordStrength" class="password-strength" aria-live="polite"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm password <span class="req" aria-hidden="true">*</span></label>
+                            <div class="password-wrapper input-with-icon">
+                                <i class="fas fa-lock field-icon" aria-hidden="true"></i>
+                                <input type="password" id="confirmPassword" placeholder="Repeat your password" required autocomplete="new-password">
+                                <button type="button" class="toggle-password" id="toggleConfirmPassword" data-target="confirmPassword" aria-label="Show password" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="check-row">
+                            <input type="checkbox" id="termsCheckbox" required>
+                            <label for="termsCheckbox">I agree to the <a href="/pages/legal/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="/pages/legal/Policy.html" target="_blank" rel="noopener">Privacy Policy</a></label>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-user-plus"></i> Create account</button>
+                    </form>
+
+                    <div class="divider"><div class="divider-line"></div><span>or continue with</span><div class="divider-line"></div></div>
+                    <div class="social-row">
+                        <button type="button" class="social-btn" id="googleSignup"><i class="fab fa-google" aria-hidden="true"></i> Google</button>
+                        <button type="button" class="social-btn" id="facebookSignup"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</button>
                     </div>
 
-                    <button type="submit" class="btn-submit" id="submitBtn">
-                        <i class="fas fa-user-plus"></i> Create Account
-                    </button>
-                </form>
-
-                <div class="divider">
-                    <div class="divider-line"></div>
-                    <span>or continue with</span>
-                    <div class="divider-line"></div>
+                    <div class="auth-links"><span>Already have an account?</span> <a href="/pages/auth/login.html">Sign in</a></div>
                 </div>
-
-                <button class="social-btn" id="googleSignup">
-                    <i class="fab fa-google" style="color: #DB4437;"></i> Sign up with Google
-                </button>
-                <button class="social-btn" id="facebookSignup">
-                    <i class="fab fa-facebook" style="color: #1877F2;"></i> Sign up with Facebook
-                </button>
-
-                <div class="auth-links">
-                    Already have an account? <a href="/pages/auth/login.html">Sign in here</a>
-                </div>
-            </div>
+            </section>
         </div>
       </div>
     </main>
@@ -128,23 +130,23 @@ console.log('📍 Page URL:', window.location.href);
 setTimeout(() => {
     console.log('🔍 Checking Supabase:', typeof window.supabase);
     if (typeof window.supabase === 'undefined') {
-        console.error('❌ Supabase is NOT defined!');
+        console.error('Supabase is NOT defined!');
         // Show error to user
         const msg = document.getElementById('formMessage');
         if (msg) {
-            msg.textContent = '⚠️ Configuration error. Please refresh and try again.';
+            msg.textContent = 'Configuration error. Please refresh and try again.';
             msg.className = 'form-message error';
             msg.style.display = 'block';
         }
     } else {
-        console.log('✅ Supabase is loaded!');
+        console.log('Supabase is loaded!');
     }
 }, 1000);
 
 // ============================================================
 // LOAD COMPONENTS - Fix for localhost
 // ============================================================
-const baseUrl = '/';
+const baseUrl = '';
 
 fetch(baseUrl + "/components/navbar.html")
     .then(res => res.text())
@@ -198,46 +200,35 @@ const formMessage = document.getElementById('formMessage');
 const termsCheckbox = document.getElementById('termsCheckbox');
 const passwordStrength = document.getElementById('passwordStrength');
 
-// Toggle password visibility
-document.getElementById('togglePassword').addEventListener('click', function() {
-    const type = password.type === 'password' ? 'text' : 'password';
-    password.type = type;
-    this.classList.toggle('fa-eye-slash');
-});
-document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
-    const type = confirmPassword.type === 'password' ? 'text' : 'password';
-    confirmPassword.type = type;
-    this.classList.toggle('fa-eye-slash');
-});
+// (Show/hide password is handled by /js/pages/auth-ui.js)
 
 // Password strength indicator
+const pwMeter = document.getElementById('pwMeter');
+function resetStrength() {
+    passwordStrength.textContent = '';
+    passwordStrength.className = 'password-strength';
+    pwMeter.setAttribute('data-level', '0');
+}
 password.addEventListener('input', function() {
     const val = this.value;
-    let strength = '';
-    let className = '';
-    
-    if (val.length === 0) {
-        passwordStrength.textContent = '';
-        passwordStrength.className = 'password-strength';
-        return;
-    }
-    
-    if (val.length < 6) {
-        strength = '⚠️ Weak - Minimum 6 characters';
-        className = 'weak';
-    } else if (val.length < 8) {
-        strength = '📊 Medium - Consider making it longer';
-        className = 'medium';
-    } else if (val.length >= 8 && /[A-Z]/.test(val) && /[a-z]/.test(val) && /\d/.test(val)) {
-        strength = '✅ Strong - Good password!';
-        className = 'strong';
-    } else {
-        strength = '📊 Medium - Add uppercase, lowercase, and numbers';
-        className = 'medium';
-    }
-    
-    passwordStrength.textContent = strength;
-    passwordStrength.className = 'password-strength ' + className;
+    if (val.length === 0) { resetStrength(); return; }
+
+    let score = 0;
+    if (val.length >= 6) score++;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+    if (/\d/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
+    if (val.length < 6) score = 1;
+
+    let text, cls;
+    if (val.length < 6)      { text = 'Too short \u2014 use at least 6 characters'; cls = 'weak'; }
+    else if (score <= 2)     { text = 'Fair \u2014 make it longer or add more variety'; cls = 'medium'; }
+    else if (score === 3)    { text = 'Good \u2014 add a number or symbol to make it stronger'; cls = 'medium'; }
+    else                     { text = 'Strong password'; cls = 'strong'; }
+
+    pwMeter.setAttribute('data-level', String(val.length < 6 ? 1 : Math.max(2, score)));
+    passwordStrength.textContent = text;
+    passwordStrength.className = 'password-strength ' + cls;
 });
 
 // Form submission
@@ -289,10 +280,9 @@ form.addEventListener('submit', async function(e) {
         const result = await signUp(emailVal, pass, name, uni);
 
         if (result.success) {
-            showMessage('✅ Account created successfully! Please check your email to confirm your account. Redirecting to sign in...', 'success');
+            showMessage('Account created successfully! Please check your email to confirm your account. Redirecting to sign in...', 'success');
             form.reset();
-            passwordStrength.textContent = '';
-            passwordStrength.className = 'password-strength';
+            resetStrength();
             
             setTimeout(() => {
                 window.location.href = '/pages/auth/login.html?verified=true';
@@ -304,15 +294,15 @@ form.addEventListener('submit', async function(e) {
             } else if (errorMsg.includes('invalid')) {
                 errorMsg = 'Invalid email address format. Please check and try again.';
             }
-            showMessage('❌ ' + errorMsg, 'error');
+            showMessage('' + errorMsg, 'error');
         }
     } catch (error) {
         console.error('Signup error:', error);
-        showMessage('❌ ' + (error.message || 'An unexpected error occurred. Please try again later.'), 'error');
+        showMessage('' + (error.message || 'An unexpected error occurred. Please try again later.'), 'error');
     }
 
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+    submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create account';
 });
 
 function showMessage(msg, type) {
@@ -342,14 +332,14 @@ document.getElementById('googleSignup').addEventListener('click', async function
         if (result.success && result.url) {
             window.location.href = result.url;
         } else {
-            showMessage('❌ ' + (result.error || 'Google sign up failed. Please try again.'), 'error');
-            this.innerHTML = '<i class="fab fa-google" style="color: #DB4437;"></i> Sign up with Google';
+            showMessage('' + (result.error || 'Google sign up failed. Please try again.'), 'error');
+            this.innerHTML = '<i class="fab fa-google" aria-hidden="true"></i> Google';
             this.disabled = false;
         }
     } catch (error) {
         console.error('Google signup error:', error);
-        showMessage('❌ Google sign up failed. Please try again.', 'error');
-        this.innerHTML = '<i class="fab fa-google" style="color: #DB4437;"></i> Sign up with Google';
+        showMessage('Google sign up failed. Please try again.', 'error');
+        this.innerHTML = '<i class="fab fa-google" aria-hidden="true"></i> Google';
         this.disabled = false;
     }
 });
@@ -367,14 +357,14 @@ document.getElementById('facebookSignup').addEventListener('click', async functi
         if (result.success && result.url) {
             window.location.href = result.url;
         } else {
-            showMessage('❌ ' + (result.error || 'Facebook sign up failed. Please try again.'), 'error');
-            this.innerHTML = '<i class="fab fa-facebook" style="color: #1877F2;"></i> Sign up with Facebook';
+            showMessage('' + (result.error || 'Facebook sign up failed. Please try again.'), 'error');
+            this.innerHTML = '<i class="fab fa-facebook" aria-hidden="true"></i> Facebook';
             this.disabled = false;
         }
     } catch (error) {
         console.error('Facebook signup error:', error);
-        showMessage('❌ Facebook sign up failed. Please try again.', 'error');
-        this.innerHTML = '<i class="fab fa-facebook" style="color: #1877F2;"></i> Sign up with Facebook';
+        showMessage('Facebook sign up failed. Please try again.', 'error');
+        this.innerHTML = '<i class="fab fa-facebook" aria-hidden="true"></i> Facebook';
         this.disabled = false;
     }
 });
