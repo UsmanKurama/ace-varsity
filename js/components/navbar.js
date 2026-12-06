@@ -182,65 +182,195 @@
   });
 
   // ------------------------------------------------------------
-  // Search (client-side index until a real endpoint exists)
+  // Global search — UI only. The engine (js/core/search-engine.js) is loaded
+  // on first use and shared with /pages/search.html.
   // ------------------------------------------------------------
+  const searchSpin = $('searchSpin');
+  const searchStatus = $('searchStatus');
+  const searchAll = $('searchAll');
+  const filterBar = $('searchFilters');
+  let engine = null;
+  let filter = 'all';
+  let seq = 0;
+  let active = -1;
+  let lastQuery = '';
+
+  function loadEngine() {
+    if (window.AVSearch) { engine = window.AVSearch; return Promise.resolve(engine); }
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/js/core/search-engine.js';
+      s.onload = () => { engine = window.AVSearch; engine.preload(); resolve(engine); };
+      s.onerror = () => reject(new Error('Search engine failed to load'));
+      document.head.appendChild(s);
+    });
+  }
+
   function closeSearch() {
     searchOpen = false;
     navSearch?.classList.remove('active');
     searchToggle?.setAttribute('aria-expanded', 'false');
+    globalSearch?.setAttribute('aria-expanded', 'false');
+    globalSearch?.removeAttribute('aria-activedescendant');
     if (globalSearch) globalSearch.value = '';
-    if (searchResults) { searchResults.classList.remove('active'); searchResults.innerHTML = ''; }
+    if (searchResults) searchResults.innerHTML = '';
+    if (searchSpin) searchSpin.hidden = true;
+    seq++; active = -1; lastQuery = '';
   }
 
-  searchToggle?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (searchOpen) { closeSearch(); return; }
+  function openSearch() {
     if (menuOpen) setMenu(false);
     searchOpen = true;
     navSearch?.classList.add('active');
-    searchToggle.setAttribute('aria-expanded', 'true');
+    searchToggle?.setAttribute('aria-expanded', 'true');
+    globalSearch?.setAttribute('aria-expanded', 'true');
+    loadEngine().then(renderIdle).catch(() => { searchResults.innerHTML = '<div class="search-empty">Search is unavailable right now. Please try again.</div>'; });
     setTimeout(() => globalSearch?.focus(), 50);
+  }
+  window.AVOpenSearch = openSearch;
+
+  searchToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (searchOpen) closeSearch(); else openSearch();
   });
   searchClose?.addEventListener('click', closeSearch);
 
-  const SEARCH_INDEX = [
-    { title: 'Course Library & Past Questions', url: '/pages/tools/resources.html', icon: 'fa-book-open' },
-    { title: 'GST CBT Practice', url: '/cbt/GST-cbt.html', icon: 'fa-laptop-code' },
-    { title: 'CBT Practice', url: '/cbt/cbt-practice.html', icon: 'fa-pen-to-square' },
-    { title: 'JAMB', url: 'https://jamb.acevarsity.com.ng', icon: 'fa-pen-to-square' },
-    { title: 'Academic Calendar', url: '/pages/tools/academic-calendar.html', icon: 'fa-calendar-days' },
-    { title: 'Newspaper & Current Affairs', url: '/pages/content/newspaper.html', icon: 'fa-newspaper' },
-    { title: 'Blog', url: 'https://blog.acevarsity.com.ng', icon: 'fa-blog' },
-    { title: 'GPA Calculator', url: '/pages/tools/gpa-calculator.html', icon: 'fa-calculator' },
-    { title: 'Help Center', url: '/pages/support/help.html', icon: 'fa-circle-question' },
-    // Signed-in destinations (hidden from guests)
-    { title: 'Dashboard', url: '/pages/auth/dashboard.html', icon: 'fa-gauge', user: true },
-    { title: 'My CBT History', url: '/pages/auth/cbt-history.html', icon: 'fa-clock-rotate-left', user: true },
-    { title: 'Achievements', url: '/pages/auth/achievements.html', icon: 'fa-trophy', user: true },
-    { title: 'Saved Resources', url: '/pages/auth/dashboard.html#saved', icon: 'fa-bookmark', user: true },
-    { title: 'Study Goals', url: '/pages/auth/dashboard.html#goals', icon: 'fa-bullseye', user: true },
-    { title: 'Notifications', url: '/pages/auth/notifications.html', icon: 'fa-bell', user: true },
-    { title: 'My Profile', url: '/pages/auth/profile.html', icon: 'fa-user', user: true },
-    { title: 'Premium & Billing', url: '/pages/premium/billing.html', icon: 'fa-crown', user: true },
-    { title: 'Account Settings', url: '/pages/auth/settings.html', icon: 'fa-gear', user: true },
-    { title: 'Contribute a Resource', url: '/pages/company/contribute.html', icon: 'fa-file-arrow-up', user: true }
-  ];
+  // Ctrl/⌘ + K opens search from anywhere
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!searchOpen) openSearch(); else globalSearch?.focus(); }
+  });
 
-  function debounce(fn, wait) {
-    let t;
-    return function (...args) { clearTimeout(t); t = setTimeout(() => fn.apply(this, args), wait); };
+  const esc = (s) => (engine ? engine.escHtml(s) : String(s));
+  const typeIcon = { page: 'fa-compass', course: 'fa-graduation-cap', material: 'fa-file-pdf', person: 'fa-user', help: 'fa-circle-question', news: 'fa-newspaper', mine: 'fa-bookmark' };
+
+  function itemHtml(it, q, idx) {
+    const lead = it.avatar
+      ? `<img class="sr-avatar" src="${esc(it.avatar)}" alt="" loading="lazy" width="36" height="36">`
+      : `<span class="sr-ico sr-${it.type}"><i class="fas ${esc(it.icon || typeIcon[it.type])}" aria-hidden="true"></i></span>`;
+    const ext = it.ext ? ' target="_blank" rel="noopener"' : '';
+    return `<a class="search-result-item" role="option" id="sr-${idx}" aria-selected="false" href="${esc(it.url)}"${ext} data-q="${esc(q)}">
+      ${lead}
+      <span class="sr-text"><span class="sr-title">${engine.highlight(it.title, q)}</span>${it.sub ? `<span class="sr-sub">${engine.highlight(it.sub, q)}</span>` : ''}</span>
+      ${it.ext ? '<i class="fas fa-arrow-up-right-from-square sr-ext" aria-hidden="true"></i>' : '<i class="fas fa-chevron-right sr-go" aria-hidden="true"></i>'}
+    </a>`;
+  }
+  function searchPageUrl(q, type) {
+    return '/pages/search.html?q=' + encodeURIComponent(q) + (type && type !== 'all' ? '&type=' + type : '');
   }
 
-  globalSearch?.addEventListener('input', debounce((e) => {
-    const q = e.target.value.trim().toLowerCase();
-    if (q.length < 2) { searchResults.classList.remove('active'); searchResults.innerHTML = ''; return; }
-    const signedIn = navbar.getAttribute('data-auth') === 'user';
-    const hits = SEARCH_INDEX.filter((r) => (signedIn || !r.user) && r.title.toLowerCase().includes(q));
-    searchResults.innerHTML = hits.length
-      ? hits.map((r) => `<a class="search-result-item" href="${r.url}"><i class="fas ${r.icon}" aria-hidden="true"></i><span>${r.title}</span></a>`).join('')
-      : '<div class="search-empty">No matches yet. Try a different keyword.</div>';
-    searchResults.classList.add('active');
-  }, 200));
+  function renderGroups(groups, q, done) {
+    let idx = 0;
+    let html = '';
+    groups.forEach((g) => {
+      html += `<div class="sr-group" role="group" aria-label="${esc(g.label)}"><div class="sr-head"><span><i class="fas ${esc(g.icon)}" aria-hidden="true"></i>${esc(g.label)}</span>${g.total > g.items.length || filter === 'all' ? `<a href="${searchPageUrl(q, g.type)}" class="sr-more" tabindex="-1">View all</a>` : ''}</div>`;
+      g.items.forEach((it) => { html += itemHtml(it, q, idx++); });
+      html += '</div>';
+    });
+    if (done && !groups.length) {
+      const looksLikeCourse = /^[a-z]{2,5}\s*\d{2,4}$/i.test(q.trim());
+      html = `<div class="search-empty"><i class="fas fa-magnifying-glass-minus" aria-hidden="true"></i><b>No results for “${esc(q)}”</b><span>Check the spelling, try fewer words, or search for a course code like CSC 101.</span>
+        ${looksLikeCourse ? '<a class="sr-cta" href="/pages/company/course-request.html"><i class="fas fa-square-plus" aria-hidden="true"></i> Request this course</a>' : ''}
+        <a class="sr-cta ghost" href="${searchPageUrl(q)}">Try the full search page</a></div>`;
+    }
+    searchResults.innerHTML = html;
+    active = -1;
+    globalSearch?.removeAttribute('aria-activedescendant');
+    const total = groups.reduce((n, g) => n + g.items.length, 0);
+    if (searchAll) searchAll.href = searchPageUrl(q, filter);
+    if (done && searchStatus) searchStatus.textContent = total ? `${total} result${total === 1 ? '' : 's'} shown` : 'No results';
+  }
+
+  // Empty query: recent searches + quick links
+  async function renderIdle() {
+    if (!engine || (globalSearch && globalSearch.value.trim())) return;
+    const recent = engine.recent.get();
+    const quick = await engine.suggestions();
+    let html = '';
+    if (recent.length) {
+      html += `<div class="sr-group"><div class="sr-head"><span><i class="fas fa-clock-rotate-left" aria-hidden="true"></i>Recent</span><button type="button" class="sr-more" id="srClear" tabindex="-1">Clear</button></div>`;
+      recent.forEach((r) => { html += `<div class="sr-recent"><button type="button" class="sr-recent-go" data-recent="${esc(r)}"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>${esc(r)}</button><button type="button" class="sr-recent-x" data-forget="${esc(r)}" aria-label="Remove ${esc(r)}"><i class="fas fa-xmark" aria-hidden="true"></i></button></div>`; });
+      html += '</div>';
+    }
+    html += '<div class="sr-group"><div class="sr-head"><span><i class="fas fa-bolt" aria-hidden="true"></i>Quick links</span></div>';
+    let i = 0;
+    quick.forEach((it) => { html += itemHtml(it, '', i++); });
+    html += '</div><p class="sr-tip">Try a course code (<b>CSC 101</b>), a topic (<b>past questions</b>), a classmate’s name, or a question like <b>reset password</b>.</p>';
+    searchResults.innerHTML = html;
+    if (searchAll) searchAll.href = '/pages/search.html';
+    if (searchStatus) searchStatus.textContent = '';
+  }
+
+  function doSearch(q) {
+    const my = ++seq;
+    lastQuery = q;
+    searchSpin.hidden = false;
+    const types = filter === 'all' ? null : [filter];
+    // page + help share one static source, so a filter on either needs both groups' source
+    engine.run(q, {
+      limit: filter === 'all' ? 4 : 10,
+      types,
+      onUpdate: (groups) => { if (my === seq) renderGroups(groups, q, false); }
+    }).then((groups) => {
+      if (my !== seq) return;
+      searchSpin.hidden = true;
+      renderGroups(groups, q, true);
+    }).catch(() => { if (my === seq) { searchSpin.hidden = true; renderGroups([], q, true); } });
+  }
+
+  function onInput() {
+    const q = globalSearch.value.trim();
+    if (q.length < 2) { seq++; searchSpin.hidden = true; lastQuery = ''; renderIdle(); return; }
+    if (!engine) { loadEngine().then(() => { if (globalSearch.value.trim() === q) doSearch(q); }); return; }
+    doSearch(q);
+  }
+  let t;
+  globalSearch?.addEventListener('input', () => { clearTimeout(t); t = setTimeout(onInput, 170); });
+
+  filterBar?.addEventListener('click', (e) => {
+    const chip = e.target.closest('.search-chip');
+    if (!chip) return;
+    filter = chip.dataset.filter;
+    filterBar.querySelectorAll('.search-chip').forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    onInput();
+    globalSearch?.focus();
+  });
+
+  function options() { return [...searchResults.querySelectorAll('.search-result-item')]; }
+  function setActive(i) {
+    const list = options();
+    if (!list.length) return;
+    active = (i + list.length) % list.length;
+    list.forEach((el, n) => { el.classList.toggle('is-active', n === active); el.setAttribute('aria-selected', n === active ? 'true' : 'false'); });
+    globalSearch.setAttribute('aria-activedescendant', list[active].id);
+    list[active].scrollIntoView({ block: 'nearest' });
+  }
+  globalSearch?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active < 0 ? -1 : active - 1); }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      const q = globalSearch.value.trim();
+      const list = options();
+      if (active > -1 && list[active]) { if (q && engine) engine.recent.add(q); list[active].click(); return; }
+      if (q.length >= 1) { if (engine) engine.recent.add(q); window.location.href = searchPageUrl(q, filter); }
+    }
+  });
+
+  searchResults?.addEventListener('mousemove', (e) => {
+    const el = e.target.closest('.search-result-item');
+    if (!el) return;
+    const i = options().indexOf(el);
+    if (i !== active) { active = i; options().forEach((o, n) => { o.classList.toggle('is-active', n === i); o.setAttribute('aria-selected', n === i ? 'true' : 'false'); }); }
+  });
+  searchResults?.addEventListener('click', (e) => {
+    const hit = e.target.closest('.search-result-item');
+    if (hit) { const q = hit.getAttribute('data-q'); if (q && engine) engine.recent.add(q); return; }
+    const go = e.target.closest('[data-recent]');
+    if (go) { globalSearch.value = go.dataset.recent; onInput(); globalSearch.focus(); return; }
+    const forget = e.target.closest('[data-forget]');
+    if (forget) { engine.recent.remove(forget.dataset.forget); renderIdle(); return; }
+    if (e.target.closest('#srClear')) { engine.recent.clear(); renderIdle(); }
+  });
 
   // ------------------------------------------------------------
   // Scroll shadow
