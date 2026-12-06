@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="/css/components/footer.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="/css/pages/auth.css">
+    <script src="/js/pages/auth-ui.js" defer></script>
 </head>
 
 <body>
@@ -31,60 +32,63 @@
 
     <main>
       <div class="auth-page-bg">
-        <div class="auth-container">
-            <div class="auth-card">
-                <div class="auth-badge"><i class="fas fa-graduation-cap"></i></div>
-                <div class="auth-header">
-                    <h1>Welcome Back</h1>
-                    <p>Log in to continue your learning journey</p>
+        <div class="auth-shell">
+            <aside class="auth-aside" aria-label="About Ace Varsity">
+                <a href="/" class="auth-brand" aria-label="Ace Varsity home"><img src="/images/wordmark-logo-web.png" alt="Ace Varsity" width="640" height="227"></a>
+                <div class="auth-aside-body">
+                    <div class="auth-eyebrow">Welcome back</div>
+                    <h2>Pick up right where you left off.</h2>
+                    <p class="auth-aside-lead">Your study resources, CBT practice and progress are all waiting for you.</p>
+                    <ul class="auth-points"><li><span class="pt-icon" aria-hidden="true"><i class="fas fa-file-pen"></i></span><div><strong>Past questions &amp; CBT practice</strong><span class="pt-sub">Timed GST CBT exams to sharpen your speed.</span></div></li><li><span class="pt-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></span><div><strong>Track your progress</strong><span class="pt-sub">Review your CBT history and achievements.</span></div></li><li><span class="pt-icon" aria-hidden="true"><i class="fas fa-calculator"></i></span><div><strong>Handy study tools</strong><span class="pt-sub">GPA calculator and academic calendar.</span></div></li><li><span class="pt-icon" aria-hidden="true"><i class="fas fa-mobile-screen"></i></span><div><strong>Built for your phone</strong><span class="pt-sub">Study anywhere, on any device.</span></div></li></ul>
                 </div>
+                <div class="auth-aside-foot"><span class="dot" aria-hidden="true"></span><span>Early Access &bull; 2026 &mdash; currently piloting at the University of Maiduguri (UNIMAID)</span></div>
+            </aside>
+            <section class="auth-panel">
+                <div class="auth-panel-inner">
+                    <div class="auth-header" id="authHeader">
+                        <h1>Welcome back</h1>
+                        <p>Sign in to continue your learning journey.</p>
+                    </div>
 
-                <div id="formMessage" class="form-message"></div>
+                    <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
 
-                <form id="loginForm">
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <div class="input-with-icon">
-                            <i class="fas fa-envelope field-icon"></i>
-                            <input type="email" id="email" placeholder="youremail@example.com" required>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">Email address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope field-icon" aria-hidden="true"></i>
+                                <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+                            </div>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <div class="password-wrapper input-with-icon">
-                            <i class="fas fa-lock field-icon"></i>
-                            <input type="password" id="password" placeholder="Enter your password" required>
-                            <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label for="password">Password</label>
+                                <a href="/pages/auth/reset-password.html" class="link-quiet">Forgot password?</a>
+                            </div>
+                            <div class="password-wrapper input-with-icon">
+                                <i class="fas fa-lock field-icon" aria-hidden="true"></i>
+                                <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+                                <button type="button" class="toggle-password" id="togglePassword" data-target="password" aria-label="Show password" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button>
+                            </div>
                         </div>
+
+                        <div class="check-row">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">Keep me signed in on this device</label>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-arrow-right-to-bracket"></i> Sign in</button>
+                    </form>
+
+                    <div class="divider"><div class="divider-line"></div><span>or continue with</span><div class="divider-line"></div></div>
+                    <div class="social-row">
+                        <button type="button" class="social-btn" id="googleLogin"><i class="fab fa-google" aria-hidden="true"></i> Google</button>
+                        <button type="button" class="social-btn" id="facebookLogin"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook</button>
                     </div>
 
-                    <div class="checkbox-group">
-                        <label><input type="checkbox" id="rememberMe"> Remember me</label>
-                        <a href="/pages/auth/reset-password.html" style="color: var(--primary-gold); text-decoration: none; font-size: 0.85rem;">Forgot password?</a>
-                    </div>
-
-                    <button type="submit" class="btn-submit" id="submitBtn">
-            <i class="fas fa-sign-in-alt"></i> Sign In
-          </button>
-                </form>
-
-                <div class="divider">
-                    <div class="divider-line"></div>
-                    <span>or continue with</span>
-                    <div class="divider-line"></div>
+                    <div class="auth-links"><span>New to Ace Varsity?</span> <a href="/pages/auth/signup.html">Create a free account</a></div>
                 </div>
-
-                <button class="social-btn" id="googleLogin">
-          <i class="fab fa-google" style="color: #DB4437;"></i> Sign in with Google
-        </button>
-                <button class="social-btn" id="facebookLogin">
-          <i class="fab fa-facebook" style="color: #1877F2;"></i> Sign in with Facebook
-        </button>
-
-                <div class="auth-links">
-                    <span>Don't have an account? <a href="/pages/auth/signup.html">Sign up here</a></span>
-                </div>
-            </div>
+            </section>
         </div>
       </div>
     </main>
@@ -125,13 +129,6 @@
     const formMessage = document.getElementById('formMessage');
     const rememberMe = document.getElementById('rememberMe');
 
-    // Toggle password visibility
-    document.getElementById('togglePassword').addEventListener('click', function() {
-        const type = password.type === 'password' ? 'text' : 'password';
-        password.type = type;
-        this.classList.toggle('fa-eye-slash');
-    });
-
     // Check if already logged in
     (async function() {
         const result = await getCurrentUser();
@@ -151,7 +148,7 @@
     // never actually fire).
     const loginUrlParams = new URLSearchParams(window.location.search);
     if (loginUrlParams.get('verified') === 'true') {
-        showMessage('✅ Email verified! Please sign in with your account.', 'success');
+        showMessage('Email verified! Please sign in with your account.', 'success');
     }
 
     form.addEventListener('submit', async function(e) {
@@ -172,7 +169,7 @@
             const result = await signIn(emailVal, pass);
 
             if (result.success) {
-                showMessage('✅ Login successful! Redirecting...', 'success');
+                showMessage('Login successful! Redirecting...', 'success');
                 
                 // If remember me is checked, store session
                 if (rememberMe.checked) {
@@ -192,15 +189,15 @@
                 } else if (errorMsg.includes('Email not confirmed')) {
                     errorMsg = 'Please confirm your email address before signing in. Check your inbox for the confirmation link.';
                 }
-                showMessage('❌ ' + errorMsg, 'error');
+                showMessage('' + errorMsg, 'error');
             }
         } catch (error) {
             console.error('Login error:', error);
-            showMessage('❌ An unexpected error occurred. Please try again.', 'error');
+            showMessage('An unexpected error occurred. Please try again.', 'error');
         }
 
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+        submitBtn.innerHTML = '<i class="fas fa-arrow-right-to-bracket"></i> Sign in';
     });
 
     function showMessage(msg, type) {
@@ -226,14 +223,14 @@
             if (result.success && result.url) {
                 window.location.href = result.url;
             } else {
-                showMessage('❌ ' + (result.error || 'Google sign in failed. Please try again.'), 'error');
-                this.innerHTML = '<i class="fab fa-google" style="color: #DB4437;"></i> Sign in with Google';
+                showMessage('' + (result.error || 'Google sign in failed. Please try again.'), 'error');
+                this.innerHTML = '<i class="fab fa-google" aria-hidden="true"></i> Google';
                 this.disabled = false;
             }
         } catch (error) {
             console.error('Google login error:', error);
-            showMessage('❌ Google sign in failed. Please try again.', 'error');
-            this.innerHTML = '<i class="fab fa-google" style="color: #DB4437;"></i> Sign in with Google';
+            showMessage('Google sign in failed. Please try again.', 'error');
+            this.innerHTML = '<i class="fab fa-google" aria-hidden="true"></i> Google';
             this.disabled = false;
         }
     });
@@ -247,14 +244,14 @@
             if (result.success && result.url) {
                 window.location.href = result.url;
             } else {
-                showMessage('❌ ' + (result.error || 'Facebook sign in failed. Please try again.'), 'error');
-                this.innerHTML = '<i class="fab fa-facebook" style="color: #1877F2;"></i> Sign in with Facebook';
+                showMessage('' + (result.error || 'Facebook sign in failed. Please try again.'), 'error');
+                this.innerHTML = '<i class="fab fa-facebook" aria-hidden="true"></i> Facebook';
                 this.disabled = false;
             }
         } catch (error) {
             console.error('Facebook login error:', error);
-            showMessage('❌ Facebook sign in failed. Please try again.', 'error');
-            this.innerHTML = '<i class="fab fa-facebook" style="color: #1877F2;"></i> Sign in with Facebook';
+            showMessage('Facebook sign in failed. Please try again.', 'error');
+            this.innerHTML = '<i class="fab fa-facebook" aria-hidden="true"></i> Facebook';
             this.disabled = false;
         }
     });
