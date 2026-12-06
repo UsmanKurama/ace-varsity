@@ -247,7 +247,7 @@ async function resetPassword(email) {
 
     const { error } = await supabase.auth.resetPasswordForEmail(
       String(email).toLowerCase().trim(),
-      { redirectTo: `${window.location.origin}/pages/auth/reset-password.html` }
+      { redirectTo: `${window.location.origin}/pages/auth/update-password.html` }
     );
 
     if (error) throw error;
