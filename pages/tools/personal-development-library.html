@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/favicon/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<!-- Page Title -->
+<title>Personal Development Library - Books &amp; Guides for Students | Ace Varsity</title>
+<link rel="canonical" href="https://acevarsity.com.ng/pages/tools/personal-development-library.html">
+<meta name="description" content="Read free personal development books and guides on mindset, productivity, leadership, money and communication. Save your favourites and pick up where you left off.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Personal Development Library - Books &amp; Guides for Students | Ace Varsity">
+<meta property="og:description" content="Read free personal development books and guides on mindset, productivity, leadership, money and communication.">
+<meta property="og:url" content="https://acevarsity.com.ng/pages/tools/personal-development-library.html">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ace Varsity">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Personal Development Library | Ace Varsity">
+<meta name="twitter:description" content="Read free personal development books and guides on mindset, productivity, leadership, money and communication.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+
+<!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../../css/main-style.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  <link rel="stylesheet" href="../../css/pages/tools/personal-development-library.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://acevarsity.com.ng/" },
+    { "@type": "ListItem", "position": 2, "name": "Personal Development Library", "item": "https://acevarsity.com.ng/pages/tools/personal-development-library.html" }
+  ]
+}
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body class="pdl">
+
+  <!-- nav-bar -->
+  <div id="nav-bar"></div>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="pd-hero" aria-labelledby="pd-title">
+      <div class="container">
+        <nav class="pd-crumbs" aria-label="Breadcrumb">
+          <a href="/index.html">Home</a><i class="fas fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Personal Development Library</span>
+        </nav>
+        <p class="pd-eyebrow"><span class="pd-eyebrow__rule" aria-hidden="true"></span>Ace Varsity Reading Room</p>
+        <h1 id="pd-title">Read your way to a <em>better version</em> of you</h1>
+        <p class="pd-hero__lead">A curated shelf of books and guides on mindset, focus, money and leadership. Read in the browser, bookmark what matters, and pick up exactly where you stopped.</p>
+
+        <div class="pd-search" role="search">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <label for="pdSearch" class="pd-sr">Search the library</label>
+          <input type="search" id="pdSearch" placeholder="Search by title, author or topic" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="pd-search__clear" id="pdSearchClear" aria-label="Clear search" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="pd-hero__shelf" id="pdHeroShelf" hidden></div>
+
+        <dl class="pd-stats" id="pdStats" hidden>
+          <div><dt>Titles</dt><dd id="pdStatTitles">0</dd></div>
+          <div><dt>Topics</dt><dd id="pdStatTopics">0</dd></div>
+          <div id="pdStatMineWrap" hidden><dt>Saved</dt><dd id="pdStatSaved">0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ TOOLBAR ============ -->
+    <div class="pd-toolbar" id="pdToolbar">
+      <div class="container">
+        <div class="pd-toolbar__row">
+          <div class="pd-cats" id="pdCats" role="group" aria-label="Filter by topic">
+            <button type="button" class="pd-chip" data-cat="all" aria-pressed="true">All topics</button>
+          </div>
+          <div class="pd-toolbar__tools">
+            <div class="pd-seg" id="pdView" role="group" aria-label="Show" hidden>
+              <button type="button" data-view="all" aria-pressed="true">All</button>
+              <button type="button" data-view="saved" aria-pressed="false"><i class="fas fa-bookmark" aria-hidden="true"></i> Saved</button>
+              <button type="button" data-view="reading" aria-pressed="false"><i class="fas fa-book-open-reader" aria-hidden="true"></i> In progress</button>
+            </div>
+            <label for="pdSort" class="pd-sr">Sort by</label>
+            <select id="pdSort" class="pd-select">
+              <option value="new">Newest</option>
+              <option value="popular">Most read</option>
+              <option value="title">Title A–Z</option>
+              <option value="short">Quickest reads</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container pd-body">
+
+      <!-- Staff-only strip (shown for admins and moderators) -->
+      <div class="pd-staff" id="pdStaff" hidden>
+        <p><i class="fas fa-shield-halved" aria-hidden="true"></i> You&rsquo;re signed in as staff. Drafts are visible to you only.</p>
+        <button type="button" class="pd-btn pd-btn--gold" id="pdManageBtn"><i class="fas fa-sliders" aria-hidden="true"></i> Manage library</button>
+      </div>
+
+      <!-- Continue reading (signed in) -->
+      <section class="pd-section" id="pdContinue" aria-labelledby="pdContinueH" hidden>
+        <div class="pd-section__head">
+          <h2 id="pdContinueH">Continue reading</h2>
+        </div>
+        <div class="pd-rail" id="pdContinueRail"></div>
+      </section>
+
+      <!-- Featured -->
+      <section class="pd-section" id="pdFeatured" aria-labelledby="pdFeaturedH" hidden>
+        <div class="pd-section__head">
+          <h2 id="pdFeaturedH">Editor&rsquo;s picks</h2>
+        </div>
+        <div class="pd-featured" id="pdFeaturedGrid"></div>
+      </section>
+
+      <!-- All titles -->
+      <section class="pd-section" aria-labelledby="pdAllH">
+        <div class="pd-section__head">
+          <h2 id="pdAllH">The shelf</h2>
+          <p class="pd-count" id="pdCount" role="status" aria-live="polite">Loading…</p>
+          <button type="button" class="pd-link-btn" id="pdReset" hidden>Clear filters</button>
+        </div>
+        <div class="pd-grid" id="pdGrid" aria-busy="true"></div>
+        <div class="pd-state" id="pdState" hidden></div>
+      </section>
+
+      <aside class="pd-cta" aria-labelledby="pdCtaH">
+        <div>
+          <h2 id="pdCtaH">Know a book every student should read?</h2>
+          <p>Suggest a title or share a guide you&rsquo;ve written and we&rsquo;ll review it for the shelf.</p>
+        </div>
+        <a class="pd-btn pd-btn--gold" href="/pages/company/contribute.html"><i class="fas fa-paper-plane" aria-hidden="true"></i> Suggest a book</a>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ============ DETAIL DIALOG ============ -->
+  <div class="pd-modal" id="pdDetail" role="dialog" aria-modal="true" aria-labelledby="pdDetailTitle" hidden>
+    <div class="pd-modal__scrim" data-close></div>
+    <div class="pd-modal__panel pd-detail" tabindex="-1">
+      <button type="button" class="pd-iconbtn pd-modal__x" data-close aria-label="Close"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+      <div class="pd-detail__cover" id="pdDetailCover"></div>
+      <div class="pd-detail__body">
+        <p class="pd-detail__cat" id="pdDetailCat"></p>
+        <h2 id="pdDetailTitle"></h2>
+        <p class="pd-detail__author" id="pdDetailAuthor"></p>
+        <ul class="pd-meta" id="pdDetailMeta"></ul>
+        <div class="pd-detail__text" id="pdDetailText"></div>
+        <div class="pd-tags" id="pdDetailTags"></div>
+        <div class="pd-detail__actions">
+          <button type="button" class="pd-btn pd-btn--primary" id="pdDetailRead"><i class="fas fa-book-open" aria-hidden="true"></i> <span>Start reading</span></button>
+          <button type="button" class="pd-btn pd-btn--ghost" id="pdDetailSave" aria-pressed="false"><i class="far fa-bookmark" aria-hidden="true"></i> <span>Save</span></button>
+          <button type="button" class="pd-btn pd-btn--ghost" id="pdDetailShare"><i class="fas fa-link" aria-hidden="true"></i> <span>Copy link</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ READER ============ -->
+  <div class="pd-reader" id="pdReader" role="dialog" aria-modal="true" aria-labelledby="pdReaderTitle" data-paper="light" hidden>
+    <header class="pd-reader__bar">
+      <button type="button" class="pd-iconbtn" id="pdReaderClose" aria-label="Close reader"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+      <div class="pd-reader__title">
+        <strong id="pdReaderTitle">Reader</strong>
+        <span id="pdReaderSub"></span>
+      </div>
+      <div class="pd-reader__actions">
+        <button type="button" class="pd-iconbtn" id="pdPaper" aria-label="Change page tone" title="Page tone"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i></button>
+        <button type="button" class="pd-iconbtn" id="pdReaderSave" aria-label="Save to my list" aria-pressed="false" title="Save"><i class="far fa-bookmark" aria-hidden="true"></i></button>
+        <a class="pd-iconbtn" id="pdReaderDownload" aria-label="Download PDF" title="Download" href="#" download target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i></a>
+        <button type="button" class="pd-iconbtn" id="pdFullscreen" aria-label="Full screen" title="Full screen"><i class="fas fa-expand" aria-hidden="true"></i></button>
+      </div>
+    </header>
+    <div class="pd-reader__progress" aria-hidden="true"><span id="pdReaderFill"></span></div>
+
+    <div class="pd-reader__stage" id="pdStage" tabindex="0" aria-label="Document pages">
+      <div class="pd-reader__loading" id="pdReaderLoading"><span class="pd-spinner" aria-hidden="true"></span><p>Opening book…</p></div>
+      <div class="pd-reader__error" id="pdReaderError" hidden>
+        <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+        <p id="pdReaderErrorMsg">We couldn&rsquo;t open this file.</p>
+        <a class="pd-btn pd-btn--gold" id="pdReaderErrorLink" href="#" target="_blank" rel="noopener" hidden>Open in new tab</a>
+      </div>
+      <div class="pd-reader__page" id="pdPageWrap" hidden><canvas id="pdCanvas" aria-label="PDF page"></canvas></div>
+    </div>
+
+    <footer class="pd-reader__nav">
+      <button type="button" class="pd-iconbtn" id="pdPrev" aria-label="Previous page"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+      <div class="pd-reader__pager">
+        <label for="pdPageInput" class="pd-sr">Page</label>
+        <input type="number" id="pdPageInput" min="1" value="1" inputmode="numeric" aria-label="Page number">
+        <span>of <b id="pdPageTotal">–</b></span>
+      </div>
+      <button type="button" class="pd-iconbtn" id="pdNext" aria-label="Next page"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+      <span class="pd-reader__sep" aria-hidden="true"></span>
+      <button type="button" class="pd-iconbtn" id="pdZoomOut" aria-label="Zoom out"><i class="fas fa-magnifying-glass-minus" aria-hidden="true"></i></button>
+      <button type="button" class="pd-reader__zoom" id="pdZoomFit" aria-label="Fit to width">Fit</button>
+      <button type="button" class="pd-iconbtn" id="pdZoomIn" aria-label="Zoom in"><i class="fas fa-magnifying-glass-plus" aria-hidden="true"></i></button>
+    </footer>
+  </div>
+
+  <!-- ============ MANAGE LIBRARY (staff) ============ -->
+  <div class="pd-modal" id="pdManage" role="dialog" aria-modal="true" aria-labelledby="pdManageTitle" hidden>
+    <div class="pd-modal__scrim" data-close></div>
+    <div class="pd-modal__panel pd-manage" tabindex="-1">
+      <div class="pd-manage__head">
+        <h2 id="pdManageTitle">Manage library</h2>
+        <button type="button" class="pd-iconbtn" data-close aria-label="Close"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="pd-tabs" role="tablist">
+        <button type="button" role="tab" id="tabRes" aria-selected="true" aria-controls="panelRes">Titles</button>
+        <button type="button" role="tab" id="tabCat" aria-selected="false" aria-controls="panelCat">Topics</button>
+      </div>
+
+      <div id="panelRes" role="tabpanel" aria-labelledby="tabRes">
+        <div class="pd-manage__bar">
+          <button type="button" class="pd-btn pd-btn--primary" id="pdNewRes"><i class="fas fa-plus" aria-hidden="true"></i> Add title</button>
+        </div>
+        <div id="pdResList" class="pd-mlist"></div>
+
+        <form id="pdResForm" class="pd-form" hidden novalidate>
+          <h3 id="pdFormTitle">Add title</h3>
+          <div class="pd-form__grid">
+            <div class="pd-field pd-field--wide"><label for="fTitle">Title <span aria-hidden="true">*</span></label><input id="fTitle" name="title" required maxlength="200"></div>
+            <div class="pd-field"><label for="fAuthor">Author</label><input id="fAuthor" name="author" maxlength="160"></div>
+            <div class="pd-field"><label for="fCategory">Topic</label><select id="fCategory" name="category_id"></select></div>
+            <div class="pd-field pd-field--wide"><label for="fSummary">Short summary <small>(shown on the card)</small></label><input id="fSummary" name="summary" maxlength="220"></div>
+            <div class="pd-field pd-field--wide"><label for="fDescription">About this book</label><textarea id="fDescription" name="description" rows="4" maxlength="4000"></textarea></div>
+            <div class="pd-field"><label for="fTags">Tags <small>(comma separated)</small></label><input id="fTags" name="tags" placeholder="habits, focus"></div>
+            <div class="pd-field"><label for="fStatus">Status</label>
+              <select id="fStatus" name="status"><option value="draft">Draft (staff only)</option><option value="published">Published</option><option value="archived">Archived</option></select></div>
+            <div class="pd-field"><label for="fPages">Pages</label><input id="fPages" name="page_count" type="number" min="1" inputmode="numeric"></div>
+            <div class="pd-field"><label for="fMinutes">Reading time (minutes)</label><input id="fMinutes" name="reading_minutes" type="number" min="1" inputmode="numeric"></div>
+            <div class="pd-field pd-field--wide"><label for="fPdf">PDF file <small id="fPdfHint">(max 50 MB)</small></label><input id="fPdf" type="file" accept="application/pdf,.pdf"></div>
+            <div class="pd-field pd-field--wide"><label for="fCover">Cover image <small>(optional, max 5 MB; a cover is generated if empty)</small></label><input id="fCover" type="file" accept="image/png,image/jpeg,image/webp"></div>
+            <div class="pd-field pd-field--wide"><label for="fExternal">External link <small>(optional, used when there is no PDF)</small></label><input id="fExternal" name="external_url" type="url" placeholder="https://"></div>
+            <label class="pd-check pd-field--wide"><input type="checkbox" id="fFeatured"> Show in Editor&rsquo;s picks</label>
+          </div>
+          <p class="pd-form__msg" id="pdFormMsg" role="status" aria-live="polite"></p>
+          <div class="pd-form__actions">
+            <button type="submit" class="pd-btn pd-btn--primary" id="pdFormSave">Save title</button>
+            <button type="button" class="pd-btn pd-btn--ghost" id="pdFormCancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="panelCat" role="tabpanel" aria-labelledby="tabCat" hidden>
+        <div id="pdCatList" class="pd-mlist"></div>
+        <form id="pdCatForm" class="pd-form" novalidate>
+          <h3 id="pdCatFormTitle">Add topic</h3>
+          <div class="pd-form__grid">
+            <div class="pd-field"><label for="cName">Name <span aria-hidden="true">*</span></label><input id="cName" required maxlength="60"></div>
+            <div class="pd-field"><label for="cSlug">Link name <small>(a-z, 0-9, -)</small></label><input id="cSlug" maxlength="60" placeholder="auto"></div>
+            <div class="pd-field"><label for="cIcon">Icon <small>(Font Awesome, e.g. fa-brain)</small></label><input id="cIcon" maxlength="40" value="fa-book-open"></div>
+            <div class="pd-field"><label for="cOrder">Order</label><input id="cOrder" type="number" value="0" inputmode="numeric"></div>
+            <div class="pd-field pd-field--wide"><label for="cDesc">Description</label><input id="cDesc" maxlength="200"></div>
+          </div>
+          <p class="pd-form__msg" id="pdCatMsg" role="status" aria-live="polite"></p>
+          <div class="pd-form__actions">
+            <button type="submit" class="pd-btn pd-btn--primary" id="pdCatSave">Save topic</button>
+            <button type="button" class="pd-btn pd-btn--ghost" id="pdCatCancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="pd-toast" id="pdToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- footer -->
+  <div id="footer"></div>
+
+<script src="../../js/core/supabase-config.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script>
+  fetch("../../components/navbar.html")
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("nav-bar").innerHTML = data;
+      const navScript = document.createElement('script');
+      navScript.src = "../../js/components/navbar.js";
+      document.body.appendChild(navScript);
+    });
+
+  fetch("../../components/footer.html")
+    .then(res => res.text())
+    .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+</script>
+<script src="../../js/pages/personal-development-library.js" defer></script>
+<script src="/js/components/bottom-nav.js" defer></script>
+</body>
+</html>
