@@ -27,6 +27,7 @@ const META = {
   '/pages/tools/gpa-calculator.html': { title: 'GPA & CGPA Calculator', icon: 'fa-calculator', kw: 'gpa cgpa grade point cumulative degree class first class unimaid' },
   '/pages/tools/academic-calendar.html': { title: 'Academic Calendar', icon: 'fa-calendar-days', kw: 'calendar semester exams resumption dates schedule' },
   '/pages/tools/self-improvement-books.html': { title: 'Self-Improvement Books', icon: 'fa-book', kw: 'ebooks reading books library' },
+  '/pages/tools/personal-development-library.html': { title: 'Personal Development Library', icon: 'fa-seedling', kw: 'books reading pdf mindset productivity leadership money habits self improvement personal growth' },
   '/pages/content/newspaper.html': { title: 'Newspaper & Current Affairs', icon: 'fa-newspaper', kw: 'news newspapers current affairs' },
   '/cbt/GST-cbt.html': { title: 'GST CBT Practice', icon: 'fa-laptop-code', kw: 'cbt exam practice gst mock test questions' },
   '/cbt/cbt-practice.html': { title: 'CBT Practice', icon: 'fa-pen-to-square', kw: 'cbt exam practice mock test questions' },
