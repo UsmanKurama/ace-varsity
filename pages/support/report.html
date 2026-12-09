@@ -36,420 +36,216 @@
   <!-- Font Awesome 6 (Free Icons) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="../../css/main-style.css">
-  <link rel="stylesheet" href="../../css/pages/support/report.css">
   <link rel="stylesheet" href="../../css/components/navbar.css">
   <link rel="stylesheet" href="../../css/components/footer.css">
 
-  <style>
-    /* Additional styles for email disclaimer and improved UX */
-    .email-disclaimer {
-      background: var(--soft-blue);
-      border-radius: var(--radius-md);
-      padding: var(--space-md);
-      margin-bottom: var(--space-lg);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.85rem;
-      color: var(--slate-light);
-      border-left: 3px solid var(--primary-gold);
-    }
-    .email-disclaimer i {
-      color: var(--primary-gold);
-      font-size: 1.2rem;
-    }
-    @media (max-width: 640px) {
-      .email-disclaimer {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-
-    .form-message {
-      margin-top: var(--space-md);
-      padding: var(--space-md);
-      border-radius: var(--radius-md);
-      display: none;
-    }
-    .form-message.success {
-      background: #10B98120;
-      color: var(--success-green);
-      border-left: 4px solid var(--success-green);
-      display: block;
-    }
-    .form-message.error {
-      background: #EF444420;
-      color: var(--error-red);
-      border-left: 4px solid var(--error-red);
-      display: block;
-    }
-    .form-message.info {
-      background: #3B82F620;
-      color: var(--primary-blue);
-      border-left: 4px solid var(--primary-blue);
-      display: block;
-    }
-
-    .radio-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 6px;
-    }
-    .radio-option {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 0.85rem;
-    }
-    .radio-option:hover {
-      border-color: var(--primary-gold);
-      background: var(--soft-blue);
-    }
-    .radio-option input[type="radio"] {
-      accent-color: var(--primary-gold);
-      margin: 0;
-    }
-
-    .file-attachment {
-      border: 2px dashed var(--border-light);
-      padding: var(--space-lg);
-      text-align: center;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .file-attachment:hover {
-      border-color: var(--primary-gold);
-      background: var(--soft-blue);
-    }
-    .inline-hint {
-      font-size: 0.8rem;
-      color: var(--slate-light);
-      margin-top: 4px;
-    }
-    .inline-hint i {
-      margin-right: 4px;
-    }
-  </style>
-  
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://acevarsity.com.ng/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Report An Issue",
-      "item": "https://acevarsity.com.ng/pages/support/help.html"
-    }
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://acevarsity.com.ng/" },
+    { "@type": "ListItem", "position": 2, "name": "Report an Issue", "item": "https://acevarsity.com.ng/pages/support/report.html" }
   ]
 }
 </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="../../css/pages/shared/page-shell.css">
+  <link rel="stylesheet" href="../../css/pages/shared/pg-forms.css">
   <script src="../../js/components/page-shell.js" defer></script>
 </head>
-<body class="pg" data-pg="support"> 
+<body class="pg" data-pg="support">
 
-  <div id="nav-bar"></div>
+<div id="nav-bar"></div>
 
 <main>
-  <section class="report-hero pg-hero">
+  <section class="pg-hero">
     <div class="container pg-hero-inner">
       <nav class="pg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span>Support</span></li><li><span aria-current="page">Report an Issue</span></li></ol></nav>
       <div class="pg-eyebrow">Support</div>
-      <h1><i class="fas fa-bug"></i> Report an Issue</h1>
-      <p>Help us improve Ace Varsity. Whether it's a broken link, wrong answer in past questions, CBT glitch, or any suggestion — we value your feedback.</p>
-      
+      <h1><i class="fas fa-bug" aria-hidden="true"></i> Report an Issue</h1>
+      <p>Found a broken link, a wrong answer or a bug? Tell us what happened and we&rsquo;ll look into it.</p>
+      <div class="pg-meta">
+        <span class="pg-chip"><i class="fas fa-clock" aria-hidden="true"></i> Reviewed within 24&ndash;48 hours</span>
+      </div>
     </div>
   </section>
 
-  <div class="container">
-    <div class="form-container">
-      <div class="form-header">
-        <h2><i class="fas fa-flag-checkered"></i> Issue Reporting Form</h2>
-        <p style="margin-top: 6px;">All reports are reviewed within 24-48 hours. Thank you for making our platform better.</p>
-      </div>
-      <div class="form-body">
-        
-        <!-- Email Disclaimer -->
-        <div class="email-disclaimer">
-          <i class="fas fa-envelope"></i>
-          <span>Your report will be submitted directly to our team for review. You can also email us directly at <strong>acevarsityng@gmail.com</strong></span>
-        </div>
+  <div class="pgf-wrap">
+    <div class="pgf-layout">
 
+      <div class="pgf-card">
         <form id="reportIssueForm">
-          <div class="form-group">
-            <label for="fullName">Full Name <span class="required">*</span></label>
-            <input type="text" id="fullName" placeholder="e.g., Ibrahim Musa" required>
-          </div>
-          <div class="form-group">
-            <label for="email">Email Address <span class="required">*</span></label>
-            <input type="email" id="email" placeholder="yourmail@email.com" required>
-          </div>
-          <div class="form-group">
-            <label for="issueCategory">Issue Category <span class="required">*</span></label>
-            <select id="issueCategory" required>
-              <option value="">-- Select category --</option>
-              <option value="Broken Link / 404">Broken Link / 404 Error</option>
-              <option value="Wrong Content / Past Question Error">Wrong Content / Past Question Error</option>
-              <option value="CBT Practice Issue">CBT Practice Issue (timer, scoring)</option>
-              <option value="Login / Account Access">Login / Account Access</option>
-              <option value="Resource Download Problem">Resource Download Problem</option>
-              <option value="Feature Request / Suggestion">Feature Request / Suggestion</option>
-              <option value="Billing / Payment">Billing / Payment</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="pageUrl">Page URL or Resource Name</label>
-            <input type="text" id="pageUrl" placeholder="e.g., /resources/past-questions/csc101.pdf">
-            <div class="inline-hint"><i class="fas fa-link"></i> Provide the specific link where issue occurred (if applicable).</div>
-          </div>
-          <div class="form-group">
-            <label for="issueDescription">Describe the Issue <span class="required">*</span></label>
-            <textarea id="issueDescription" rows="5" placeholder="Please explain clearly what went wrong, what you expected, and steps to reproduce the issue..." required></textarea>
-          </div>
-          <div class="form-group">
-            <label>Severity <span class="required">*</span></label>
-            <div class="radio-group">
-              <label class="radio-option"><input type="radio" name="severity" value="Low" checked> <i class="fas fa-thermometer-low"></i> Low (Minor typo, suggestion)</label>
-              <label class="radio-option"><input type="radio" name="severity" value="Medium"> <i class="fas fa-thermometer-half"></i> Medium (Inconvenient, missing resource)</label>
-              <label class="radio-option"><input type="radio" name="severity" value="High"> <i class="fas fa-thermometer-high"></i> High (Broken feature, wrong answers, payment)</label>
+          <div class="pgf-sec">
+            <div class="pgf-sec__head"><span class="pgf-step" aria-hidden="true">1</span><h2>What went wrong?</h2></div>
+            <div class="pgf-grid">
+              <div class="pgf-field"><label for="issueCategory">Category <span class="req" aria-hidden="true">*</span></label>
+                <select id="issueCategory" required>
+                  <option value="">Select a category</option>
+                  <option value="Broken Link / 404">Broken link or 404 error</option>
+                  <option value="Wrong Content / Past Question Error">Wrong content or past question error</option>
+                  <option value="CBT Practice Issue">CBT practice issue (timer, scoring)</option>
+                  <option value="Login / Account Access">Login or account access</option>
+                  <option value="Resource Download Problem">Resource download problem</option>
+                  <option value="Feature Request / Suggestion">Feature request or suggestion</option>
+                  <option value="Billing / Payment">Billing or payment</option>
+                  <option value="Other">Other</option>
+                </select></div>
+              <div class="pgf-field"><label for="pageUrl">Page or resource <span class="opt">optional</span></label>
+                <input type="text" id="pageUrl" placeholder="Paste the link or name the resource"></div>
+              <div class="pgf-field pgf-field--full"><label for="issueDescription">Describe the issue <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="issueDescription" rows="5" required placeholder="What happened, what did you expect, and how can we reproduce it?"></textarea></div>
             </div>
           </div>
-          <div class="form-group">
-            <label for="screenshotFile">Attach Screenshot (Optional)</label>
-            <div class="file-attachment" id="fileDropZone">
-              <i class="fas fa-cloud-upload-alt" style="font-size: 1.5rem; color: var(--primary-gold);"></i>
-              <p style="margin-top: 6px;">Click or drag & drop screenshot (PNG, JPG)</p>
-              <input type="file" id="screenshotFile" accept="image/*" style="display: none;">
-            </div>
-            <div class="inline-hint" id="fileNameDisplay"></div>
-          </div>
-          <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Report</button>
-          <div id="formFeedback" class="form-message"></div>
-        </form>
-      </div>
-    </div>
 
-    <!-- Quick Tips Card -->
-    <div class="tips-card">
-      <div style="display: flex; gap: 12px; align-items: flex-start;">
-        <i class="fas fa-lightbulb" style="font-size: 1.8rem; color: var(--primary-gold);"></i>
-        <div>
-          <h3><i class="fas fa-hand-sparkles"></i> Before you report:</h3>
-          <ul style="margin-left: 1.2rem; color: var(--slate-light);">
-            <li>Refresh the page or try clearing cache for temporary glitches.</li>
-            <li>Ensure you're using the latest version of Chrome/Firefox/Edge.</li>
-            <li>For past question errors, mention the course code and year.</li>
-            <li>We prioritize high-severity issues (wrong answers, broken CBT).</li>
-          </ul>
-          <p style="margin-top: 8px;">📞 Alternatively, email <strong>acevarsityng@gmail.com</strong> or WhatsApp <strong>+234 903 436 3005</strong></p>
+          <div class="pgf-sec">
+            <div class="pgf-sec__head"><span class="pgf-step" aria-hidden="true">2</span><h2>How serious is it?</h2></div>
+            <div class="pgf-choices pgf-choices--cards" role="radiogroup" aria-label="Severity">
+              <label class="pgf-choice pgf-sev--low"><input type="radio" name="severity" value="Low" checked><span class="pgf-choice__body"><span class="pgf-choice__title"><i class="fas fa-circle" aria-hidden="true"></i> Low</span><span class="pgf-choice__desc">A typo or a suggestion</span></span></label>
+              <label class="pgf-choice pgf-sev--med"><input type="radio" name="severity" value="Medium"><span class="pgf-choice__body"><span class="pgf-choice__title"><i class="fas fa-circle" aria-hidden="true"></i> Medium</span><span class="pgf-choice__desc">Inconvenient or a missing resource</span></span></label>
+              <label class="pgf-choice pgf-sev--high"><input type="radio" name="severity" value="High"><span class="pgf-choice__body"><span class="pgf-choice__title"><i class="fas fa-circle" aria-hidden="true"></i> High</span><span class="pgf-choice__desc">Broken feature, wrong answers or payment</span></span></label>
+            </div>
+          </div>
+
+          <div class="pgf-sec">
+            <div class="pgf-sec__head"><span class="pgf-step" aria-hidden="true">3</span><h2>Screenshot <span class="opt" style="font-weight:400;font-size:.85rem;color:var(--pg-muted)">optional</span></h2></div>
+            <label class="pgf-drop" id="fileDropZone" for="screenshotFile">
+              <i class="fas fa-image pgf-drop__icon" aria-hidden="true"></i>
+              <strong>Choose an image or drop it here</strong>
+              <small>PNG or JPG · up to 10 MB</small>
+              <input type="file" id="screenshotFile" accept="image/*">
+            </label>
+            <div id="fileList"></div>
+            <p class="pgf-drop-err" id="fileError" role="alert"></p>
+          </div>
+
+          <div class="pgf-sec">
+            <div class="pgf-sec__head"><span class="pgf-step" aria-hidden="true">4</span><h2>How can we reach you?</h2></div>
+            <div class="pgf-grid">
+              <div class="pgf-field"><label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="fullName" autocomplete="name" placeholder="e.g. Ibrahim Musa" required></div>
+              <div class="pgf-field"><label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required></div>
+            </div>
+            <div class="pgf-submit">
+              <button type="submit" class="btn-submit"><i class="fas fa-paper-plane" aria-hidden="true"></i> Submit report</button>
+            </div>
+            <div id="formFeedback" class="pgf-msg" role="alert"></div>
+          </div>
+        </form>
+
+        <div class="pgf-done" id="donePanel" hidden>
+          <div class="pgf-done__icon"><i class="fas fa-check" aria-hidden="true"></i></div>
+          <h2>Report received</h2>
+          <p data-done-msg>Thank you. Our support team will review your report.</p>
+          <div class="pgf-done__actions">
+            <button type="button" class="pgf-btn" id="anotherBtn"><i class="fas fa-plus" aria-hidden="true"></i> Report another</button>
+            <a class="pgf-btn" href="/pages/support/help.html"><i class="fas fa-circle-question" aria-hidden="true"></i> Visit the Help Centre</a>
+          </div>
         </div>
       </div>
+
+      <aside class="pgf-aside" aria-label="Tips and contact">
+        <div class="pgf-aside-card">
+          <h2>Before you report</h2>
+          <ul class="pgf-checks">
+            <li><i class="fas fa-check" aria-hidden="true"></i>Refresh the page or clear your cache.</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>Use an up-to-date Chrome, Firefox, Edge or Safari.</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>For a past question error, include the course code and year.</li>
+          </ul>
+        </div>
+        <div class="pgf-aside-card">
+          <h2>Prefer to talk?</h2>
+          <div class="pgf-contact">
+            <a href="mailto:acevarsityng@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> acevarsityng@gmail.com</a>
+            <a href="https://wa.me/2349034363005" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> +234 903 436 3005</a>
+          </div>
+        </div>
+      </aside>
+
     </div>
   </div>
 </main>
 
- <!-- footer -->
-  <div id="footer"></div>
+<div id="footer"></div>
 
 <script src="../../js/core/supabase-config.js"></script>
 <script src="../../js/core/auth.js"></script>
+<script src="../../js/pages/shared/pg-forms.js"></script>
 <script>
-  // ============================================================
-  // REPORT ISSUE FORM - SUPABASE (issue_reports table)
-  // ============================================================
+PgForms.loadChrome();
 
-  fetch("../../components/navbar.html")
-    .then(res => res.text())
-    .then(data => {
-      document.getElementById("nav-bar").innerHTML = data;
-    
-      // Load navbar.js after navbar HTML is injected
-      const navScript = document.createElement('script');
-      navScript.src = "../../js/components/navbar.js";
-      document.body.appendChild(navScript);
-    });
+const form = document.getElementById('reportIssueForm');
+const donePanel = document.getElementById('donePanel');
+const feedback = document.getElementById('formFeedback');
+const pageUrl = document.getElementById('pageUrl');
 
-  fetch("../../components/footer.html")
-    .then(res => res.text())
-    .then(data => (function(){document.getElementById("footer").innerHTML = data;var s=document.createElement('script');s.src="../../js/components/footer.js";document.body.appendChild(s);})());
+const drop = PgForms.dropzone({
+  input: document.getElementById('screenshotFile'),
+  zone: document.getElementById('fileDropZone'),
+  list: document.getElementById('fileList'),
+  error: document.getElementById('fileError'),
+  maxBytes: 10 * 1024 * 1024,
+  test: f => /^image\//.test(f.type) ? null : 'Please choose an image (PNG or JPG).'
+});
+PgForms.prefill(document.getElementById('fullName'), document.getElementById('email'));
 
-  (function() {
-    // Dark Mode
-    const darkToggle = document.getElementById('darkModeToggle');
-    function setDarkMode(isDark) {
-      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
-      if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
-      localStorage.setItem('unimaidReportDark', isDark ? 'enabled' : 'disabled');
+// Linked here from another page? Pre-fill where the problem was seen.
+try {
+  const ref = document.referrer && new URL(document.referrer);
+  if (ref && ref.origin === location.origin && !ref.pathname.endsWith('/report.html')) pageUrl.value = ref.pathname;
+} catch (e) { /* optional */ }
+
+form.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  feedback.className = 'pgf-msg'; feedback.innerHTML = '';
+  const v = id => document.getElementById(id).value.trim();
+  const sev = form.querySelector('input[name="severity"]:checked');
+  const fileInput = document.getElementById('screenshotFile');
+  const file = fileInput.files.length ? fileInput.files[0] : null;
+  const fullName = v('fullName');
+
+  const btn = form.querySelector('.btn-submit');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-pulse" aria-hidden="true"></i> Submitting…';
+  try {
+    await window.supabaseReady.catch(() => {});
+    if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
+      throw new Error('Service unavailable. Please refresh the page and try again.');
     }
-    function toggleDark() {
-      const current = document.documentElement.getAttribute('data-theme') === 'dark';
-      setDarkMode(!current);
+    // Screenshots go to the private "issue-screenshots" bucket: they can show account details.
+    let path = null;
+    if (file) {
+      const ext = file.name.split('.').pop();
+      path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error: upErr } = await supabase.storage.from('issue-screenshots').upload(path, file);
+      if (upErr) throw upErr;
     }
-    if (darkToggle) {
-      darkToggle.addEventListener('click', toggleDark);
-      const saved = localStorage.getItem('unimaidReportDark');
-      if (saved === 'enabled') setDarkMode(true);
-      else setDarkMode(false);
-    }
-
-    // Mobile menu
-    const hamburger = document.getElementById('hamburgerBtn');
-    const navLinks = document.getElementById('navLinks');
-    if (hamburger && navLinks) {
-      hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        const expanded = hamburger.getAttribute('aria-expanded') === 'true';
-        hamburger.setAttribute('aria-expanded', !expanded);
-      });
-    }
-
-    // File upload
-    const fileInput = document.getElementById('screenshotFile');
-    const dropZone = document.getElementById('fileDropZone');
-    const fileNameDisplay = document.getElementById('fileNameDisplay');
-    
-    dropZone.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', (e) => {
-      if (fileInput.files.length > 0) {
-        fileNameDisplay.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success-green);"></i> Selected: ${fileInput.files[0].name}`;
-      } else {
-        fileNameDisplay.innerHTML = '';
-      }
+    const { error } = await supabase.from('issue_reports').insert({
+      full_name: fullName,
+      email: v('email'),
+      issue_category: document.getElementById('issueCategory').value,
+      page_url: pageUrl.value.trim() || null,
+      issue_description: v('issueDescription'),
+      severity: (sev ? sev.value : 'Low').toLowerCase(), // the table's check constraint expects lowercase
+      screenshot_url: path
     });
-    
-    // drag & drop
-    dropZone.addEventListener('dragover', (e) => { 
-      e.preventDefault(); 
-      dropZone.style.borderColor = 'var(--primary-gold)'; 
-    });
-    dropZone.addEventListener('dragleave', () => { 
-      dropZone.style.borderColor = 'var(--border-light)'; 
-    });
-    dropZone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropZone.style.borderColor = 'var(--border-light)';
-      if (e.dataTransfer.files.length) {
-        fileInput.files = e.dataTransfer.files;
-        fileNameDisplay.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success-green);"></i> Selected: ${fileInput.files[0].name}`;
-      }
-    });
+    if (error) throw error;
 
-    // ============================================================
-    // FORM SUBMISSION HANDLER - SUPABASE (issue_reports table)
-    // ============================================================
-    const form = document.getElementById('reportIssueForm');
-    const feedbackDiv = document.getElementById('formFeedback');
+    form.reset(); drop.clear();
+    PgForms.showDone(form, donePanel, `Thank you, ${fullName.split(' ')[0]}. Our support team will review your report and respond within 48 hours.`);
+    PgForms.prefill(document.getElementById('fullName'), document.getElementById('email'));
+  } catch (err) {
+    console.error('Issue report submit error:', err);
+    feedback.className = 'pgf-msg is-error';
+    feedback.innerHTML = 'Something went wrong submitting your report. Please try again, or email us at <strong>acevarsityng@gmail.com</strong>.';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> Submit report';
+  }
+});
 
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-
-      // Get values
-      const fullName = document.getElementById('fullName').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const category = document.getElementById('issueCategory').value;
-      const description = document.getElementById('issueDescription').value.trim();
-      const pageUrl = document.getElementById('pageUrl').value.trim();
-      const severityRadio = document.querySelector('input[name="severity"]:checked');
-      const severityLabel = severityRadio ? severityRadio.value : 'Low';
-      const severity = severityLabel.toLowerCase(); // table check constraint expects lowercase
-      const screenshotFile = fileInput.files.length ? fileInput.files[0] : null;
-
-      // Validation
-      if (!fullName || !email || !category || !description) {
-        feedbackDiv.className = 'form-message error';
-        feedbackDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please fill all required fields (Name, Email, Category, Description).';
-        return;
-      }
-      if (!email.includes('@') || !email.includes('.')) {
-        feedbackDiv.className = 'form-message error';
-        feedbackDiv.innerHTML = '<i class="fas fa-envelope-exclamation"></i> Enter a valid email address.';
-        return;
-      }
-      if (screenshotFile && screenshotFile.size > 10 * 1024 * 1024) {
-        feedbackDiv.className = 'form-message error';
-        feedbackDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Screenshot is too large — max 10MB.';
-        return;
-      }
-
-      const submitBtn = form.querySelector('.btn-submit');
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Submitting...';
-
-      try {
-        await window.supabaseReady.catch(() => {});
-        if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
-          throw new Error('Service unavailable. Please refresh the page and try again.');
-        }
-
-        // Upload screenshot (if provided) to the private
-        // "issue-screenshots" bucket — not public, since a bug-report
-        // screenshot can easily contain personal account details.
-        let screenshotPath = null;
-        if (screenshotFile) {
-          const fileExt = screenshotFile.name.split('.').pop();
-          screenshotPath = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${fileExt}`;
-          const { error: uploadError } = await supabase.storage
-            .from('issue-screenshots')
-            .upload(screenshotPath, screenshotFile);
-          if (uploadError) throw uploadError;
-        }
-
-        const { error } = await supabase.from('issue_reports').insert({
-          full_name: fullName,
-          email: email,
-          issue_category: category,
-          page_url: pageUrl || null,
-          issue_description: description,
-          severity: severity,
-          screenshot_url: screenshotPath
-        });
-        if (error) throw error;
-
-        form.reset();
-        if (fileNameDisplay) fileNameDisplay.innerHTML = '';
-        document.querySelector('input[value="Low"]').checked = true;
-
-        feedbackDiv.className = 'form-message success';
-        feedbackDiv.textContent = '';
-        const icon = document.createElement('i');
-        icon.className = 'fas fa-check-circle';
-        feedbackDiv.appendChild(icon);
-        feedbackDiv.appendChild(document.createTextNode(
-          ` Thank you ${fullName}! Your report has been submitted. Our support team will review and respond within 48 hours. 🎓`
-        ));
-        feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } catch (error) {
-        console.error('Issue report submit error:', error);
-        feedbackDiv.className = 'form-message error';
-        feedbackDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Something went wrong submitting your report. Please try again or email us directly at acevarsityng@gmail.com';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Report';
-        setTimeout(() => {
-          feedbackDiv.className = 'form-message';
-          feedbackDiv.innerHTML = '';
-        }, 10000);
-      }
-    });
-    
-  })();
+document.getElementById('anotherBtn').addEventListener('click', () => PgForms.showForm(form, donePanel));
 </script>
 <script src="/js/components/bottom-nav.js" defer></script>
 </body>
