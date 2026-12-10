@@ -44,6 +44,7 @@
     <link rel="stylesheet" href="css/components/footer.css">
     <link rel="stylesheet" href="css/pages/public-extras.css">
     <link rel="stylesheet" href="css/pages/root/home.css">
+    <link rel="stylesheet" href="css/pages/articles/articles.css">
 
     <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -51,20 +52,50 @@
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "Organization",
+            "@type": "EducationalOrganization",
+            "@id": "https://acevarsity.com.ng/#organization",
             "name": "Ace Varsity",
-            "url": "https://acevarsity.com.ng",
-            "logo": "https://acevarsity.com.ng/images/favicon/android-chrome-512x512.png",
-            "description": "Ace Varsity helps Nigerian university students practise CBT exams, study with academic resources and track their progress."
+            "url": "https://acevarsity.com.ng/",
+            "logo": {"@type": "ImageObject", "url": "https://acevarsity.com.ng/images/favicon/android-chrome-512x512.png", "width": 512, "height": 512},
+            "image": "https://acevarsity.com.ng/images/og-image.jpg",
+            "description": "Ace Varsity helps Nigerian university students practise CBT exams, study with academic resources and track their progress.",
+            "areaServed": {"@type": "Country", "name": "Nigeria"},
+            "email": "acevarsityng@gmail.com",
+            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "acevarsityng@gmail.com", "telephone": "+2349034363005", "areaServed": "NG", "availableLanguage": "English", "url": "https://acevarsity.com.ng/pages/company/contact.html"},
+            "sameAs": ["https://instagram.com/acevarsityng", "https://tiktok.com/@acevarsityng", "https://youtube.com/@acevarsityng", "https://twitter.com/acevarsityng", "https://facebook.com/acevarsityng"]
         }
     </script>
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "WebSite",
+            "@id": "https://acevarsity.com.ng/#website",
             "name": "Ace Varsity",
-            "alternateName": "Ace Varsity - Learn Smart. Pass Easy.",
-            "url": "https://acevarsity.com.ng"
+            "alternateName": ["Ace Varsity - Learn Smart. Pass Easy.", "AceVarsity", "Ace Varsity Nigeria"],
+            "url": "https://acevarsity.com.ng/",
+            "inLanguage": "en-NG",
+            "publisher": {"@id": "https://acevarsity.com.ng/#organization"}
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "Main sections of Ace Varsity",
+            "itemListElement": [
+                {"@type": "SiteNavigationElement", "position": 1, "name": "Study Materials", "url": "https://acevarsity.com.ng/pages/tools/resources.html"},
+                {"@type": "SiteNavigationElement", "position": 2, "name": "CBT Practice", "url": "https://acevarsity.com.ng/cbt/cbt-practice.html"},
+                {"@type": "SiteNavigationElement", "position": 3, "name": "GST CBT Practice", "url": "https://acevarsity.com.ng/cbt/GST-cbt.html"},
+                {"@type": "SiteNavigationElement", "position": 4, "name": "Ace Articles", "url": "https://acevarsity.com.ng/articles"},
+                {"@type": "SiteNavigationElement", "position": 5, "name": "Personal Development Library", "url": "https://acevarsity.com.ng/pages/tools/personal-development-library.html"},
+                {"@type": "SiteNavigationElement", "position": 6, "name": "GPA Calculator", "url": "https://acevarsity.com.ng/pages/tools/gpa-calculator.html"},
+                {"@type": "SiteNavigationElement", "position": 7, "name": "Academic Calendar", "url": "https://acevarsity.com.ng/pages/tools/academic-calendar.html"},
+                {"@type": "SiteNavigationElement", "position": 8, "name": "Request a Course", "url": "https://acevarsity.com.ng/pages/company/course-request.html"},
+                {"@type": "SiteNavigationElement", "position": 9, "name": "About Us", "url": "https://acevarsity.com.ng/pages/company/about.html"},
+                {"@type": "SiteNavigationElement", "position": 10, "name": "Contact Us", "url": "https://acevarsity.com.ng/pages/company/contact.html"},
+                {"@type": "SiteNavigationElement", "position": 11, "name": "Premium Plan", "url": "https://acevarsity.com.ng/pages/premium/pricing.html"},
+                {"@type": "SiteNavigationElement", "position": 12, "name": "Help Centre", "url": "https://acevarsity.com.ng/pages/support/help.html"}
+            ]
         }
     </script>
 
@@ -120,10 +151,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta name="monetag" content="619be57836760c21a3ee5838792c24d2">
     
-    <script>(function(s){s.dataset.zone='12427172',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
-<script>(function(s){s.dataset.zone='12453872',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
     
+    <script src="/js/core/ads.js" defer></script>
 </head>
 
 <body class="home">
@@ -269,6 +299,22 @@
             </div>
         </section>
 
+        <!-- ========== ACE ARTICLES ========== -->
+        <section class="hm-section ar-scope" aria-labelledby="articles-title" id="homeArticles">
+            <div class="container">
+                <div class="hm-head" data-aos="fade-up">
+                    <span class="hm-eyebrow">Ace Articles</span>
+                    <h2 id="articles-title">Read, write and share what you know</h2>
+                    <p>Articles on law, technology, finance, education and more, written by the Ace Varsity community and found by topic.</p>
+                </div>
+                <div class="ar-grid" id="homeArticlesGrid" aria-live="polite"></div>
+                <div class="ar-hero__cta" style="justify-content:center;margin-top:1.6rem">
+                    <a class="ar-btn ar-btn--primary" href="/articles">Explore all articles <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="ar-btn ar-btn--ghost" href="/articles/write" style="color:var(--ar-ink)"><i class="fas fa-pen-nib" aria-hidden="true"></i> Write an article</a>
+                </div>
+            </div>
+        </section>
+
         <!-- ========== HOW IT WORKS ========== -->
         <section class="hm-section" aria-labelledby="how-title">
             <div class="container">
@@ -285,6 +331,17 @@
         </section>
 
         <!-- ========== FAQ ========== -->
+        <!-- ========== EXPLORE (crawlable links for search engines and users) ========== -->
+        <section class="hm-section" aria-labelledby="explore-title">
+            <div class="container">
+                <div class="hm-head">
+                    <span class="hm-eyebrow">Explore</span>
+                    <h2 id="explore-title">Everything on Ace Varsity</h2>
+                </div>
+                <nav aria-label="Main sections of Ace Varsity"><ul class="hm-explore"><li><a href="/pages/tools/resources.html"><strong>Study Materials</strong><span>Free past questions, handouts and course materials for Nigerian universities.</span></a></li><li><a href="/cbt/cbt-practice.html"><strong>CBT Practice</strong><span>Timed practice exams with instant scoring and saved results.</span></a></li><li><a href="/cbt/GST-cbt.html"><strong>GST CBT Practice</strong><span>UNIMAID General Studies past questions with instant scores.</span></a></li><li><a href="/articles"><strong>Ace Articles</strong><span>Read and publish articles on law, technology, finance and education.</span></a></li><li><a href="/pages/tools/personal-development-library.html"><strong>Personal Development Library</strong><span>E-books on productivity, leadership and mindset.</span></a></li><li><a href="/pages/tools/gpa-calculator.html"><strong>GPA Calculator</strong><span>Work out your semester and cumulative GPA.</span></a></li><li><a href="/pages/tools/academic-calendar.html"><strong>Academic Calendar</strong><span>Semester dates, deadlines and holidays.</span></a></li><li><a href="/pages/company/course-request.html"><strong>Request a Course</strong><span>Ask us to add the course materials you need.</span></a></li><li><a href="/pages/content/newspaper.html"><strong>Current Affairs</strong><span>A directory of Nigerian newspapers.</span></a></li><li><a href="/pages/premium/pricing.html"><strong>Premium Plan</strong><span>CBT explanations, attempt review and analytics.</span></a></li><li><a href="/pages/company/about.html"><strong>About Us</strong><span>Who we are and why we built Ace Varsity.</span></a></li><li><a href="/pages/company/contact.html"><strong>Contact Us</strong><span>Questions, feedback or partnerships.</span></a></li></ul></nav>
+            </div>
+        </section>
+
         <section class="hm-section hm-section--alt" aria-labelledby="faq-title">
             <div class="container">
                 <div class="hm-faq">
@@ -349,6 +406,21 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="js/core/supabase-config.js"></script>
+    <script src="js/articles/core.js"></script>
+    <script>
+    (function () {
+        // Trending Ace Articles on the homepage (real data; shows a call to action when there are none yet)
+        const grid = document.getElementById('homeArticlesGrid');
+        if (!grid || !window.AceArticles) return;
+        AceArticles.rail('trending', 3).then(function (rows) {
+            grid.innerHTML = rows.length
+                ? rows.map(function (r) { return AceArticles.cardHTML(r); }).join('')
+                : AceArticles.emptyHTML('fa-feather-pointed', 'Be the first to publish', 'Share your knowledge with fellow students on Ace Articles.', '');
+            if (window.AOS) AOS.refreshHard();
+        }).catch(function () { document.getElementById('homeArticles').hidden = true; });
+    })();
+    </script>
+
     <script src="js/core/auth.js"></script>
     <script>
         // Logged-in users should land on their dashboard, not the
@@ -615,12 +687,6 @@
                 desc: "GST 101-202: Nigerian peoples & Culture.",
                 link: "/cbt/GST-cbt.html",
                 color: "#6D28D9"
-            }, {
-                title: "Self Improvement",
-                icon: "fas fa-brain",
-                desc: "E-books on productivity, leadership & mindset.",
-                link: "/pages/tools/self-improvement-books.html",
-                color: "#17434b"
             }, {
                 title: "Nigerian Newspaper Directory",
                 icon: "fas fa-newspaper",
