@@ -22,7 +22,9 @@
 /gpa-calculator.html             /pages/tools/gpa-calculator.html            301
 /resources.html                  /pages/tools/resources.html                 301
 /academic-calendar.html          /pages/tools/academic-calendar.html         301
-/self-improvement-books.html     /pages/tools/self-improvement-books.html    301
+# Self-Improvement Books was retired; the Personal Development Library covers it.
+/self-improvement-books.html     /pages/tools/personal-development-library.html 301
+/pages/tools/self-improvement-books.html /pages/tools/personal-development-library.html 301
 /personal-development-library.html /pages/tools/personal-development-library.html 301
 /view-Pdf.html                   /pages/tools/view-Pdf.html                  301
 /view-pdf.html                   /pages/tools/view-Pdf.html                  301
@@ -47,3 +49,10 @@
 /pages/terms.html                /pages/legal/terms.html                    301
 /pages/help.html                 /pages/support/help.html                   301
 /pages/report.html                /pages/support/report.html                 301
+
+# ---- Ace Articles (clean URLs). /articles/<slug> is served by functions/articles/[slug].js
+# so social previews and search engines get real metadata. Topic/author/index are static shells.
+/articles                        /pages/articles/index.html                 200
+/articles/                       /pages/articles/index.html                 200
+/articles/topic/*                /pages/articles/topic.html                 200
+/articles/author/*               /pages/articles/author.html                200
