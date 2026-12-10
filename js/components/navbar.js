@@ -469,6 +469,8 @@
 
       const admin = $('navAdminLink');
       if (admin) admin.hidden = !(role === 'admin' || role === 'moderator');
+      const modLink = $('navModLink');
+      if (modLink) modLink.hidden = !(role === 'admin' || role === 'moderator');
 
       refreshUnread(user);
     } catch (err) {
