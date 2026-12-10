@@ -25,4 +25,11 @@ Disallow: /pages/auth/cbt-history.html
 Disallow: /pages/auth/settings.html
 Disallow: /pages/system/
 
+# Ace Articles: author tools are private; public articles/topics stay crawlable.
+Disallow: /articles/write
+Disallow: /articles/dashboard
+Disallow: /articles/moderation
+Disallow: /pages/articles/
+
 Sitemap: https://acevarsity.com.ng/sitemap.xml
+Sitemap: https://acevarsity.com.ng/sitemap-articles.xml
