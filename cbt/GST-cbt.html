@@ -13,7 +13,7 @@
 <link rel="manifest" href="/images/favicon/site.webmanifest">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <!-- Page Title -->
 <title>GST CBT Practice & Past Questions | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/cbt/GST-cbt.html">
@@ -46,731 +46,7 @@
     <link rel="stylesheet" href="../css/components/footer.css">
     <link rel="stylesheet" href="../css/main-style.css">
 
-    <style>
-        /* ---------- GST CBT Specific Styles ---------- */
-        
-         :root {
-            --primary-blue: #1E3A8A;
-            --primary-blue-dark: #1E3A8A;
-            --cbt-purple: #8B5CF6;
-            --purple-accent: #8B5CF6;
-            --primary-gold: #F59E0B;
-            --primary-gold-light: #FBBF24;
-            --focus-ring: #F59E0B;
-            --primary-gold-dark: #D97706;
-            --warning-orange: #F59E0B;
-            --slate: #475569;
-            --slate-light: #64748B;
-            --slate-200: #E2E8F0;
-            --bg-light: #F8FAFC;
-            --bg-white: #FFFFFF;
-            --success-green: #10B981;
-            --success: #059669;
-            --accent-teal: #14B8A6;
-            --soft-red: #F87171;
-            --error-red: #EF4444;
-            --red-accent: #DC2626;
-            --soft-blue: #DBEAFE;
-            --info-teal: #14B8A6;
-            --coral: #F97316;
-            --border-light: #E2E8F0;
-            --font-heading: 'Poppins', sans-serif;
-            --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            --space-xs: clamp(0.25rem, 1vw, 0.5rem);
-            --space-sm: clamp(0.5rem, 2vw, 0.75rem);
-            --space-md: clamp(0.75rem, 3vw, 1rem);
-            --space-lg: clamp(1rem, 4vw, 1.5rem);
-            --space-xl: clamp(1.5rem, 5vw, 2rem);
-            --space-2xl: clamp(2rem, 6vw, 3rem);
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-            --radius-sm: 0.5rem;
-            --radius-md: 0.75rem;
-            --radius-lg: 1rem;
-            --radius-xl: 1.5rem;
-            --radius-full: 9999px;
-        }
-        /* Dark Mode Variables */
-        
-        [data-theme="dark"] {
-            --bg-light: #0F172A;
-            --bg-white: #1E293B;
-            --border-light: #334155;
-            --slate: #CBD5E1;
-            --slate-light: #94A3B8;
-            --soft-blue: #1E3A8A;
-        }
-        /* GST CBT Container */
-        
-        .cbt-container {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-        }
-        
-        .card-panel {
-            background: var(--bg-white);
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--border-light);
-            box-shadow: var(--shadow-lg);
-            padding: 1.8rem;
-            margin-bottom: 2rem;
-        }
-        
-        .section-title {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--primary-blue);
-            margin-bottom: 1.5rem;
-            border-left: 5px solid var(--primary-gold);
-            padding-left: 1rem;
-        }
-        
-        .course-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin-bottom: 1.8rem;
-        }
-        
-        .course-chip {
-            background: var(--bg-light);
-            padding: 0.7rem 1.4rem;
-            border-radius: 60px;
-            font-weight: 500;
-            cursor: pointer;
-            border: 1px solid var(--border-light);
-            transition: all 0.2s;
-            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
-        }
-        
-        .course-chip:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .course-chip.selected {
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-            border-color: var(--primary-gold);
-            font-weight: 600;
-        }
-        
-        .course-chip.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        
-        .warning-text {
-            font-size: 0.85rem;
-            color: var(--error-red);
-            margin-top: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        
-        .timer-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin: 1rem 0;
-        }
-        
-        .timer-btn {
-            background: var(--bg-light);
-            border: 1px solid var(--border-light);
-            padding: 0.6rem 1.2rem;
-            border-radius: 40px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
-        }
-        
-        .timer-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .timer-btn.active {
-            background: var(--primary-blue);
-            color: white;
-            border-color: var(--primary-blue);
-        }
-        
-        .btn-primary {
-            background: var(--primary-gold);
-            border: none;
-            padding: 0.8rem 2rem;
-            border-radius: 60px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-            color: var(--primary-blue);
-            min-height: 44px;
-            min-width: 44px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: clamp(0.85rem, 1.5vw, 1rem);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-            background: var(--primary-gold-light);
-        }
-        
-        .btn-primary:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .btn-outline {
-            background: transparent;
-            border: 1.5px solid var(--primary-gold);
-            color: var(--primary-gold-dark);
-            font-weight: 600;
-            padding: 0.8rem 1.5rem;
-            border-radius: 60px;
-            cursor: pointer;
-            transition: all 0.2s;
-            min-height: 44px;
-            min-width: 44px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: clamp(0.85rem, 1.5vw, 1rem);
-        }
-        
-        .btn-outline:hover {
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-        }
-        
-        .btn-outline:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .exam-layout {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-        
-        .exam-main {
-            flex: 2;
-            min-width: 260px;
-        }
-        
-        .exam-sidebar {
-            flex: 1;
-            min-width: 240px;
-        }
-        
-        .exam-header {
-            background: var(--bg-white);
-            padding: 1rem 1.5rem;
-            border-radius: var(--radius-xl);
-            margin-bottom: 1.5rem;
-            border: 1px solid var(--border-light);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        
-        .selected-courses-list {
-            display: flex;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
-        
-        .course-badge {
-            background: var(--primary-blue);
-            color: white;
-            padding: 0.3rem 1rem;
-            border-radius: 30px;
-            font-size: 0.75rem;
-            white-space: nowrap;
-        }
-        
-        .timer-large {
-            font-weight: 800;
-            font-size: 1.3rem;
-            background: var(--primary-blue);
-            padding: 0.3rem 1.2rem;
-            border-radius: 60px;
-            color: white;
-            font-family: monospace;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .quiz-card {
-            background: var(--bg-white);
-            border-radius: var(--radius-xl);
-            padding: 1.8rem;
-            border: 1px solid var(--border-light);
-        }
-        
-        .question-text {
-            font-size: clamp(1rem, 2.5vw, 1.2rem);
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            line-height: 1.4;
-            color: var(--primary-blue);
-        }
-        
-        .option {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0.8rem 1.2rem;
-            border: 1px solid var(--border-light);
-            border-radius: var(--radius-md);
-            margin-bottom: 0.7rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: clamp(0.85rem, 1.5vw, 1rem);
-        }
-        
-        .option:hover {
-            background: var(--soft-blue);
-            border-color: var(--primary-gold);
-            transform: translateX(4px);
-        }
-        
-        .option.selected {
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-            border-color: var(--primary-gold);
-        }
-
-        .option.correct-option {
-            background: rgba(16, 185, 129, 0.15);
-            border-color: var(--success-green, #10B981);
-            color: inherit;
-        }
-
-        .option.incorrect-option {
-            background: rgba(239, 68, 68, 0.15);
-            border-color: var(--error-red, #EF4444);
-            color: inherit;
-        }
-        
-        .explanation-box {
-            background: var(--soft-blue);
-            border-left: 4px solid var(--primary-gold);
-            padding: 1rem;
-            border-radius: var(--radius-md);
-            margin-top: 1.2rem;
-            font-size: clamp(0.85rem, 1.5vw, 0.95rem);
-        }
-        
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 1.5rem;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
-        
-        .question-palette {
-            background: var(--bg-white);
-            border-radius: var(--radius-xl);
-            padding: 1.2rem;
-            border: 1px solid var(--border-light);
-            position: sticky;
-            top: 90px;
-        }
-        
-        .palette-title {
-            font-weight: 700;
-            margin-bottom: 1rem;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .palette-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-        }
-        
-        .palette-item {
-            aspect-ratio: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg-light);
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        
-        .palette-item:hover {
-            transform: scale(1.05);
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .palette-item.answered {
-            background: var(--success-green);
-            color: white;
-            border-color: var(--success-green);
-        }
-        
-        .palette-item.current {
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-            border-width: 2px;
-        }
-        
-        .stats-card {
-            background: var(--bg-light);
-            border-radius: var(--radius-lg);
-            padding: 1rem;
-            margin-top: 1rem;
-            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
-        }
-        
-        .stats-card strong {
-            color: var(--primary-blue);
-        }
-        
-        .study-tip {
-            background: linear-gradient(135deg, var(--primary-gold-light), var(--primary-gold));
-            color: var(--primary-blue);
-            padding: 0.7rem;
-            border-radius: var(--radius-lg);
-            margin-top: 0.8rem;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-        
-        .result-card {
-            background: var(--bg-white);
-            border-radius: var(--radius-xl);
-            padding: 2rem;
-        }
-        
-        .score-circle {
-            width: 150px;
-            height: 150px;
-            margin: 1rem auto;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .print-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-        
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            padding: 1rem;
-        }
-        
-        .modal-content {
-            background: var(--bg-white);
-            padding: 2rem;
-            border-radius: var(--radius-xl);
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-        }
-        
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        
-        .back-to-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--primary-gold);
-            color: #1E3A8A;
-            width: 46px;
-            height: 46px;
-            border-radius: 40%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: var(--shadow-md);
-            z-index: 1000;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.25s ease;
-        }
-        
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .back-to-top:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-        }
-        /* ---------- Mobile Responsiveness ---------- */
-        
-        @media (max-width: 992px) {
-            .exam-layout {
-                flex-direction: column;
-            }
-            .exam-sidebar {
-                min-width: unset;
-            }
-            .question-palette {
-                position: static;
-                margin-top: 1rem;
-            }
-            .palette-grid {
-                grid-template-columns: repeat(8, 1fr);
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .cbt-container {
-                padding: 0 1rem;
-                margin: 1rem auto;
-            }
-            .card-panel {
-                padding: 1.2rem;
-            }
-            .section-title {
-                font-size: 1.3rem;
-                padding-left: 0.8rem;
-            }
-            .exam-header {
-                padding: 0.8rem 1rem;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0.8rem;
-            }
-            .selected-courses-list {
-                justify-content: center;
-            }
-            .course-badge {
-                font-size: 0.65rem;
-                padding: 0.2rem 0.8rem;
-            }
-            .timer-large {
-                font-size: 1.1rem;
-                padding: 0.3rem 1rem;
-                justify-content: center;
-            }
-            .quiz-card {
-                padding: 1.2rem;
-            }
-            .option {
-                padding: 0.7rem 1rem;
-            }
-            .nav-buttons {
-                flex-direction: column;
-                gap: 0.6rem;
-            }
-            .nav-buttons button {
-                width: 100%;
-                justify-content: center;
-            }
-            .print-buttons {
-                flex-direction: column;
-            }
-            .print-buttons button {
-                width: 100%;
-                justify-content: center;
-            }
-            .modal-content {
-                padding: 1.5rem;
-                margin: 1rem;
-            }
-            .course-chip {
-                padding: 0.5rem 1rem;
-                font-size: 0.75rem;
-            }
-            .timer-btn {
-                padding: 0.5rem 1rem;
-                font-size: 0.75rem;
-            }
-            .btn-primary,
-            .btn-outline {
-                padding: 0.6rem 1.2rem;
-                font-size: 0.85rem;
-                width: 100%;
-                justify-content: center;
-            }
-            .score-circle {
-                width: 120px;
-                height: 120px;
-            }
-            .score-circle div {
-                width: 95px !important;
-                height: 95px !important;
-            }
-            .score-circle div span {
-                font-size: 1.5rem !important;
-            }
-            .palette-grid {
-                grid-template-columns: repeat(6, 1fr);
-            }
-            .back-to-top {
-                bottom: 1rem;
-                right: 1rem;
-                width: 40px;
-                height: 40px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .cbt-container {
-                padding: 0 0.75rem;
-                margin: 0.75rem auto;
-            }
-            .card-panel {
-                padding: 1rem;
-            }
-            .section-title {
-                font-size: 1.1rem;
-                padding-left: 0.6rem;
-            }
-            .question-text {
-                font-size: 1rem;
-            }
-            .palette-grid {
-                grid-template-columns: repeat(5, 1fr);
-                gap: 5px;
-            }
-            .palette-item {
-                font-size: 0.7rem;
-                border-radius: 8px;
-            }
-            .exam-header {
-                padding: 0.6rem 0.8rem;
-            }
-            .timer-large {
-                font-size: 1rem;
-                padding: 0.2rem 0.8rem;
-            }
-            .course-grid {
-                gap: 0.5rem;
-            }
-            .timer-options {
-                gap: 0.5rem;
-            }
-            .course-chip {
-                padding: 0.4rem 0.8rem;
-                font-size: 0.7rem;
-            }
-            .timer-btn {
-                padding: 0.4rem 0.8rem;
-                font-size: 0.7rem;
-            }
-            .option {
-                padding: 0.6rem 0.8rem;
-                font-size: 0.85rem;
-            }
-            .explanation-box {
-                padding: 0.8rem;
-                font-size: 0.85rem;
-            }
-            .result-card {
-                padding: 1.2rem;
-            }
-            .stats-card {
-                padding: 0.8rem;
-            }
-        }
-        /* ---------- Print Styles ---------- */
-        
-        @media print {
-            .navbar,
-            .dark-mode-toggle,
-            .print-buttons,
-            .nav-buttons,
-            .question-palette,
-            .stats-card,
-            .back-to-top,
-            .modal-overlay,
-            .footer {
-                display: none !important;
-            }
-            body {
-                background: white;
-                padding-top: 0 !important;
-            }
-            .result-card,
-            .quiz-card {
-                break-inside: avoid;
-                box-shadow: none !important;
-                border: 1px solid #ccc !important;
-            }
-            .cbt-container {
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-        }
-        /* ---------- Accessibility ---------- */
-        
-         :focus-visible {
-            outline: 2px solid var(--primary-gold);
-            outline-offset: 2px;
-        }
-        
-        button,
-        .btn,
-        .course-chip,
-        .timer-btn,
-        .option,
-        .palette-item {
-            min-height: 44px;
-            min-width: 44px;
-        }
-        /* ---------- Scrollbar ---------- */
-        
-         ::-webkit-scrollbar {
-            width: 8px;
-        }
-        
-         ::-webkit-scrollbar-track {
-            background: var(--border-light);
-        }
-        
-         ::-webkit-scrollbar-thumb {
-            background: var(--primary-gold);
-            border-radius: var(--radius-full);
-        }
-    </style>
+    <link rel="stylesheet" href="../css/pages/cbt/cbt.css">
 
     <script type="application/ld+json">
         {
@@ -793,14 +69,21 @@
     <script src="/js/core/ads.js" defer></script>
 </head>
 
-<body>
+<body class="cbt">
 
     <!-- ========== NAVBAR ========== -->
     <div id="nav-bar"></div>
 
     <!-- ========== MAIN CONTENT ========== -->
-    <main>
-        <div class="cbt-container" id="cbtApp"></div>
+    <main id="main">
+        <section class="cb-hero cb-hero--compact">
+            <div class="cb-wrap">
+                <span class="cb-eyebrow">UNIMAID &middot; GST</span>
+                <h1>GST CBT <em>Practice</em></h1>
+                <p>Set up your session in four quick steps, then sit a timed exam drawn from past questions.</p>
+            </div>
+        </section>
+        <div class="cbt-container" id="cbtApp" aria-live="polite"></div>
     </main>
 
     <!-- ========== BACK TO TOP ========== -->
@@ -846,6 +129,7 @@
 
         async function loadGSTQuestions() {
             const container = document.getElementById('cbtApp') || document.body;
+            container.innerHTML = '<div class="cb-state"><i class="fas fa-spinner fa-pulse" aria-hidden="true"></i><p>Loading questions…</p></div>';
             try {
                 await window.supabaseReady.catch(() => {});
                 if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
@@ -885,7 +169,7 @@
             } catch (err) {
                 console.error('Error loading GST questions:', err);
                 if (container) {
-                    container.innerHTML = '<div style="text-align:center;padding:3rem;"><i class="fas fa-triangle-exclamation" style="font-size:2rem;color:var(--primary-gold);margin-bottom:1rem;"></i><p>Could not load GST questions. Please refresh the page.</p></div>';
+                    container.innerHTML = '<div class="cb-state cb-state--error"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p>Could not load GST questions. Please check your connection and refresh the page.</p></div>';
                 }
             }
         }
@@ -902,7 +186,7 @@
             return `<div class="explanation-box"><i class="fas fa-lightbulb"></i> <strong>Explanation:</strong> ${text}</div>`;
           }
           if (locked) {
-            return `<div class="explanation-box"><i class="fas fa-lock"></i> Explanations are included with <a href="/pages/premium/pricing.html" style="font-weight:600;">Ace Varsity Premium</a>.</div>`;
+            return `<div class="explanation-box"><i class="fas fa-lock"></i> Explanations are included with <a href="/pages/premium/pricing.html"><strong>Ace Varsity Premium</strong></a>.</div>`;
           }
           return '';
         }
@@ -960,6 +244,16 @@
             subtree: true
         });
 
+        // Setup progress indicator (1 Mode, 2 Courses, 3 Questions, 4 Timer)
+        function stepperHtml(current) {
+            const labels = ['Mode', 'Courses', 'Questions', 'Timer'];
+            return `<ol class="cb-stepper" aria-label="Setup progress">${labels.map((l, i) => {
+                const n = i + 1;
+                const cls = n < current ? 'is-done' : n === current ? 'is-current' : '';
+                return `<li class="${cls}"${n === current ? ' aria-current="step"' : ''}><b>${n < current ? '<i class="fas fa-check" aria-hidden="true"></i>' : n}</b><span>${l}</span></li>`;
+            }).join('')}</ol>`;
+        }
+
         // SECTION 0: Practice Mode Selection
         function renderModeSelection() {
             const modes = [
@@ -968,25 +262,26 @@
                 { key: 'advanced', title: 'Advanced', icon: 'fa-fire', desc: 'No hints during the exam. All explanations appear together at the end, like a real test.' }
             ];
             const html = `
+        ${stepperHtml(1)}
         <div class="card-panel">
-          <h2 class="section-title"><i class="fas fa-layer-group"></i> Choose Your Practice Mode</h2>
-          <p style="margin-bottom: 1rem; color: var(--slate-light);">This controls when you see explanations — pick whatever suits how you like to study.</p>
-          <div class="course-grid">
+          <h2 class="section-title"><i class="fas fa-layer-group" aria-hidden="true"></i> Choose your practice mode</h2>
+          <p class="panel-lead">This controls when you see explanations. Pick whatever suits how you like to study.</p>
+          <div class="mode-grid" role="radiogroup" aria-label="Practice mode">
             ${modes.map(m => `
-              <div class="course-chip ${chosenMode === m.key ? 'selected' : ''}" data-mode="${m.key}" style="text-align:left; padding: 1rem;">
-                <div style="font-weight:700;"><i class="fas ${m.icon}"></i> ${m.title}</div>
-                <div style="font-size:0.85rem; margin-top:0.3rem; opacity:0.85;">${m.desc}</div>
-              </div>
+              <button type="button" role="radio" aria-checked="${chosenMode === m.key}" class="mode-card ${chosenMode === m.key ? 'selected' : ''}" data-mode="${m.key}">
+                <span class="mode-card__head"><i class="fas ${m.icon}" aria-hidden="true"></i> ${m.title} <i class="fas fa-circle-check mode-card__check" aria-hidden="true"></i></span>
+                <span>${m.desc}</span>
+              </button>
             `).join('')}
           </div>
-          <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
-            <button id="proceedToCoursesBtn" class="btn-primary">Continue <i class="fas fa-arrow-right"></i></button>
+          <div class="panel-actions panel-actions--end">
+            <button id="proceedToCoursesBtn" class="btn-primary">Continue <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
           </div>
         </div>
       `;
             app.innerHTML = html;
 
-            document.querySelectorAll('[data-mode]').forEach(chip => {
+            document.querySelectorAll('.mode-card[data-mode]').forEach(chip => {
                 chip.addEventListener('click', () => {
                     chosenMode = chip.dataset.mode;
                     renderModeSelection();
@@ -1002,20 +297,22 @@
         function renderCourseSelection() {
             const isMaxSelected = selectedCourses.length >= 3;
             const html = `
+        ${stepperHtml(2)}
         <div class="card-panel">
-          <h2 class="section-title"><i class="fas fa-book-open"></i> Select GST Course(s) (100L - 300L)</h2>
-          <p style="margin-bottom: 1rem; color: var(--slate-light);">Minimum 1, Maximum 3 courses</p>
+          <h2 class="section-title"><i class="fas fa-book-open" aria-hidden="true"></i> Select GST course(s)</h2>
+          <p class="panel-lead">100L to 300L. Choose between 1 and 3 courses.</p>
+          <div class="course-count" aria-live="polite"><i class="fas fa-list-check" aria-hidden="true"></i> ${selectedCourses.length} of 3 selected</div>
           <div class="course-grid">
             ${ALL_COURSES.map(course => {
               const isSelected = selectedCourses.includes(course);
               const isDisabled = (!isSelected && isMaxSelected);
-              return `<div class="course-chip ${isSelected ? 'selected' : ''} ${isDisabled ? 'disabled' : ''}" data-course="${course}">${course}</div>`;
+              return `<button type="button" class="course-chip ${isSelected ? 'selected' : ''} ${isDisabled ? 'disabled' : ''}" data-course="${course}" aria-pressed="${isSelected}" ${isDisabled ? 'aria-disabled="true"' : ''}>${course}</button>`;
             }).join('')}
           </div>
-          ${selectedCourses.length === 0 ? '<div class="warning-text"><i class="fas fa-exclamation-triangle"></i> Please select at least one course</div>' : ''}
-          <div style="display: flex; justify-content: space-between; margin-top: 1rem; gap: 1rem; flex-wrap: wrap;">
-            <button id="backToModeBtn" class="btn-outline"><i class="fas fa-chevron-left"></i> Back to Mode</button>
-            <button id="proceedToTimerBtn" class="btn-primary" ${selectedCourses.length < 1 ? 'disabled' : ''}>Proceed to Timer Setup <i class="fas fa-arrow-right"></i></button>
+          ${selectedCourses.length === 0 ? '<div class="warning-text"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Please select at least one course</div>' : ''}
+          <div class="panel-actions">
+            <button id="backToModeBtn" class="btn-outline"><i class="fas fa-chevron-left" aria-hidden="true"></i> Back</button>
+            <button id="proceedToTimerBtn" class="btn-primary" ${selectedCourses.length < 1 ? 'disabled' : ''}>Continue <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
           </div>
         </div>
       `;
@@ -1051,16 +348,17 @@
       const maxAvailable = Math.min(...selectedCourses.map(c => (GST_COURSES[c]?.questions?.length || 0)));
 
       const html = `
+        ${stepperHtml(3)}
         <div class="card-panel">
-          <h2 class="section-title"><i class="fas fa-list-ol"></i> Choose Number of Questions</h2>
-          <p style="margin-bottom: 1rem; color: var(--slate-light);">This many questions will be picked at random from each selected course, for every attempt.</p>
+          <h2 class="section-title"><i class="fas fa-list-ol" aria-hidden="true"></i> Number of questions</h2>
+          <p class="panel-lead">This many questions are picked at random from each selected course, for every attempt.</p>
           <div class="timer-options" id="countOptionsGroup">
-            ${countOptions.map(n => `<button class="timer-btn ${n === chosenQuestionCount ? 'active' : ''} ${n > maxAvailable ? 'disabled' : ''}" data-count="${n}" ${n > maxAvailable ? 'disabled' : ''}>${n} Questions</button>`).join('')}
+            ${countOptions.map(n => `<button type="button" class="timer-btn ${n === chosenQuestionCount ? 'active' : ''} ${n > maxAvailable ? 'disabled' : ''}" data-count="${n}" ${n > maxAvailable ? 'disabled' : ''}>${n} questions</button>`).join('')}
           </div>
-          ${maxAvailable < 25 ? `<div class="warning-text"><i class="fas fa-info-circle"></i> One or more selected courses only has ${maxAvailable} questions banked, so higher options may be unavailable.</div>` : ''}
-          <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; gap: 1rem; flex-wrap: wrap;">
-            <button id="backToCourseFromCountBtn" class="btn-outline"><i class="fas fa-chevron-left"></i> Back to Courses</button>
-            <button id="proceedToTimerFromCountBtn" class="btn-primary">Proceed to Timer Setup <i class="fas fa-arrow-right"></i></button>
+          ${maxAvailable < 25 ? `<div class="warning-text"><i class="fas fa-circle-info" aria-hidden="true"></i> One or more selected courses only has ${maxAvailable} questions banked, so higher options may be unavailable.</div>` : ''}
+          <div class="panel-actions">
+            <button id="backToCourseFromCountBtn" class="btn-outline"><i class="fas fa-chevron-left" aria-hidden="true"></i> Back</button>
+            <button id="proceedToTimerFromCountBtn" class="btn-primary">Continue <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
           </div>
         </div>
       `;
@@ -1097,14 +395,16 @@
       ];
       
       const html = `
+        ${stepperHtml(4)}
         <div class="card-panel">
-          <h2 class="section-title"><i class="fas fa-hourglass-start"></i> Set Exam Duration</h2>
+          <h2 class="section-title"><i class="fas fa-hourglass-start" aria-hidden="true"></i> Set exam duration</h2>
+          <p class="panel-lead">The timer starts as soon as you begin and submits automatically when it reaches zero.</p>
           <div class="timer-options" id="timerOptionsGroup">
-            ${timeOptions.map(opt => `<button class="timer-btn ${opt.secs === 300 ? 'active' : ''}" data-secs="${opt.secs}">${opt.label}</button>`).join('')}
+            ${timeOptions.map(opt => `<button type="button" class="timer-btn ${opt.secs === 300 ? 'active' : ''}" data-secs="${opt.secs}">${opt.label}</button>`).join('')}
           </div>
-          <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; gap: 1rem; flex-wrap: wrap;">
-            <button id="backCourseBtn" class="btn-outline"><i class="fas fa-chevron-left"></i> Back to Question Count</button>
-            <button id="startExamBtn" class="btn-primary"><i class="fas fa-play"></i> Start GST Exam</button>
+          <div class="panel-actions">
+            <button id="backCourseBtn" class="btn-outline"><i class="fas fa-chevron-left" aria-hidden="true"></i> Back</button>
+            <button id="startExamBtn" class="btn-gold"><i class="fas fa-play" aria-hidden="true"></i> Start GST exam</button>
           </div>
         </div>
       `;
@@ -1180,6 +480,7 @@
         let m = Math.floor(timeLeft / 60);
         let s = timeLeft % 60;
         el.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        el.closest('.timer-large')?.classList.toggle('is-low', timeLeft <= 60);
       }
     }
 
@@ -1187,24 +488,25 @@
       if (examFinished) return;
       const modalHtml = `
         <div class="modal-overlay" id="submitModal">
-          <div class="modal-content">
-            <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--primary-gold); margin-bottom: 1rem;"></i>
-            <h3>${isAutoSubmit ? 'Time\'s Up!' : 'Submit Exam?'}</h3>
-            <p style="margin: 1rem 0;">${isAutoSubmit ? 'Your time has expired. Submitting automatically...' : 'Are you sure you want to submit your GST exam?'}</p>
+          <div class="modal-content" role="alertdialog" aria-modal="true" aria-labelledby="submitModalTitle" aria-describedby="submitModalText">
+            <span class="modal-icon"><i class="fas ${isAutoSubmit ? 'fa-hourglass-end' : 'fa-circle-check'}" aria-hidden="true"></i></span>
+            <h3 id="submitModalTitle">${isAutoSubmit ? 'Time\'s up!' : 'Submit exam?'}</h3>
+            <p id="submitModalText">${isAutoSubmit ? 'Your time has expired. Submitting automatically…' : 'Are you sure you want to submit your GST exam? Unanswered questions will be marked wrong.'}</p>
             ${!isAutoSubmit ? `
-              <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;">
-                <button id="confirmSubmitBtn" class="btn-primary">Yes, Submit</button>
-                <button id="cancelSubmitBtn" class="btn-outline">Cancel</button>
+              <div class="modal-actions">
+                <button id="cancelSubmitBtn" class="btn-outline">Keep going</button>
+                <button id="confirmSubmitBtn" class="btn-primary">Yes, submit</button>
               </div>
             ` : `
-              <div style="margin-top: 1rem;">
-                <button id="autoConfirmBtn" class="btn-primary">OK</button>
+              <div class="modal-actions">
+                <button id="autoConfirmBtn" class="btn-primary">See my results</button>
               </div>
             `}
           </div>
         </div>
       `;
-      document.body.insertAdjacentHTML('beforeend', modalHtml);
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+      document.querySelector('#submitModal .btn-primary, #submitModal .btn-outline')?.focus();
       
       if (isAutoSubmit) {
         document.getElementById('autoConfirmBtn')?.addEventListener('click', () => {
@@ -1225,23 +527,30 @@
     function renderExamInterface() {
       if (!currentExamQuestions.length) return;
       
+      const ae = document.activeElement;
+      const keepFocus = ae && ae.id ? '#' + ae.id : (ae && ae.dataset && ae.dataset.opt !== undefined ? '.option[data-opt="' + ae.dataset.opt + '"]' : null);
       const q = currentExamQuestions[currentQIndex];
       const selected = userAnswersMap[currentQIndex];
       const answeredCount = userAnswersMap.filter(a => a !== null).length;
       const total = currentExamQuestions.length;
       const uniqueCourses = [...new Set(currentExamQuestions.map(qq => qq.course))];
       
+      const progressPct = Math.round((answeredCount / total) * 100);
       let paletteHtml = `
         <div class="question-palette">
-          <div class="palette-title"><i class="fas fa-th-large"></i> Question Navigator</div>
+          <div class="palette-title"><i class="fas fa-table-cells" aria-hidden="true"></i> Question navigator</div>
           <div class="palette-grid" id="paletteGrid"></div>
+          <div class="palette-legend" aria-hidden="true">
+            <span><i class="is-answered"></i> Answered</span>
+            <span><i></i> Unanswered</span>
+            <span><i class="is-current"></i> Current</span>
+          </div>
           <div class="stats-card">
-            <i class="fas fa-chart-line"></i> <strong>Progress</strong><br/>
-            📝 Answered: ${answeredCount}/${total}<br/>
-            ⭐ Remaining: ${total - answeredCount}
+            <div><strong>${answeredCount}/${total}</strong>Answered</div>
+            <div><strong>${total - answeredCount}</strong>Remaining</div>
           </div>
           <div class="study-tip">
-            <i class="fas fa-lightbulb"></i> <strong>Study Tip:</strong> Read each option carefully before selecting.
+            <i class="fas fa-lightbulb" aria-hidden="true"></i> <span><strong>Tip:</strong> Read every option before you choose. You can revisit any question from the navigator.</span>
           </div>
         </div>
       `;
@@ -1249,21 +558,22 @@
       const html = `
         <div class="exam-header">
           <div class="selected-courses-list">
-            ${uniqueCourses.map(course => `<span class="course-badge">${course.substring(0, 35)}</span>`).join('')}
+            ${uniqueCourses.map(course => `<span class="course-badge" title="${course}">${course.substring(0, 35)}</span>`).join('')}
           </div>
-          <div class="timer-large">
-            <i class="fas fa-hourglass-half"></i> <span id="liveTimerDisplay">${Math.floor(timeLeft / 60).toString().padStart(2, '0')}:${(timeLeft % 60).toString().padStart(2, '0')}</span>
+          <div class="timer-large" role="timer" aria-label="Time remaining">
+            <i class="fas fa-hourglass-half" aria-hidden="true"></i> <span id="liveTimerDisplay">${Math.floor(timeLeft / 60).toString().padStart(2, '0')}:${(timeLeft % 60).toString().padStart(2, '0')}</span>
           </div>
         </div>
         <div class="exam-layout">
           <div class="exam-main">
             <div class="quiz-card">
-              <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-                <span><i class="fas fa-list-ol"></i> Question ${currentQIndex + 1} of ${total}</span>
-                <span><i class="fas fa-tag"></i> ${q.course}</span>
+              <div class="quiz-meta">
+                <span><i class="fas fa-list-ol" aria-hidden="true"></i> Question ${currentQIndex + 1} of ${total}</span>
+                <span><i class="fas fa-tag" aria-hidden="true"></i> ${q.course}</span>
               </div>
-              <div class="question-text">${q.text}</div>
-              <div class="options-list">
+              <div class="cb-progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progressPct}"><span style="width:${progressPct}%"></span></div>
+              <h2 class="question-text">${q.text}</h2>
+              <div class="options-list" role="group" aria-label="Answer options">
                 ${q.options.map((opt, idx) => {
                   const reveal = revealCache[q.id];
                   let cls = selected === idx ? 'selected' : '';
@@ -1272,9 +582,10 @@
                     else if (idx === selected) cls += ' incorrect-option';
                   }
                   return `
-                  <div class="option ${cls}" data-opt="${idx}">
-                    <span>${String.fromCharCode(65 + idx)}.</span> ${opt}
-                  </div>
+                  <button type="button" class="option ${cls}" data-opt="${idx}" aria-pressed="${selected === idx}">
+                    <span class="option__key" aria-hidden="true">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                  </button>
                 `;
                 }).join('')}
               </div>
@@ -1284,26 +595,26 @@
                   return explanationHtml(reveal.explanation, reveal.explanation_locked);
                 }
                 if (selected === null) {
-                  return `<div style="margin-top: 10px;"><i class="fas fa-info-circle"></i> Select an answer to continue</div>`;
+                  return `<div class="cb-hint"><i class="fas fa-circle-info" aria-hidden="true"></i> Select an answer to continue</div>`;
                 }
                 if (chosenMode === 'moderate') {
-                  return `<div style="margin-top: 10px;"><button id="checkAnswerBtn" class="btn-outline"><i class="fas fa-eye"></i> Check Answer</button></div>`;
+                  return `<div class="cb-hint"><button id="checkAnswerBtn" class="btn-outline"><i class="fas fa-eye" aria-hidden="true"></i> Check answer</button></div>`;
                 }
                 if (chosenMode === 'advanced') {
-                  return `<div style="margin-top: 10px; color: var(--slate-light);"><i class="fas fa-check"></i> Answer recorded — explanations appear in your results.</div>`;
+                  return `<div class="cb-hint"><i class="fas fa-check" aria-hidden="true"></i> Answer recorded. Explanations appear in your results.</div>`;
                 }
                 // easy mode: reveal is being fetched
-                return `<div style="margin-top: 10px;"><i class="fas fa-spinner fa-pulse"></i> Loading explanation…</div>`;
+                return `<div class="cb-hint"><i class="fas fa-spinner fa-pulse" aria-hidden="true"></i> Loading explanation…</div>`;
               })()}
               <div class="nav-buttons">
                 <button id="prevBtn" class="btn-outline" ${currentQIndex === 0 ? 'disabled' : ''}>
-                  <i class="fas fa-arrow-left"></i> Previous
+                  <i class="fas fa-arrow-left" aria-hidden="true"></i> Previous
                 </button>
-                <button id="submitExamBtn" class="btn-primary">
-                  <i class="fas fa-check-circle"></i> Submit Exam
+                <button id="submitExamBtn" class="btn-gold">
+                  <i class="fas fa-check-circle" aria-hidden="true"></i> Submit exam
                 </button>
                 <button id="nextBtn" class="btn-primary">
-                  ${currentQIndex === total - 1 ? 'Review & Submit' : 'Next <i class="fas fa-arrow-right"></i>'}
+                  ${currentQIndex === total - 1 ? 'Review &amp; submit' : 'Next <i class="fas fa-arrow-right" aria-hidden="true"></i>'}
                 </button>
               </div>
             </div>
@@ -1312,6 +623,7 @@
         </div>
       `;
       app.innerHTML = html;
+      if (keepFocus) app.querySelector(keepFocus)?.focus({ preventScroll: true });
 
       // Reveal an answer via the secure per-question RPC — the correct
       // index/explanation for THIS question only, never the whole exam.
@@ -1366,9 +678,12 @@
       const paletteGrid = document.getElementById('paletteGrid');
       if (paletteGrid) {
         for (let i = 0; i < currentExamQuestions.length; i++) {
-          let item = document.createElement('div');
+          let item = document.createElement('button');
+          item.type = 'button';
           item.className = `palette-item ${userAnswersMap[i] !== null ? 'answered' : ''} ${i === currentQIndex ? 'current' : ''}`;
-          item.innerText = i + 1;
+          item.textContent = i + 1;
+          item.setAttribute('aria-label', `Question ${i + 1}${userAnswersMap[i] !== null ? ', answered' : ', unanswered'}${i === currentQIndex ? ', current' : ''}`);
+          if (i === currentQIndex) item.setAttribute('aria-current', 'true');
           item.addEventListener('click', () => {
             currentQIndex = i;
             renderExamInterface();
@@ -1389,7 +704,7 @@
       // Show a brief loading state — grading now requires a network
       // round-trip since the correct answers were never sent to the
       // browser until this point.
-      app.innerHTML = `<div style="text-align:center;padding:3rem;"><i class="fas fa-spinner fa-pulse" style="font-size:2rem;"></i><p style="margin-top:1rem;">Grading your exam…</p></div>`;
+      app.innerHTML = `<div class="cb-state"><i class="fas fa-spinner fa-pulse" aria-hidden="true"></i><p>Grading your exam…</p></div>`;
 
       try {
         const timeTaken = chosenDurationSeconds - timeLeft;
@@ -1456,7 +771,7 @@
         renderResultScreen();
       } catch (err) {
         console.error('Error grading exam:', err);
-        app.innerHTML = `<div style="text-align:center;padding:3rem;"><i class="fas fa-triangle-exclamation" style="font-size:2rem;color:var(--error-red,#EF4444);"></i><p style="margin-top:1rem;">Something went wrong grading your exam. Your answers weren't lost — please check your connection and try submitting again.</p><button id="retrySubmitBtn" class="btn-primary" style="margin-top:1rem;">Try Again</button></div>`;
+        app.innerHTML = `<div class="cb-state cb-state--error"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p>Something went wrong grading your exam. Your answers weren't lost. Please check your connection and try again.</p><button id="retrySubmitBtn" class="btn-primary"><i class="fas fa-rotate-right" aria-hidden="true"></i> Retry</button></div>`;
         document.getElementById('retrySubmitBtn')?.addEventListener('click', () => {
           examFinished = false;
           finishExamAndShowResults();
@@ -1467,50 +782,44 @@
     function renderResultScreen() {
       const total = currentExamQuestions.length;
       const percentage = Math.round((finalScore / total) * 100);
-      const angle = (finalScore / total) * 360;
-      const conicGrad = `conic-gradient(var(--primary-gold) 0deg ${angle}deg, #E2E8F0 ${angle}deg 360deg)`;
+      const ringClass = percentage >= 70 ? 'is-high' : percentage < 50 ? 'is-low' : '';
 
       const earned = window.__newlyEarnedAchievements || [];
       window.__newlyEarnedAchievements = null;
       const totalXp = earned.reduce((sum, a) => sum + (a.xp_awarded || 0), 0);
       const achievementBannerHtml = earned.length > 0 ? `
-        <div class="result-card" style="border: 2px solid var(--primary-gold); text-align: center;">
-          <h3><i class="fas fa-trophy" style="color: var(--primary-gold);"></i> ${earned.length} New Achievement${earned.length > 1 ? 's' : ''} Unlocked!</h3>
-          <div id="achievementUnlockList" style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin: 0.75rem 0;"></div>
-          <p style="color: var(--primary-gold); font-weight: 700;">+${totalXp} XP</p>
-          <a href="/pages/auth/dashboard.html" class="btn-outline" style="margin-top:0.5rem;"><i class="fas fa-medal"></i> Go to your dashboard</a>
+        <div class="result-card achv-card">
+          <h2><i class="fas fa-trophy" aria-hidden="true"></i> ${earned.length} new achievement${earned.length > 1 ? 's' : ''} unlocked!</h2>
+          <div id="achievementUnlockList" class="achv-list"></div>
+          <p class="achv-xp">+${totalXp} XP</p>
+          <a href="/pages/auth/dashboard.html" class="btn-outline"><i class="fas fa-medal" aria-hidden="true"></i> Go to your dashboard</a>
         </div>
       ` : '';
 
       let resultsHtml = `
         ${achievementBannerHtml}
         <div class="result-card">
-          <h2 style="text-align: center;"><i class="fas fa-clipboard-list"></i> GST CBT Results</h2>
-          <div class="score-circle" style="background: ${conicGrad};">
-            <div style="background: var(--bg-white); width: 120px; height: 120px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-              <span style="font-size: 2rem; font-weight: 800;">${finalScore}/${total}</span>
-              <span>${percentage}%</span>
-            </div>
+          <h2><i class="fas fa-clipboard-list" aria-hidden="true"></i> GST CBT results</h2>
+          <div class="score-ring ${ringClass}" style="--pct:${percentage}" role="img" aria-label="You scored ${finalScore} out of ${total}, ${percentage} percent">
+            <div><strong>${finalScore}/${total}</strong><span>${percentage}%</span></div>
           </div>
-          <p style="text-align: center; margin: 1rem 0; font-size: clamp(0.95rem, 2vw, 1.1rem);">
-            ${percentage >= 70 ? '🎉 Excellent! You are well prepared for GST.' : percentage >= 50 ? '📘 Good effort, review the explanations below.' : '📚 Need more practice. Study the explanations carefully.'}
+          <p class="result-msg">
+            ${percentage >= 70 ? 'Excellent! You are well prepared for GST.' : percentage >= 50 ? 'Good effort. Review the explanations below.' : 'Keep practising. Study the explanations carefully.'}
           </p>
           <div class="print-buttons">
-            <button id="printFullReportBtn" class="btn-primary"><i class="fas fa-print"></i> Print Q&A (Color)</button>
-            <button id="restartExamBtn" class="btn-outline"><i class="fas fa-sync-alt"></i> New Exam</button>
+            <button id="printFullReportBtn" class="btn-primary"><i class="fas fa-print" aria-hidden="true"></i> Print Q&amp;A</button>
+            <button id="restartExamBtn" class="btn-outline"><i class="fas fa-rotate" aria-hidden="true"></i> New exam</button>
           </div>
         </div>
-        <div style="margin-top: 2rem;">
-          <h3><i class="fas fa-chalkboard-user"></i> Detailed Solutions</h3>
-          ${detailedResults.map((item, idx) => `
-            <div class="quiz-card" style="margin-top: 1rem;">
-              <div><strong>Q${idx + 1} [${item.course}]: ${item.question}</strong></div>
-              <div><i class="fas fa-user-check"></i> Your answer: <span style="color: ${item.isCorrect ? 'var(--success-green)' : 'var(--error-red)'}; font-weight: 600;">${item.userAnswer}</span></div>
-              <div><i class="fas fa-check-circle"></i> Correct answer: <span style="font-weight: 600;">${item.correctAnswer}</span></div>
-              ${explanationHtml(item.explanation, item.explanationLocked)}
-            </div>
-          `).join('')}
-        </div>
+        <h3 class="review-title"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> Detailed solutions</h3>
+        ${detailedResults.map((item, idx) => `
+          <article class="review-card ${item.isCorrect ? 'is-ok' : 'is-bad'}">
+            <p class="review-q"><small>Q${idx + 1} &middot; ${item.course}</small>${item.question}</p>
+            <div class="review-line"><i class="fas fa-user-check" aria-hidden="true"></i> Your answer: <span class="${item.isCorrect ? 'ans-ok' : 'ans-bad'}">${item.userAnswer}</span> <span class="pill-state ${item.isCorrect ? 'is-ok' : 'is-bad'}">${item.isCorrect ? 'Correct' : 'Wrong'}</span></div>
+            ${item.isCorrect ? '' : `<div class="review-line"><i class="fas fa-circle-check" aria-hidden="true"></i> Correct answer: <strong>${item.correctAnswer}</strong></div>`}
+            ${explanationHtml(item.explanation, item.explanationLocked)}
+          </article>
+        `).join('')}
       `;
       app.innerHTML = resultsHtml;
 
@@ -1518,7 +827,7 @@
       if (achievementListEl && earned.length > 0) {
         earned.forEach(a => {
           const chip = document.createElement('span');
-          chip.style.cssText = 'background:var(--primary-gold);color:var(--primary-blue);padding:0.35rem 0.75rem;border-radius:999px;font-size:0.85rem;font-weight:700;';
+          chip.className = 'achv-chip';
           chip.textContent = a.newly_earned_name; // textContent — safe regardless of source
           achievementListEl.appendChild(chip);
         });
