@@ -63,6 +63,7 @@
    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="../../css/pages/shared/page-shell.css">
   <script src="../../js/components/page-shell.js" defer></script>
+    <script src="/js/core/ads.js" defer></script>
 </head>
 <body class="pg" data-pg="legal">
 
@@ -150,18 +151,26 @@
           <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or asset sale (with notice to users).</li>
           <li><strong>With Your Consent:</strong> When you explicitly agree to share information for specific purposes.</li>
         </ul>
-        <p><strong>Third-Party Services We Use:</strong> Supabase (database, authentication, and file storage), Cloudflare (hosting and content delivery) and Flutterwave (Premium payments). We do not currently use Google Analytics, or advertising trackers. This policy will be updated if that changes.</p>
+        <p><strong>Third-Party Services We Use:</strong> Supabase (database, authentication, and file storage), Cloudflare (hosting and content delivery) and Flutterwave (Premium payments) and Monetag (advertising, only if you allow it; see Advertising below). We do not currently use Google Analytics.</p>
       </div>
 
       <div class="privacy-section legal-section">
         <h2><i class="fas fa-cookie-bite"></i> 5. Cookies & Local Storage</h2>
-        <p>Ace Varsity does not currently use analytics or advertising cookies. We use your browser's local storage (not traditional cookies) for two things:</p>
+        <p>Ace Varsity does not use analytics cookies. Advertising cookies or similar identifiers are used only if you allow ads (see Advertising below). Otherwise we use your browser's local storage (not traditional cookies) for these things:</p>
         <h3>What We Store in Your Browser:</h3>
         <ul>
           <li><strong>Login Session:</strong> Required to keep you signed in and manage your CBT session, handled by our authentication provider (Supabase).</li>
           <li><strong>Theme Preference:</strong> Remembers whether you've chosen light or dark mode.</li>
+          <li><strong>Advertising Choice:</strong> Remembers whether you allowed or declined ads.</li>
         </ul>
-        <p>You can clear this data at any time via your browser's settings; doing so will simply sign you out and reset your theme preference. If we ever introduce analytics or advertising in the future, this policy will be updated first and you'll be asked for consent where required.</p>
+        <p>You can clear this data at any time via your browser's settings; doing so will simply sign you out and reset your theme preference.</p>
+      </div>
+
+      <div class="privacy-section legal-section" id="advertising">
+        <h2><i class="fas fa-rectangle-ad"></i> Advertising</h2>
+        <p>Ace Varsity is free to use partly because of advertising from our network partner, Monetag. Ads can appear on public pages such as the homepage, Ace Articles, study materials and the results screen of a CBT practice exam. We never show ads on login, sign-up, account, payment, admin or article-writing pages, or while an exam is in progress.</p>
+        <p>Ads load only after you choose <strong>Allow ads</strong>. If you do, Monetag and its advertisers may use cookies or similar identifiers on your device to deliver and measure ads; we do not give them your name, email, account or exam data. If you choose <strong>No thanks</strong>, no advertising scripts are loaded. You can change your choice at any time:</p>
+        <p><button type="button" data-ads-preferences style="min-height:44px;padding:.55rem 1.2rem;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 .95rem inherit;cursor:pointer">Change my ad preference</button></p>
       </div>
 
       <div class="privacy-section legal-section">
