@@ -63,6 +63,24 @@
     sessionStorage.setItem('redirectAfterLogin', location.pathname + location.search);
     location.href = '/pages/auth/login.html';
   }
-  window.AVPremium = { sb: sb, naira: naira, dateText: dateText, esc: esc, getPlan: getPlan,
+  // Tell other open Ace Varsity tabs that Premium changed. The message carries NO entitlement data: receiving tabs
+  // simply re-check the database themselves (js/core/ads.js), so this can never grant anything.
+  function notifyChanged() {
+    try { if (window.BroadcastChannel) { var ch = new BroadcastChannel('av-premium'); ch.postMessage('changed'); ch.close(); } } catch (_) {}
+    try { localStorage.setItem('av_premium_ping', String(Date.now())); } catch (_) {}
+  }
+  // Premium = no ads, so drop any Monetag push service worker (the site registers no other /sw.js worker).
+  function clearAdServiceWorkers() {
+    try {
+      if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistrations) return;
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (reg) {
+          var u = (reg.active || reg.waiting || reg.installing || {}).scriptURL || '';
+          if (/\/sw\.js(\?|$)/.test(u)) reg.unregister();
+        });
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  window.AVPremium = { notifyChanged: notifyChanged, clearAdServiceWorkers: clearAdServiceWorkers, sb: sb, naira: naira, dateText: dateText, esc: esc, getPlan: getPlan,
     getStatus: getStatus, startCheckout: startCheckout, verify: verify, invoke: function (name, body) { return call(body, name); }, message: message, goLogin: goLogin };
 })();
