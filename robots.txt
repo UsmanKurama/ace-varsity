@@ -29,7 +29,5 @@ Disallow: /pages/system/
 Disallow: /articles/write
 Disallow: /articles/dashboard
 Disallow: /articles/moderation
-Disallow: /pages/articles/
 
 Sitemap: https://acevarsity.com.ng/sitemap.xml
-Sitemap: https://acevarsity.com.ng/sitemap-articles.xml
