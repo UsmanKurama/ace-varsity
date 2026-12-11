@@ -12,7 +12,7 @@
 <link rel="manifest" href="/images/favicon/site.webmanifest">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>CBT Practice – Free Timed Exams with Instant Scores | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/cbt/cbt-practice.html">
     <meta name="description" content="Practice UNIMAID GST CBT exams with real past questions and instant scoring. Looking for JAMB practice? Visit jamb.acevarsity.com.ng.">
@@ -49,405 +49,113 @@
     <link rel="stylesheet" href="/css/components/navbar.css">
     <link rel="stylesheet" href="/css/components/footer.css">
 
-    <style>
-        /* ============================================
-       CBT PRACTICE HUB - MODERN UI
-       ============================================ */
-        
-        .cbt-hero {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, #2b4a9e 100%);
-            color: white;
-            padding: var(--space-2xl) 0;
-            text-align: center;
-            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-            margin-bottom: var(--space-xl);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .cbt-hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 60%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(245, 166, 35, 0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        
-        .cbt-hero h1 {
-            color: white;
-            font-size: clamp(1.8rem, 5vw, 2.5rem);
-        }
-        
-        .cbt-hero h1 i {
-            color: var(--primary-gold);
-            margin-right: 10px;
-        }
-        
-        .cbt-hero p {
-            color: rgba(255, 255, 255, 0.85);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        
-        .cbt-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 1.5rem 3rem;
-        }
-        /* ===== CBT CARDS ===== */
-        
-        .cbt-cards {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-xl);
-            margin: var(--space-xl) 0;
-        }
-        
-        @media (max-width: 768px) {
-            .cbt-cards {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .cbt-card {
-            background: var(--bg-white);
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--border-light);
-            padding: var(--space-2xl);
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .cbt-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-gold), var(--primary-gold-light));
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-        
-        .cbt-card:hover::before {
-            transform: scaleX(1);
-        }
-        
-        .cbt-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--primary-gold);
-        }
-        
-        .cbt-card .card-icon {
-            font-size: 3.5rem;
-            color: var(--primary-gold);
-            margin-bottom: var(--space-md);
-            transition: transform 0.35s cubic-bezier(.2,.8,.25,1);
-            display: inline-block;
-        }
-
-        .cbt-card:hover .card-icon {
-            transform: rotate(-8deg) scale(1.12);
-        }
-
-        .cbt-info .info-item {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: default;
-        }
-
-        .cbt-info .info-item:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .cbt-info .info-item i {
-            transition: transform 0.3s ease;
-        }
-
-        .cbt-info .info-item:hover i {
-            transform: scale(1.2) rotate(-6deg);
-        }
-
-        @keyframes cbtOrbFloat {
-            0%, 100% { transform: translateY(0) translateX(0); }
-            50% { transform: translateY(-14px) translateX(8px); }
-        }
-
-        .cbt-hero::after {
-            content: '';
-            position: absolute;
-            width: 220px;
-            height: 220px;
-            left: -60px;
-            bottom: -80px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(139,92,246,0.22) 0%, transparent 70%);
-            animation: cbtOrbFloat 10s ease-in-out infinite;
-            pointer-events: none;
-        }
-        
-        .cbt-card h2 {
-            font-size: 1.5rem;
-            color: var(--primary-blue);
-            margin-bottom: var(--space-sm);
-        }
-        
-        .cbt-card .card-desc {
-            color: var(--slate-light);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin-bottom: var(--space-md);
-        }
-        
-        .cbt-card .card-meta {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: var(--space-lg);
-            font-size: 0.8rem;
-            color: var(--slate-light);
-        }
-        
-        .cbt-card .card-meta i {
-            color: var(--primary-gold);
-            margin-right: 4px;
-        }
-        
-        .btn-cbt {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-            border: none;
-            padding: 14px 36px;
-            border-radius: var(--radius-full);
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-        
-        .btn-cbt:hover {
-            background: var(--primary-gold-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
-        }
-        
-        .btn-cbt i {
-            transition: transform 0.2s;
-        }
-        
-        .btn-cbt:hover i {
-            transform: translateX(4px);
-        }
-        
-        .btn-cbt-secondary {
-            background: transparent;
-            border: 2px solid var(--primary-gold);
-            color: var(--primary-gold);
-        }
-        
-        .btn-cbt-secondary:hover {
-            background: var(--primary-gold);
-            color: var(--primary-blue);
-        }
-        /* ===== FEATURES BADGE ===== */
-        
-        .feature-badges {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: var(--space-sm);
-            margin-top: var(--space-md);
-        }
-        
-        .feature-badge {
-            background: var(--soft-blue);
-            color: var(--primary-blue);
-            padding: 4px 14px;
-            border-radius: var(--radius-full);
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-        /* ===== INFO SECTION ===== */
-        
-        .cbt-info {
-            background: var(--bg-white);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-light);
-            padding: var(--space-xl);
-            margin-top: var(--space-xl);
-            text-align: center;
-        }
-        
-        .cbt-info h3 {
-            margin-bottom: var(--space-sm);
-        }
-        
-        .cbt-info p {
-            color: var(--slate-light);
-            margin-bottom: var(--space-md);
-        }
-        
-        .cbt-info .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: var(--space-md);
-        }
-        
-        .cbt-info .info-item {
-            background: var(--bg-light);
-            border-radius: var(--radius-md);
-            padding: var(--space-md);
-        }
-        
-        .cbt-info .info-item i {
-            color: var(--primary-gold);
-            font-size: 1.5rem;
-            display: block;
-            margin-bottom: 4px;
-        }
-        /* ===== RESPONSIVE ===== */
-        
-        @media (max-width: 480px) {
-            .cbt-card {
-                padding: var(--space-xl);
-            }
-            .cbt-card .card-icon {
-                font-size: 2.5rem;
-            }
-            .cbt-card h2 {
-                font-size: 1.2rem;
-            }
-            .btn-cbt {
-                width: 100%;
-                justify-content: center;
-            }
-            .cbt-info .info-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="/css/pages/cbt/cbt.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/js/core/ads.js" defer></script>
 </head>
 
-<body>
+<body class="cbt">
 
     <!-- nav-bar -->
     <div id="nav-bar"></div>
 
-    <main>
+    <main id="main">
         <!-- ===== HERO ===== -->
-        <section class="cbt-hero">
-            <div class="container">
-                <h1><i class="fas fa-laptop-code"></i> CBT Practice Hub</h1>
-                <p>Practice with real past questions and simulated exam environments. Choose your exam type below and start practicing for free.</p>
+        <section class="cb-hero">
+            <div class="cb-wrap">
+                <span class="cb-eyebrow">CBT Practice Hub</span>
+                <h1>Practise like it's <em>exam day</em></h1>
+                <p>Timed past-question practice with instant scoring. Pick your exam below and start for free.</p>
+                <div class="cb-hero__chips">
+                    <span class="cb-hero__chip"><i class="fas fa-stopwatch" aria-hidden="true"></i> Real exam timer</span>
+                    <span class="cb-hero__chip"><i class="fas fa-bolt" aria-hidden="true"></i> Instant scores</span>
+                    <span class="cb-hero__chip"><i class="fas fa-gift" aria-hidden="true"></i> Free to start</span>
+                </div>
             </div>
         </section>
 
-        <!-- ===== CBT CARDS ===== -->
-        <div class="cbt-container">
+        <div class="cb-wrap cb-hub">
+            <!-- ===== EXAM CARDS ===== -->
+            <div class="cb-sec-head">
+                <h2>Choose your exam</h2>
+                <p>Both open in a focused, distraction-free exam screen.</p>
+            </div>
             <div class="cbt-cards">
-                <!-- JAMB CBT Card -->
-                <div class="cbt-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                <article class="cbt-card">
+                    <div class="cbt-card__top">
+                        <span class="cb-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                        <span class="cb-tag cb-tag--gold">Most popular</span>
+                    </div>
                     <h2>JAMB CBT Practice</h2>
-                    <p class="card-desc">Practice with over 1,000+ JAMB past questions across all subjects. Get instant feedback and detailed explanations for every answer.</p>
-                    <div class="card-meta">
-                        <span><i class="fas fa-clock"></i> 45 mins</span>
-                        <span><i class="fas fa-question-circle"></i> 50 Questions</span>
-                        <span><i class="fas fa-check-circle"></i> 100% Free</span>
+                    <p class="card-desc">Practise with 1,000+ JAMB past questions across all subjects, with instant feedback and explanations for every answer.</p>
+                    <ul class="card-meta">
+                        <li><i class="fas fa-clock" aria-hidden="true"></i> 45 mins</li>
+                        <li><i class="fas fa-circle-question" aria-hidden="true"></i> 50 questions</li>
+                        <li><i class="fas fa-circle-check" aria-hidden="true"></i> Free</li>
+                    </ul>
+                    <div class="feature-badges" aria-label="Subjects">
+                        <span class="feature-badge">English</span>
+                        <span class="feature-badge">Mathematics</span>
+                        <span class="feature-badge">Sciences</span>
                     </div>
-                    <div class="feature-badges">
-                        <span class="feature-badge">📚 English</span>
-                        <span class="feature-badge">🧮 Mathematics</span>
-                        <span class="feature-badge">🔬 Science</span>
-                    </div>
-                    <div style="margin-top: var(--space-lg);">
-                        <a href="https://jamb.acevarsity.com.ng" class="btn-cbt">
-                            <i class="fas fa-play-circle"></i> Start JAMB Practice
-                        </a>
-                    </div>
-                </div>
+                    <a href="https://jamb.acevarsity.com.ng" class="btn-cbt">
+                        <i class="fas fa-play-circle" aria-hidden="true"></i> Start JAMB practice <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </article>
 
-                <!-- UNIMAID GST CBT Card -->
-                <div class="cbt-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="card-icon"><i class="fas fa-university"></i></div>
+                <article class="cbt-card">
+                    <div class="cbt-card__top">
+                        <span class="cb-icon"><i class="fas fa-university" aria-hidden="true"></i></span>
+                        <span class="cb-tag">UNIMAID</span>
+                    </div>
                     <h2>UNIMAID GST CBT</h2>
-                    <p class="card-desc">Practice UNIMAID GST past questions from 2015-2024. Covering Communication in English, Nigerian Peoples, and more.</p>
-                    <div class="card-meta">
-                        <span><i class="fas fa-clock"></i> 30 mins</span>
-                        <span><i class="fas fa-question-circle"></i> 40 Questions</span>
-                        <span><i class="fas fa-check-circle"></i> 100% Free</span>
+                    <p class="card-desc">Practise UNIMAID GST past questions for 100L to 300L, including Communication in English, Nigerian Peoples and more.</p>
+                    <ul class="card-meta">
+                        <li><i class="fas fa-clock" aria-hidden="true"></i> 5&ndash;25 mins</li>
+                        <li><i class="fas fa-circle-question" aria-hidden="true"></i> 10&ndash;25 per course</li>
+                        <li><i class="fas fa-circle-check" aria-hidden="true"></i> Free</li>
+                    </ul>
+                    <div class="feature-badges" aria-label="Topics">
+                        <span class="feature-badge">English</span>
+                        <span class="feature-badge">Nigerian Peoples</span>
+                        <span class="feature-badge">Statistics</span>
                     </div>
-                    <div class="feature-badges">
-                        <span class="feature-badge">📝 English</span>
-                        <span class="feature-badge">🌍 Nigerian Peoples</span>
-                        <span class="feature-badge">📊 Statistics</span>
-                    </div>
-                    <div style="margin-top: var(--space-lg);">
-                        <a href="GST-cbt.html" class="btn-cbt btn-cbt-secondary">
-                            <i class="fas fa-play-circle"></i> Start GST Practice
-                        </a>
-                    </div>
-                </div>
+                    <a href="GST-cbt.html" class="btn-cbt">
+                        <i class="fas fa-play-circle" aria-hidden="true"></i> Start GST practice <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </article>
             </div>
 
-            <!-- ===== INFO SECTION ===== -->
-            <div class="cbt-info" data-aos="fade-up">
-                <h3><i class="fas fa-info-circle" style="color: var(--primary-gold);"></i> How It Works</h3>
-                <p>Our CBT simulator mimics real exam conditions to help you prepare effectively.</p>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <i class="fas fa-timer"></i>
-                        <strong>Timed Exam</strong>
-                        <p style="font-size: 0.75rem; margin: 0;">Real-time timer counts down</p>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-check-double"></i>
-                        <strong>Instant Results</strong>
-                        <p style="font-size: 0.75rem; margin: 0;">Score and feedback immediately</p>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-book-open"></i>
-                        <strong>Explanations</strong>
-                        <p style="font-size: 0.75rem; margin: 0;">Learn from every question</p>
-                    </div>
-                    <div class="info-item">
-                        <i class="fas fa-chart-line"></i>
-                        <strong>Progress Tracking</strong>
-                        <p style="font-size: 0.75rem; margin: 0;">Track your improvement</p>
-                    </div>
+            <!-- ===== HOW IT WORKS ===== -->
+            <div class="cb-sec-head">
+                <h2>How it works</h2>
+                <p>Our simulator mirrors real exam conditions so you're ready on the day.</p>
+            </div>
+            <ol class="cb-steps">
+                <li><span class="cb-icon"><i class="fas fa-stopwatch" aria-hidden="true"></i></span><strong>Timed exam</strong><span>A live countdown keeps you on pace.</span></li>
+                <li><span class="cb-icon"><i class="fas fa-check-double" aria-hidden="true"></i></span><strong>Instant results</strong><span>See your score the moment you submit.</span></li>
+                <li><span class="cb-icon"><i class="fas fa-book-open" aria-hidden="true"></i></span><strong>Explanations</strong><span>Learn why an answer is right.</span></li>
+                <li><span class="cb-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span><strong>Track progress</strong><span>Watch your scores improve over time.</span></li>
+            </ol>
+
+            <div class="cb-band">
+                <div>
+                    <h3>Already taken some exams?</h3>
+                    <p>Review your attempts and see your average score by course.</p>
                 </div>
+                <a href="/pages/auth/cbt-history.html" class="btn-cbt btn-cbt-secondary"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> View my CBT history</a>
             </div>
         </div>
     </main>
 
-    <button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+    <button class="back-to-top" id="backToTopBtn" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
     <!-- footer -->
     <div id="footer"></div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="../js/core/supabase-config.js"></script>
     <script src="../js/core/auth.js"></script>
     <script>
-        AOS.init({
-            duration: 800,
-            once: true,
-            offset: 100
-        });
 
         // Load components
         fetch("../components/navbar.html")
