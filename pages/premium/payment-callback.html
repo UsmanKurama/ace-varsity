@@ -61,6 +61,7 @@ fetch("/components/footer.html").then(r => r.text()).then(h => {
     try {
       const r = await AVPremium.verify(ref);
       if (r.status === 'success') {
+        AVPremium.notifyChanged(); AVPremium.clearAdServiceWorkers();   // server-confirmed: other tabs re-check and drop ads
         return show('fa-circle-check', 'var(--success)', 'Premium is active',
           'Thank you. ' + (r.premium_until ? 'Your Premium runs until ' + AVPremium.dateText(r.premium_until) + '.' : 'Your Premium is now active.'),
           '<a class="pv-btn pv-btn-gold" href="/pages/auth/dashboard.html">Go to dashboard</a><a class="pv-btn pv-btn-outline" href="/pages/premium/billing.html">View billing</a>');
