@@ -1,0 +1,19 @@
+/* Ace Varsity — advertising UI (consent banner + inline slots). Loaded on demand by js/core/ads.js */
+.av-consent{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:2500;max-width:560px;margin:0 auto;
+  display:grid;gap:.8rem;padding:1rem 1.1rem;border-radius:14px;background:var(--bg-white,#fff);color:var(--slate,#334155);
+  border:1px solid var(--border-light,#E2E8F0);box-shadow:0 14px 40px -12px rgb(15 23 42/.35);font:400 .9rem/1.5 var(--font-body,Inter,system-ui,sans-serif)}
+body.has-bottom-nav .av-consent{bottom:calc(5.4rem + env(safe-area-inset-bottom,0px))}
+.av-consent__t{margin:0}.av-consent__t a{color:var(--primary-blue,#1E3A8A);text-decoration:underline}
+[data-theme="dark"] .av-consent__t a{color:#93B4F5}
+.av-consent__a{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap}
+.av-consent__b{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:1.5px solid var(--border-light,#CBD5E1);background:transparent;color:inherit;font:600 .9rem var(--font-body,Inter,sans-serif);cursor:pointer}
+.av-consent__b--yes{background:var(--primary-blue,#1E3A8A);border-color:var(--primary-blue,#1E3A8A);color:#fff}
+[data-theme="dark"] .av-consent__b--yes{background:#3B5BC4;border-color:#3B5BC4}
+.av-consent__b:focus-visible{outline:3px solid var(--primary-gold,#F59E0B);outline-offset:2px}
+@media (min-width:700px){.av-consent{left:1.25rem;right:auto;margin:0}}
+
+/* Inline slot: clearly labelled, reserved height (no layout shift), never touches page controls */
+.av-ad{margin:1.5rem auto;max-width:100%;min-height:110px;padding:.4rem;text-align:center;border:1px dashed var(--border-light,#E2E8F0);border-radius:10px;background:transparent;contain:layout}
+.av-ad__label{display:block;font:600 .68rem/1 var(--font-body,Inter,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--slate-light,#64748B);margin-bottom:.35rem}
+.av-ad__body{overflow:hidden;max-width:100%}
+.av-ad__body:empty{display:none}
