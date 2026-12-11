@@ -54,10 +54,12 @@ fetch("/components/footer.html").then(r => r.text()).then(h => {
   const [plan, status] = await Promise.all([AVPremium.getPlan(), AVPremium.getStatus()]);
   const box = document.getElementById('plan'), msg = document.getElementById('pvMsg');
   const active = status && status.active;
+  if (active) AVPremium.clearAdServiceWorkers();
   box.innerHTML = '<h2 style="font:600 1.1rem var(--font-heading);color:var(--primary-blue)">' + (active ? 'Premium' : 'Free plan') + '</h2>' +
     '<p style="margin:.5rem 0 1rem;color:var(--slate)">' + (active
       ? (status.expiresAt ? 'Active until <strong>' + AVPremium.dateText(status.expiresAt) + '</strong>.' : 'Active.')
       : 'You are on the free plan. Premium adds CBT explanations, attempt review and analytics.') + '</p>' +
+    (active ? '<div class="pv-benefit" style="margin:0 0 1rem;padding:.8rem 1rem;border-radius:12px;background:var(--bg-light);border:1px solid var(--border-light)"><strong style="display:block;color:var(--primary-blue)"><i class="fas fa-ban" aria-hidden="true"></i> Premium Benefit: Advertisement-Free Experience</strong><span style="color:var(--slate);font-size:.92rem">Enjoy Ace Varsity without advertisements. Your Premium membership gives you uninterrupted access to learning resources, articles, CBT practice and other platform features.</span></div>' : '') +
     (plan ? '<button type="button" class="pv-btn pv-btn-gold" id="buy">' + (active ? 'Add ' + plan.duration_days + ' days' : 'Upgrade for ' + AVPremium.naira(plan.amount_kobo)) + '</button>' : '');
   const buy = document.getElementById('buy');
   if (buy) buy.addEventListener('click', async function () {
