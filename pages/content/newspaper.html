@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Ace Varsity - Complete Nigerian Newspaper Directory. Access all major Nigerian newspapers in alphabetical order with summaries and direct links.">
   <meta name="keywords" content="Nigerian newspapers, The Guardian Nigeria, Punch, Vanguard, ThisDay, Daily Trust, Premium Times, Ace Varsity">
   <title>Nigerian Newspaper Directory – Current Affairs | Ace Varsity</title>
@@ -77,35 +77,37 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/js/core/ads.js" defer></script>
 </head>
-<body>
+<body class="np">
 
   <div id="nav-bar"></div>
 
-<main>
-  <section class="hero">
-    <div class="container">
-      <h1><i class="fas fa-newspaper"></i> Nigerian Newspaper Directory</h1>
-      <p>Your complete guide to all major Nigerian newspapers. Stay informed with the latest news from trusted sources across the nation.</p>
+<main id="main">
+  <section class="np-hero">
+    <div class="np-wrap">
+      <span class="np-eyebrow">Current affairs</span>
+      <h1>Nigerian <em>Newspaper</em> Directory</h1>
+      <p>A complete guide to Nigeria's major newspapers, listed A to Z with a short summary and a direct link to each.</p>
+      <div class="np-stats" id="statsBanner">
+        <span class="np-stat"><strong id="totalCount">0</strong> newspapers</span>
+        <span class="np-stat"><i class="fas fa-clock" aria-hidden="true"></i> Updated news, 24/7</span>
+        <span class="np-stat"><i class="fas fa-earth-africa" aria-hidden="true"></i> National &amp; regional</span>
+      </div>
     </div>
   </section>
 
-  <div class="container">
-    <!-- Stats -->
-    <div class="stats-banner" id="statsBanner">
-      <div class="stat-item"><div class="stat-number" id="totalCount">0</div><div class="stat-label">Newspapers</div></div>
-      <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">News Coverage</div></div>
-      <div class="stat-item"><div class="stat-number">🌍</div><div class="stat-label">National & Regional</div></div>
-    </div>
-
-    <!-- Search & Filter -->
-    <div class="search-section">
-      <div class="search-box">
-        <input aria-label="Search by newspaper name or focus..." type="text" id="searchInput" placeholder="Search by newspaper name or focus...">
+  <div class="np-controls">
+    <div class="np-wrap">
+      <div class="np-search" role="search">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <input aria-label="Search newspapers by name or focus" type="search" id="searchInput" placeholder="Search by name or focus…" autocomplete="off">
+        <button type="button" id="clearSearch" aria-label="Clear search" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
       </div>
-      <div class="alphabet-filter" id="alphabetFilter"></div>
+      <div class="np-alpha" id="alphabetFilter" role="group" aria-label="Filter by first letter"></div>
     </div>
+  </div>
 
-    <!-- Newspapers Grid (Dynamic) -->
+  <div class="np-wrap np-main">
+    <p class="np-count" id="resultCount" aria-live="polite"></p>
     <div id="newspapersContainer"></div>
   </div>
 </main>
@@ -151,7 +153,7 @@
   let letters = [];
 
   async function loadNewspapers() {
-    container.innerHTML = '<div class="admin-loading" style="padding:3rem;text-align:center;"><i class="fas fa-spinner fa-pulse"></i> Loading newspapers…</div>';
+    container.innerHTML = '<div class="newspapers-grid" aria-busy="true">' + '<div class="np-skel"></div>'.repeat(6) + '</div>';
     try {
       await window.supabaseReady.catch(() => {});
       if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
@@ -164,11 +166,11 @@
       if (error) throw error;
 
       newspapers = (data || []).map(n => ({
-        name: n.name,
-        focus: n.focus,
-        summary: n.summary,
+        name: n.name || '',
+        focus: n.focus || '',
+        summary: n.summary || '',
         link: n.link,
-        letter: n.name.charAt(0).toUpperCase()
+        letter: (n.name || '#').charAt(0).toUpperCase()
       }));
       letters = [...new Set(newspapers.map(n => n.letter))].sort();
 
@@ -176,7 +178,7 @@
       renderNewspapers();
     } catch (err) {
       console.error('Error loading newspapers:', err);
-      container.innerHTML = '<div class="no-results"><i class="fas fa-triangle-exclamation" style="font-size:2rem;margin-bottom:1rem;opacity:0.5;"></i><p>Could not load the newspaper directory. Please refresh the page.</p></div>';
+      container.innerHTML = '<div class="np-state np-state--error"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p>Could not load the newspaper directory. Please check your connection and refresh the page.</p></div>';
     }
   }
 
@@ -185,89 +187,107 @@
   const searchInput = document.getElementById('searchInput');
   const alphabetFilterDiv = document.getElementById('alphabetFilter');
   const totalCountSpan = document.getElementById('totalCount');
+  const resultCountEl = document.getElementById('resultCount');
+  const clearBtn = document.getElementById('clearSearch');
 
   let currentLetter = 'all';
   let searchQuery = '';
 
   // Render alphabet filter buttons
   function renderAlphabetFilter() {
-    alphabetFilterDiv.innerHTML = `<button class="alpha-btn ${currentLetter === 'all' ? 'active' : ''}" data-letter="all">ALL</button>` +
-      letters.map(letter => `<button class="alpha-btn ${currentLetter === letter ? 'active' : ''}" data-letter="${letter}">${letter}</button>`).join('');
+    alphabetFilterDiv.innerHTML = `<button type="button" class="alpha-btn ${currentLetter === 'all' ? 'active' : ''}" data-letter="all" aria-pressed="${currentLetter === 'all'}">All</button>` +
+      letters.map(letter => `<button type="button" class="alpha-btn ${currentLetter === letter ? 'active' : ''}" data-letter="${esc(letter)}" aria-pressed="${currentLetter === letter}">${esc(letter)}</button>`).join('');
     
     document.querySelectorAll('.alpha-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         currentLetter = btn.dataset.letter;
         renderAlphabetFilter();
         renderNewspapers();
+        const act = alphabetFilterDiv.querySelector('.alpha-btn.active');
+        if (act) { act.focus({ preventScroll: true }); act.scrollIntoView({ inline: 'center', block: 'nearest' }); }
       });
     });
+  }
+
+  // HTML-escape anything that comes from the database before it is placed in innerHTML
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  // Only ever link out to http(s) URLs
+  function safeUrl(u) {
+    try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : '#'; } catch (e) { return '#'; }
   }
 
   // Render newspapers with filtering
   function renderNewspapers() {
     let filtered = [...newspapers];
-    
-    // Filter by letter
+
     if (currentLetter !== 'all') {
       filtered = filtered.filter(n => n.letter === currentLetter);
     }
-    
-    // Filter by search query
-    if (searchQuery.trim() !== '') {
-      const query = searchQuery.toLowerCase();
-      filtered = filtered.filter(n => 
-        n.name.toLowerCase().includes(query) || 
-        n.focus.toLowerCase().includes(query) || 
+
+    const query = searchQuery.trim().toLowerCase();
+    if (query !== '') {
+      filtered = filtered.filter(n =>
+        n.name.toLowerCase().includes(query) ||
+        n.focus.toLowerCase().includes(query) ||
         n.summary.toLowerCase().includes(query)
       );
     }
-    
-    // Update total count
-    totalCountSpan.textContent = filtered.length;
-    
+
+    // Hero shows the directory size; the line above the list shows the filtered result
+    totalCountSpan.textContent = newspapers.length;
+    resultCountEl.innerHTML = filtered.length === newspapers.length
+      ? `Showing all <strong>${filtered.length}</strong> newspapers`
+      : `Showing <strong>${filtered.length}</strong> of ${newspapers.length} newspapers`;
+
     if (filtered.length === 0) {
-      container.innerHTML = `<div class="no-results"><i class="fas fa-newspaper" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i><p>No newspapers found matching your criteria.</p></div>`;
+      container.innerHTML = '<div class="no-results"><i class="fas fa-newspaper" aria-hidden="true"></i><p>No newspapers match your search. Try a different name or clear the filters.</p></div>';
       return;
     }
-    
-    // Group by first letter for organized display
+
     const grouped = {};
     filtered.forEach(news => {
-      const firstLetter = news.name.charAt(0).toUpperCase();
-      if (!grouped[firstLetter]) grouped[firstLetter] = [];
-      grouped[firstLetter].push(news);
+      if (!grouped[news.letter]) grouped[news.letter] = [];
+      grouped[news.letter].push(news);
     });
-    
-    // Sort letters
-    const sortedLetters = Object.keys(grouped).sort();
-    
+
     let html = '';
-    sortedLetters.forEach(letter => {
-      html += `<div class="letter-section"><div class="letter-title">${letter}</div></div>`;
-      html += `<div class="newspapers-grid">`;
-      grouped[letter].forEach(news => {
+    Object.keys(grouped).sort().forEach(letter => {
+      const list = grouped[letter];
+      html += `<div class="letter-section" id="letter-${esc(letter)}"><span class="letter-title" aria-hidden="true">${esc(letter)}</span><h2 class="np-sr">Newspapers starting with ${esc(letter)}</h2><span class="letter-meta">${list.length} ${list.length === 1 ? 'paper' : 'papers'}</span></div>`;
+      html += '<div class="newspapers-grid">';
+      list.forEach(news => {
         html += `
-          <div class="news-card">
+          <article class="news-card">
             <div class="news-header">
-              <div class="news-name">${news.name}</div>
-              <div class="news-badge"><i class="fas fa-newspaper"></i></div>
+              <span class="news-badge" aria-hidden="true">${esc(news.letter)}</span>
+              <h3 class="news-name">${esc(news.name)}</h3>
             </div>
-            <div class="news-focus"><i class="fas fa-bullseye"></i> ${news.focus}</div>
-            <div class="news-summary">${news.summary}</div>
-            <a href="${news.link}" target="_blank" rel="noopener noreferrer" class="news-link"><i class="fas fa-external-link-alt"></i> Visit Website →</a>
-          </div>
+            ${news.focus ? `<span class="news-focus"><i class="fas fa-bullseye" aria-hidden="true"></i> ${esc(news.focus)}</span>` : ''}
+            <p class="news-summary">${esc(news.summary)}</p>
+            <a href="${esc(safeUrl(news.link))}" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Visit ${esc(news.name)} website (opens in a new tab)">Visit website <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </article>
         `;
       });
-      html += `</div>`;
+      html += '</div>';
     });
-    
+
     container.innerHTML = html;
   }
 
   // Search input handler
   searchInput.addEventListener('input', (e) => {
     searchQuery = e.target.value;
+    clearBtn.hidden = searchQuery === '';
     renderNewspapers();
+  });
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    searchQuery = '';
+    clearBtn.hidden = true;
+    renderNewspapers();
+    searchInput.focus();
   });
 
   // Dark Mode
