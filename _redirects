@@ -49,10 +49,3 @@
 /pages/terms.html                /pages/legal/terms.html                    301
 /pages/help.html                 /pages/support/help.html                   301
 /pages/report.html                /pages/support/report.html                 301
-
-# ---- Ace Articles (clean URLs). /articles/<slug> is served by functions/articles/[slug].js
-# so social previews and search engines get real metadata. Topic/author/index are static shells.
-/articles                        /pages/articles/index.html                 200
-/articles/                       /pages/articles/index.html                 200
-/articles/topic/*                /pages/articles/topic.html                 200
-/articles/author/*               /pages/articles/author.html                200
