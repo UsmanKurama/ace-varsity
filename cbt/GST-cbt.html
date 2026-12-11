@@ -790,6 +790,7 @@
         }
     </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/core/ads.js" defer></script>
 </head>
 
 <body>
@@ -1524,7 +1525,12 @@
       }
 
       document.getElementById('printFullReportBtn')?.addEventListener('click', () => printFullReport());
+      // Ads (if the visitor allowed them) start only now, on the finished results screen. The exam is over.
+      if (window.AceAds && !examActive) window.AceAds.activate();
       document.getElementById('restartExamBtn')?.addEventListener('click', () => {
+        // If ad scripts were loaded for the results screen, start the next exam from a clean page so no
+        // ad can ever appear during an active exam.
+        if (window.AceAds && window.AceAds.hasLoaded()) { location.reload(); return; }
         stopTimer();
         selectedCourses = [];
         revealCache = {};
