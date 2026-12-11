@@ -15,6 +15,10 @@ body.ar, .ar-scope {
   --ar-line: var(--border-light, #E2E8F0);
   --ar-accent: var(--primary-blue, #1E3A8A);
   --ar-accent-ink: #fff;
+  --ar-accent-hover: #172c6d;
+  --ar-gold-ink: #1F1300;
+  --ar-ghost-ink: var(--primary-blue, #1E3A8A);
+  --ar-ghost-line: var(--primary-blue, #1E3A8A);
   --ar-link: #1E3A8A;
   --ar-gold: var(--primary-gold, #F59E0B);
   --ar-tint: #EEF2FF;
@@ -31,6 +35,9 @@ body.ar, .ar-scope {
   --ar-text: #CBD5E1;
   --ar-muted: #94A3B8;
   --ar-accent: #3B5BC4;
+  --ar-accent-hover: #4a6ad3;
+  --ar-ghost-ink: #F1F5F9;
+  --ar-ghost-line: #475569;
   --ar-link: #93B4F5;
   --ar-tint: #1E2A4A;
   --ar-danger: #FCA5A5;
@@ -38,8 +45,10 @@ body.ar, .ar-scope {
   --ar-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 20px -8px rgb(0 0 0 / .5);
 }
 body.ar main { width: 100%; flex: 1 0 auto; }
-body.ar h1, body.ar h2, body.ar h3, body.ar h4 { color: var(--ar-ink); }
-body.ar a { color: inherit; }
+/* :where() keeps these resets at near-zero specificity so component classes
+   (.ar-btn--primary, .ar-hero h1, .ar-tag:hover …) are never overridden. */
+:where(body.ar) :is(h1, h2, h3, h4) { color: var(--ar-ink); }
+:where(body.ar) a { color: inherit; }
 .ar-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
 .ar-narrow { max-width: 760px; margin-left: auto; margin-right: auto; }
 .ar-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -57,18 +66,18 @@ body.ar.ar-lock { overflow: hidden; }
   transition: background var(--duration-fast, .15s), border-color var(--duration-fast, .15s), transform var(--duration-fast, .15s);
 }
 .ar-btn[disabled], .ar-btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
-.ar-btn--primary { background: var(--ar-accent); color: #fff; }
-.ar-btn--primary:hover:not([disabled]) { background: #172c6d; }
-[data-theme="dark"] .ar-btn--primary:hover:not([disabled]) { background: #4a6ad3; }
-.ar-btn--gold { background: var(--ar-gold); color: #1F1300; }
-.ar-btn--gold:hover:not([disabled]) { background: var(--primary-gold-light, #FBBF24); }
-.ar-btn--ghost { background: transparent; border-color: var(--ar-line); color: var(--ar-ink); }
-.ar-btn--ghost:hover:not([disabled]) { background: var(--ar-tint); }
-.ar-btn--danger { background: #B91C1C; color: #fff; }
-.ar-btn--danger:hover:not([disabled]) { background: #991B1B; }
+/* Colours are set on every state (and on <a> variants) so text stays readable in light and dark. */
+.ar-btn--primary, .ar-btn--primary:visited { background: var(--ar-accent); color: var(--ar-accent-ink); border-color: var(--ar-accent); }
+.ar-btn--primary:hover:not([disabled]), .ar-btn--primary:focus-visible { background: var(--ar-accent-hover); border-color: var(--ar-accent-hover); color: var(--ar-accent-ink); }
+.ar-btn--gold, .ar-btn--gold:visited { background: var(--ar-gold); color: var(--ar-gold-ink); border-color: var(--ar-gold); }
+.ar-btn--gold:hover:not([disabled]), .ar-btn--gold:focus-visible { background: var(--primary-gold-light, #FBBF24); border-color: var(--primary-gold-light, #FBBF24); color: var(--ar-gold-ink); }
+.ar-btn--ghost, .ar-btn--ghost:visited { background: transparent; border-color: var(--ar-ghost-line); color: var(--ar-ghost-ink); }
+.ar-btn--ghost:hover:not([disabled]), .ar-btn--ghost:focus-visible { background: var(--ar-tint); color: var(--ar-ghost-ink); border-color: var(--ar-ghost-line); }
+.ar-btn--danger, .ar-btn--danger:visited { background: #B91C1C; color: #fff; border-color: #B91C1C; }
+.ar-btn--danger:hover:not([disabled]), .ar-btn--danger:focus-visible { background: #991B1B; border-color: #991B1B; color: #fff; }
 .ar-btn--sm { min-height: 36px; padding: .35rem .8rem; font-size: .84rem; }
 .ar-btn--icon { min-width: 44px; padding: .55rem; }
-.ar-btn.is-on { background: var(--ar-tint); border-color: var(--ar-accent); color: var(--ar-link); }
+.ar-btn.ar-btn.is-on { background: var(--ar-tint); border-color: var(--ar-accent); color: var(--ar-link); }
 .ar-field { display: grid; gap: .35rem; margin-bottom: 1rem; font-size: .9rem; }
 .ar-field > span { font-weight: 600; color: var(--ar-ink); }
 .ar-field input, .ar-field select, .ar-field textarea, .ar-input {
@@ -92,7 +101,7 @@ body.ar.ar-lock { overflow: hidden; }
   display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 600;
   background: var(--ar-tint); color: var(--ar-link); text-decoration: none; line-height: 1.5;
 }
-.ar-tag:hover { background: var(--ar-accent); color: #fff; }
+.ar-tag:hover, .ar-tag:focus-visible { background: var(--ar-accent); color: #fff; }
 .ar-stats { display: flex; gap: .9rem; color: var(--ar-muted); font-size: .8rem; }
 .ar-stats i { margin-right: .3rem; font-size: .75rem; }
 .ar-stats:empty { display: none; }
@@ -154,8 +163,10 @@ body.ar.ar-lock { overflow: hidden; }
 .ar-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 1rem var(--font-body); padding: .7rem 0; color: #0F172A; }
 .ar-search:focus-within { box-shadow: 0 0 0 3px var(--primary-gold, #F59E0B), 0 10px 30px -10px rgb(0 0 0 / .45); }
 .ar-hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.2rem; }
-.ar-hero .ar-btn--ghost { color: #fff; border-color: rgb(255 255 255 / .45); }
-.ar-hero .ar-btn--ghost:hover { background: rgb(255 255 255 / .12); }
+.ar-hero .ar-btn--ghost, .ar-hero .ar-btn--ghost:visited { color: #fff; border-color: rgb(255 255 255 / .55); }
+.ar-hero .ar-btn--ghost:hover { background: rgb(255 255 255 / .14); color: #fff; border-color: #fff; }
+.ar-hero .ar-btn--primary { background: var(--primary-gold, #F59E0B); border-color: var(--primary-gold, #F59E0B); color: #1F1300; }
+.ar-hero .ar-btn--primary:hover:not([disabled]) { background: var(--primary-gold-light, #FBBF24); border-color: var(--primary-gold-light, #FBBF24); color: #1F1300; }
 
 .ar-section { padding: clamp(1.6rem, 4vw, 2.6rem) 0; }
 .ar-section--alt { background: var(--ar-surface); border-block: 1px solid var(--ar-line); }
@@ -172,7 +183,7 @@ body.ar.ar-lock { overflow: hidden; }
 .ar-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .ar-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .9rem; border-radius: 999px; border: 1.5px solid var(--ar-line); background: var(--ar-surface); color: var(--ar-ink); font-size: .86rem; font-weight: 600; text-decoration: none; min-height: 36px; cursor: pointer; }
 .ar-chip small { color: var(--ar-muted); font-weight: 500; }
-.ar-chip:hover, .ar-chip.is-active { background: var(--ar-accent); color: #fff; border-color: var(--ar-accent); }
+.ar-chip:hover, .ar-chip.is-active, .ar-chip:focus-visible { background: var(--ar-accent); color: #fff; border-color: var(--ar-accent); }
 .ar-chip:hover small, .ar-chip.is-active small { color: #E2E8F0; }
 .ar-authors { display: grid; gap: .9rem; }
 .ar-author { display: flex; gap: .75rem; align-items: center; text-decoration: none; }
