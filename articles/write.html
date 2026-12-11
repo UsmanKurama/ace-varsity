@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<title>Write an article | Ace Articles</title>
+<meta name="description" content="Write and publish an article on Ace Articles.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://acevarsity.com.ng/articles/write">
+<meta property="og:site_name" content="Ace Varsity">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Write an article | Ace Articles">
+<meta property="og:description" content="Write and publish an article on Ace Articles.">
+<meta property="og:url" content="https://acevarsity.com.ng/articles/write">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Write an article | Ace Articles">
+<meta name="twitter:description" content="Write and publish an article on Ace Articles.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/pages/articles/articles.css">
+<link rel="stylesheet" href="/css/pages/articles/editor.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="ar" data-page="articles">
+<a class="ar-skip" href="#main">Skip to main content</a>
+<div id="nav-bar"></div>
+<main id="main" tabindex="-1">
+
+<div id="edFatal" class="ar-wrap" hidden style="padding-top:2rem"></div>
+<div id="edApp">
+<div class="ed-sticky"><div class="ed-top"><div class="ar-wrap ed-top__in">
+  <div class="ed-top__status"><a href="/articles/dashboard"><i class="fas fa-arrow-left" aria-hidden="true"></i> My articles</a>
+   <span class="ed-save" id="edSaveState" role="status" aria-live="polite"></span></div>
+  <a class="ar-btn ar-btn--ghost ar-btn--sm" id="edLive" href="#" target="_blank" rel="noopener" hidden>View live</a>
+  <button type="button" class="ar-btn ar-btn--ghost ar-btn--sm" id="edPreviewBtn"><i class="fas fa-eye" aria-hidden="true"></i><span> Preview</span></button>
+  <button type="button" class="ar-btn ar-btn--ghost ar-btn--sm" id="edSave">Save draft</button>
+  <button type="button" class="ar-btn ar-btn--ghost ar-btn--sm" id="edUnpublish" hidden>Unpublish</button>
+  <button type="button" class="ar-btn ar-btn--primary ar-btn--sm" id="edPublish"><i class="fas fa-paper-plane" aria-hidden="true"></i> Publish</button>
+</div></div>
+<div class="ed-toolbar" id="edToolbarWrap"><div class="ar-wrap"><div class="ed-toolbar__in" id="edToolbar" role="toolbar" aria-label="Text formatting"></div></div></div></div>
+<div class="ar-wrap ed-page"><div class="ar-narrow">
+ <div class="ed-banner" id="edBanner" hidden></div>
+ <div class="ar-notice ar-notice--bad" id="edRemoved" hidden></div>
+ <p class="ar-help" id="edAutoNote" hidden>Autosave is off for published articles so half-finished edits never go live. Press <strong>Update</strong> to publish your changes (a copy is kept on this device meanwhile).</p>
+ <div id="edEditView">
+  <label class="ar-sr" for="edTitle">Article title</label>
+  <textarea class="ed-title" id="edTitle" rows="1" maxlength="200" placeholder="Title"></textarea>
+  <label class="ar-sr" for="edSubtitle">Subtitle or short description</label>
+  <textarea class="ed-subtitle" id="edSubtitle" rows="1" maxlength="300" placeholder="A short subtitle or description (shown on cards and in search)"></textarea>
+  <div class="ed-cover" id="edCover"></div>
+  <div id="edWrap" style="position:relative">
+   <div class="ed-figbar" id="edFigbar" hidden></div>
+   <div class="ed-surface av-prose" id="edSurface" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article body" data-placeholder="Tell your story…" spellcheck="true"></div>
+  </div>
+  <div class="ed-meta">
+   <div class="ed-tagbox"><label class="ar-field" for="edTagInput" style="margin:0 0 .4rem"><span>Hashtags <small class="ar-help" id="edTagCount">0/5</small></span></label>
+    <div class="ed-tagbox__field" id="edTagField"><input id="edTagInput" type="text" maxlength="40" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="edSuggest" aria-autocomplete="list" aria-describedby="edTagHelp"></div>
+    <div class="ed-suggest" id="edSuggest" role="listbox" aria-label="Existing hashtags" hidden></div>
+    <p class="ar-help" id="edTagHelp">Press Enter after each one. A phrase like “Corporate Law” is kept together as one topic. Pick a suggestion to reuse an existing topic.</p>
+    <p class="ar-error" id="edTagMsg" role="alert"></p></div>
+   <div class="ed-foot"><span><strong id="edWords">0</strong> words</span><span><strong id="edRead">1 min</strong> read</span></div>
+  </div>
+ </div>
+ <div class="ed-preview" id="edPreview" hidden>
+  <div class="ed-preview__bar"><button type="button" class="ar-btn ar-btn--ghost ar-btn--sm" id="edBackBtn"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to editing</button><span class="ar-help">This is how readers will see your article.</span></div>
+  <div class="ar-article" id="edPreviewBody"></div>
+ </div>
+</div></div>
+<input type="file" id="edImgInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<input type="file" id="edCoverInput" accept="image/jpeg,image/png,image/webp" hidden>
+</div>
+</main>
+<div id="footer"></div>
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/articles/core.js"></script>
+<script src="/js/articles/sanitize.js"></script>
+<script src="/js/articles/editor.js"></script>
+</body>
+</html>

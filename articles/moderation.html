@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/images/favicon/site.webmanifest">
+<title>Article moderation | Ace Articles</title>
+<meta name="description" content="Moderate reported articles.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://acevarsity.com.ng/articles/moderation">
+<meta property="og:site_name" content="Ace Varsity">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Article moderation | Ace Articles">
+<meta property="og:description" content="Moderate reported articles.">
+<meta property="og:url" content="https://acevarsity.com.ng/articles/moderation">
+<meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Article moderation | Ace Articles">
+<meta name="twitter:description" content="Moderate reported articles.">
+<meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/pages/articles/articles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="ar" data-page="articles">
+<a class="ar-skip" href="#main">Skip to main content</a>
+<div id="nav-bar"></div>
+<main id="main" tabindex="-1">
+
+<div class="ar-wrap">
+ <div class="ar-pagehead"><h1>Article moderation</h1><p>Review reports, remove prohibited content and curate the homepage.</p></div>
+ <div class="ar-tabs" role="tablist" aria-label="Report status" id="mdTabs"></div>
+ <div class="ar-mine" id="mdList" aria-live="polite"></div>
+ <div class="ar-panel" style="margin-top:2rem"><h3>Curate a published article</h3>
+  <form id="mdCurate" class="ar-field" style="display:grid;gap:.6rem" novalidate>
+   <span>Article link or slug</span><input id="mdSlug" class="ar-input" placeholder="/articles/introduction-to-corporate-law">
+   <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="ar-btn ar-btn--ghost ar-btn--sm" data-a="feature" type="button">Feature</button><button class="ar-btn ar-btn--ghost ar-btn--sm" data-a="unfeature" type="button">Unfeature</button><button class="ar-btn ar-btn--ghost ar-btn--sm" data-a="pick" type="button">Editor’s pick</button><button class="ar-btn ar-btn--ghost ar-btn--sm" data-a="unpick" type="button">Remove pick</button><button class="ar-btn ar-btn--danger ar-btn--sm" data-a="remove" type="button">Remove article</button><button class="ar-btn ar-btn--ghost ar-btn--sm" data-a="restore" type="button">Restore</button></div></form></div>
+</div><div style="height:3rem"></div>
+</main>
+<div id="footer"></div>
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/articles/core.js"></script>
+<script src="/js/articles/moderation.js"></script>
+</body>
+</html>
