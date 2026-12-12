@@ -430,6 +430,8 @@
 
 <script src="/js/core/supabase-config.js"></script>
 <script src="/js/core/auth.js"></script>
+<script src="/js/core/badge.js" defer></script>
+<script src="/js/core/rewards.js" defer></script>
 <script src="/js/core/auth-guard.js"></script>
 <script>
 (function () {
@@ -510,7 +512,9 @@
         const school = [userData.university, userData.level ? userData.level + 'L' : ''].filter(Boolean).join(' · ');
         if (school) { chip.hidden = false; chip.querySelector('span').textContent = school; } else chip.hidden = true;
         const mb = $('membershipBadge');
-        if (userData.is_premium) { mb.className = 'pf-chip gold'; mb.innerHTML = '<i class="fas fa-crown"></i> Premium member'; }
+        // Premium status comes from the database (live expiry), not from the raw is_premium column.
+        if (window.AVBadge && userData.id) AVBadge.isVerified(userData.id).then(function (ok) { if (ok) { mb.className = 'pf-chip gold'; mb.innerHTML = '<i class="fas fa-crown"></i> Verified Premium member'; } });
+        if (userData.id) { var dn = el.displayName; dn.setAttribute('data-av-uid', userData.id); dn.removeAttribute('data-av-done'); }
         $('verifiedBadge').hidden = $('emailVerifiedChip').hidden = !userData.email_verified;
         document.title = name + ' | My Profile | Ace Varsity';
         renderAvatar();
