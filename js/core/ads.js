@@ -368,9 +368,24 @@
     });
   }
 
+  // Runs on EVERY page that includes this file, including pages that never show ads (dashboard, billing, legal...).
+  // If this browser still has the Monetag push worker from before the member upgraded, it is removed as soon as
+  // the server confirms Premium on any page. The Premium check only happens when such a worker really exists.
+  function cleanupAdWorkerIfPremium() {
+    try {
+      if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistrations) return;
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        var has = regs.some(function (reg) { var u = (reg.active || reg.waiting || reg.installing || {}).scriptURL || ''; return /\/sw\.js(\?|$)/.test(u); });
+        if (!has) return;
+        checkEntitlement().then(function (e) { if (e.premium) { removeAdWorkers(); note('Premium: ad push worker removed'); } });
+      }).catch(function () { /* ignore */ });
+    } catch (e) { /* ignore */ }
+  }
+
   function init() {
     var path = norm(location.pathname);
     state.page = resolvePage(path);
+    cleanupAdWorkerIfPremium();
     if (!state.page) { note('no ads on ' + path + ' (excluded or not whitelisted)'); return; }
     if (state.page.def.noAds) { note('legal page: preferences only'); return; }
     watchChanges();
