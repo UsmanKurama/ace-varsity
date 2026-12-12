@@ -1,0 +1,19 @@
+/* ACE POINTS: toasts + navbar chip. Brand: blue #1E3A8A, gold #F59E0B. */
+.av-rw-toasts{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 32px));pointer-events:none}
+@media (max-width:768px){.av-rw-toasts{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+.av-rw-toast{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:#1e3a8a;color:#fff;box-shadow:0 8px 24px rgba(15,23,42,.28);border-left:4px solid #f59e0b;font-family:Inter,system-ui,sans-serif;animation:avRwIn .28s ease-out both;pointer-events:auto}
+.av-rw-toast i{font-size:1.15rem;color:#f59e0b;flex:0 0 auto}
+.av-rw-toast__t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.av-rw-toast__t strong{font-family:Poppins,Inter,sans-serif;font-size:.86rem;letter-spacing:.02em}
+.av-rw-toast__t span{font-size:.78rem;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av-rw-toast--mult{background:linear-gradient(135deg,#1e3a8a,#1d8cf8);border-left-color:#fde68a}
+.av-rw-toast--ach{background:linear-gradient(135deg,#78350f,#b45309);border-left-color:#fde68a}
+.av-rw-toast--adj{background:#475569;border-left-color:#94a3b8}
+.av-rw-toast.is-out{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+@keyframes avRwIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.av-rw-toast{animation:none}.av-rw-toast.is-out{transition:none}}
+.av-ap-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;margin-right:10px;border-radius:999px;background:#fff7e6;border:1px solid #f5d28a;color:#78350f;font:600 .8rem Poppins,Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.av-ap-chip i{color:#f59e0b}.av-ap-chip b{font-weight:700}
+.av-ap-chip:hover,.av-ap-chip:focus-visible{background:#ffefc7;outline:2px solid #f59e0b;outline-offset:2px}
+[data-theme="dark"] .av-ap-chip{background:#3a2a0a;border-color:#7c5a14;color:#fde68a}
+@media (max-width:640px){.av-ap-chip{padding:5px 9px;margin-right:6px}.av-ap-chip b{display:none}}

@@ -1,0 +1,7 @@
+/* Verified (Premium) blue tick. Sized in em so it scales with the name beside it, on desktop and mobile. */
+.av-vbadge{display:inline-flex;align-items:center;vertical-align:-0.18em;margin-left:.28em;width:1.05em;height:1.05em;flex:0 0 auto;line-height:1}
+.av-vbadge svg{display:block;width:100%;height:100%}
+.av-vbadge .vb-seal{fill:#1d8cf8}
+.av-vbadge .vb-check{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.av-vbadge--lg{width:1.25em;height:1.25em}
+@media (forced-colors:active){.av-vbadge .vb-seal{fill:Highlight}.av-vbadge .vb-check{stroke:HighlightText}}
