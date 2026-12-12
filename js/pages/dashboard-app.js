@@ -10,6 +10,7 @@
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function () { t.hidden = true; }, 3200); }
   function safeLink(u) { return typeof u === 'string' && u.charAt(0) === '/' && u.charAt(1) !== '/' ? u : null; }
   function when(iso) { return new Date(iso).toLocaleString('en-NG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); }
+  function newestFirst(a, b) { return (Date.parse(b) || 0) - (Date.parse(a) || 0); }
   function pct(a) { return a.total_questions ? Math.round(a.score / a.total_questions * 100) : 0; }
 
   // ---------- Page chrome ----------
@@ -132,7 +133,7 @@
     if (failed) { box.appendChild(el('div', 'empty', 'Achievements could not be loaded.')); return; }
     if (!list.length) { box.appendChild(el('div', 'empty', 'Complete activities to earn your first achievement.')); return; }
     var ul = el('ul', 'ach list');
-    list.slice(0, 3).forEach(function (r) {
+    list.slice().sort(function (a, b) { return newestFirst(a.earnedAt, b.earnedAt); }).slice(0, 3).forEach(function (r) {
       var a = r.achievement, li = el('li'), em = el('span', 'em');
       var ic = String(a.icon || '');
       if (/^fa[srb]?[ a-z0-9-]*$/.test(ic) && ic.indexOf('fa-') > -1) em.appendChild(el('i', ic.indexOf('fa-solid') > -1 || /^fa[srb] /.test(ic) ? ic : 'fas ' + ic)); else em.textContent = ic || '\u2605';
@@ -237,7 +238,7 @@
     $('markAll').hidden = u === 0;
     var box = $('notifList'); box.textContent = '';
     if (!notifs.length) { var e = el('div', 'empty'); e.appendChild(el('i', 'fas fa-bell')); e.appendChild(el('p', null, 'You are all caught up. New notifications will appear here.')); box.appendChild(e); return; }
-    notifs.slice(0, 3).forEach(function (n) {
+    notifs.slice().sort(function (a, b) { return newestFirst(a.created_at, b.created_at); }).slice(0, 3).forEach(function (n) {
       var own = !!n.user_id, row = el('div', 'notif ' + (own && !n.is_read ? 'unread' : 'read'));
       row.appendChild(el('span', 'dot')); var b = el('div', 'b');
       b.appendChild(el('div', 't', n.title));
