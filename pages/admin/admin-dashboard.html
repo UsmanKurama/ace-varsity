@@ -211,6 +211,27 @@
         .pay-form input, .pay-form select { width:100%; box-sizing:border-box; }
         .pay-status { padding:.1rem .55rem; border-radius:99px; font-size:.78rem; font-weight:600; }
         .pay-status.success { background:#D1FAE5; color:#065F46; } .pay-status.failed { background:#FEE2E2; color:#991B1B; } .pay-status.pending { background:#FEF3C7; color:#92400E; }
+        /* people / admin tools */
+        .ap-h { font-size:1rem; margin:1.25rem 0 .6rem; }
+        .ap-help { font-size:.82rem; color:#556; margin:.4rem 0; }
+        .ap-sub { display:block; font-size:.75rem; color:#667; margin-top:.15rem; font-weight:400; }
+        .ap-name { font-weight:700; }
+        .ap-search { flex:1; min-width:220px; padding:.5rem .6rem; border-radius:6px; border:1px solid rgba(0,0,0,.2); font:inherit; min-height:40px; }
+        .ap-badge { display:inline-block; padding:.1rem .55rem; border-radius:99px; font-size:.75rem; font-weight:600; background:#E5E7EB; color:#374151; }
+        .ap-badge.staff { background:#DBEAFE; color:#1E3A8A; } .ap-badge.good { background:#D1FAE5; color:#065F46; } .ap-badge.bad { background:#FEE2E2; color:#991B1B; }
+        #roleBadge { font-size:.8rem; vertical-align:middle; margin-left:.4rem; }
+        .ap-row-actions { display:flex; flex-wrap:wrap; gap:.35rem; }
+        .file-btn.danger { border-color:#EF4444; color:#EF4444; } .file-btn.danger:hover { background:#EF4444; color:#fff; }
+        .ap-note { padding:.6rem .8rem; border-radius:8px; margin-bottom:.8rem; font-size:.9rem; }
+        .ap-note.ok { background:#D1FAE5; color:#065F46; } .ap-note.err { background:#FEE2E2; color:#991B1B; }
+        .ap-dialog { border:0; border-radius:14px; padding:1.25rem; width:min(460px,92vw); }
+        .ap-dialog::backdrop { background:rgba(0,0,0,.45); }
+        .ap-dialog h3 { margin:0 0 .4rem; }
+        .ap-field { display:block; margin:.7rem 0; font-size:.85rem; font-weight:600; }
+        .ap-field input, .ap-field select, .ap-field textarea { display:block; width:100%; box-sizing:border-box; margin-top:.25rem; padding:.5rem .6rem; border-radius:6px; border:1px solid rgba(0,0,0,.2); font:inherit; font-weight:400; }
+        .ap-field small { display:block; font-weight:400; color:#667; margin-top:.2rem; }
+        .ap-err { color:#B91C1C; font-size:.85rem; min-height:1.1rem; }
+        .ap-actions { display:flex; gap:.6rem; margin-top:.6rem; }
     </style>
 </head>
 
@@ -219,8 +240,8 @@
 
     <main class="admin-container">
         <div class="admin-header">
-            <h1><i class="fas fa-shield-halved"></i> Admin Dashboard</h1>
-            <p>All form submissions across the site, pulled live from Supabase.</p>
+            <h1><i class="fas fa-shield-halved"></i> Admin Dashboard <span id="roleBadge" class="ap-badge staff" hidden></span></h1>
+            <p>Users, points, premium and every form submission across the site, pulled live from Supabase.</p>
             <p><a href="/articles/moderation"><i class="fas fa-newspaper"></i> Ace Articles moderation &amp; reports</a></p>
         </div>
 
@@ -242,6 +263,15 @@
             <button class="refresh-btn" id="refreshBtn"><i class="fas fa-rotate"></i> Refresh</button>
 
             <div class="admin-tabs" id="adminTabs">
+                <button class="admin-tab" data-tab="overview" hidden>
+                    <i class="fas fa-chart-line"></i> Overview
+                </button>
+                <button class="admin-tab" data-tab="users" hidden>
+                    <i class="fas fa-user-gear"></i> Users
+                </button>
+                <button class="admin-tab" data-tab="admins" hidden>
+                    <i class="fas fa-user-shield"></i> Admins
+                </button>
                 <button class="admin-tab" data-tab="team">
                     <i class="fas fa-users"></i> Team <span class="count-badge" id="count-team">–</span>
                 </button>
@@ -268,16 +298,21 @@
                 </button>
             </div>
 
+            <div class="admin-panel" id="panel-overview"></div>
+            <div class="admin-panel" id="panel-users"></div>
+            <div class="admin-panel" id="panel-admins"></div>
+
             <div class="admin-panel" id="panel-payments">
                 <div class="pay-summary" id="paySummary" aria-live="polite"></div>
                 <div class="admin-table-wrap" style="padding:1.25rem;">
-                    <h3 style="margin-top:0;">Manual Premium adjustment</h3>
-                    <p style="font-size:.85rem;color:#556;margin-top:0;">Use this to fix a payment that was charged but not activated, or to remove Premium after a confirmed refund. Every action is recorded with your note.</p>
+                    <h3 style="margin-top:0;">Give free Premium / adjust Premium</h3>
+                    <p style="font-size:.85rem;color:#556;margin-top:0;">Premium given here is a <strong>giveaway or direct contribution</strong>: it is recorded as free and is never counted as a payment or as revenue. You can also remove Premium after a confirmed refund. Every action is recorded with your note.</p>
                     <form class="pay-form" id="payAdjustForm">
                         <div><label for="payAdjEmail">User email</label><input type="email" id="payAdjEmail" required></div>
-                        <div><label for="payAdjAction">Action</label><select id="payAdjAction"><option value="grant">Grant days</option><option value="revoke">Revoke Premium</option></select></div>
+                        <div><label for="payAdjAction">Action</label><select id="payAdjAction"><option value="grant">Give free Premium</option><option value="revoke">Revoke Premium</option></select></div>
+                        <div id="payAdjKindWrap"><label for="payAdjKind">Type</label><select id="payAdjKind"><option value="giveaway">Giveaway</option><option value="direct_contribution">Direct contribution (free)</option></select></div>
                         <div id="payAdjDaysWrap"><label for="payAdjDays">Days (1–365)</label><input type="number" id="payAdjDays" min="1" max="365" value="30"></div>
-                        <div><label for="payAdjNote">Reason / payment reference</label><input type="text" id="payAdjNote" required maxlength="300"></div>
+                        <div><label for="payAdjNote">Reason</label><input type="text" id="payAdjNote" required maxlength="300"></div>
                         <div><button type="submit" class="pay-btn" id="payAdjBtn">Apply</button></div>
                     </form>
                     <div id="payAdjFeedback" role="status" style="margin-top:.6rem;font-size:.9rem;"></div>
@@ -292,6 +327,11 @@
                     <table><thead><tr><th>Date</th><th>User</th><th>Reference</th><th>Amount</th><th>Status</th><th>Method</th><th>Valid until</th></tr></thead><tbody id="payBody"></tbody></table>
                 </div>
                 <div style="text-align:center;margin-top:1rem;"><button type="button" class="pay-btn alt" id="payMore" hidden>Load more</button></div>
+                <h3 style="margin:1.75rem 0 .3rem;">Free Premium given by admins</h3>
+                <p class="ap-help">Giveaways and direct contributions. These are not payments and are not part of the revenue above.</p>
+                <div class="admin-table-wrap" style="overflow-x:auto;">
+                    <table class="admin-table"><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Days</th><th>Reason</th><th>Given by</th></tr></thead><tbody id="freeBody"></tbody></table>
+                </div>
             </div>
 
             <div class="admin-panel" id="panel-team">
@@ -364,6 +404,7 @@
     <script src="/js/core/auth.js"></script>
     <script src="/js/core/badge.js" defer></script>
     <script src="/js/core/rewards.js" defer></script>
+    <script src="/js/pages/admin-people.js"></script>
     <script>
     // ============================================================
     // LOAD COMPONENTS
@@ -403,19 +444,21 @@
 
         document.getElementById('loadingGate').style.display = 'none';
 
-        if (role !== 'admin' && role !== 'moderator') {
+        if (role !== 'super_admin' && role !== 'admin' && role !== 'moderator') {
             document.getElementById('deniedGate').style.display = 'flex';
             return;
         }
 
         document.getElementById('adminContent').style.display = 'block';
-        initAdminDashboard(role);
+        initAdminDashboard(role, userResult.user.id);
     })();
 
     // ============================================================
     // ADMIN DASHBOARD
     // ============================================================
-    function initAdminDashboard(adminRole) {
+    function initAdminDashboard(adminRole, adminUserId) {
+        const isAdminRole = adminRole === 'admin' || adminRole === 'super_admin';
+        window.AdminPeople.init({ role: adminRole, userId: adminUserId });
 
         // Config for each tab: table name, ordering column, columns to
         // render, and the allowed status values (must match each
@@ -893,7 +936,8 @@
             box.innerHTML = '';
             if (error || !data) { box.textContent = 'Could not load the payment summary.'; return; }
             [['Collected', naira(data.r_collected_kobo)], ['Paid', data.r_paid_count], ['Pending', data.r_pending_count],
-             ['Failed', data.r_failed_count], ['Active Premium users', data.r_active_premium]].forEach(([label, value]) => {
+             ['Failed', data.r_failed_count], ['Active Premium users', data.r_active_premium], ['Free Premium given', data.r_free_grants]]
+              .concat(data.r_test_count > 0 ? [['Test payments excluded', data.r_test_count]] : []).forEach(([label, value]) => {
                 const c = document.createElement('div'); c.className = 'pay-card';
                 const b = document.createElement('strong'); b.textContent = value;
                 const sp = document.createElement('span'); sp.textContent = label;
@@ -943,6 +987,7 @@
             const from = payRows.length;
             const { data, error, count } = await supabase.from('payments')
                 .select('reference, amount_kobo, status, channel, created_at, premium_until, profiles(full_name, email)', { count: 'exact' })
+                .eq('is_test', false)
                 .order('created_at', { ascending: false }).range(from, from + PAY_PAGE - 1);
             if (error) {
                 document.getElementById('payBody').innerHTML = '';
@@ -973,6 +1018,26 @@
             document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         }
 
+        async function loadFreePremium() {
+            const tbody = document.getElementById('freeBody');
+            const { data, error } = await supabase.from('premium_admin_log')
+                .select('created_at, days, note, kind, recipient:profiles!premium_admin_log_user_id_fkey(full_name, email), giver:profiles!premium_admin_log_admin_id_fkey(full_name)')
+                .eq('action', 'grant').order('created_at', { ascending: false }).limit(100);
+            tbody.innerHTML = '';
+            if (error || !data || !data.length) {
+                const tr = document.createElement('tr'); tr.className = 'empty-row'; const td = document.createElement('td'); td.colSpan = 6;
+                td.textContent = error ? 'Could not load the free Premium log.' : 'No free Premium has been given yet.'; tr.appendChild(td); tbody.appendChild(tr); return;
+            }
+            data.forEach(r => {
+                const u = Array.isArray(r.recipient) ? r.recipient[0] : r.recipient, g = Array.isArray(r.giver) ? r.giver[0] : r.giver;
+                const cells = [fmtDate(r.created_at), ((u && u.full_name) || '\u2014') + (u && u.email ? ' \u2022 ' + u.email : ''),
+                    r.kind === 'direct_contribution' ? 'Direct contribution' : 'Giveaway', r.days || '\u2014', r.note || '\u2014', (g && g.full_name) || '\u2014'];
+                const tr = document.createElement('tr');
+                cells.forEach((v, i) => { const td = document.createElement('td'); if (i === 4) td.className = 'wrap-cell'; td.textContent = v; tr.appendChild(td); });
+                tbody.appendChild(tr);
+            });
+        }
+
         function initPaymentsTab() {
             document.getElementById('paymentsTabBtn').hidden = false;
             document.getElementById('payStatusFilter').addEventListener('change', renderPayments);
@@ -980,8 +1045,8 @@
             document.getElementById('payMore').addEventListener('click', () => loadPayments(false));
             document.getElementById('payExport').addEventListener('click', exportPaymentsCsv);
             const actionSel = document.getElementById('payAdjAction');
-            actionSel.addEventListener('change', () => { document.getElementById('payAdjDaysWrap').style.display = actionSel.value === 'grant' ? '' : 'none'; });
-            const errText = { note_required: 'Please enter a reason.', user_not_found: 'No user has that email address.', bad_days: 'Days must be between 1 and 365.', 'not allowed': 'Only administrators can do this.' };
+            actionSel.addEventListener('change', () => { const g = actionSel.value === 'grant'; document.getElementById('payAdjDaysWrap').style.display = g ? '' : 'none'; document.getElementById('payAdjKindWrap').style.display = g ? '' : 'none'; });
+            const errText = { note_required: 'Please enter a reason.', user_not_found: 'No user has that email address.', bad_days: 'Days must be between 1 and 365.', bad_kind: 'Choose giveaway or direct contribution.', 'not allowed': 'Only administrators can do this.' };
             document.getElementById('payAdjustForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const fb = document.getElementById('payAdjFeedback'), btn = document.getElementById('payAdjBtn');
@@ -991,18 +1056,19 @@
                 const { data, error } = await supabase.rpc('admin_set_premium', {
                     p_email: email, p_action: action,
                     p_days: action === 'grant' ? parseInt(document.getElementById('payAdjDays').value, 10) : null,
-                    p_note: document.getElementById('payAdjNote').value
+                    p_note: document.getElementById('payAdjNote').value,
+                    p_kind: document.getElementById('payAdjKind').value
                 });
                 btn.disabled = false;
                 if (error) { fb.style.color = '#B91C1C'; fb.textContent = errText[(error.message || '').trim()] || 'Could not apply the change.'; return; }
                 const row = Array.isArray(data) ? data[0] : data;
                 fb.style.color = '#047857';
-                fb.textContent = action === 'grant' ? 'Premium granted' + (row && row.r_premium_until ? ' until ' + fmtDate(row.r_premium_until) : '') + '.' : 'Premium removed.';
+                fb.textContent = action === 'grant' ? 'Free Premium given (not recorded as a payment)' + (row && row.r_premium_until ? ' until ' + fmtDate(row.r_premium_until) : '') + '.' : 'Premium removed.';
                 document.getElementById('payAdjNote').value = '';
-                loadPaymentSummary();
+                loadPaymentSummary(); loadFreePremium();
             });
         }
-        if (adminRole === 'admin') initPaymentsTab();
+        if (isAdminRole) initPaymentsTab();
 
         function switchTab(tabKey) {
             document.querySelectorAll('.admin-tab').forEach(btn => {
@@ -1013,10 +1079,12 @@
             });
             if (!loadedTabs.has(tabKey)) {
                 loadedTabs.add(tabKey);
-                if (tabKey === 'team') {
+                if (window.AdminPeople.handles(tabKey)) {
+                    window.AdminPeople.load(tabKey);
+                } else if (tabKey === 'team') {
                     loadTeamManagement();
                 } else if (tabKey === 'payments') {
-                    loadPaymentSummary(); loadPayments(true);
+                    loadPaymentSummary(); loadPayments(true); loadFreePremium();
                 } else {
                     loadTab(tabKey);
                 }
@@ -1029,16 +1097,19 @@
 
         document.getElementById('refreshBtn').addEventListener('click', () => {
             const activeTab = document.querySelector('.admin-tab.active').dataset.tab;
-            if (activeTab === 'team') { loadTeamManagement(); } else if (activeTab === 'payments') { loadPaymentSummary(); loadPayments(true); } else { loadTab(activeTab); }
+            const reload = key => {
+                if (window.AdminPeople.handles(key)) window.AdminPeople.load(key);
+                else if (key === 'team') loadTeamManagement();
+                else if (key === 'payments') { loadPaymentSummary(); loadPayments(true); loadFreePremium(); }
+                else loadTab(key);
+            };
+            reload(activeTab);
             // Also refresh counts for all tabs already loaded, in the background.
-            loadedTabs.forEach(key => {
-                if (key !== activeTab) { if (key === 'team') { loadTeamManagement(); } else if (key === 'payments') { loadPaymentSummary(); loadPayments(true); } else { loadTab(key); } }
-            });
+            loadedTabs.forEach(key => { if (key !== activeTab) reload(key); });
         });
 
-        // Load the default (first) tab on page load.
-        loadTab('contact');
-        loadedTabs.add('contact');
+        // Admins land on the Overview; moderators (no access to user data) land on Contact Messages.
+        switchTab(isAdminRole ? 'overview' : 'contact');
     }
     </script>
 </body>
