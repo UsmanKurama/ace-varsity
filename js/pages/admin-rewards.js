@@ -193,7 +193,7 @@
       var u = await getCurrentUser();
       if (!u.success || !u.user) { sessionStorage.setItem('redirectAfterLogin', location.pathname); location.href = '/pages/auth/login.html'; return; }
       var p = await getUserProfile(u.user.id);
-      if (!p.success || !p.profile || p.profile.role !== 'admin') { gate.textContent = 'Only administrators can open this page.'; return; }   // display only; the database enforces it
+      if (!p.success || !p.profile || ['admin', 'super_admin'].indexOf(p.profile.role) < 0) { gate.textContent = 'Only administrators can open this page.'; return; }   // display only; the database enforces it
       sb = await AVPremium.sb();
       gate.hidden = true; $('rwaApp').hidden = false;
       $('rwaTabs').addEventListener('click', function (e) {
