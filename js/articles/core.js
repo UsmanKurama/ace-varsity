@@ -138,7 +138,7 @@
     }
     return _role;
   }
-  async function isStaff() { var r = await role(); return r === 'admin' || r === 'moderator'; }
+  async function isStaff() { var r = await role(); return r === 'super_admin' || r === 'admin' || r === 'moderator'; }
   async function rpc(name, args) {
     var c = await sb();
     var r = await c.rpc(name, args || {});
