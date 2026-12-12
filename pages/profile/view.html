@@ -15,35 +15,97 @@
     <link rel="stylesheet" href="/css/components/bottom-nav.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        .view-container { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-        .view-card { background: var(--bg-white); border-radius: var(--radius-xl); border: 1px solid var(--border-light); padding: 2rem; box-shadow: var(--shadow-md); margin-bottom: 1.5rem; }
-        .view-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--soft-blue); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 800; color: var(--primary-blue); margin: 0 auto 1rem; }
-        .view-header { text-align: center; }
-        .view-name { font-size: 1.4rem; margin-bottom: 0.15rem; }
-        .view-username { color: var(--slate-light); font-size: 0.9rem; margin-bottom: 0.5rem; }
-        .view-badges { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
-        .view-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
-        .view-badge.premium { background: rgba(245,158,11,0.15); color: var(--primary-gold); }
-        .view-badge.basic { background: rgba(100,116,139,0.15); color: var(--slate-light); }
-        .view-bio { text-align: justify; text-justify: inter-word; color: var(--text-primary); margin: 0.75rem 0; font-size: 0.95rem; }
-        .view-meta { text-align: center; color: var(--slate-light); font-size: 0.85rem; margin-bottom: 1rem; }
-        .view-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 1.25rem 0; text-align: center; }
-        .view-stat-number { font-size: 1.3rem; font-weight: 800; color: var(--primary-blue); }
-        .view-stat-label { font-size: 0.75rem; color: var(--slate-light); }
-        .view-stat-link { color: inherit; text-decoration: none; border-radius: 10px; padding: .25rem 0; transition: background .15s; }
-        .view-stat-link:hover { background: var(--bg-light); }
-        .view-stat-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-        .follows-you { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(30,58,138,0.1); color: var(--primary-blue); }
-        .follow-btn { width: 100%; padding: 12px; border-radius: var(--radius-full); font-weight: 700; cursor: pointer; border: none; transition: var(--transition); }
-        .follow-btn.follow { background: var(--primary-gold); color: var(--primary-blue); }
-        .follow-btn.unfollow { background: var(--bg-white); color: var(--slate-light); border: 1.5px solid var(--border-light); }
-        .achievements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 0.85rem; }
-        .badge-item { text-align: center; }
-        .badge-icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.4rem; font-size: 1.4rem; background: linear-gradient(135deg, var(--primary-gold), #fbbf24); color: var(--primary-blue); }
-        .badge-icon.locked { background: var(--soft-blue); color: var(--border-light); opacity: 0.5; }
-        .badge-name { font-size: 0.72rem; font-weight: 600; line-height: 1.2; }
-        .section-title { font-size: 1.1rem; margin-bottom: 1rem; }
-        .empty-note { text-align: center; color: var(--slate-light); padding: 2rem; }
+        .view-container { --view-ink: var(--primary-blue); --view-line: var(--border-light); --view-muted: var(--slate-light); --view-shadow: 0 16px 40px -28px rgb(15 23 42 / .4); width: min(100% - 2rem, 940px); margin: 0 auto; padding: clamp(1.25rem, 4vw, 2.75rem) 0 4rem; display: grid; gap: 1.25rem; color: var(--slate); }
+        [data-theme="dark"] .view-container { --view-ink: #E2E8F0; --view-shadow: 0 16px 40px -24px rgb(0 0 0 / .7); }
+        .view-container *:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+        .view-card { min-width: 0; background: var(--bg-white); border: 1px solid var(--view-line); border-radius: 22px; box-shadow: var(--view-shadow); overflow: hidden; }
+        .view-cover { position: relative; height: clamp(145px, 24vw, 220px); overflow: hidden; background: radial-gradient(70% 150% at 92% 5%, rgb(245 158 11 / .72), transparent 56%), radial-gradient(45% 140% at 5% 110%, rgb(96 165 250 / .55), transparent 65%), linear-gradient(125deg, #10275f, #244aa5 58%, #315fc2); }
+        .view-cover::before, .view-cover::after { content: ""; position: absolute; border: 1px solid rgb(255 255 255 / .15); border-radius: 50%; pointer-events: none; }
+        .view-cover::before { width: 360px; height: 360px; right: 7%; top: -250px; box-shadow: 0 0 0 28px rgb(255 255 255 / .035), 0 0 0 58px rgb(255 255 255 / .025); }
+        .view-cover::after { width: 200px; height: 200px; right: 27%; bottom: -155px; }
+        .view-profile-main { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 1.25rem; padding: 0 clamp(1.25rem, 4vw, 2.5rem) 1.5rem; margin-top: -54px; }
+        .view-avatar-wrap { position: relative; z-index: 1; width: 124px; height: 124px; display: grid; place-items: center; border: 5px solid var(--bg-white); border-radius: 50%; background: var(--bg-white); box-shadow: 0 8px 22px rgb(15 23 42 / .18); }
+        .view-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg, #DBEAFE, #BFDBFE); display: flex; align-items: center; justify-content: center; font-size: 2.4rem; font-weight: 800; color: #1E3A8A; }
+        .view-identity { min-width: 0; padding: .5rem 0 .1rem; }
+        .view-name { margin: 0; color: var(--view-ink); font: 700 clamp(1.35rem, 3.5vw, 1.85rem)/1.2 var(--font-heading); overflow-wrap: anywhere; }
+        .view-username { color: var(--view-muted); font-size: .92rem; margin-top: .2rem; }
+        .view-badges { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .45rem; }
+        .view-badge, .follows-you { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .65rem; border-radius: 999px; font-size: .72rem; line-height: 1; font-weight: 700; }
+        .view-badge.premium { background: #FEF3C7; color: #92400E; }
+        .view-badge.basic { background: var(--bg-light); color: var(--view-muted); }
+        [data-theme="dark"] .view-badge.premium { color: #FDE68A; }
+        .follows-you { background: #DBEAFE; color: #1E40AF; }
+        [data-theme="dark"] .follows-you { background: rgb(59 130 246 / .18); color: #BFDBFE; }
+        .view-bio { max-width: 62ch; color: var(--slate); margin: .75rem 0 0; font-size: .94rem; line-height: 1.7; text-align: justify; text-justify: inter-word; overflow-wrap: anywhere; }
+        .view-meta { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+        .view-meta-item { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .65rem; border: 1px solid var(--view-line); border-radius: 10px; background: var(--bg-light); color: var(--view-muted); font-size: .78rem; }
+        .view-meta-item i { color: var(--primary-gold-dark); }
+        .view-actions { display: flex; flex-direction: column; gap: .5rem; width: min(190px, 100%); }
+        .follow-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; width: 100%; padding: .7rem 1rem; border-radius: 13px; font: 700 .88rem var(--font-body); text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s; }
+        .follow-btn:hover { transform: translateY(-1px); }
+        .follow-btn.follow { border: 1px solid var(--primary-gold); background: var(--primary-gold); color: #1B1305; box-shadow: 0 7px 16px -10px rgb(217 119 6 / .9); }
+        .follow-btn.follow:hover { background: var(--primary-gold-light); }
+        .follow-btn.unfollow { border: 1px solid var(--view-line); background: var(--bg-white); color: var(--view-ink); }
+        .follow-btn.unfollow:hover { border-color: var(--primary-gold); }
+        .follow-btn:disabled { opacity: .6; cursor: wait; transform: none; }
+        .view-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--view-line); padding: .9rem clamp(1.25rem, 4vw, 2.5rem); }
+        .view-stat { min-width: 0; display: flex; align-items: center; justify-content: center; gap: .7rem; padding: .55rem .7rem; color: inherit; text-decoration: none; border-right: 1px solid var(--view-line); border-radius: 10px; transition: background .15s; }
+        .view-stat:last-child { border-right: 0; }
+        .view-stat:hover { background: var(--bg-light); }
+        .view-stat-icon { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: #EEF2FF; color: #3152A1; }
+        .view-stat:nth-child(2) .view-stat-icon { background: #FEF3C7; color: #A16207; }
+        .view-stat:nth-child(3) .view-stat-icon { background: #DCFCE7; color: #15803D; }
+        .view-stat:nth-child(4) .view-stat-icon { background: #F3E8FF; color: #7E22CE; }
+        [data-theme="dark"] .view-stat-icon { background: rgb(148 163 184 / .14); color: #BFDBFE; }
+        [data-theme="dark"] .view-stat:nth-child(2) .view-stat-icon { color: #FDE68A; }
+        [data-theme="dark"] .view-stat:nth-child(3) .view-stat-icon { color: #86EFAC; }
+        [data-theme="dark"] .view-stat:nth-child(4) .view-stat-icon { color: #D8B4FE; }
+        .view-stat-copy { display: grid; gap: .08rem; text-align: left; }
+        .view-stat-number { color: var(--view-ink); font-size: 1.08rem; font-weight: 800; line-height: 1.1; }
+        .view-stat-label { color: var(--view-muted); font-size: .72rem; }
+        .view-section { padding: clamp(1.25rem, 3vw, 1.75rem); }
+        .view-section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+        .section-title { display: flex; align-items: center; gap: .6rem; margin: 0; color: var(--view-ink); font: 700 1.12rem var(--font-heading); }
+        .section-title i { color: var(--primary-gold-dark); }
+        .view-section-sub { margin: .3rem 0 0; color: var(--view-muted); font-size: .84rem; }
+        .achievements-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: .75rem; }
+        .badge-item { min-width: 0; display: flex; align-items: center; gap: .75rem; padding: .85rem; border: 1px solid var(--view-line); border-radius: 15px; background: var(--bg-light); text-align: left; transition: transform .16s, border-color .16s, box-shadow .16s; }
+        .badge-item:hover { transform: translateY(-2px); border-color: rgb(245 158 11 / .55); box-shadow: 0 10px 24px -20px rgb(15 23 42 / .55); }
+        .badge-icon { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.15rem; background: linear-gradient(135deg, #FDE68A, #F59E0B); color: #713F12; }
+        .badge-icon.locked { background: var(--bg-white); color: var(--view-muted); border: 1px dashed var(--view-line); opacity: .72; }
+        .badge-copy { min-width: 0; }
+        .badge-name { color: var(--view-ink); font-size: .82rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+        .badge-status { margin-top: .2rem; color: var(--view-muted); font-size: .7rem; }
+        .badge-item.is-earned .badge-status { color: #15803D; }
+        [data-theme="dark"] .badge-item.is-earned .badge-status { color: #86EFAC; }
+        .badge-item.is-locked { opacity: .78; }
+        .view-empty { grid-column: 1 / -1; padding: 1.5rem; border: 1px dashed var(--view-line); border-radius: 14px; color: var(--view-muted); text-align: center; }
+        .view-empty i { display: block; margin-bottom: .55rem; color: var(--primary-gold-dark); font-size: 1.35rem; }
+        .empty-note { text-align: center; color: var(--view-muted); padding: 2.5rem 1.5rem; background: var(--bg-white); border: 1px solid var(--view-line); border-radius: 20px; box-shadow: var(--view-shadow); }
+        .empty-note i { color: var(--primary-gold-dark); }
+        @media (max-width: 680px) {
+            .view-profile-main { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .85rem; margin-top: -44px; padding-bottom: 1.15rem; }
+            .view-avatar-wrap { width: 92px; height: 92px; border-width: 4px; }
+            .view-name { font-size: 1.3rem; }
+            .view-actions { grid-column: 1 / -1; flex-direction: row; width: 100%; }
+            .view-actions .follow-btn { flex: 1; }
+            .view-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; padding: .75rem; }
+            .view-stat { justify-content: flex-start; padding: .65rem; border: 0; }
+            .view-stat:nth-child(odd):not(:last-child) { border-right: 1px solid var(--view-line); }
+            .view-stat-icon { width: 32px; height: 32px; }
+            .view-stat-number { font-size: 1rem; }
+        }
+        @media (max-width: 420px) {
+            .view-container { width: min(100% - 1rem, 940px); padding-top: .75rem; }
+            .view-cover { height: 132px; }
+            .view-profile-main { grid-template-columns: 1fr; justify-items: start; margin-top: -42px; }
+            .view-identity { padding: 0; }
+            .view-actions { grid-column: auto; }
+            .view-meta-item { font-size: .73rem; }
+            .view-section-head { align-items: start; flex-direction: column; }
+            .achievements-grid { grid-template-columns: 1fr 1fr; gap: .5rem; }
+            .badge-item { align-items: flex-start; flex-direction: column; gap: .5rem; padding: .7rem; }
+        }
     </style>
 </head>
 
@@ -127,69 +189,106 @@
         function renderProfile(p, counts, allAchievements, earnedMap) {
             const isOwnProfile = currentUserId === p.id;
             const initial = (p.full_name || p.username || '?').charAt(0).toUpperCase();
-            const context = [p.university, p.faculty].filter(Boolean).join(' • ');
+            const context = [p.university, p.faculty].filter(Boolean);
             const earnedCount = Object.keys(earnedMap).length;
+            const joined = p.created_at ? new Date(p.created_at).toLocaleDateString('en-NG', { month: 'short', year: 'numeric' }) : '';
 
             app.innerHTML = `
-                <div class="view-card">
-                    <div class="view-header">
-                        ${p.avatar_url
-                            ? `<img src="${escapeHtml(p.avatar_url).replace(/"/g, '&quot;')}" class="view-avatar" alt="">`
-                            : `<div class="view-avatar">${initial}</div>`}
-                        <h1 class="view-name"><span data-av-uid="${escapeHtml(p.id)}" data-av-lg>${escapeHtml(p.full_name || 'Ace Varsity Student')}</span></h1>
-                        <div class="view-username">@${escapeHtml(p.username)}</div>
-                        <div class="view-badges">
-                            <span class="view-badge basic" id="vbChip"><i class="fas fa-user"></i> Basic</span>
-                            ${followsMe ? '<span class="follows-you">Follows you</span>' : ''}
+                <section class="view-card view-profile-card" aria-label="Student profile">
+                    <div class="view-cover" aria-hidden="true"></div>
+                    <div class="view-profile-main">
+                        <div class="view-avatar-wrap">
+                            ${p.avatar_url
+                                ? `<img src="${escapeHtml(p.avatar_url).replace(/"/g, '&quot;')}" class="view-avatar" alt="">`
+                                : `<div class="view-avatar" aria-hidden="true">${escapeHtml(initial)}</div>`}
                         </div>
-                        ${p.bio ? `<p class="view-bio"></p>` : ''}
-                        ${context ? `<p class="view-meta"></p>` : ''}
+                        <div class="view-identity">
+                            <div class="view-badges">
+                                <span class="view-badge basic" id="vbChip"><i class="fas fa-user" aria-hidden="true"></i> Basic</span>
+                                ${followsMe ? '<span class="follows-you"><i class="fas fa-user-check" aria-hidden="true"></i> Follows you</span>' : ''}
+                            </div>
+                            <h1 class="view-name"><span data-av-uid="${escapeHtml(p.id)}" data-av-lg>${escapeHtml(p.full_name || 'Ace Varsity Student')}</span></h1>
+                            <div class="view-username">@${escapeHtml(p.username)}</div>
+                            ${p.bio ? `<p class="view-bio"></p>` : ''}
+                            ${context.length || joined ? `<div class="view-meta">${context.map(() => '<span class="view-meta-item"></span>').join('')}${joined ? '<span class="view-meta-item"><i class="fas fa-calendar-days" aria-hidden="true"></i><span></span></span>' : ''}</div>` : ''}
+                        </div>
+                        <div class="view-actions">
+                            ${isOwnProfile
+                                ? `<a href="/pages/auth/profile.html" class="follow-btn unfollow"><i class="fas fa-pen" aria-hidden="true"></i> Edit profile</a><a href="/pages/profile/find-students.html" class="follow-btn follow"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> Find students</a>`
+                                : currentUserId
+                                    ? `<button class="follow-btn ${isFollowing ? 'unfollow' : 'follow'}" id="followBtn" type="button" aria-pressed="${isFollowing}">
+                                         <i class="fas ${isFollowing ? 'fa-user-check' : 'fa-user-plus'}" aria-hidden="true"></i> ${isFollowing ? 'Following' : 'Follow'}
+                                       </button>`
+                                    : `<a href="/pages/auth/login.html" class="follow-btn follow"><i class="fas fa-user-plus" aria-hidden="true"></i> Log in to follow</a>`
+                            }
+                        </div>
                     </div>
 
-                    <div class="view-stats">
-                        <a class="view-stat-link" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=followers" aria-label="${counts.followers_count} followers. View list"><div class="view-stat-number">${counts.followers_count}</div><div class="view-stat-label">Followers</div></a>
-                        <a class="view-stat-link" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=following" aria-label="${counts.following_count} following. View list"><div class="view-stat-number">${counts.following_count}</div><div class="view-stat-label">Following</div></a>
-                        ${isOwnProfile ? '<div><div class="view-stat-number" id="viewAcePoints">&ndash;</div><div class="view-stat-label">Ace Points</div></div>' : ''}
-                        <div><div class="view-stat-number">${earnedCount}/${allAchievements.length}</div><div class="view-stat-label">Badges</div></div>
+                    <div class="view-stats" aria-label="Profile statistics">
+                        <a class="view-stat" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=followers" aria-label="${counts.followers_count} followers. View list"><span class="view-stat-icon"><i class="fas fa-user-group" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${counts.followers_count}</span><span class="view-stat-label">Followers</span></span></a>
+                        <a class="view-stat" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=following" aria-label="${counts.following_count} following. View list"><span class="view-stat-icon"><i class="fas fa-user-plus" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${counts.following_count}</span><span class="view-stat-label">Following</span></span></a>
+                        ${isOwnProfile ? '<div class="view-stat"><span class="view-stat-icon"><i class="fas fa-coins" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number" id="viewAcePoints">&ndash;</span><span class="view-stat-label">Ace Points</span></span></div>' : ''}
+                        <div class="view-stat"><span class="view-stat-icon"><i class="fas fa-medal" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${earnedCount}</span><span class="view-stat-label">Badges earned</span></span></div>
                     </div>
+                </section>
 
-                    ${isOwnProfile
-                        ? `<a href="/pages/auth/profile.html" class="follow-btn unfollow" style="display:block;text-align:center;text-decoration:none;"><i class="fas fa-pen"></i> Edit Your Profile</a><a href="/pages/profile/find-students.html" class="follow-btn follow" style="display:block;text-align:center;text-decoration:none;margin-top:.6rem;"><i class="fas fa-magnifying-glass"></i> Find Students</a>`
-                        : currentUserId
-                            ? `<button class="follow-btn ${isFollowing ? 'unfollow' : 'follow'}" id="followBtn">
-                                 <i class="fas ${isFollowing ? 'fa-user-check' : 'fa-user-plus'}"></i> ${isFollowing ? 'Following' : 'Follow'}
-                               </button>`
-                            : `<a href="/pages/auth/login.html" class="follow-btn follow" style="display:block;text-align:center;text-decoration:none;"><i class="fas fa-user-plus"></i> Log In to Follow</a>`
-                    }
-                </div>
-
-                <div class="view-card">
-                    <h2 class="section-title"><i class="fas fa-medal"></i> Achievements (${earnedCount}/${allAchievements.length})</h2>
+                <section class="view-card view-section" aria-labelledby="achievementTitle">
+                    <div class="view-section-head">
+                        <div><h2 class="section-title" id="achievementTitle"><i class="fas fa-medal" aria-hidden="true"></i> Achievement collection</h2>
+                        <p class="view-section-sub">${earnedCount} earned · ${Math.max(0, allAchievements.length - earnedCount)} to unlock</p></div>
+                    </div>
                     <div class="achievements-grid" id="achievementsGrid"></div>
-                </div>
+                </section>
             `;
 
             // Bio/meta text set via textContent — never innerHTML — since
             // it's user-authored content.
             if (p.bio) app.querySelector('.view-bio').textContent = p.bio;
-            if (context) app.querySelector('.view-meta').textContent = context;
+            context.forEach((value, index) => {
+                const item = app.querySelectorAll('.view-meta-item')[index];
+                const icon = document.createElement('i');
+                icon.className = index === 0 ? 'fas fa-building-columns' : 'fas fa-graduation-cap';
+                icon.setAttribute('aria-hidden', 'true');
+                const label = document.createElement('span');
+                label.textContent = value;
+                item.append(icon, label);
+            });
+            if (joined) app.querySelector('.view-meta-item:last-child span').textContent = 'Member since ' + joined;
 
             const grid = document.getElementById('achievementsGrid');
             allAchievements.forEach(a => {
-                const isEarned = Object.prototype.hasOwnProperty.call(earnedMap, a.id);
+                const earnedAt = earnedMap[a.id];
+                const isEarned = !!earnedAt;
                 const item = document.createElement('div');
-                item.className = 'badge-item';
+                item.className = 'badge-item ' + (isEarned ? 'is-earned' : 'is-locked');
                 item.title = isEarned ? a.description : `Locked — ${a.description}`;
                 const icon = document.createElement('div');
                 icon.className = 'badge-icon' + (isEarned ? '' : ' locked');
-                icon.innerHTML = `<i class="fas ${a.icon}"></i>`;
+                const iconClass = String(a.icon || '').trim();
+                if (/^fa-[a-z0-9-]+$/.test(iconClass) || /^(?:fa[srb]|fa-solid|fa-regular|fa-brands)\s+fa-[a-z0-9-]+(?:\s+fa-[a-z0-9-]+)*$/.test(iconClass)) {
+                    const i = document.createElement('i');
+                    i.className = /^fa-/.test(iconClass) ? 'fas ' + iconClass : iconClass;
+                    i.setAttribute('aria-hidden', 'true');
+                    icon.appendChild(i);
+                } else icon.textContent = iconClass || '★';
+                const copy = document.createElement('div');
+                copy.className = 'badge-copy';
                 const name = document.createElement('div');
                 name.className = 'badge-name';
                 name.textContent = a.name;
-                item.appendChild(icon);
-                item.appendChild(name);
+                const status = document.createElement('div');
+                status.className = 'badge-status';
+                status.textContent = isEarned ? 'Earned ' + new Date(earnedAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Not earned yet';
+                copy.append(name, status);
+                item.append(icon, copy);
                 grid.appendChild(item);
             });
+            if (!allAchievements.length) {
+                const empty = document.createElement('div');
+                empty.className = 'view-empty';
+                empty.innerHTML = '<i class="fas fa-award" aria-hidden="true"></i>No badges are available yet.';
+                grid.appendChild(empty);
+            }
 
             document.getElementById('followBtn')?.addEventListener('click', toggleFollow);
 
@@ -220,18 +319,33 @@
                 const { data, error } = await supabase.rpc('rewards_user_achievements_public', { p_user: userId });
                 if (error || !data || !data.length) return;
                 const card = document.createElement('div');
-                card.className = 'view-card';
-                card.innerHTML = '<h2 class="section-title"><i class="fas fa-trophy"></i> Ace Achievements (' + data.length + ')</h2><div class="achievements-grid"></div>';
-                const grid = card.querySelector('.achievements-grid');
+                card.className = 'view-card view-section';
+                const head = document.createElement('div');
+                head.className = 'view-section-head';
+                const heading = document.createElement('h2');
+                heading.className = 'section-title';
+                const headingIcon = document.createElement('i');
+                headingIcon.className = 'fas fa-trophy';
+                headingIcon.setAttribute('aria-hidden', 'true');
+                heading.append(headingIcon, document.createTextNode(' Ace achievements'));
+                const subtitle = document.createElement('p');
+                subtitle.className = 'view-section-sub';
+                subtitle.textContent = data.length + ' earned';
+                head.append(heading, subtitle);
+                const grid = document.createElement('div');
+                grid.className = 'achievements-grid';
+                card.append(head, grid);
                 data.forEach(a => {
-                    const item = document.createElement('div'); item.className = 'badge-item'; item.title = a.name;
+                    const item = document.createElement('div'); item.className = 'badge-item is-earned'; item.title = a.name;
                     const icon = document.createElement('div'); icon.className = 'badge-icon';
                     const i = document.createElement('i'); i.className = /^fas? fa-[a-z0-9-]+$/.test(a.icon || '') ? a.icon : 'fas fa-trophy'; icon.appendChild(i);
+                    const copy = document.createElement('div'); copy.className = 'badge-copy';
                     const nm = document.createElement('div'); nm.className = 'badge-name'; nm.textContent = a.name;
-                    item.appendChild(icon); item.appendChild(nm); grid.appendChild(item);
+                    const status = document.createElement('div'); status.className = 'badge-status'; status.textContent = 'Earned';
+                    copy.append(nm, status); item.append(icon, copy); grid.appendChild(item);
                 });
                 app.appendChild(card);
-            } catch (e) { /* optional section */ }
+            } catch (e) { console.error('Could not load Ace achievements:', e); }
         }
 
         function escapeHtml(str) {
