@@ -31,7 +31,7 @@
     AA.mountChrome();
     var u = await AA.user(); if (!u) { location.href = AA.loginUrl(); return; }
     if (!(await AA.isStaff())) { $('mdList').innerHTML = AA.emptyHTML('fa-lock', 'Staff only', 'You do not have access to moderation.', '<a class="ar-btn ar-btn--primary" href="/articles">Back to articles</a>'); $('mdCurate').hidden = true; return; }
-    ADMIN = (await AA.role()) === 'admin';
+    var _r = await AA.role(); ADMIN = _r === 'admin' || _r === 'super_admin';
     $('mdTabs').innerHTML = [['open', 'Open'], ['actioned', 'Actioned'], ['dismissed', 'Dismissed'], ['all', 'All']].map(function (t, i) { return '<button type="button" role="tab" data-s="' + t[0] + '" aria-selected="' + (i === 0) + '">' + t[1] + '</button>'; }).join('');
     $('mdTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (!b) return; status = b.dataset.s; $('mdTabs').querySelectorAll('[role=tab]').forEach(function (t) { t.setAttribute('aria-selected', String(t === b)); }); load(); });
     $('mdList').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) moderate(b.dataset.a, b.dataset.id, b.dataset.rep); });
