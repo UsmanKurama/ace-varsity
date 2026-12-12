@@ -306,7 +306,7 @@
   }
   function metaHTML(r) {
     return '<div class="ar-meta">' + avatarHTML(r, 24) +
-      '<a class="ar-meta__author" href="' + esc(authorUrl(r)) + '">' + esc(r.author_name || 'Ace Varsity writer') + '</a>' +
+      '<a class="ar-meta__author" href="' + esc(authorUrl(r)) + '"' + (r.author_id ? ' data-av-uid="' + esc(r.author_id) + '"' : (r.author_username ? ' data-av-user="' + esc(r.author_username) + '"' : '')) + '>' + esc(r.author_name || 'Ace Varsity writer') + '</a>' +
       '<span class="ar-dot" aria-hidden="true">·</span><time datetime="' + esc(r.published_at || '') + '">' + esc(fmtDate(r.published_at)) + '</time>' +
       '<span class="ar-dot" aria-hidden="true">·</span><span>' + (r.reading_minutes || 1) + ' min read</span></div>';
   }
