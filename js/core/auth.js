@@ -117,6 +117,9 @@ async function signIn(email, password) {
       if (error.message.includes('Invalid login credentials')) {
         throw new Error('Invalid email or password. Please check and try again.');
       }
+      if (/banned/i.test(error.message)) {
+        throw new Error('This account has been suspended for breaking the Ace Varsity policies. Please contact support if you think this is a mistake.');
+      }
       if (error.message.includes('Email not confirmed')) {
         throw new Error('Please confirm your email address before signing in.');
       }
