@@ -65,7 +65,7 @@
     AA.setMeta({ title: p.name + ' — articles on Ace Articles | Ace Varsity', description: (p.bio || p.name + ' writes on Ace Articles.').slice(0, 160), url: url });
     AA.setJsonLd({ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: p.name, url: url, description: p.bio || undefined, image: AA.safeUrl(p.avatar) || undefined } });
     $('arListHead').innerHTML = '<div class="ar-authorbox" style="margin-top:.5rem">' + AA.avatarHTML({ author_name: p.name, author_avatar: p.avatar }, 72) +
-      '<div style="flex:1;min-width:0"><h1 style="font-size:1.6rem;margin:0 0 .3rem">' + esc(p.name || 'Ace Varsity writer') + '</h1>' +
+      '<div style="flex:1;min-width:0"><h1 style="font-size:1.6rem;margin:0 0 .3rem"><span data-av-uid="' + esc(p.id) + '" data-av-lg>' + esc(p.name || 'Ace Varsity writer') + '</span></h1>' +
       (p.bio ? '<p>' + esc(p.bio) + '</p>' : '') + ((p.university || p.department) ? '<p class="ar-help">' + esc([p.department, p.university].filter(Boolean).join(' · ')) + '</p>' : '') +
       '<div class="ar-stats" style="margin-bottom:.8rem"><span><strong id="arFol">' + p.followers + '</strong> followers</span><span><strong>' + p.article_count + '</strong> articles</span><span><strong>' + AA.compact(p.total_views) + '</strong> total views</span></div>' +
       (me && me.id === p.id ? '<a class="ar-btn ar-btn--ghost ar-btn--sm" href="/articles/dashboard">Manage my articles</a>' : '<button type="button" class="ar-btn ar-btn--primary ar-btn--sm" id="arFollow" aria-pressed="false">Follow</button>') + '</div></div>';
