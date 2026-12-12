@@ -38,7 +38,15 @@
     body.appendChild(el('h3', null, a.name || 'Achievement'));
     if (a.description) body.appendChild(el('p', 'ach-desc', a.description));
     var foot = el('div', 'ach-foot');
-    if (a.xp_reward) foot.appendChild(el('span', 'ach-xp', '+' + a.xp_reward + ' XP'));
+    if (a.points_reward) foot.appendChild(el('span', 'ach-xp', '+' + a.points_reward + ' AP'));
+    else if (a.xp_reward) foot.appendChild(el('span', 'ach-xp', '+' + a.xp_reward + ' XP'));
+    // progress toward a locked Ace achievement (the server computes it; this only draws it)
+    if (!earned && a.threshold) {
+      var cur = Math.min(Number(a.progress) || 0, Number(a.threshold)), pct = Math.round((cur / Number(a.threshold)) * 100);
+      var bar = el('div', 'ach-prog'); bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', String(a.threshold)); bar.setAttribute('aria-valuenow', String(cur)); bar.setAttribute('aria-label', a.name + ' progress');
+      var fill = el('span', 'ach-prog-fill'); fill.style.width = pct + '%'; bar.appendChild(fill); body.appendChild(bar);
+      body.appendChild(el('div', 'ach-prog-txt', cur.toLocaleString('en-NG') + ' / ' + Number(a.threshold).toLocaleString('en-NG')));
+    }
     foot.appendChild(el('span', 'ach-status', earned ? 'Earned ' + dateText(item.earnedAt) : 'Locked'));
     body.appendChild(foot);
     li.appendChild(medal); li.appendChild(body);
@@ -82,7 +90,8 @@
 
   function summary(profile) {
     var earned = all.filter(function (i) { return i.earnedAt; });
-    var total = all.length, xp = earned.reduce(function (s, i) { return s + (Number(i.a.xp_reward) || 0); }, 0);
+    var total = all.length, xp = earned.reduce(function (s, i) { return s + (Number(i.a.xp_reward) || 0); }, 0),
+        ap = earned.reduce(function (s, i) { return s + (Number(i.a.points_reward) || 0); }, 0);
 
     $('ringNum').textContent = earned.length;
     $('ringSub').textContent = total ? 'of ' + total : 'earned';
@@ -91,7 +100,8 @@
     $('ringFill').style.strokeDashoffset = String(RING_LEN * (1 - frac));
 
     var meta = $('heroMeta'); meta.textContent = '';
-    meta.appendChild(chip('fas fa-bolt', xp.toLocaleString('en-NG') + ' XP from achievements'));
+    meta.appendChild(chip('fas fa-coins', ap.toLocaleString('en-NG') + ' Ace Points from achievements'));
+    if (xp) meta.appendChild(chip('fas fa-bolt', xp.toLocaleString('en-NG') + ' XP'));
     var streak = profile && Number.isInteger(profile.current_streak) ? profile.current_streak : null;
     if (streak !== null) {
       var last = profile.last_activity_date, today = new Date().toISOString().slice(0, 10);
@@ -123,16 +133,20 @@
       var safe = function (p) { return Promise.resolve(p).catch(function (e) { return { error: e }; }); };
       var res = await Promise.all([
         safe(sb.from('achievements').select('*')),
+        safe(sb.rpc('rewards_my_achievements')),
         safe(sb.from('user_achievements').select('achievement_id, earned_at').eq('user_id', user.id)),
         safe(getUserProfile(user.id))
       ]);
-      if (res[0].error || res[1].error) throw (res[0].error || res[1].error);
+      if (res[0].error || res[2].error) throw (res[0].error || res[2].error);
 
       var earnedMap = {};
-      (res[1].data || []).forEach(function (r) { earnedMap[r.achievement_id] = r.earned_at; });
-      all = (res[0].data || []).map(function (a) { return { a: a, earnedAt: earnedMap[a.id] || null }; });
+      (res[2].data || []).forEach(function (r) { earnedMap[r.achievement_id] = r.earned_at; });
+      // Ace achievements (new engine, with progress) first, then the classic XP achievements.
+      var ace = (res[1].data || []).map(function (a) { return { a: a, earnedAt: a.unlocked_at || null }; });
+      var classic = (res[0].data || []).map(function (a) { a.category = 'classic'; return { a: a, earnedAt: earnedMap[a.id] || null }; });
+      all = ace.concat(classic);
 
-      summary(res[2] && res[2].success ? res[2].profile : null);
+      summary(res[3] && res[3].success ? res[3].profile : null);
       $('toolbar').hidden = false; $('cta').hidden = false;
       wireTabs(); render();
     } catch (err) {
