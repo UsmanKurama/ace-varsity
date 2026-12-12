@@ -273,6 +273,7 @@
         if (res.error) throw res.error;
         cache.push(fromRow(res.data));
         done('Saved “' + name + '” to your account — GPA ' + f2(r.gpa));
+        if (window.AVRewards) window.AVRewards.track('use_cgpa_calculator', { refType: 'tool', refId: 'cgpa' });   // server decides if/what it pays
       }).catch(fail);
       return;
     }
