@@ -7,6 +7,7 @@
   const navMenu = $('navMenu');
   const navOverlay = $('navOverlay');
   const searchToggle = $('searchToggle');
+  const mobileSearchToggle = $('mobileSearchToggle');
   const navSearch = $('navSearch');
   const searchClose = $('searchClose');
   const themeToggle = $('themeToggle');
@@ -215,6 +216,7 @@
     if (globalSearch) globalSearch.value = '';
     if (searchResults) searchResults.innerHTML = '';
     if (searchSpin) searchSpin.hidden = true;
+    document.querySelectorAll('.navbar .search-toggle').forEach((toggle) => toggle.setAttribute('aria-expanded', 'false'));
     seq++; active = -1; lastQuery = '';
   }
 
@@ -222,7 +224,7 @@
     if (menuOpen) setMenu(false);
     searchOpen = true;
     navSearch?.classList.add('active');
-    searchToggle?.setAttribute('aria-expanded', 'true');
+    document.querySelectorAll('.navbar .search-toggle').forEach((toggle) => toggle.setAttribute('aria-expanded', 'true'));
     globalSearch?.setAttribute('aria-expanded', 'true');
     loadEngine().then(renderIdle).catch(() => { searchResults.innerHTML = '<div class="search-empty">Search is unavailable right now. Please try again.</div>'; });
     setTimeout(() => globalSearch?.focus(), 50);
@@ -230,6 +232,10 @@
   window.AVOpenSearch = openSearch;
 
   searchToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (searchOpen) closeSearch(); else openSearch();
+  });
+  mobileSearchToggle?.addEventListener('click', (e) => {
     e.stopPropagation();
     if (searchOpen) closeSearch(); else openSearch();
   });

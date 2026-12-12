@@ -267,6 +267,7 @@ body.dark-mode .navbar .logo-img {
 
 /* ---------- Actions ---------- */
 .nav-actions { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+.mobile-search-toggle { display: none; }
 
 .action-btn {
   display: inline-flex;
@@ -490,6 +491,16 @@ body.dark-mode .navbar .logo-img {
 @media (max-width: 1024px) {
   .nav-container { padding: 0 var(--space-md, 1rem); }
   .mobile-toggle { display: flex; }
+  .action-btn.mobile-search-toggle {
+    display: inline-flex;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    margin-left: auto;
+    padding: 0;
+    border-radius: var(--radius-full, 9999px);
+  }
   .navbar .brand-status-badge { display: inline-flex; }
 
   .nav-overlay {
