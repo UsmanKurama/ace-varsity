@@ -3,7 +3,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return AVPremium.esc(s); };
-  var sb, user, profile = null, attempts = [], notifs = [], premium = null;
+  var sb, user, profile = null, attempts = [], notifs = [], premium = null, rewardsSummary = null;
   var views = [], viewsCount = null, saved = [], savedCount = null, goals = [];
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -87,7 +87,7 @@
     setStat('stExams', attempts.length, 'Exams completed');
     setStat('stAvg', avg === null ? '\u2014' : avg + '%', 'Average score');
     setStat('stStreak', streak === null ? '\u2014' : streak, profile && profile.longest_streak ? 'Day streak \u2022 best ' + profile.longest_streak : 'Day streak');
-    setStat('stXp', profile && Number.isInteger(profile.xp_points) ? profile.xp_points.toLocaleString('en-NG') : '\u2014', 'XP points');
+    setStat('stXp', rewardsSummary ? Number(rewardsSummary.available || 0).toLocaleString('en-NG') : '\u2014', 'Ace Points');
     setStat('stRank', rank ? '#' + rank.my_rank : '\u2014', rank ? 'of ' + rank.total_ranked + ' ranked' : 'Complete an exam to be ranked');
     setStat('stAch', achEarned === null ? '\u2014' : achEarned, achTotal ? 'of ' + achTotal + ' achievements' : 'Achievements');
   }
@@ -135,7 +135,7 @@
       var a = r.achievements || {}, li = el('li'), em = el('span', 'em');
       var ic = String(a.icon || '');
       if (/^fa[srb]?[ a-z0-9-]*$/.test(ic) && ic.indexOf('fa-') > -1) em.appendChild(el('i', ic.indexOf('fa-solid') > -1 || /^fa[srb] /.test(ic) ? ic : 'fas ' + ic)); else em.textContent = ic || '\u2605';
-      var g = el('div'); g.appendChild(el('b', null, a.name || 'Achievement')); g.appendChild(el('div', null, AVPremium.dateText(r.earned_at) + (a.xp_reward ? ' \u2022 +' + a.xp_reward + ' XP' : '')));
+      var g = el('div'); g.appendChild(el('b', null, a.name || 'Achievement')); g.appendChild(el('div', null, AVPremium.dateText(r.earned_at) + ((a.points_reward || a.xp_reward) ? ' \u2022 +' + (a.points_reward || a.xp_reward) + ' AP' : '')));
       g.lastChild.style.cssText = 'font-size:.8rem;color:var(--slate-light)'; li.appendChild(em); li.appendChild(g); ul.appendChild(li);
     });
     box.appendChild(ul);
@@ -270,13 +270,14 @@
       safe(getUserProfile(user.id)),
       safe(sb.from('cbt_attempts').select('id, subject, score, total_questions, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(500)),
       safe(sb.rpc('get_my_cbt_rank').maybeSingle()),
-      safe(sb.from('user_achievements').select('earned_at, achievements(name, icon, xp_reward)', { count: 'exact' }).eq('user_id', user.id).order('earned_at', { ascending: false }).limit(4)),
+      safe(sb.from('user_achievements').select('earned_at, achievements(name, icon, xp_reward, points_reward)', { count: 'exact' }).eq('user_id', user.id).order('earned_at', { ascending: false }).limit(4)),
       safe(sb.from('achievements').select('id', { count: 'exact', head: true })),
       safe(sb.from('notifications').select('id, user_id, title, body, link_url, is_read, created_at').order('created_at', { ascending: false }).limit(30)),
       safe(AVPremium.getStatus()),
       safe(sb.from('resource_views').select('url, title, course_code, kind, last_viewed_at', { count: 'exact' }).eq('user_id', user.id).order('last_viewed_at', { ascending: false }).limit(4)),
       safe(sb.from('saved_resources').select('id, url, title, course_code, kind, created_at', { count: 'exact' }).eq('user_id', user.id).order('created_at', { ascending: false }).limit(8)),
-      safe(sb.from('study_goals').select('id, title, target_date, is_done, created_at').eq('user_id', user.id).order('is_done', { ascending: true }).order('created_at', { ascending: false }).limit(50))
+      safe(sb.from('study_goals').select('id, title, target_date, is_done, created_at').eq('user_id', user.id).order('is_done', { ascending: true }).order('created_at', { ascending: false }).limit(50)),
+      safe(sb.rpc('rewards_my_summary'))
     ]);
     profile = res[0] && res[0].success ? res[0].profile : null;
     attempts = res[1].error ? [] : (res[1].data || []);
@@ -288,6 +289,7 @@
     views = res[7].error ? [] : (res[7].data || []); viewsCount = res[7].error ? null : (res[7].count != null ? res[7].count : views.length);
     saved = res[8].error ? [] : (res[8].data || []); savedCount = res[8].error ? null : (res[8].count != null ? res[8].count : saved.length);
     goals = res[9].error ? [] : (res[9].data || []);
+    rewardsSummary = res[10].error || !res[10].data ? null : res[10].data;
     if (!profile || res[1].error) $('loadErr').hidden = false;
     renderWelcome(); renderStats(rank, achTotal, achEarned);
     renderAttempts(); renderInsights(); renderAchievements(ua.error ? null : ua.data); renderNotifs();

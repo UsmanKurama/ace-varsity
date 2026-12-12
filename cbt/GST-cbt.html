@@ -788,12 +788,12 @@
 
       const earned = window.__newlyEarnedAchievements || [];
       window.__newlyEarnedAchievements = null;
-      const totalXp = earned.reduce((sum, a) => sum + (a.xp_awarded || 0), 0);
+      const totalPoints = earned.reduce((sum, a) => sum + (a.points_awarded || a.xp_awarded || 0), 0);
       const achievementBannerHtml = earned.length > 0 ? `
         <div class="result-card achv-card">
           <h2><i class="fas fa-trophy" aria-hidden="true"></i> ${earned.length} new achievement${earned.length > 1 ? 's' : ''} unlocked!</h2>
           <div id="achievementUnlockList" class="achv-list"></div>
-          <p class="achv-xp">+${totalXp} XP</p>
+          <p class="achv-xp">+${totalPoints} AP</p>
           <a href="/pages/auth/dashboard.html" class="btn-outline"><i class="fas fa-medal" aria-hidden="true"></i> Go to your dashboard</a>
         </div>
       ` : '';

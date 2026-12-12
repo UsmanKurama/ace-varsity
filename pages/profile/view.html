@@ -104,7 +104,7 @@
 
                 const [followCountsRes, achievementsRes, userAchievementsRes, followCheckRes, followsMeRes] = await Promise.all([
                     supabase.rpc('get_follow_counts', { p_user_id: profile.id }).single(),
-                    supabase.from('achievements').select('id, key, name, description, icon, xp_reward').order('sort_order'),
+                    supabase.from('achievements').select('id, key, name, description, icon, xp_reward, points_reward').order('sort_order'),
                     supabase.from('user_achievements').select('achievement_id, earned_at').eq('user_id', profile.id),
                     currentUserId ? supabase.from('follows').select('id').eq('follower_id', currentUserId).eq('following_id', profile.id).maybeSingle() : Promise.resolve({ data: null }),
                     (currentUserId && currentUserId !== profile.id) ? supabase.from('follows').select('id').eq('follower_id', profile.id).eq('following_id', currentUserId).maybeSingle() : Promise.resolve({ data: null })
@@ -149,7 +149,7 @@
                     <div class="view-stats">
                         <a class="view-stat-link" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=followers" aria-label="${counts.followers_count} followers. View list"><div class="view-stat-number">${counts.followers_count}</div><div class="view-stat-label">Followers</div></a>
                         <a class="view-stat-link" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=following" aria-label="${counts.following_count} following. View list"><div class="view-stat-number">${counts.following_count}</div><div class="view-stat-label">Following</div></a>
-                        <div><div class="view-stat-number">${(p.xp_points || 0).toLocaleString()}</div><div class="view-stat-label">XP</div></div>
+                        <div><div class="view-stat-number">${(p.xp_points || 0).toLocaleString('en-NG')}</div><div class="view-stat-label">Ace Points</div></div>
                         <div><div class="view-stat-number">${earnedCount}/${allAchievements.length}</div><div class="view-stat-label">Badges</div></div>
                     </div>
 

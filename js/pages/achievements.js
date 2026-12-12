@@ -38,8 +38,7 @@
     body.appendChild(el('h3', null, a.name || 'Achievement'));
     if (a.description) body.appendChild(el('p', 'ach-desc', a.description));
     var foot = el('div', 'ach-foot');
-    if (a.points_reward) foot.appendChild(el('span', 'ach-xp', '+' + a.points_reward + ' AP'));
-    else if (a.xp_reward) foot.appendChild(el('span', 'ach-xp', '+' + a.xp_reward + ' XP'));
+    if (a.points_reward || a.xp_reward) foot.appendChild(el('span', 'ach-xp', '+' + (a.points_reward || a.xp_reward) + ' AP'));
     // progress toward a locked Ace achievement (the server computes it; this only draws it)
     if (!earned && a.threshold) {
       var cur = Math.min(Number(a.progress) || 0, Number(a.threshold)), pct = Math.round((cur / Number(a.threshold)) * 100);
@@ -90,8 +89,9 @@
 
   function summary(profile) {
     var earned = all.filter(function (i) { return i.earnedAt; });
-    var total = all.length, xp = earned.reduce(function (s, i) { return s + (Number(i.a.xp_reward) || 0); }, 0),
-        ap = earned.reduce(function (s, i) { return s + (Number(i.a.points_reward) || 0); }, 0);
+    var total = all.length, ap = earned.reduce(function (s, i) {
+      return s + (Number(i.a.points_reward) || Number(i.a.xp_reward) || 0);
+    }, 0);
 
     $('ringNum').textContent = earned.length;
     $('ringSub').textContent = total ? 'of ' + total : 'earned';
@@ -101,7 +101,6 @@
 
     var meta = $('heroMeta'); meta.textContent = '';
     meta.appendChild(chip('fas fa-coins', ap.toLocaleString('en-NG') + ' Ace Points from achievements'));
-    if (xp) meta.appendChild(chip('fas fa-bolt', xp.toLocaleString('en-NG') + ' XP'));
     var streak = profile && Number.isInteger(profile.current_streak) ? profile.current_streak : null;
     if (streak !== null) {
       var last = profile.last_activity_date, today = new Date().toISOString().slice(0, 10);
@@ -141,7 +140,7 @@
 
       var earnedMap = {};
       (res[2].data || []).forEach(function (r) { earnedMap[r.achievement_id] = r.earned_at; });
-      // Ace achievements (new engine, with progress) first, then the classic XP achievements.
+      // Unified Ace achievements first, then legacy achievements represented as Ace Points.
       var ace = (res[1].data || []).map(function (a) { return { a: a, earnedAt: a.unlocked_at || null }; });
       var classic = (res[0].data || []).map(function (a) { a.category = 'classic'; return { a: a, earnedAt: earnedMap[a.id] || null }; });
       all = ace.concat(classic);
