@@ -14,6 +14,8 @@
     <title>Authentication Callback | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/pages/auth/callback.html">
 <meta name="robots" content="noindex, follow">
+    <link rel="stylesheet" href="/css/main-style.css">
+    <link rel="stylesheet" href="/css/components/social-follow-prompt.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         * {
@@ -80,6 +82,7 @@
     </div>
 
 <script src="/js/core/supabase-config.js"></script>
+    <script src="/js/components/social-follow-prompt.js"></script>
     <script>
         async function handleOAuthCallback() {
             try {
@@ -136,15 +139,18 @@
             }
         }
 
-        function onAuthSuccess() {
+        async function onAuthSuccess() {
             document.getElementById('spinner').style.display = 'none';
             document.getElementById('title').innerHTML = '<span class="success">✅ Success!</span>';
             document.getElementById('message').innerHTML =
-                'You have been successfully authenticated. Redirecting to dashboard...';
+                'You have been successfully authenticated. Follow Ace Varsity or continue to your dashboard.';
 
-            setTimeout(() => {
-                window.location.href = '/pages/auth/dashboard.html';
-            }, 1500);
+            try {
+                await AVSocialFollowPrompt.show();
+            } catch (error) {
+                console.error('Could not show social follow prompt:', error);
+            }
+            window.location.href = '/pages/auth/dashboard.html';
         }
 
         function onAuthFailure(error) {

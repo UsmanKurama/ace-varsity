@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/css/main-style.css">
     <link rel="stylesheet" href="/css/components/navbar.css">
     <link rel="stylesheet" href="/css/components/footer.css">
+    <link rel="stylesheet" href="/css/components/social-follow-prompt.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="/css/pages/auth.css">
     <script src="/js/pages/auth-ui.js" defer></script>
@@ -109,6 +110,7 @@
 
     <script src="/js/core/supabase-config.js"></script>
     <script src="/js/core/auth.js"></script>
+    <script src="/js/components/social-follow-prompt.js"></script>
   <script>
     // ============================================================
     // LOAD COMPONENTS
@@ -185,12 +187,11 @@
                     // Supabase handles session persistence automatically
                     console.log('Remember me enabled');
                 }
-                
-                setTimeout(() => {
-                    const redirect = sessionStorage.getItem('redirectAfterLogin') || '/pages/auth/dashboard.html';
-                    sessionStorage.removeItem('redirectAfterLogin');
-                    window.location.href = redirect;
-                }, 1500);
+
+                await AVSocialFollowPrompt.show();
+                const redirect = sessionStorage.getItem('redirectAfterLogin') || '/pages/auth/dashboard.html';
+                sessionStorage.removeItem('redirectAfterLogin');
+                window.location.href = redirect;
             } else {
                 let errorMsg = result.error || 'Invalid email or password. Please try again.';
                 if (errorMsg.includes('Invalid login credentials')) {
