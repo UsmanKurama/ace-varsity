@@ -34,7 +34,7 @@
       '<nav class="ar-crumbs" aria-label="Breadcrumb"><a href="/articles">Ace Articles</a>' + (a.tags[0] ? '<span aria-hidden="true">/</span><a href="' + esc(AA.tagUrl(a.tags[0].slug)) + '">' + esc(AA.tagLabel(a.tags[0].name)) + '</a>' : '') + '</nav>' +
       '<header class="ar-article__head"><h1>' + esc(a.title) + '</h1>' + (a.subtitle ? '<p class="ar-article__sub">' + esc(a.subtitle) + '</p>' : '') +
       '<div class="ar-byline">' + AA.avatarHTML({ author_name: a.author.name, author_avatar: a.author.avatar }, 46) +
-      '<div class="ar-byline__who"><a href="' + esc(AA.authorUrl({ username: a.author.username, id: a.author.id })) + '" rel="author">' + esc(a.author.name || 'Ace Varsity writer') + '</a>' +
+      '<div class="ar-byline__who"><a href="' + esc(AA.authorUrl({ username: a.author.username, id: a.author.id })) + '" rel="author" data-av-uid="' + esc(a.author.id) + '">' + esc(a.author.name || 'Ace Varsity writer') + '</a>' +
       '<span><time datetime="' + esc(a.published_at || '') + '">' + esc(AA.fmtDate(a.published_at) || 'Not published') + '</time>' + updated + '<span class="ar-dot"> · </span>' + a.reading_minutes + ' min read</span></div>' +
       (own ? '' : '<button type="button" class="ar-btn ar-btn--ghost ar-btn--sm" id="arFollowBtn" aria-pressed="false">Follow</button>') + '</div></header>' +
       (a.featured_image_url ? '<figure class="ar-figure-cover"><img src="' + esc(AA.safeUrl(a.featured_image_url)) + '" alt="' + esc(a.featured_alt || '') + '" fetchpriority="high" width="1280" height="720"></figure>' : '') +
@@ -52,13 +52,16 @@
 
     $('arEnd').hidden = false;
     $('arEnd').innerHTML = '<div class="ar-authorbox">' + AA.avatarHTML({ author_name: a.author.name, author_avatar: a.author.avatar }, 64) +
-      '<div><h3>Written by <a href="' + esc(AA.authorUrl({ username: a.author.username, id: a.author.id })) + '">' + esc(a.author.name || 'Ace Varsity writer') + '</a></h3>' +
+      '<div><h3>Written by <a href="' + esc(AA.authorUrl({ username: a.author.username, id: a.author.id })) + '" data-av-uid="' + esc(a.author.id) + '">' + esc(a.author.name || 'Ace Varsity writer') + '</a></h3>' +
       (a.author.bio ? '<p>' + esc(a.author.bio) + '</p>' : '') + '<a class="ar-btn ar-btn--ghost ar-btn--sm" href="' + esc(AA.authorUrl({ username: a.author.username, id: a.author.id })) + '">View all articles</a></div></div>' +
       (live ? '<section class="ar-comments" id="arComments" aria-labelledby="arCH"><h2 id="arCH">Comments</h2><div id="arCForm"></div><div id="arCList" aria-live="polite"></div></section>' : '');
     bind(); seo();
     if (live) { loadComments(); related(); scrollProgress(); setTimeout(function () { AA.rpc('record_article_view', { p_article: a.id, p_session: sessionId() }).catch(function () {}); }, 4000); }
     moreByAuthor(live);
+    // Ace Points: reading is proven server-side (time on page + scroll). Your own articles earn nothing.
+    if (live && me && !own && window.AVRewards) window.AVRewards.startReading({ activity: 'read_article', refType: 'article', refId: a.id, scrollEl: '#arBody' });
   }
+  function pointsRefresh() { if (window.AVRewards) setTimeout(window.AVRewards.refresh, 700); }
 
   async function related() {
     try {
@@ -94,17 +97,20 @@
       on = !on; btn.setAttribute('aria-pressed', String(on)); btn.classList.toggle('is-on', on);
       if (countEl) countEl.textContent = Math.max(0, +countEl.textContent + (on ? 1 : -1));
       if (key === 'save') AA.toast(on ? 'Saved to your reading list.' : 'Removed from saved.', 'success');
+      if (on) pointsRefresh();
     } catch (e) { AA.toast(AA.humanError(e), 'error'); }
     btn.disabled = false;
   }
+  function shared() { if (window.AVRewards) window.AVRewards.track('share_article', { refType: 'article', refId: A.id }); }
   function share() {
     var url = AA.SITE + AA.articleUrl(A.slug), t = encodeURIComponent(A.title), u = encodeURIComponent(url);
-    if (navigator.share) { navigator.share({ title: A.title, url: url }).catch(function () {}); return; }
+    if (navigator.share) { navigator.share({ title: A.title, url: url }).then(shared, function () {}); return; }
     var w = document.createElement('div'); w.className = 'ar-modal';
     w.innerHTML = '<div class="ar-modal__scrim"></div><div class="ar-modal__box" role="dialog" aria-modal="true" aria-labelledby="shT"><h2 id="shT">Share this article</h2><div class="ar-chips">' +
       [['WhatsApp', 'https://wa.me/?text=' + t + '%20' + u], ['X / Twitter', 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u], ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u], ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u], ['Telegram', 'https://t.me/share/url?url=' + u + '&text=' + t]]
         .map(function (s) { return '<a class="ar-chip" target="_blank" rel="noopener noreferrer" href="' + esc(s[1]) + '">' + s[0] + '</a>'; }).join('') +
       '</div><div class="ar-modal__actions" style="margin-top:1rem"><button class="ar-btn ar-btn--ghost" type="button">Close</button></div></div>';
+    w.querySelectorAll('a.ar-chip').forEach(function (a) { a.addEventListener('click', shared); });
     document.body.appendChild(w); var b = w.querySelector('button'); b.focus();
     function close() { w.remove(); }
     b.onclick = close; w.querySelector('.ar-modal__scrim').onclick = close; w.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
@@ -136,7 +142,7 @@
   /* ---------- comments ---------- */
   function commentHTML(c, replies) {
     return '<div class="ar-comment" id="c-' + esc(c.id) + '">' + AA.avatarHTML({ author_name: c.author_name, author_avatar: c.author_avatar }, 36) +
-      '<div><div class="ar-comment__head"><strong>' + esc(c.author_name || 'Member') + '</strong><time datetime="' + esc(c.created_at) + '">' + esc(AA.timeAgo(c.created_at)) + '</time></div>' +
+      '<div><div class="ar-comment__head"><strong' + (c.author_id ? ' data-av-uid="' + esc(c.author_id) + '"' : '') + '>' + esc(c.author_name || 'Member') + '</strong><time datetime="' + esc(c.created_at) + '">' + esc(AA.timeAgo(c.created_at)) + '</time></div>' +
       '<p class="ar-comment__body">' + esc(c.body) + '</p><div class="ar-comment__acts">' +
       (!c.parent_id ? '<button type="button" data-reply="' + esc(c.id) + '">Reply</button>' : '') +
       (c.can_delete ? '<button type="button" data-del="' + esc(c.id) + '">Delete</button>' : '') + '</div><div data-rform="' + esc(c.id) + '"></div></div>' +
@@ -164,7 +170,7 @@
     var r = await c.from('article_comments').insert({ article_id: A.id, author_id: me.id, parent_id: form.dataset.cform || null, body: body });
     btn.disabled = false;
     if (r.error) { err.textContent = AA.humanError(r.error, 'Could not post your comment.'); return; }
-    ta.value = ''; AA.toast('Comment posted.', 'success'); loadComments();
+    ta.value = ''; AA.toast('Comment posted.', 'success'); loadComments(); pointsRefresh();
   }
 
   function bind() {
