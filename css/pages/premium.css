@@ -75,3 +75,4 @@
 .pv-stack { display: grid; gap: var(--space-lg); max-width: 640px; }
 [hidden] { display: none !important; }
 .pv-list { align-content: start; }
+.pv-list li.pv-verified-li .av-vbadge{margin:.1rem 0 0;width:1.1em;height:1.1em}
