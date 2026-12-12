@@ -45,7 +45,7 @@ const META = {
   '/pages/premium/billing.html': { title: 'Premium & Billing', icon: 'fa-receipt', kw: 'billing payments invoice subscription' },
   '/pages/auth/dashboard.html': { title: 'Dashboard', icon: 'fa-gauge', kw: 'overview progress home' },
   '/pages/auth/cbt-history.html': { title: 'My CBT History', icon: 'fa-clock-rotate-left', kw: 'exam attempts scores results review' },
-  '/pages/auth/achievements.html': { title: 'Achievements', icon: 'fa-trophy', kw: 'badges xp streak rewards' },
+  '/pages/auth/achievements.html': { title: 'Achievements', icon: 'fa-trophy', kw: 'badges ace points streak rewards' },
   '/pages/auth/notifications.html': { title: 'Notifications', icon: 'fa-bell', kw: 'alerts messages updates unread' },
   '/pages/auth/profile.html': { title: 'My Profile', icon: 'fa-user', kw: 'profile avatar bio university department level' },
   '/pages/auth/settings.html': { title: 'Account Settings', icon: 'fa-gear', kw: 'settings password email delete account preferences' },

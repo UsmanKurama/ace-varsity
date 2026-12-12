@@ -87,7 +87,7 @@
     setStat('stExams', attempts.length, 'Exams completed');
     setStat('stAvg', avg === null ? '\u2014' : avg + '%', 'Average score');
     setStat('stStreak', streak === null ? '\u2014' : streak, profile && profile.longest_streak ? 'Day streak \u2022 best ' + profile.longest_streak : 'Day streak');
-    setStat('stXp', rewardsSummary ? Number(rewardsSummary.available || 0).toLocaleString('en-NG') : '\u2014', 'Ace Points');
+    setStat('stAcePoints', rewardsSummary ? Number(rewardsSummary.available || 0).toLocaleString('en-NG') : '\u2014', 'Ace Points');
     setStat('stRank', rank ? '#' + rank.my_rank : '\u2014', rank ? 'of ' + rank.total_ranked + ' ranked' : 'Complete an exam to be ranked');
     setStat('stAch', achEarned === null ? '\u2014' : achEarned, achTotal === null ? 'Achievements earned' : 'of ' + achTotal + ' achievements');
   }

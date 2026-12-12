@@ -92,7 +92,7 @@
 
                 const { data: profile, error } = await supabase
                     .from('public_profiles')
-                    .select('id, full_name, username, bio, university, faculty, department, level, avatar_url, is_premium, xp_points, current_streak, created_at')
+                    .select('id, full_name, username, bio, university, faculty, department, level, avatar_url, is_premium, current_streak, created_at')
                     .eq('username', targetUsername)
                     .maybeSingle();
                 if (error) throw error;
@@ -149,7 +149,7 @@
                     <div class="view-stats">
                         <a class="view-stat-link" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=followers" aria-label="${counts.followers_count} followers. View list"><div class="view-stat-number">${counts.followers_count}</div><div class="view-stat-label">Followers</div></a>
                         <a class="view-stat-link" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=following" aria-label="${counts.following_count} following. View list"><div class="view-stat-number">${counts.following_count}</div><div class="view-stat-label">Following</div></a>
-                        <div><div class="view-stat-number">${(p.xp_points || 0).toLocaleString('en-NG')}</div><div class="view-stat-label">Ace Points</div></div>
+                        ${isOwnProfile ? '<div><div class="view-stat-number" id="viewAcePoints">&ndash;</div><div class="view-stat-label">Ace Points</div></div>' : ''}
                         <div><div class="view-stat-number">${earnedCount}/${allAchievements.length}</div><div class="view-stat-label">Badges</div></div>
                     </div>
 
@@ -199,7 +199,19 @@
                 const c = document.getElementById('vbChip');
                 if (c) { c.className = 'view-badge premium'; c.innerHTML = '<i class="fas fa-crown"></i> Verified Premium'; }
             });
+            if (isOwnProfile) loadOwnAcePoints();
             loadAcePoints(p.id);
+        }
+
+        async function loadOwnAcePoints() {
+            try {
+                const { data, error } = await supabase.rpc('rewards_my_summary');
+                if (error) throw error;
+                const points = document.getElementById('viewAcePoints');
+                if (points) points.textContent = (Number(data && data.available) || 0).toLocaleString('en-NG');
+            } catch (error) {
+                console.error('Could not load Ace Points:', error);
+            }
         }
 
         // Ace Achievements (new engine). Names and icons only; points are private.

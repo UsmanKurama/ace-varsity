@@ -239,7 +239,7 @@
 
         <!-- ============ STATS ============ -->
         <section class="pf-stats" aria-label="Your activity">
-            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-coins"></i></div><div><div class="pf-stat-num" id="statXp">0</div><div class="pf-stat-label">Ace Points</div></div></div>
+            <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-coins"></i></div><div><div class="pf-stat-num" id="statAcePoints">0</div><div class="pf-stat-label">Ace Points</div></div></div>
             <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-fire"></i></div><div><div class="pf-stat-num" id="statDayStreak">0</div><div class="pf-stat-label">Day streak</div></div></div>
             <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-pen-to-square"></i></div><div><div class="pf-stat-num" id="statCBT">0</div><div class="pf-stat-label">CBT exams</div></div></div>
             <div class="pf-stat"><div class="pf-stat-ico"><i class="fas fa-bullseye"></i></div><div><div class="pf-stat-num" id="statScore">—</div><div class="pf-stat-label">Average score</div></div></div>
@@ -688,6 +688,7 @@
     // ---------- Stats ----------
     async function loadStats() {
         const set = (id, v) => { $(id).textContent = v; };
+        set('statAcePoints', '\u2014');
         set('statDayStreak', userData.current_streak ?? 0);
         if (userData.created_at) set('statStreak', new Date(userData.created_at).toLocaleDateString('en-NG', { month: 'short', year: 'numeric' }));
         try {
@@ -697,7 +698,8 @@
                 supabase.rpc('get_follow_counts', { p_user_id: userId }).single(),
                 supabase.rpc('rewards_my_summary').maybeSingle(),
             ]);
-            set('statXp', rewards.data ? (Number(rewards.data.available) || 0).toLocaleString('en-NG') : (userData.xp_points ?? 0).toLocaleString('en-NG'));
+            if (rewards.error) console.error('Could not load Ace Points:', rewards.error);
+            else if (rewards.data) set('statAcePoints', (Number(rewards.data.available) || 0).toLocaleString('en-NG'));
             set('statResources', dl.count ?? 0);
             const attempts = at.data || [];
             set('statCBT', attempts.length);
