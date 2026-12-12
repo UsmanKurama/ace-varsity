@@ -465,10 +465,13 @@
       set('userAvatar', first.charAt(0).toUpperCase() || 'A');
       set('userAvatarLg', first.charAt(0).toUpperCase() || 'A');
       set('userFullName', displayName);
+      { const fn = $('userFullName'); if (fn) fn.setAttribute('data-av-uid', user.id); }
       set('userEmail', user.email || '');
 
       const admin = $('navAdminLink');
       if (admin) admin.hidden = !(role === 'admin' || role === 'moderator');
+      const rwAdmin = $('navRewardsAdminLink');
+      if (rwAdmin) rwAdmin.hidden = role !== 'admin';
       const modLink = $('navModLink');
       if (modLink) modLink.hidden = !(role === 'admin' || role === 'moderator');
 
