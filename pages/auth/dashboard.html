@@ -85,7 +85,13 @@
 
     <div class="two">
       <section class="card" id="saved" aria-labelledby="savedH" tabindex="-1"><h2 id="savedH"><span class="h-ico"><i class="fas fa-bookmark" aria-hidden="true"></i></span>Saved resources</h2><div id="savedList"><div class="skel" style="height:90px"></div></div></section>
-      <section class="card" aria-labelledby="achH"><h2 id="achH"><span class="h-ico"><i class="fas fa-trophy" aria-hidden="true"></i></span>Your achievements</h2><div id="achList"><div class="skel" style="height:60px"></div></div></section>
+      <section class="card" aria-labelledby="achH">
+        <div class="card-heading">
+          <h2 id="achH"><span class="h-ico"><i class="fas fa-trophy" aria-hidden="true"></i></span>Your achievements</h2>
+          <a class="card-view-all" href="/pages/auth/achievements.html">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div id="achList" aria-live="polite"><div class="skel" style="height:60px"></div></div>
+      </section>
     </div>
 
     <!-- Quick actions -->
@@ -106,9 +112,14 @@
 
     <!-- Notifications -->
     <section class="card" id="notifications" aria-labelledby="notH" tabindex="-1">
-      <h2 id="notH"><span class="h-ico"><i class="fas fa-bell" aria-hidden="true"></i></span>Latest notifications <button type="button" class="linkbtn" id="markAll" hidden>Mark all as read</button></h2>
+      <div class="card-heading">
+        <h2 id="notH"><span class="h-ico"><i class="fas fa-bell" aria-hidden="true"></i></span>Latest notifications</h2>
+        <div class="card-heading-actions">
+          <button type="button" class="linkbtn" id="markAll" hidden>Mark all as read</button>
+          <a class="card-view-all" href="/pages/auth/notifications.html">View all <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
       <div id="notifList" aria-live="polite"><div class="skel" style="height:80px"></div></div>
-      <a class="btn btn-line notif-all" href="/pages/auth/notifications.html">View all notifications <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </section>
 
   </div>

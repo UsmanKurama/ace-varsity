@@ -131,8 +131,8 @@
     var box = $('achList'); box.textContent = '';
     if (failed) { box.appendChild(el('div', 'empty', 'Achievements could not be loaded.')); return; }
     if (!list.length) { box.appendChild(el('div', 'empty', 'Complete activities to earn your first achievement.')); return; }
-    var ul = el('ul', 'ach list'); ul.style.cssText = 'display:flex;flex-wrap:wrap;gap:.6rem';
-    list.forEach(function (r) {
+    var ul = el('ul', 'ach list');
+    list.slice(0, 3).forEach(function (r) {
       var a = r.achievement, li = el('li'), em = el('span', 'em');
       var ic = String(a.icon || '');
       if (/^fa[srb]?[ a-z0-9-]*$/.test(ic) && ic.indexOf('fa-') > -1) em.appendChild(el('i', ic.indexOf('fa-solid') > -1 || /^fa[srb] /.test(ic) ? ic : 'fas ' + ic)); else em.textContent = ic || '\u2605';
@@ -142,8 +142,6 @@
       g.lastChild.style.cssText = 'font-size:.8rem;color:var(--slate-light)'; li.appendChild(em); li.appendChild(g); ul.appendChild(li);
     });
     box.appendChild(ul);
-    var more = el('a', 'btn btn-line', 'View all achievements');
-    more.href = '/pages/auth/achievements.html'; more.style.marginTop = '.6rem'; box.appendChild(more);
   }
 
   // ---------- Continue learning, saved resources, study goals ----------
@@ -239,7 +237,7 @@
     $('markAll').hidden = u === 0;
     var box = $('notifList'); box.textContent = '';
     if (!notifs.length) { var e = el('div', 'empty'); e.appendChild(el('i', 'fas fa-bell')); e.appendChild(el('p', null, 'You are all caught up. New notifications will appear here.')); box.appendChild(e); return; }
-    notifs.slice(0, 4).forEach(function (n) {
+    notifs.slice(0, 3).forEach(function (n) {
       var own = !!n.user_id, row = el('div', 'notif ' + (own && !n.is_read ? 'unread' : 'read'));
       row.appendChild(el('span', 'dot')); var b = el('div', 'b');
       b.appendChild(el('div', 't', n.title));
