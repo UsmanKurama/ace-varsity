@@ -2,6 +2,7 @@
  *
  * One engine behind the navbar search and /pages/search.html. It searches:
  *   page      static index: every page, its headings, tools            (js/data/search-index.json)
+ *   article   published Ace Articles, searched by title and hashtags   (Supabase `articles_search`)
  *   help      static index: every Help-centre answer
  *   course    Supabase `courses`
  *   material  Supabase `past_questions`, `lecture_notes`, `handouts`, `resources`
@@ -23,6 +24,7 @@
 
   var TYPES = [
     { key: 'page', label: 'Pages & tools', icon: 'fa-compass' },
+    { key: 'article', label: 'Articles', icon: 'fa-newspaper' },
     { key: 'course', label: 'Courses', icon: 'fa-graduation-cap' },
     { key: 'material', label: 'Materials', icon: 'fa-file-pdf' },
     { key: 'person', label: 'People', icon: 'fa-user-group' },
@@ -188,6 +190,64 @@
       });
   });
 
+  var articleSource = guard('articles_search', function (sb, q, tokens, user, limit) {
+    var hashtags = Array.from(q.matchAll(/#([\p{L}\p{N}-]+)/gu)).map(function (m) {
+      return norm(m[1]).replace(/[^\p{L}\p{N}]/gu, '');
+    }).filter(Boolean);
+    var textQuery = q.replace(/#[\p{L}\p{N}-]+/gu, ' ').replace(/\s+/g, ' ').trim();
+    var tagQueries = hashtags.length ? hashtags : [norm(q).replace(/[^\p{L}\p{N}]/gu, '')];
+    tagQueries = Array.from(new Set(tagQueries)).filter(Boolean).slice(0, 3);
+    var requests = [];
+    if (textQuery) {
+      requests.push(sb.rpc('articles_search', {
+        p_query: textQuery, p_tag: null, p_author: null,
+        p_sort: 'relevance', p_limit: Math.max(limit * 2, 8), p_offset: 0
+      }).then(check));
+    }
+    tagQueries.forEach(function (tag) {
+      requests.push(sb.rpc('articles_search', {
+        p_query: null, p_tag: tag, p_author: null,
+        p_sort: 'relevance', p_limit: Math.max(limit * 2, 8), p_offset: 0
+      }).then(check));
+    });
+    return Promise.all(requests).then(function (sets) {
+      var rows = [], seen = {};
+      sets.forEach(function (set) {
+        set.forEach(function (row) {
+          var key = String(row.id || row.slug || row.title || '');
+          if (!key || seen[key]) return;
+          seen[key] = true;
+          rows.push(row);
+        });
+      });
+      return rows.map(function (row) {
+        if (!row.slug || !row.title) return null;
+        var tags = (Array.isArray(row.tags) ? row.tags : []).map(function (tag) {
+          var name = typeof tag === 'string' ? tag : tag && tag.name;
+          return name ? '#' + name : '';
+        }).filter(Boolean);
+        var author = row.author_name || (row.author && row.author.name) || '';
+        var description = row.subtitle || row.excerpt || row.summary || '';
+        var fields = [
+          { v: row.title, w: 1.2 },
+          { v: description, w: 0.6 },
+          { v: tags.join(' '), w: 1 },
+          { v: author, w: 0.35 }
+        ];
+        var score = scoreItem(fields, q, tokens);
+        var sub = [description, tags.join(' '), author ? 'By ' + author : ''].filter(Boolean).join(' · ');
+        return {
+          type: 'article',
+          title: row.title,
+          sub: sub || 'Ace Article',
+          url: '/articles/read?s=' + encodeURIComponent(row.slug),
+          icon: 'fa-newspaper',
+          score: score || 20
+        };
+      }).filter(Boolean);
+    });
+  });
+
   var peopleSource = guard('search_students', function (sb, q, tokens, user, limit) {
     if (!user || q.length < 2) return [];
     return sb.rpc('search_students', { p_query: q, p_limit: limit * 2, p_offset: 0 }).then(check).then(function (rows) {
@@ -282,6 +342,7 @@
     return getUser().then(function (user) {
       var jobs = [];
       if (want('page') || want('help')) jobs.push(staticSource(q, tokens, user).then(add));
+      if (want('article')) jobs.push(articleSource(q, tokens, user, limit).then(add));
       if (want('course')) jobs.push(courseSource(q, tokens, user, limit).then(add));
       if (want('material')) materialSources.forEach(function (s) { jobs.push(s(q, tokens, user, limit).then(add)); });
       if (want('news')) jobs.push(newsSource(q, tokens, user, limit).then(add));

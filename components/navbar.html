@@ -163,13 +163,14 @@
     <div class="nav-search" id="navSearch" role="search" aria-label="Search Ace Varsity">
       <div class="nav-search-inner">
         <i class="fas fa-magnifying-glass search-icon" aria-hidden="true"></i>
-        <input type="search" id="globalSearch" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" aria-label="Search Ace Varsity" placeholder="Search courses, materials, people, pages, help…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input type="search" id="globalSearch" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" aria-label="Search Ace Varsity" placeholder="Search articles, hashtags, courses, people…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <span class="search-spin" id="searchSpin" hidden aria-hidden="true"></span>
         <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
         <button type="button" class="search-close" id="searchClose" aria-label="Close search"><i class="fas fa-xmark" aria-hidden="true"></i></button>
       </div>
       <div class="search-filters" id="searchFilters" role="group" aria-label="Filter results by type">
         <button type="button" class="search-chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="search-chip" data-filter="article" aria-pressed="false"><i class="fas fa-newspaper" aria-hidden="true"></i>Articles</button>
         <button type="button" class="search-chip" data-filter="course" aria-pressed="false"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Courses</button>
         <button type="button" class="search-chip" data-filter="material" aria-pressed="false"><i class="fas fa-file-pdf" aria-hidden="true"></i>Materials</button>
         <button type="button" class="search-chip" data-filter="person" data-need-auth aria-pressed="false"><i class="fas fa-user-group" aria-hidden="true"></i>People</button>
