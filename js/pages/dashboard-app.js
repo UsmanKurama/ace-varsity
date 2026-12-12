@@ -132,7 +132,7 @@
     if (failed) { box.appendChild(el('div', 'empty', 'Achievements could not be loaded.')); return; }
     if (!list.length) { box.appendChild(el('div', 'empty', 'Complete activities to earn your first achievement.')); return; }
     var ul = el('ul', 'ach list'); ul.style.cssText = 'display:flex;flex-wrap:wrap;gap:.6rem';
-    list.slice(0, 4).forEach(function (r) {
+    list.forEach(function (r) {
       var a = r.achievement, li = el('li'), em = el('span', 'em');
       var ic = String(a.icon || '');
       if (/^fa[srb]?[ a-z0-9-]*$/.test(ic) && ic.indexOf('fa-') > -1) em.appendChild(el('i', ic.indexOf('fa-solid') > -1 || /^fa[srb] /.test(ic) ? ic : 'fas ' + ic)); else em.textContent = ic || '\u2605';
@@ -142,10 +142,8 @@
       g.lastChild.style.cssText = 'font-size:.8rem;color:var(--slate-light)'; li.appendChild(em); li.appendChild(g); ul.appendChild(li);
     });
     box.appendChild(ul);
-    if (list.length > 4) {
-      var more = el('a', 'btn btn-line', 'View all ' + list.length + ' earned achievements');
-      more.href = '/pages/auth/achievements.html'; more.style.marginTop = '.6rem'; box.appendChild(more);
-    }
+    var more = el('a', 'btn btn-line', 'View all achievements');
+    more.href = '/pages/auth/achievements.html'; more.style.marginTop = '.6rem'; box.appendChild(more);
   }
 
   // ---------- Continue learning, saved resources, study goals ----------
@@ -277,7 +275,7 @@
       safe(getUserProfile(user.id)),
       safe(sb.from('cbt_attempts').select('id, subject, score, total_questions, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(500)),
       safe(sb.rpc('get_my_cbt_rank').maybeSingle()),
-      safe(sb.from('achievements').select('id, name, icon, xp_reward, points_reward')),
+      safe(sb.from('achievements').select('*')),
       safe(sb.rpc('rewards_my_achievements')),
       safe(sb.from('user_achievements').select('achievement_id, earned_at').eq('user_id', user.id)),
       safe(sb.from('notifications').select('id, user_id, title, body, link_url, is_read, created_at').order('created_at', { ascending: false }).limit(30)),
@@ -290,7 +288,8 @@
     profile = res[0] && res[0].success ? res[0].profile : null;
     attempts = res[1].error ? [] : (res[1].data || []);
     var rank = res[2].error ? null : res[2].data;
-    var achievementLoadFailed = [res[3], res[4], res[5]].some(function (r) { return r.error; });
+    var achievementLoadFailed = !!(res[3].error || res[5].error);
+    if (res[4].error) console.error('Ace achievements could not be loaded:', res[4].error);
     var legacyAchievements = res[3].data || [], aceAchievements = res[4].data || [], earnedRows = res[5].data || [];
     var legacyEarned = {};
     earnedRows.forEach(function (r) { legacyEarned[r.achievement_id] = r.earned_at; });
