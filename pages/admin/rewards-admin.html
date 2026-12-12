@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rewards Admin | Ace Varsity</title>
+<meta name="description" content="Ace Points administration.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://acevarsity.com.ng/pages/admin/rewards-admin.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('acevarsityDarkMode')==='enabled')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/components/bottom-nav.css">
+<link rel="stylesheet" href="/css/pages/rewards.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="nav-bar"></div>
+
+<main class="rw-main" id="main">
+  <div class="rw-wrap">
+    <nav class="rw-crumbs" aria-label="Breadcrumb"><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Admin dashboard</a></nav>
+    <div id="rwaGate" class="rw-card" role="status">Checking permissions&hellip;</div>
+    <div id="rwaApp" hidden>
+      <h1 style="font:700 1.6rem Poppins,Inter,sans-serif;color:var(--primary-blue);margin:0 0 .8rem">Ace Points administration</h1>
+      <div class="rwa-tabs" role="tablist" aria-label="Sections" id="rwaTabs">
+        <button type="button" role="tab" aria-selected="true" data-t="overview">Overview</button>
+        <button type="button" role="tab" aria-selected="false" data-t="users">Users</button>
+        <button type="button" role="tab" aria-selected="false" data-t="activities">Activities</button>
+        <button type="button" role="tab" aria-selected="false" data-t="achievements">Achievements</button>
+        <button type="button" role="tab" aria-selected="false" data-t="settings">Settings</button>
+        <button type="button" role="tab" aria-selected="false" data-t="flags">Fraud review</button>
+        <button type="button" role="tab" aria-selected="false" data-t="premium">Premium users</button>
+        <button type="button" role="tab" aria-selected="false" data-t="audit">Audit log</button>
+      </div>
+      <div id="rwaMsg" role="status" aria-live="polite"></div>
+      <div id="rwaBody" style="margin-top:1rem"></div>
+    </div>
+  </div>
+</main>
+<div id="footer"></div>
+
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/core/badge.js" defer></script>
+<script src="/js/core/rewards.js" defer></script>
+<script src="/js/core/auth-guard.js"></script>
+<script src="/js/core/premium.js"></script>
+<script>
+fetch("/components/navbar.html").then(r => r.text()).then(h => {
+  document.getElementById("nav-bar").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
+});
+fetch("/components/footer.html").then(r => r.text()).then(h => {
+  document.getElementById("footer").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
+});
+</script>
+<script src="/js/pages/admin-rewards.js"></script>
+<script src="/js/components/bottom-nav.js" defer></script>
+</body>
+</html>
