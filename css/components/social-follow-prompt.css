@@ -19,6 +19,19 @@
 .av-social-prompt__intro { margin: .55rem 0 1.25rem; color: var(--slate-light, #64748B); font-size: .92rem; line-height: 1.6; }
 .av-social-prompt__close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--border-light, #E2E8F0); border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 1rem; cursor: pointer; }
 .av-social-prompt__close:hover { background: var(--bg-light, #F8FAFC); }
+.av-social-prompt__profile { display: flex; align-items: center; gap: .85rem; margin: 1rem 0 1.15rem; padding: .85rem; border: 1px solid rgb(245 158 11 / .45); border-radius: 16px; background: linear-gradient(120deg, rgb(245 158 11 / .1), var(--bg-light, #F8FAFC) 55%); }
+.av-social-prompt__profile-avatar { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #1E3A8A; color: #fff; object-fit: cover; font-size: 1.15rem; font-weight: 800; }
+.av-social-prompt__profile-copy { display: grid; flex: 1; min-width: 0; gap: .12rem; }
+.av-social-prompt__profile-name { color: var(--primary-blue, #1E3A8A); font-size: .92rem; font-weight: 800; }
+.av-social-prompt__profile-handle { color: var(--slate-light, #64748B); font-size: .76rem; }
+.av-social-prompt__profile-status { margin-top: .18rem; color: var(--slate-light, #64748B); font-size: .73rem; line-height: 1.45; }
+.av-social-prompt__profile-actions { flex: none; display: grid; justify-items: end; gap: .35rem; }
+.av-social-prompt__profile-link { color: var(--primary-blue, #1E3A8A); font-size: .72rem; font-weight: 700; text-decoration: none; }
+.av-social-prompt__profile-link:hover { text-decoration: underline; }
+.av-social-prompt__profile-follow { min-width: 90px; min-height: 38px; padding: .5rem .85rem; border: 0; border-radius: 11px; background: var(--primary-blue, #1E3A8A); color: #fff; font: 700 .8rem var(--font-body, Inter, sans-serif); cursor: pointer; }
+.av-social-prompt__profile-follow:hover { background: #17307A; }
+.av-social-prompt__profile-follow.is-following { border: 1px solid var(--border-light, #E2E8F0); background: var(--bg-white, #fff); color: var(--primary-blue, #1E3A8A); }
+.av-social-prompt__profile-follow:disabled { opacity: .65; cursor: wait; }
 .av-social-prompt__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
 .av-social-prompt__link { display: flex; align-items: center; gap: .75rem; min-width: 0; min-height: 58px; padding: .65rem .8rem; border: 1px solid var(--border-light, #E2E8F0); border-radius: 14px; background: var(--bg-light, #F8FAFC); color: var(--primary-blue, #1E3A8A); text-decoration: none; transition: border-color .15s, transform .15s, background .15s; }
 .av-social-prompt__link:hover { transform: translateY(-1px); border-color: var(--primary-gold, #F59E0B); background: var(--bg-white, #fff); }
@@ -32,11 +45,19 @@
 .av-social-prompt__continue:hover { background: #17307A; }
 .av-social-prompt :focus-visible { outline: 3px solid var(--focus-ring, #F59E0B); outline-offset: 3px; }
 [data-theme="dark"] .av-social-prompt { --border-light: #334155; --bg-white: #1E293B; --bg-light: #0F172A; --slate: #CBD5E1; --slate-light: #94A3B8; }
-[data-theme="dark"] .av-social-prompt__title, [data-theme="dark"] .av-social-prompt__link { color: #E2E8F0; }
+[data-theme="dark"] .av-social-prompt__title, [data-theme="dark"] .av-social-prompt__link, [data-theme="dark"] .av-social-prompt__profile-name { color: #E2E8F0; }
 [data-theme="dark"] .av-social-prompt__link:hover { background: #1E293B; }
+[data-theme="dark"] .av-social-prompt__profile { background: linear-gradient(120deg, rgb(245 158 11 / .12), #0F172A 60%); }
+[data-theme="dark"] .av-social-prompt__profile-link { color: #BFDBFE; }
+[data-theme="dark"] .av-social-prompt__profile-follow.is-following { background: #0F172A; color: #E2E8F0; }
 [data-theme="dark"] .av-social-prompt__icon { background: rgb(148 163 184 / .14); color: #BFDBFE; }
 @media (max-width: 520px) {
   .av-social-prompt { width: min(96vw, 680px); border-radius: 20px; }
+  .av-social-prompt__profile { align-items: flex-start; gap: .65rem; padding: .7rem; }
+  .av-social-prompt__profile-avatar { width: 44px; height: 44px; }
+  .av-social-prompt__profile-actions { gap: .45rem; }
+  .av-social-prompt__profile-link { font-size: .68rem; }
+  .av-social-prompt__profile-follow { min-width: 78px; padding: .45rem .6rem; }
   .av-social-prompt__links { grid-template-columns: 1fr; gap: .5rem; }
   .av-social-prompt__link { min-height: 54px; }
   .av-social-prompt__footer, .av-social-prompt__continue { width: 100%; }
