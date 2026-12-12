@@ -90,7 +90,6 @@
     var badges = '';
     if (u.follows_me) badges += '<span class="av-pill">Follows you</span>';
     if (u.mutual_count > 0) badges += '<span class="av-pill soft">' + u.mutual_count + ' mutual</span>';
-    if (u.is_premium) badges += '<span class="av-pill gold"><i class="fas fa-crown" aria-hidden="true"></i> Premium</span>';
     var action = '';
     if (opts.showFollow !== false && opts.myId && u.id !== opts.myId) {
       action = '<button type="button" class="av-follow-btn' + (u.i_follow ? ' is-following' : '') + '" data-follow-id="' +
@@ -101,7 +100,7 @@
     return '<li class="av-user">' + open +
       (avatar ? '<img class="av-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" width="52" height="52">'
               : '<span class="av-avatar av-avatar-fallback" aria-hidden="true">' + esc(initial) + '</span>') +
-      '<span class="av-user-text"><span class="av-user-name">' + esc(name) + '</span>' +
+      '<span class="av-user-text"><span class="av-user-name" data-av-uid="' + esc(u.id) + '">' + esc(name) + '</span>' +
       (u.username ? '<span class="av-user-handle">@' + esc(u.username) + '</span>' : '') +
       (meta ? '<span class="av-user-meta">' + esc(meta) + '</span>' : '') +
       (badges ? '<span class="av-badges">' + badges + '</span>' : '') +
