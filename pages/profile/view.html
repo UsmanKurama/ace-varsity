@@ -58,6 +58,8 @@
 
     <script src="/js/core/supabase-config.js"></script>
     <script src="/js/core/auth.js"></script>
+    <script src="/js/core/badge.js" defer></script>
+    <script src="/js/core/rewards.js" defer></script>
     <script>
         fetch("/components/navbar.html").then(r => r.text()).then(data => {
             document.getElementById("nav-bar").innerHTML = data;
@@ -134,12 +136,10 @@
                         ${p.avatar_url
                             ? `<img src="${escapeHtml(p.avatar_url).replace(/"/g, '&quot;')}" class="view-avatar" alt="">`
                             : `<div class="view-avatar">${initial}</div>`}
-                        <h1 class="view-name">${escapeHtml(p.full_name || 'Ace Varsity Student')}</h1>
+                        <h1 class="view-name"><span data-av-uid="${escapeHtml(p.id)}" data-av-lg>${escapeHtml(p.full_name || 'Ace Varsity Student')}</span></h1>
                         <div class="view-username">@${escapeHtml(p.username)}</div>
                         <div class="view-badges">
-                            <span class="view-badge ${p.is_premium ? 'premium' : 'basic'}">
-                                <i class="fas ${p.is_premium ? 'fa-crown' : 'fa-user'}"></i> ${p.is_premium ? 'Premium' : 'Basic'}
-                            </span>
+                            <span class="view-badge basic" id="vbChip"><i class="fas fa-user"></i> Basic</span>
                             ${followsMe ? '<span class="follows-you">Follows you</span>' : ''}
                         </div>
                         ${p.bio ? `<p class="view-bio"></p>` : ''}
@@ -192,6 +192,34 @@
             });
 
             document.getElementById('followBtn')?.addEventListener('click', toggleFollow);
+
+            // Premium chip comes from the database (live expiry), never from the raw is_premium column.
+            if (window.AVBadge) AVBadge.isVerified(p.id).then(ok => {
+                if (!ok) return;
+                const c = document.getElementById('vbChip');
+                if (c) { c.className = 'view-badge premium'; c.innerHTML = '<i class="fas fa-crown"></i> Verified Premium'; }
+            });
+            loadAcePoints(p.id);
+        }
+
+        // Ace Achievements (new engine). Names and icons only; points are private.
+        async function loadAcePoints(userId) {
+            try {
+                const { data, error } = await supabase.rpc('rewards_user_achievements_public', { p_user: userId });
+                if (error || !data || !data.length) return;
+                const card = document.createElement('div');
+                card.className = 'view-card';
+                card.innerHTML = '<h2 class="section-title"><i class="fas fa-trophy"></i> Ace Achievements (' + data.length + ')</h2><div class="achievements-grid"></div>';
+                const grid = card.querySelector('.achievements-grid');
+                data.forEach(a => {
+                    const item = document.createElement('div'); item.className = 'badge-item'; item.title = a.name;
+                    const icon = document.createElement('div'); icon.className = 'badge-icon';
+                    const i = document.createElement('i'); i.className = /^fas? fa-[a-z0-9-]+$/.test(a.icon || '') ? a.icon : 'fas fa-trophy'; icon.appendChild(i);
+                    const nm = document.createElement('div'); nm.className = 'badge-name'; nm.textContent = a.name;
+                    item.appendChild(icon); item.appendChild(nm); grid.appendChild(item);
+                });
+                app.appendChild(card);
+            } catch (e) { /* optional section */ }
         }
 
         function escapeHtml(str) {
