@@ -89,7 +89,7 @@
     setStat('stStreak', streak === null ? '\u2014' : streak, profile && profile.longest_streak ? 'Day streak \u2022 best ' + profile.longest_streak : 'Day streak');
     setStat('stXp', rewardsSummary ? Number(rewardsSummary.available || 0).toLocaleString('en-NG') : '\u2014', 'Ace Points');
     setStat('stRank', rank ? '#' + rank.my_rank : '\u2014', rank ? 'of ' + rank.total_ranked + ' ranked' : 'Complete an exam to be ranked');
-    setStat('stAch', achEarned === null ? '\u2014' : achEarned, achTotal ? 'of ' + achTotal + ' achievements' : 'Achievements');
+    setStat('stAch', achEarned === null ? '\u2014' : achEarned, achTotal === null ? 'Achievements earned' : 'of ' + achTotal + ' achievements');
   }
   function renderAttempts() {
     var box = $('recent'); box.textContent = '';
@@ -127,18 +127,25 @@
     box.appendChild(svg); box.appendChild(el('p', 'sr-only', 'Chart of your last exam scores.'));
     var more = el('a', 'btn btn-line', 'Full analytics'); more.href = '/pages/auth/cbt-history.html'; more.style.marginTop = '.6rem'; box.appendChild(more);
   }
-  function renderAchievements(list) {
+  function renderAchievements(list, failed) {
     var box = $('achList'); box.textContent = '';
-    if (!list || !list.length) { box.appendChild(el('div', 'empty', list ? 'Complete activities to earn your first achievement.' : 'Achievements could not be loaded.')); return; }
+    if (failed) { box.appendChild(el('div', 'empty', 'Achievements could not be loaded.')); return; }
+    if (!list.length) { box.appendChild(el('div', 'empty', 'Complete activities to earn your first achievement.')); return; }
     var ul = el('ul', 'ach list'); ul.style.cssText = 'display:flex;flex-wrap:wrap;gap:.6rem';
     list.slice(0, 4).forEach(function (r) {
-      var a = r.achievements || {}, li = el('li'), em = el('span', 'em');
+      var a = r.achievement, li = el('li'), em = el('span', 'em');
       var ic = String(a.icon || '');
       if (/^fa[srb]?[ a-z0-9-]*$/.test(ic) && ic.indexOf('fa-') > -1) em.appendChild(el('i', ic.indexOf('fa-solid') > -1 || /^fa[srb] /.test(ic) ? ic : 'fas ' + ic)); else em.textContent = ic || '\u2605';
-      var g = el('div'); g.appendChild(el('b', null, a.name || 'Achievement')); g.appendChild(el('div', null, AVPremium.dateText(r.earned_at) + ((a.points_reward || a.xp_reward) ? ' \u2022 +' + (a.points_reward || a.xp_reward) + ' AP' : '')));
+      var earnedAt = r.earnedAt;
+      var points = a.points_reward || a.xp_reward;
+      var g = el('div'); g.appendChild(el('b', null, a.name || 'Achievement')); g.appendChild(el('div', null, (earnedAt ? AVPremium.dateText(earnedAt) : 'Earned') + (points ? ' \u2022 +' + points + ' AP' : '')));
       g.lastChild.style.cssText = 'font-size:.8rem;color:var(--slate-light)'; li.appendChild(em); li.appendChild(g); ul.appendChild(li);
     });
     box.appendChild(ul);
+    if (list.length > 4) {
+      var more = el('a', 'btn btn-line', 'View all ' + list.length + ' earned achievements');
+      more.href = '/pages/auth/achievements.html'; more.style.marginTop = '.6rem'; box.appendChild(more);
+    }
   }
 
   // ---------- Continue learning, saved resources, study goals ----------
@@ -270,8 +277,9 @@
       safe(getUserProfile(user.id)),
       safe(sb.from('cbt_attempts').select('id, subject, score, total_questions, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(500)),
       safe(sb.rpc('get_my_cbt_rank').maybeSingle()),
-      safe(sb.from('user_achievements').select('earned_at, achievements(name, icon, xp_reward, points_reward)', { count: 'exact' }).eq('user_id', user.id).order('earned_at', { ascending: false }).limit(4)),
-      safe(sb.from('achievements').select('id', { count: 'exact', head: true })),
+      safe(sb.from('achievements').select('id, name, icon, xp_reward, points_reward')),
+      safe(sb.rpc('rewards_my_achievements')),
+      safe(sb.from('user_achievements').select('achievement_id, earned_at').eq('user_id', user.id)),
       safe(sb.from('notifications').select('id, user_id, title, body, link_url, is_read, created_at').order('created_at', { ascending: false }).limit(30)),
       safe(AVPremium.getStatus()),
       safe(sb.from('resource_views').select('url, title, course_code, kind, last_viewed_at', { count: 'exact' }).eq('user_id', user.id).order('last_viewed_at', { ascending: false }).limit(4)),
@@ -282,17 +290,28 @@
     profile = res[0] && res[0].success ? res[0].profile : null;
     attempts = res[1].error ? [] : (res[1].data || []);
     var rank = res[2].error ? null : res[2].data;
-    var ua = res[3], achEarned = ua.error ? null : (ua.count != null ? ua.count : (ua.data || []).length);
-    var achTotal = res[4].error ? null : res[4].count;
-    notifs = res[5].error ? [] : (res[5].data || []);
-    premium = res[6] && !res[6].error ? res[6] : null;
-    views = res[7].error ? [] : (res[7].data || []); viewsCount = res[7].error ? null : (res[7].count != null ? res[7].count : views.length);
-    saved = res[8].error ? [] : (res[8].data || []); savedCount = res[8].error ? null : (res[8].count != null ? res[8].count : saved.length);
-    goals = res[9].error ? [] : (res[9].data || []);
-    rewardsSummary = res[10].error || !res[10].data ? null : res[10].data;
+    var achievementLoadFailed = [res[3], res[4], res[5]].some(function (r) { return r.error; });
+    var legacyAchievements = res[3].data || [], aceAchievements = res[4].data || [], earnedRows = res[5].data || [];
+    var legacyEarned = {};
+    earnedRows.forEach(function (r) { legacyEarned[r.achievement_id] = r.earned_at; });
+    var earnedAchievements = legacyAchievements.filter(function (a) { return legacyEarned[a.id]; }).map(function (a) {
+      return { achievement: a, earnedAt: legacyEarned[a.id] };
+    });
+    aceAchievements.forEach(function (a) {
+      if (a.unlocked_at) earnedAchievements.push({ achievement: a, earnedAt: a.unlocked_at });
+    });
+    earnedAchievements.sort(function (a, b) { return Date.parse(b.earnedAt) - Date.parse(a.earnedAt); });
+    var achEarned = achievementLoadFailed ? null : earnedAchievements.length;
+    var achTotal = achievementLoadFailed ? null : legacyAchievements.length + aceAchievements.length;
+    notifs = res[6].error ? [] : (res[6].data || []);
+    premium = res[7] && !res[7].error ? res[7] : null;
+    views = res[8].error ? [] : (res[8].data || []); viewsCount = res[8].error ? null : (res[8].count != null ? res[8].count : views.length);
+    saved = res[9].error ? [] : (res[9].data || []); savedCount = res[9].error ? null : (res[9].count != null ? res[9].count : saved.length);
+    goals = res[10].error ? [] : (res[10].data || []);
+    rewardsSummary = res[11].error || !res[11].data ? null : res[11].data;
     if (!profile || res[1].error) $('loadErr').hidden = false;
     renderWelcome(); renderStats(rank, achTotal, achEarned);
-    renderAttempts(); renderInsights(); renderAchievements(ua.error ? null : ua.data); renderNotifs();
+    renderAttempts(); renderInsights(); renderAchievements(earnedAchievements, achievementLoadFailed); renderNotifs();
     setStat('stViews', viewsCount === null ? '\u2014' : viewsCount, 'Resources viewed'); setStat('stSaved', savedCount === null ? '\u2014' : savedCount, 'Saved resources');
     renderContinue(); renderSaved(); renderGoals(); wireStudyTools();
     document.body.classList.add('ready');
