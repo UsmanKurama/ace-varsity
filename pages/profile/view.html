@@ -58,6 +58,15 @@
         .follow-btn.unfollow { border: 1px solid var(--view-line); background: var(--bg-white); color: var(--view-ink); }
         .follow-btn.unfollow:hover { border-color: var(--primary-gold); }
         .follow-btn:disabled { opacity: .6; cursor: wait; transform: none; }
+        .view-share-actions { display: flex; gap: .45rem; }
+        .view-share-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: 0; min-height: 42px; padding: .55rem .7rem; border: 1px solid var(--view-line); border-radius: 12px; background: var(--bg-white); color: var(--view-ink); font: 600 .8rem var(--font-body); cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+        .view-share-btn:hover { border-color: var(--primary-gold); background: var(--bg-light); transform: translateY(-1px); }
+        .view-share-btn.primary { flex: 1; background: var(--view-ink); border-color: var(--view-ink); color: var(--bg-white); }
+        .view-share-btn.primary:hover { opacity: .9; }
+        .view-share-btn.copy { flex: none; width: 42px; padding: 0; font-size: .95rem; }
+        .view-action-status { margin: 0; color: var(--view-muted); font-size: .76rem; line-height: 1.4; }
+        .view-action-status[hidden] { display: none; }
+        .view-action-status.is-error { color: var(--red-accent); }
         .view-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--view-line); padding: .9rem clamp(1.25rem, 4vw, 2.5rem); }
         .view-stat { min-width: 0; display: flex; align-items: center; justify-content: center; gap: .7rem; padding: .55rem .7rem; color: inherit; text-decoration: none; border-right: 1px solid var(--view-line); border-radius: 10px; transition: background .15s; }
         .view-stat:last-child { border-right: 0; }
@@ -97,8 +106,9 @@
             .view-profile-main { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .85rem; margin-top: -44px; padding-bottom: 1.15rem; }
             .view-avatar-wrap { width: 92px; height: 92px; border-width: 4px; }
             .view-name { font-size: 1.3rem; }
-            .view-actions { grid-column: 1 / -1; flex-direction: row; width: 100%; }
+            .view-actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; width: 100%; }
             .view-actions .follow-btn { flex: 1; }
+            .view-share-actions, .view-action-status { flex: 1 1 100%; }
             .view-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; padding: .75rem; }
             .view-stat { justify-content: flex-start; padding: .65rem; border: 0; }
             .view-stat:nth-child(odd):not(:last-child) { border-right: 1px solid var(--view-line); }
@@ -231,6 +241,11 @@
                                        </button>`
                                     : `<a href="/pages/auth/login.html" class="follow-btn follow"><i class="fas fa-user-plus" aria-hidden="true"></i> Log in to follow</a>`
                             }
+                            <div class="view-share-actions" role="group" aria-label="Share profile">
+                                <button class="view-share-btn primary" id="shareProfileBtn" type="button"><i class="fas fa-share-nodes" aria-hidden="true"></i> Share profile</button>
+                                <button class="view-share-btn copy" id="copyProfileLinkBtn" type="button" aria-label="Copy profile link" title="Copy profile link"><i class="fas fa-link" aria-hidden="true"></i></button>
+                            </div>
+                            <p class="view-action-status" id="profileActionStatus" role="status" aria-live="polite" hidden></p>
                         </div>
                     </div>
 
@@ -277,6 +292,8 @@
             photoDialog?.addEventListener('click', event => {
                 if (event.target === photoDialog) photoDialog.close();
             });
+            document.getElementById('copyProfileLinkBtn')?.addEventListener('click', () => copyProfileLink());
+            document.getElementById('shareProfileBtn')?.addEventListener('click', () => shareProfile());
 
             const grid = document.getElementById('achievementsGrid');
             allAchievements.forEach(a => {
@@ -369,6 +386,70 @@
                 });
                 app.appendChild(card);
             } catch (e) { console.error('Could not load Ace achievements:', e); }
+        }
+
+        function profileLink() {
+            return new URL('/pages/profile/view?u=' + encodeURIComponent(viewedProfile.username), window.location.origin).toString();
+        }
+
+        function profileActionStatus(message, isError) {
+            const status = document.getElementById('profileActionStatus');
+            if (!status) return;
+            status.textContent = message;
+            status.classList.toggle('is-error', !!isError);
+            status.hidden = !message;
+        }
+
+        async function copyProfileLink(fallbackMessage) {
+            const url = profileLink();
+            profileActionStatus('', false);
+            try {
+                let copied = false;
+                if (navigator.clipboard && window.isSecureContext) {
+                    try {
+                        await navigator.clipboard.writeText(url);
+                        copied = true;
+                    } catch (error) {
+                        console.warn('Clipboard API unavailable; trying fallback:', error);
+                    }
+                }
+                if (!copied && typeof document.execCommand === 'function') {
+                    const input = document.createElement('textarea');
+                    input.value = url;
+                    input.setAttribute('readonly', '');
+                    input.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+                    document.body.appendChild(input);
+                    input.select();
+                    let copied;
+                    try { copied = document.execCommand('copy'); }
+                    finally { input.remove(); }
+                }
+                if (!copied) throw new Error('Clipboard copy was rejected');
+                profileActionStatus(fallbackMessage || 'Profile link copied.', false);
+            } catch (error) {
+                console.error('Could not copy profile link:', error);
+                profileActionStatus('Could not copy the profile link. Please try again.', true);
+            }
+        }
+
+        async function shareProfile() {
+            const url = profileLink();
+            profileActionStatus('', false);
+            if (!navigator.share) {
+                await copyProfileLink('Sharing is unavailable here; profile link copied.');
+                return;
+            }
+            try {
+                await navigator.share({
+                    title: (viewedProfile.full_name || viewedProfile.username) + ' on Ace Varsity',
+                    text: 'View this Ace Varsity profile',
+                    url: url
+                });
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+                console.error('Could not share profile:', error);
+                await copyProfileLink('Could not open sharing; profile link copied instead.');
+            }
         }
 
         function escapeHtml(str) {
