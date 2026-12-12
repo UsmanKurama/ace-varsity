@@ -316,7 +316,7 @@
     (out[0].data || []).forEach(function (r) { S.saved.add(r.resource_id); });
     (out[1].data || []).forEach(function (r) { S.progress.set(r.resource_id, r); });
     var p = out[2];
-    S.staff = !!(p && p.success && p.profile && (p.profile.role === 'admin' || p.profile.role === 'moderator'));
+    S.staff = !!(p && p.success && p.profile && ['super_admin', 'admin', 'moderator'].indexOf(p.profile.role) > -1);
   }
   async function refreshSession() {
     var s = await sb.auth.getSession();
