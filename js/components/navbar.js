@@ -457,14 +457,23 @@
       setAuthState('user');
 
       let displayName = user.email || 'Account';
-      let role = null;
+      let role = null, accountStatus = null;
       if (typeof window.getUserProfile === 'function') {
         const p = await window.getUserProfile(user.id);
         if (p && p.success && p.profile) {
           if (p.profile.full_name) displayName = p.profile.full_name;
           role = p.profile.role || null;
+          accountStatus = p.profile.account_status || null;
         }
       }
+      // A suspended account is signed out straight away (the database also blocks sign-in and refresh).
+      if (accountStatus === 'suspended') {
+        try { await window.signOut(); } catch (e) { /* ignore */ }
+        window.location.href = '/pages/system/access-denied.html?reason=suspended';
+        return;
+      }
+      // Records "last seen" (at most once every 5 minutes) for the admin active-user figures.
+      try { if (window.supabase && window.supabase.rpc) window.supabase.rpc('touch_last_seen').then(function () {}, function () {}); } catch (e) { /* optional */ }
       const first = displayName.trim().split(/\s+/)[0] || 'Account';
       const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
       set('userName', first);
@@ -475,11 +484,11 @@
       set('userEmail', user.email || '');
 
       const admin = $('navAdminLink');
-      if (admin) admin.hidden = !(role === 'admin' || role === 'moderator');
+      if (admin) admin.hidden = !(role === 'super_admin' || role === 'admin' || role === 'moderator');
       const rwAdmin = $('navRewardsAdminLink');
-      if (rwAdmin) rwAdmin.hidden = role !== 'admin';
+      if (rwAdmin) rwAdmin.hidden = !(role === 'super_admin' || role === 'admin');
       const modLink = $('navModLink');
-      if (modLink) modLink.hidden = !(role === 'admin' || role === 'moderator');
+      if (modLink) modLink.hidden = !(role === 'super_admin' || role === 'admin' || role === 'moderator');
 
       refreshUnread(user);
     } catch (err) {
