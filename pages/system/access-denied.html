@@ -21,6 +21,7 @@
 <main class="pv-main" id="main">
 <div class="pv-center"><section class="pv-card"><div class="pv-icon" style="color:var(--error-red)"><i class="fas fa-lock" aria-hidden="true"></i></div>
 <h1 style="font:600 1.4rem var(--font-heading);color:var(--primary-blue)">Access denied</h1>
+<script>if(/reason=suspended/.test(location.search)){document.addEventListener("DOMContentLoaded",function(){var h=document.querySelector("h1"),p=document.querySelector(".pv-note");if(h)h.textContent="Account suspended";if(p)p.textContent="Your account has been suspended for breaking the Ace Varsity policies. If you think this is a mistake, please contact support."})}</script>
 <p class="pv-note">Your account does not have permission to open this page. If you think this is a mistake, contact support.</p>
 <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1rem"><a class="pv-btn pv-btn-gold" href="/pages/auth/dashboard.html">Go to dashboard</a><a class="pv-btn pv-btn-outline" href="/pages/company/contact.html">Contact support</a></div></section></div>
 </main>
