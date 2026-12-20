@@ -2,7 +2,7 @@
   Ace Varsity footer (fragment — injected into <div id="footer"> by each page).
   One footer, two variants set by footer.js on data-variant:
     full    → guests: link columns + newsletter
-    compact → signed-in: study shortcuts only
+    compact → signed-in: member shortcuts + support
   The legal/bottom bar is identical in both, so it never goes missing.
 -->
 <footer class="site-footer" id="siteFooter" data-variant="full">
@@ -14,6 +14,7 @@
         <a href="/" class="footer-wordmark" aria-label="Ace Varsity home"><img src="/images/wordmark-logo-web.png" alt="Ace Varsity" width="640" height="228" loading="lazy" decoding="async"></a>
         <span class="brand-status-badge brand-status-badge--inline"><span class="dot" aria-hidden="true"></span>Early Access &bull; 2026</span>
         <p class="footer-description">Quality digital learning resources for Nigerian university students, anytime, anywhere.</p>
+        <a class="footer-brand-cta" href="/pages/tools/resources.html"><i class="fas fa-arrow-right" aria-hidden="true"></i> Explore study resources</a>
         <ul class="footer-contact">
           <li><a href="mailto:acevarsityng@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>acevarsityng@gmail.com</a></li>
           <li><a href="https://wa.me/2349034363005" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i>Chat on WhatsApp</a></li>
@@ -21,7 +22,7 @@
         </ul>
       </div>
 
-      <nav class="footer-col" aria-label="Study tools">
+      <nav class="footer-col" aria-label="Study resources">
         <h4>Study</h4>
         <ul class="footer-links">
           <li><a href="/pages/tools/resources.html">Course Library</a></li>
@@ -31,20 +32,19 @@
           <li><a href="/pages/tools/academic-calendar.html">Academic Calendar</a></li>
           <li><a href="/pages/tools/gpa-calculator.html">GPA Calculator</a></li>
           <li><a href="/pages/content/newspaper.html">Current Affairs</a></li>
-          <li><a href="/articles">Ace Articles</a></li>
-          <li><a href="/articles/write">Write an Article</a></li>
-          <li><a href="https://blog.acevarsity.com.ng">Blog</a></li>
         </ul>
       </nav>
 
-      <nav class="footer-col" aria-label="Company and support">
-        <h4>Company</h4>
+      <nav class="footer-col" aria-label="Explore Ace Varsity">
+        <h4>Explore</h4>
         <ul class="footer-links">
+          <li><a href="/articles">Ace Articles</a></li>
+          <li><a href="/articles/write">Write an Article</a></li>
+          <li><a href="https://blog.acevarsity.com.ng">Blog</a></li>
+          <li><a href="/pages/premium/pricing.html">Premium</a></li>
           <li><a href="/pages/company/about.html">About Us</a></li>
           <li><a href="/pages/company/contact.html">Contact Us</a></li>
           <li><a href="/pages/company/contribute.html">Contribute</a></li>
-          <li><a href="/pages/company/social.html">Social</a></li>
-          <li><a href="/pages/premium/pricing.html">Premium</a></li>
           <li><a href="/pages/support/help.html">Help Center</a></li>
           <li><a href="/pages/support/report.html">Report an Issue</a></li>
         </ul>
@@ -52,7 +52,7 @@
 
       <div class="footer-col footer-news">
         <h4>Stay updated</h4>
-        <p class="footer-text">New courses, past questions and exam alerts. No spam.</p>
+        <p class="footer-text">Get new resources, study tips and exam updates in your inbox.</p>
         <form class="footer-newsletter" id="newsletterForm" novalidate>
           <div class="newsletter-input-group">
             <input type="email" id="newsletterEmail" placeholder="you@example.com" aria-label="Email for newsletter" autocomplete="email" required>
@@ -60,26 +60,58 @@
           </div>
           <div class="newsletter-helper" role="status" aria-live="polite"></div>
         </form>
+        <div class="footer-social" aria-label="Follow Ace Varsity">
+          <a href="https://www.youtube.com/@AceVarsityNG" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity on YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://x.com/acevarsityng" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity on X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/acevarsityng?lqvp=aW9wbjcyN2R2bDBt&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/company/ace-varsity/" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="https://whatsapp.com/channel/0029Vb7udfYH5JLwNnR3Um2W" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity WhatsApp channel"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+        </div>
       </div>
     </div>
 
     <!-- COMPACT variant (signed-in) -->
     <div class="footer-compact">
-      <a href="/pages/auth/dashboard.html" class="footer-wordmark" aria-label="Ace Varsity dashboard"><img src="/images/wordmark-logo-web.png" alt="Ace Varsity" width="640" height="228" loading="lazy" decoding="async"></a>
-      <ul class="footer-links footer-links-inline">
-        <li><a href="/pages/tools/resources.html">Course Library</a></li>
-        <li><a href="/pages/tools/personal-development-library.html">Personal Development</a></li>
-        <li><a href="/cbt/GST-cbt.html">GST CBT</a></li>
-        <li><a href="https://jamb.acevarsity.com.ng">JAMB</a></li>
-        <li><a href="/pages/tools/academic-calendar.html">Academic Calendar</a></li>
-        <li><a href="/pages/tools/gpa-calculator.html">GPA Calculator</a></li>
-        <li><a href="/pages/content/newspaper.html">Current Affairs</a></li>
-        <li><a href="/articles">Ace Articles</a></li>
-        <li><a href="/articles/dashboard">My Articles</a></li>
-        <li><a href="/pages/support/help.html">Help</a></li>
-      </ul>
-      <div class="footer-social">
-        <a href="https://wa.me/2349034363005" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" class="whatsapp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+      <div class="footer-member-brand">
+        <a href="/pages/auth/dashboard.html" class="footer-wordmark" aria-label="Ace Varsity dashboard"><img src="/images/wordmark-logo-web.png" alt="Ace Varsity" width="640" height="228" loading="lazy" decoding="async"></a>
+        <p>Your learning space for resources, practice and steady progress.</p>
+        <a class="footer-member-cta" href="/pages/auth/dashboard.html"><i class="fas fa-gauge" aria-hidden="true"></i> Go to dashboard</a>
+      </div>
+      <nav class="footer-col" aria-label="Study resources">
+        <h4>Study</h4>
+        <ul class="footer-links">
+          <li><a href="/pages/tools/resources.html">Course Library</a></li>
+          <li><a href="/pages/tools/personal-development-library.html">Personal Development</a></li>
+          <li><a href="/cbt/GST-cbt.html">GST CBT practice</a></li>
+          <li><a href="/pages/tools/gpa-calculator.html">GPA Calculator</a></li>
+          <li><a href="/articles">Ace Articles</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Your Ace Varsity account">
+        <h4>Your account</h4>
+        <ul class="footer-links">
+          <li><a href="/pages/auth/profile.html">My Profile</a></li>
+          <li><a href="/pages/auth/rewards.html">Ace Points</a></li>
+          <li><a href="/pages/auth/achievements.html">Achievements</a></li>
+          <li><a href="/pages/profile/connections.html">Connections</a></li>
+          <li><a href="/articles/dashboard">My Articles</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col footer-member-connect">
+        <h4>Need a hand?</h4>
+        <p class="footer-text">Find help, reach our team or keep up with Ace Varsity.</p>
+        <ul class="footer-links">
+          <li><a href="/pages/support/help.html">Help Center</a></li>
+          <li><a href="/pages/company/contact.html">Contact Us</a></li>
+          <li><a href="/pages/company/social.html">All social channels</a></li>
+        </ul>
+        <div class="footer-social" aria-label="Follow Ace Varsity">
+          <a href="https://www.youtube.com/@AceVarsityNG" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity on YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://x.com/acevarsityng" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity on X"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/acevarsityng?lqvp=aW9wbjcyN2R2bDBt&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/company/ace-varsity/" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="https://whatsapp.com/channel/0029Vb7udfYH5JLwNnR3Um2W" target="_blank" rel="noopener noreferrer" aria-label="Ace Varsity WhatsApp channel"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+        </div>
       </div>
     </div>
   </div>
