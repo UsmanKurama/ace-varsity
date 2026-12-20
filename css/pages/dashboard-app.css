@@ -196,6 +196,11 @@
 .goal-form input { min-width: 0; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--border-medium, var(--d-line)); border-radius: 12px; background: var(--bg-white); color: var(--slate); font: inherit; }
 .goal-form input:focus { outline: none; border-color: var(--primary-gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, .2); }
 .goal-form input[type=text] { grid-column: 1 / -1; }
+.goal-date-field { display: grid; min-width: 0; gap: .35rem; }
+.goal-date-field label { color: var(--slate-light); font-size: .78rem; font-weight: 650; }
+.goal-date-field label span { font-weight: 400; }
+.goal-date-field input[type=date] { width: 100%; color-scheme: light; cursor: pointer; }
+[data-theme="dark"] .goal-date-field input[type=date] { color-scheme: dark; }
 .goal-form .btn { grid-column: 2; }
 .goal-check { flex: none; width: 22px; height: 22px; accent-color: var(--primary-blue); cursor: pointer; }
 .goal-title.done { text-decoration: line-through; opacity: .6; }
@@ -269,7 +274,7 @@ body.has-bottom-nav .toast { bottom: calc(var(--bn-h, 64px) + 1rem + env(safe-ar
   .cta-row .btn { flex: 1 1 100%; }
   .goal-form { grid-template-columns: 1fr; }
   .goal-form .btn { grid-column: 1; }
-  .goal-form input[type=date] { grid-column: 1; }
+  .goal-date-field, .goal-form .btn { grid-column: 1; }
   .dash .card-heading { align-items: flex-start; }
   .dash .card-heading-actions { gap: .15rem; }
   .dash .card-heading-actions .linkbtn { padding-inline: .35rem; font-size: .76rem; }
