@@ -187,33 +187,27 @@
                 const userResult = await getCurrentUser();
                 currentUserId = (userResult.success && userResult.user) ? userResult.user.id : null;
 
-                const [followCountsRes, achievementsRes, userAchievementsRes, followCheckRes, followsMeRes] = await Promise.all([
+                const [followCountsRes, followCheckRes, followsMeRes] = await Promise.all([
                     supabase.rpc('get_follow_counts', { p_user_id: profile.id }).single(),
-                    supabase.from('achievements').select('id, key, name, description, icon, xp_reward, points_reward').order('sort_order'),
-                    supabase.from('user_achievements').select('achievement_id, earned_at').eq('user_id', profile.id),
                     currentUserId ? supabase.from('follows').select('id').eq('follower_id', currentUserId).eq('following_id', profile.id).maybeSingle() : Promise.resolve({ data: null }),
                     (currentUserId && currentUserId !== profile.id) ? supabase.from('follows').select('id').eq('follower_id', profile.id).eq('following_id', currentUserId).maybeSingle() : Promise.resolve({ data: null })
                 ]);
 
                 const counts = followCountsRes.data || { followers_count: 0, following_count: 0 };
-                const allAchievements = achievementsRes.data || [];
-                const earnedMap = {};
-                (userAchievementsRes.data || []).forEach(ua => { earnedMap[ua.achievement_id] = ua.earned_at; });
                 isFollowing = !!(followCheckRes && followCheckRes.data);
                 followsMe = !!(followsMeRes && followsMeRes.data);
 
-                renderProfile(profile, counts, allAchievements, earnedMap);
+                renderProfile(profile, counts);
             } catch (err) {
                 console.error('Error loading profile view:', err);
                 renderError('Could not load this profile. Please try again.');
             }
         }
 
-        function renderProfile(p, counts, allAchievements, earnedMap) {
+        function renderProfile(p, counts) {
             const isOwnProfile = currentUserId === p.id;
             const initial = (p.full_name || p.username || '?').charAt(0).toUpperCase();
             const context = [p.university, p.faculty].filter(Boolean);
-            const earnedCount = Object.keys(earnedMap).length;
             const joined = p.created_at ? new Date(p.created_at).toLocaleDateString('en-NG', { month: 'short', year: 'numeric' }) : '';
 
             app.innerHTML = `
@@ -256,17 +250,10 @@
                         <a class="view-stat" href="/pages/profile/connections.html?${p.username ? 'u=' + encodeURIComponent(p.username) : 'id=' + encodeURIComponent(p.id)}&tab=followers" aria-label="${counts.followers_count} followers. View list"><span class="view-stat-icon"><i class="fas fa-user-group" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${counts.followers_count}</span><span class="view-stat-label">Followers</span></span></a>
                         <a class="view-stat" href="/pages/profile/connections.html?${p.username ? 'u=' + encodeURIComponent(p.username) : 'id=' + encodeURIComponent(p.id)}&tab=following" aria-label="${counts.following_count} following. View list"><span class="view-stat-icon"><i class="fas fa-user-plus" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${counts.following_count}</span><span class="view-stat-label">Following</span></span></a>
                         ${isOwnProfile ? '<div class="view-stat"><span class="view-stat-icon"><i class="fas fa-coins" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number" id="viewAcePoints">&ndash;</span><span class="view-stat-label">Ace Points</span></span></div>' : ''}
-                        <div class="view-stat"><span class="view-stat-icon"><i class="fas fa-medal" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${earnedCount}</span><span class="view-stat-label">Badges earned</span></span></div>
+                        <div class="view-stat"><span class="view-stat-icon"><i class="fas fa-medal" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number" id="viewBadgeCount">&ndash;</span><span class="view-stat-label">Badges earned</span></span></div>
                     </div>
                 </section>
 
-                <section class="view-card view-section" aria-labelledby="achievementTitle">
-                    <div class="view-section-head">
-                        <div><h2 class="section-title" id="achievementTitle"><i class="fas fa-medal" aria-hidden="true"></i> Achievement collection</h2>
-                        <p class="view-section-sub">${earnedCount} earned · ${Math.max(0, allAchievements.length - earnedCount)} to unlock</p></div>
-                    </div>
-                    <div class="achievements-grid" id="achievementsGrid"></div>
-                </section>
                 ${p.avatar_url ? `<dialog class="view-photo-dialog" id="profilePhotoDialog" aria-label="Full-size profile photo">
                     <div class="view-photo-frame">
                         <button class="view-photo-close" id="profilePhotoClose" type="button" aria-label="Close full-size profile photo"><i class="fas fa-xmark" aria-hidden="true"></i></button>
@@ -298,41 +285,6 @@
             document.getElementById('copyProfileLinkBtn')?.addEventListener('click', () => copyProfileLink());
             document.getElementById('shareProfileBtn')?.addEventListener('click', () => shareProfile());
 
-            const grid = document.getElementById('achievementsGrid');
-            allAchievements.forEach(a => {
-                const earnedAt = earnedMap[a.id];
-                const isEarned = !!earnedAt;
-                const item = document.createElement('div');
-                item.className = 'badge-item ' + (isEarned ? 'is-earned' : 'is-locked');
-                item.title = isEarned ? a.description : `Locked — ${a.description}`;
-                const icon = document.createElement('div');
-                icon.className = 'badge-icon' + (isEarned ? '' : ' locked');
-                const iconClass = String(a.icon || '').trim();
-                if (/^fa-[a-z0-9-]+$/.test(iconClass) || /^(?:fa[srb]|fa-solid|fa-regular|fa-brands)\s+fa-[a-z0-9-]+(?:\s+fa-[a-z0-9-]+)*$/.test(iconClass)) {
-                    const i = document.createElement('i');
-                    i.className = /^fa-/.test(iconClass) ? 'fas ' + iconClass : iconClass;
-                    i.setAttribute('aria-hidden', 'true');
-                    icon.appendChild(i);
-                } else icon.textContent = iconClass || '★';
-                const copy = document.createElement('div');
-                copy.className = 'badge-copy';
-                const name = document.createElement('div');
-                name.className = 'badge-name';
-                name.textContent = a.name;
-                const status = document.createElement('div');
-                status.className = 'badge-status';
-                status.textContent = isEarned ? 'Earned ' + new Date(earnedAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Not earned yet';
-                copy.append(name, status);
-                item.append(icon, copy);
-                grid.appendChild(item);
-            });
-            if (!allAchievements.length) {
-                const empty = document.createElement('div');
-                empty.className = 'view-empty';
-                empty.innerHTML = '<i class="fas fa-award" aria-hidden="true"></i>No badges are available yet.';
-                grid.appendChild(empty);
-            }
-
             document.getElementById('followBtn')?.addEventListener('click', toggleFollow);
 
             // Premium chip comes from the database (live expiry), never from the raw is_premium column.
@@ -356,11 +308,15 @@
             }
         }
 
-        // Ace Achievements (new engine). Names and icons only; points are private.
+        // The rewards engine is the single source of truth for public earned badges.
         async function loadAcePoints(userId) {
             try {
                 const { data, error } = await supabase.rpc('rewards_user_achievements_public', { p_user: userId });
-                if (error || !data || !data.length) return;
+                if (error) throw error;
+                const achievements = data || [];
+                const badgeCount = document.getElementById('viewBadgeCount');
+                if (badgeCount) badgeCount.textContent = String(achievements.length);
+                if (!achievements.length) return;
                 const card = document.createElement('div');
                 card.className = 'view-card view-section';
                 const head = document.createElement('div');
@@ -373,12 +329,12 @@
                 heading.append(headingIcon, document.createTextNode(' Ace achievements'));
                 const subtitle = document.createElement('p');
                 subtitle.className = 'view-section-sub';
-                subtitle.textContent = data.length + ' earned';
+                subtitle.textContent = achievements.length + ' earned';
                 head.append(heading, subtitle);
                 const grid = document.createElement('div');
                 grid.className = 'achievements-grid';
                 card.append(head, grid);
-                data.forEach(a => {
+                achievements.forEach(a => {
                     const item = document.createElement('div'); item.className = 'badge-item is-earned'; item.title = a.name;
                     const icon = document.createElement('div'); icon.className = 'badge-icon';
                     const i = document.createElement('i'); i.className = /^fas? fa-[a-z0-9-]+$/.test(a.icon || '') ? a.icon : 'fas fa-trophy'; icon.appendChild(i);
