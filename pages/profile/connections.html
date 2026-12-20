@@ -57,14 +57,16 @@
     function shell() {
       var isMe = ctx.userId && ctx.userId === profile.id;
       var name = isMe ? 'Your connections' : (profile.full_name || '@' + profile.username);
-      var back = isMe ? '/pages/auth/profile.html'
-                      : '/pages/profile/view.html?u=' + encodeURIComponent(profile.username || '');
+      var profileHref = profile.username
+        ? '/pages/profile/view.html?u=' + encodeURIComponent(profile.username)
+        : '/pages/profile/view.html?id=' + encodeURIComponent(profile.id);
+      var back = isMe ? '/pages/auth/profile.html' : profileHref;
       app.innerHTML =
         '<div class="av-head">' +
           '<a class="av-back" href="' + esc(back) + '"><i class="fas fa-arrow-left" aria-hidden="true"></i> ' +
             (isMe ? 'Back to your profile' : 'Back to profile') + '</a>' +
-          '<h1 class="av-title">' + esc(name) + '</h1>' +
-          (profile.username ? '<p class="av-sub">@' + esc(profile.username) + '</p>' : '') +
+          '<h1 class="av-title"><a href="' + esc(profileHref) + '">' + esc(name) + '</a></h1>' +
+          (profile.username ? '<p class="av-sub"><a href="' + esc(profileHref) + '">@' + esc(profile.username) + '</a></p>' : '') +
         '</div>' +
         '<div class="av-tabs" role="tablist" aria-label="Connections">' +
           '<button class="av-tab" role="tab" id="tab-followers" data-tab="followers" aria-controls="panel"><b id="cntFollowers">' + counts.followers_count + '</b>Followers</button>' +
@@ -161,8 +163,10 @@
       try {
         ctx = await F.ready();
         var u = params.get('u');
+        var id = params.get('id');
         var q = ctx.sb.from('public_profiles').select('id, full_name, username');
         if (u) q = q.eq('username', u);
+        else if (id) q = q.eq('id', id);
         else if (ctx.userId) q = q.eq('id', ctx.userId);
         else { location.href = '/pages/auth/login.html'; return; }
         var pr = await q.maybeSingle();
@@ -175,12 +179,6 @@
         if (c.data) counts = c.data;
         shell(); paintTabs();
 
-        if (!ctx.userId) {   // lists are for signed-in students only
-          document.getElementById('panel').innerHTML = stateBox('fa-lock', 'Log in to see connections',
-            'Followers and following lists are visible to signed-in students.',
-            '<a class="av-btn" href="/pages/auth/login.html">Log in</a>');
-          return;
-        }
         load(true);
       } catch (err) {
         console.error(err);

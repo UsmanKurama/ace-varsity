@@ -84,7 +84,9 @@
     var initial = (name.trim().charAt(0) || '?').toUpperCase();
     var avatar = safeUrl(u.avatar_url);
     var meta = [u.university, u.department, u.level].filter(Boolean).join(' • ');
-    var href = u.username ? '/pages/profile/view.html?u=' + encodeURIComponent(u.username) : '';
+    var href = u.username
+      ? '/pages/profile/view.html?u=' + encodeURIComponent(u.username)
+      : (u.id ? '/pages/profile/view.html?id=' + encodeURIComponent(u.id) : '');
     var open = href ? '<a class="av-user-main" href="' + esc(href) + '">' : '<div class="av-user-main">';
     var close = href ? '</a>' : '</div>';
     var badges = '';

@@ -154,6 +154,7 @@
 
         const params = new URLSearchParams(window.location.search);
         const targetUsername = params.get('u');
+        const targetProfileId = params.get('id');
         const app = document.getElementById('viewApp');
         let viewedProfile = null;
         let currentUserId = null;
@@ -165,20 +166,22 @@
         }
 
         async function loadProfileView() {
-            if (!targetUsername) { renderError('No profile specified.'); return; }
+            if (!targetUsername && !targetProfileId) { renderError('No profile specified.'); return; }
             try {
                 await window.supabaseReady.catch(() => {});
                 if (typeof window.supabase === 'undefined' || typeof window.supabase.from !== 'function') {
                     throw new Error('Service unavailable');
                 }
 
-                const { data: profile, error } = await supabase
+                let profileQuery = supabase
                     .from('public_profiles')
-                    .select('id, full_name, username, bio, university, faculty, department, level, avatar_url, is_premium, current_streak, created_at')
-                    .eq('username', targetUsername)
-                    .maybeSingle();
+                    .select('id, full_name, username, bio, university, faculty, department, level, avatar_url, is_premium, current_streak, created_at');
+                profileQuery = targetProfileId
+                    ? profileQuery.eq('id', targetProfileId)
+                    : profileQuery.eq('username', targetUsername);
+                const { data: profile, error } = await profileQuery.maybeSingle();
                 if (error) throw error;
-                if (!profile) { renderError(`No student found with username "${targetUsername}".`); return; }
+                if (!profile) { renderError(targetUsername ? `No student found with username "${targetUsername}".` : 'No student found for this profile link.'); return; }
                 viewedProfile = profile;
 
                 const userResult = await getCurrentUser();
@@ -250,8 +253,8 @@
                     </div>
 
                     <div class="view-stats" aria-label="Profile statistics">
-                        <a class="view-stat" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=followers" aria-label="${counts.followers_count} followers. View list"><span class="view-stat-icon"><i class="fas fa-user-group" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${counts.followers_count}</span><span class="view-stat-label">Followers</span></span></a>
-                        <a class="view-stat" href="/pages/profile/connections.html?u=${encodeURIComponent(p.username)}&tab=following" aria-label="${counts.following_count} following. View list"><span class="view-stat-icon"><i class="fas fa-user-plus" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${counts.following_count}</span><span class="view-stat-label">Following</span></span></a>
+                        <a class="view-stat" href="/pages/profile/connections.html?${p.username ? 'u=' + encodeURIComponent(p.username) : 'id=' + encodeURIComponent(p.id)}&tab=followers" aria-label="${counts.followers_count} followers. View list"><span class="view-stat-icon"><i class="fas fa-user-group" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${counts.followers_count}</span><span class="view-stat-label">Followers</span></span></a>
+                        <a class="view-stat" href="/pages/profile/connections.html?${p.username ? 'u=' + encodeURIComponent(p.username) : 'id=' + encodeURIComponent(p.id)}&tab=following" aria-label="${counts.following_count} following. View list"><span class="view-stat-icon"><i class="fas fa-user-plus" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${counts.following_count}</span><span class="view-stat-label">Following</span></span></a>
                         ${isOwnProfile ? '<div class="view-stat"><span class="view-stat-icon"><i class="fas fa-coins" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number" id="viewAcePoints">&ndash;</span><span class="view-stat-label">Ace Points</span></span></div>' : ''}
                         <div class="view-stat"><span class="view-stat-icon"><i class="fas fa-medal" aria-hidden="true"></i></span><span class="view-stat-copy"><span class="view-stat-number">${earnedCount}</span><span class="view-stat-label">Badges earned</span></span></div>
                     </div>
@@ -389,7 +392,10 @@
         }
 
         function profileLink() {
-            return new URL('/pages/profile/view?u=' + encodeURIComponent(viewedProfile.username), window.location.origin).toString();
+            const query = viewedProfile.username
+                ? 'u=' + encodeURIComponent(viewedProfile.username)
+                : 'id=' + encodeURIComponent(viewedProfile.id);
+            return new URL('/pages/profile/view?'+ query, window.location.origin).toString();
         }
 
         function profileActionStatus(message, isError) {
