@@ -303,3 +303,13 @@ body.has-bottom-nav .gc-toast { bottom: calc(var(--bn-h, 64px) + 1rem + env(safe
 [data-theme="dark"] .gc-skel { background: linear-gradient(90deg, #334155 25%, #1E293B 37%, #334155 63%); background-size: 400% 100%; }
 @keyframes gcsk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 @media (prefers-reduced-motion: reduce) { .gc-skel { animation: none; } }
+
+/* dual scale, predictor, targets */
+.gc-scale{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.gc-scale button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #F59E0B;background:transparent;color:inherit;font-weight:600;cursor:pointer}
+.gc-scale button[aria-pressed="true"]{background:#F59E0B;color:#111827}
+.gc-tabs{overflow-x:auto}.gc-tab{flex:1 0 auto}
+.gc select{min-height:40px;border-radius:8px;border:1px solid #94a3b8;font:inherit;background:var(--bg-white);color:inherit;max-width:100%}
+.gc select.gchip{width:58px;cursor:pointer}
+.g-AB{background:#d1fae5;color:#065f46}.g-BC{background:#dbeafe;color:#1e3a8a}.g-CD{background:#fef3c7;color:#92400e}
+.gc-goal{margin-top:16px;padding:14px;border:1px solid #cbd5e1;border-radius:12px}.gc-goal progress{width:100%;accent-color:#F59E0B}
