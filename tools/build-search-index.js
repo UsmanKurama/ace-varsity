@@ -24,7 +24,7 @@ const GUEST_ONLY = [/^\/pages\/auth\/(login|signup)\.html$/];
 const META = {
   '/index.html': { title: 'Home', icon: 'fa-house', kw: 'ace varsity homepage main' },
   '/pages/tools/resources.html': { title: 'Course Library & Past Questions', icon: 'fa-book-open', kw: 'courses materials past questions handouts notes download csc mth gst' },
-  '/pages/tools/gpa-calculator.html': { title: 'GPA & CGPA Calculator', icon: 'fa-calculator', kw: 'gpa cgpa grade point cumulative degree class first class unimaid' },
+  '/pages/tools/gpa-calculator.html': { title: 'GPA & CGPA Calculator', icon: 'fa-calculator', kw: 'gpa cgpa grade point cumulative degree class first class' },
   '/pages/tools/academic-calendar.html': { title: 'Academic Calendar', icon: 'fa-calendar-days', kw: 'calendar semester exams resumption dates schedule' },
   '/articles': { title: 'Ace Articles', icon: 'fa-newspaper', kw: 'articles write publish blog read hashtags topics' },
   '/articles/write': { title: 'Write an Article', icon: 'fa-pen-nib', kw: 'create publish article draft editor' },
