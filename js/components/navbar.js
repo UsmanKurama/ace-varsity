@@ -1,4 +1,9 @@
 (function () {
+  // Remember a referral link (?ref=username) for up to 30 days, so it can be credited after sign-up.
+  try {
+    const qs = new URLSearchParams(location.search).get('ref');
+    if (qs && /^[A-Za-z0-9_]{3,20}$/.test(qs)) localStorage.setItem('avRef', JSON.stringify({ u: qs.toLowerCase(), t: Date.now() }));
+  } catch (e) { /* storage blocked: referral simply isn't remembered */ }
   const $ = (id) => document.getElementById(id);
   const navbar = $('navbar');
   if (!navbar) return;
@@ -457,13 +462,14 @@
       setAuthState('user');
 
       let displayName = user.email || 'Account';
-      let role = null, accountStatus = null;
+      let role = null, accountStatus = null, referralRole = null;
       if (typeof window.getUserProfile === 'function') {
         const p = await window.getUserProfile(user.id);
         if (p && p.success && p.profile) {
           if (p.profile.full_name) displayName = p.profile.full_name;
           role = p.profile.role || null;
           accountStatus = p.profile.account_status || null;
+          referralRole = p.profile.referral_role || null;
         }
       }
       // A suspended account is signed out straight away (the database also blocks sign-in and refresh).
@@ -483,12 +489,49 @@
       { const fn = $('userFullName'); if (fn) fn.setAttribute('data-av-uid', user.id); }
       set('userEmail', user.email || '');
 
-      const admin = $('navAdminLink');
-      if (admin) admin.hidden = !(role === 'super_admin' || role === 'admin' || role === 'moderator');
-      const rwAdmin = $('navRewardsAdminLink');
-      if (rwAdmin) rwAdmin.hidden = !(role === 'super_admin' || role === 'admin');
-      const modLink = $('navModLink');
-      if (modLink) modLink.hidden = !(role === 'super_admin' || role === 'admin' || role === 'moderator');
+      // Staff-only and referral-only links are NOT in the page HTML. They are added here, only for people
+      // who may use them, so everyone else never sees them. (The pages and the database check access again.)
+      const isStaff = role === 'super_admin' || role === 'admin' || role === 'moderator';
+      const isAdminRole = role === 'super_admin' || role === 'admin';
+      const canRefer = isAdminRole || !!referralRole;
+      const extra = [];
+      if (canRefer) extra.push(['/pages/auth/referrals.html', 'fa-share-nodes', 'My Referrals']);
+      if (isAdminRole) extra.push(['/pages/admin/rewards-admin.html', 'fa-coins', 'Rewards Admin']);
+      if (isStaff) extra.push(['/pages/admin/admin-dashboard.html', 'fa-shield-halved', 'Admin Dashboard'], ['/articles/moderation', 'fa-flag', 'Article Moderation']);
+      const logoutBtn = $('navLogoutBtn');
+      const divider = logoutBtn && logoutBtn.previousElementSibling;
+      if (divider && extra.length && !document.querySelector('[data-av-staff-link]')) {
+        extra.forEach(function (x) {
+          const a = document.createElement('a');
+          a.href = x[0]; a.setAttribute('role', 'menuitem'); a.setAttribute('data-av-staff-link', '1');
+          const i = document.createElement('i'); i.className = 'fas ' + x[1]; i.setAttribute('aria-hidden', 'true');
+          a.appendChild(i); a.appendChild(document.createTextNode(x[2]));
+          divider.parentNode.insertBefore(a, divider);
+        });
+      }
+
+      // Referral: a username typed at sign-up (or from a ?ref= link) is credited once, right after sign-in.
+      try {
+        const raw = localStorage.getItem('avRef');
+        if (raw && window.supabase && window.supabase.rpc) {
+          const ref = JSON.parse(raw);
+          if (!ref || !ref.u || Date.now() - ref.t > 30 * 864e5) { localStorage.removeItem('avRef'); }
+          else {
+            window.supabase.rpc('register_referral', { p_ref: ref.u }).then(function (r) {
+              const d = r && r.data;
+              if (d && d.reason === 'verify_your_email_first') return;   // keep it and try again next time
+              localStorage.removeItem('avRef');
+              if (d && d.ok && d.points) {
+                const t = document.createElement('div');
+                t.setAttribute('role', 'status');
+                t.textContent = 'Referral bonus: +' + d.points + ' Ace Points';
+                t.style.cssText = 'position:fixed;left:50%;bottom:5rem;transform:translateX(-50%);background:#1E3A8A;color:#fff;padding:.7rem 1.1rem;border-radius:10px;z-index:9999;font:600 .9rem Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+                document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000);
+              }
+            }, function () {});
+          }
+        }
+      } catch (e) { /* optional */ }
 
       refreshUnread(user);
     } catch (err) {
