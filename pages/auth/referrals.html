@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My Referrals | Ace Varsity</title>
+<meta name="description" content="Your Ace Varsity referral link and how your referrals are performing.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://acevarsity.com.ng/pages/auth/referrals.html">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('acevarsityDarkMode')==='enabled')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="/css/main-style.css">
+<link rel="stylesheet" href="/css/components/navbar.css">
+<link rel="stylesheet" href="/css/components/footer.css">
+<link rel="stylesheet" href="/css/components/bottom-nav.css">
+<link rel="stylesheet" href="/css/pages/rewards.css">
+<link rel="stylesheet" href="/css/pages/referrals.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="nav-bar"></div>
+
+<main class="rw-main" id="main">
+  <div class="rw-wrap">
+    <nav class="rw-crumbs" aria-label="Breadcrumb"><a href="/pages/auth/dashboard.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Dashboard</a></nav>
+    <div id="rfGate" class="rw-card" role="status">Checking your access&hellip;</div>
+
+    <div id="rfApp" hidden>
+      <header class="rw-card rf-hero">
+        <p class="rw-eyebrow"><i class="fas fa-share-nodes" aria-hidden="true"></i> <span id="rfKind">REFERRALS</span></p>
+        <h1 id="rfTitle">Your referral link</h1>
+        <p class="rw-muted">Share this link. Everyone who creates an account through it is counted under your username.</p>
+        <div id="rfNoName" class="rf-warn" hidden>You need a username first, because your username is your referral name. <a href="/pages/auth/settings.html">Set it in Account Settings</a>.</div>
+        <div class="rf-linkrow" id="rfLinkRow" hidden>
+          <input id="rfLink" type="text" readonly aria-label="Your referral link">
+          <button type="button" class="rw-btn rw-btn--gold" id="rfCopy"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+          <a class="rw-btn" id="rfWhats" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          <button type="button" class="rw-btn" id="rfShare" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i> Share</button>
+        </div>
+        <p class="rw-muted" id="rfName"></p>
+      </header>
+
+      <div class="rw-error" id="rfErr" role="alert" hidden>We could not load your referral figures. Refresh the page to try again.</div>
+
+      <section class="rw-stats rf-stats" aria-label="Referral performance">
+        <div class="rw-stat"><small>Total referred</small><b id="rfTotal">&ndash;</b></div>
+        <div class="rw-stat"><small>Last 7 days</small><b id="rf7">&ndash;</b></div>
+        <div class="rw-stat"><small>Last 30 days</small><b id="rf30">&ndash;</b></div>
+        <div class="rw-stat"><small>Still active</small><b id="rfActive">&ndash;</b></div>
+        <div class="rw-stat"><small>Email verified</small><b id="rfVerified">&ndash;</b></div>
+        <div class="rw-stat"><small>Premium</small><b id="rfPremium">&ndash;</b></div>
+      </section>
+
+      <div class="rw-grid">
+        <section class="rw-card" aria-labelledby="rfChartH">
+          <h2 id="rfChartH">Sign-ups, last 6 months</h2>
+          <div class="rf-chart" id="rfChart" role="img" aria-label="Referrals per month"></div>
+        </section>
+        <section class="rw-card" aria-labelledby="rfHowH">
+          <h2 id="rfHowH">How it works</h2>
+          <ul class="rf-how">
+            <li>A person counts once, when they create an account using your link.</li>
+            <li>&ldquo;Still active&rdquo; means they used Ace Varsity in the last 30 days.</li>
+            <li>For privacy you see first names only.</li>
+            <li>Your link keeps working while your username stays the same, so choose it carefully.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="rw-card" aria-labelledby="rfRecentH" style="margin-top:var(--space-lg)">
+        <h2 id="rfRecentH">Recent sign-ups</h2>
+        <div class="rw-table-wrap"><table class="rw-table"><thead><tr><th scope="col">Name</th><th scope="col">Joined</th><th scope="col">Status</th><th scope="col">Premium</th></tr></thead><tbody id="rfRecent"></tbody></table></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="footer"></div>
+
+<script src="/js/core/supabase-config.js"></script>
+<script src="/js/core/auth.js"></script>
+<script src="/js/core/badge.js" defer></script>
+<script src="/js/core/rewards.js" defer></script>
+<script src="/js/core/auth-guard.js"></script>
+<script>
+fetch("/components/navbar.html").then(r => r.text()).then(h => {
+  document.getElementById("nav-bar").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/navbar.js"; document.body.appendChild(s);
+});
+fetch("/components/footer.html").then(r => r.text()).then(h => {
+  document.getElementById("footer").innerHTML = h;
+  const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
+});
+</script>
+<script src="/js/pages/referrals.js"></script>
+<script src="/js/components/bottom-nav.js" defer></script>
+</body>
+</html>
