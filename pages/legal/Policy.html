@@ -280,7 +280,7 @@
     function setDarkMode(isDark) {
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
       if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
-      localStorage.setItem('unimaidPrivacyDark', isDark ? 'enabled' : 'disabled');
+      localStorage.setItem('avPrivacyDark', isDark ? 'enabled' : 'disabled');
     }
     function toggleDark() {
       const current = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -288,7 +288,7 @@
     }
     if (darkToggle) {
       darkToggle.addEventListener('click', toggleDark);
-      const saved = localStorage.getItem('unimaidPrivacyDark');
+      const saved = (localStorage.getItem('avPrivacyDark') || localStorage.getItem('unimaidPrivacyDark'));
       if (saved === 'enabled') setDarkMode(true);
       else setDarkMode(false);
     }
