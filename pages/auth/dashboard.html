@@ -44,6 +44,19 @@
       </div>
     </section>
 
+    <!-- Referral username (only shown to people who never added one) -->
+    <section class="card ref-card" id="refCard" aria-labelledby="refH" hidden>
+      <h2 id="refH"><span class="h-ico"><i class="fas fa-user-plus" aria-hidden="true"></i></span>Were you invited by someone?</h2>
+      <p class="ref-sub">Enter the username of the partner, ambassador or admin who told you about Ace Varsity and get <strong>100 Ace Points</strong>. You can only do this once.</p>
+      <form class="ref-form" id="refForm" novalidate>
+        <label class="sr-only" for="refInput">Referral username</label>
+        <input id="refInput" type="text" maxlength="21" placeholder="Referral username" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="refMsg">
+        <button class="btn btn-gold" type="submit" id="refBtn">Claim 100 points</button>
+        <button class="btn btn-line" type="button" id="refLater">Maybe later</button>
+      </form>
+      <p class="ref-msg" id="refMsg" role="status" aria-live="polite"></p>
+    </section>
+
     <!-- In-page section jump bar (replaces the old sidebar anchors) -->
     <nav class="jump" id="jump" aria-label="Jump to a section">
       <a href="#overview" data-sec="overview" aria-current="true"><i class="fas fa-house" aria-hidden="true"></i>Overview</a>
