@@ -1,4 +1,4 @@
-/* Ace Varsity — GPA & CGPA calculator (UNIMAID 5.0 scale).
+/* Ace Varsity — GPA & CGPA calculator (5.0 scale).
  *
  * Saved semesters live in the student's account (Supabase table
  * `gpa_semesters`, see docs/migrations/006_gpa_semesters.sql) so they follow
@@ -375,7 +375,7 @@
     var tp = 0, tc = 0; list.forEach(function (s) { tp += s.totalPoints; tc += s.totalCredits; });
     var cg = tc ? tp / tc : 0, c = classify(cg).cls;
     var w = window.open('', '_blank'); if (!w) { toast('Allow pop-ups to print your history.'); return; }
-    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Ace Varsity – Semester History</title><style>body{font:14px/1.5 Arial,sans-serif;color:#0f172a;padding:32px}h1{color:#1e3a8a;margin:0 0 4px}p{margin:0 0 16px;color:#475569}table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:left}th{background:#eef2ff;color:#1e3a8a}.cg{margin-top:20px;padding:14px;border:2px solid #f59e0b;border-radius:10px;font-size:16px}</style></head><body><h1>Ace Varsity – Semester History</h1><p>UNIMAID 5.0 scale · printed ' + esc(new Date().toLocaleDateString('en-NG')) + '</p><table><thead><tr><th>Semester</th><th>GPA</th><th>Credits</th><th>Points</th><th>Date</th></tr></thead><tbody>' + rows + '</tbody></table><div class="cg"><b>CGPA: ' + f2(cg) + ' / 5.00</b> — ' + esc(c.label) + ' (' + trim(tc) + ' credits)</div></body></html>');
+    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Ace Varsity – Semester History</title><style>body{font:14px/1.5 Arial,sans-serif;color:#0f172a;padding:32px}h1{color:#1e3a8a;margin:0 0 4px}p{margin:0 0 16px;color:#475569}table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:left}th{background:#eef2ff;color:#1e3a8a}.cg{margin-top:20px;padding:14px;border:2px solid #f59e0b;border-radius:10px;font-size:16px}</style></head><body><h1>Ace Varsity – Semester History</h1><p>5.0 scale · printed ' + esc(new Date().toLocaleDateString('en-NG')) + '</p><table><thead><tr><th>Semester</th><th>GPA</th><th>Credits</th><th>Points</th><th>Date</th></tr></thead><tbody>' + rows + '</tbody></table><div class="cg"><b>CGPA: ' + f2(cg) + ' / 5.00</b> — ' + esc(c.label) + ' (' + trim(tc) + ' credits)</div></body></html>');
     w.document.close(); w.focus(); w.print();
   }
 
