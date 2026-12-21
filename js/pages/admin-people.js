@@ -42,6 +42,7 @@
       var d = h('dialog', { class: 'ap-dialog', 'aria-labelledby': 'apDlgTitle' }), inputs = {};
       var form = h('form', { method: 'dialog' }, [h('h3', { id: 'apDlgTitle', text: opt.title })]);
       if (opt.intro) form.appendChild(h('p', { class: 'ap-help', text: opt.intro }));
+      if (opt.extra) form.appendChild(opt.extra);
       opt.fields.forEach(function (f) {
         var el;
         if (f.type === 'select') el = h('select', {}, f.options.map(function (o) { return h('option', { value: o[0], text: o[1] }); }));
@@ -56,6 +57,7 @@
       form.appendChild(err);
       form.appendChild(h('div', { class: 'ap-actions' }, [
         h('button', { type: 'submit', class: 'pay-btn', value: 'ok', text: opt.confirm || 'Confirm' }),
+        opt.altConfirm ? h('button', { type: 'submit', class: 'pay-btn alt', value: 'alt', text: opt.altConfirm }) : null,
         h('button', { type: 'button', class: 'pay-btn alt', text: 'Cancel', onclick: function () { d.close('cancel'); } })]));
       form.addEventListener('submit', function (e) {
         for (var i = 0; i < opt.fields.length; i++) {
@@ -68,7 +70,7 @@
       d.appendChild(form); document.body.appendChild(d);
       d.addEventListener('close', function () {
         var out = null;
-        if (d.returnValue === 'ok') { out = {}; Object.keys(inputs).forEach(function (k) { out[k] = inputs[k].value.trim(); }); }
+        if (d.returnValue === 'ok' || d.returnValue === 'alt') { out = { _via: d.returnValue }; Object.keys(inputs).forEach(function (k) { out[k] = inputs[k].value.trim(); }); }
         d.remove(); resolve(out);
       });
       d.showModal(); inputs[opt.fields[0].name].focus();
@@ -166,13 +168,14 @@
       var acts = h('div', { class: 'ap-row-actions' });
       acts.appendChild(actionBtn('Points', '', function () { adjustPoints(u); }));
       if (u.account_status === 'active') acts.appendChild(actionBtn('Send coins', '', function () { sendCoins(u); }));
+      if (u.account_status === 'active' && u.role !== 'admin' && u.role !== 'super_admin') acts.appendChild(actionBtn('Referral role', '', function () { setReferralRole(u); }));
       if (!isMe && u.role !== 'super_admin' && (!staffTarget || isSuper)) {
         acts.appendChild(u.account_status === 'suspended' ? actionBtn('Reinstate', '', function () { unsuspend(u); }) : actionBtn('Suspend', 'danger', function () { suspend(u); }));
       }
       var who = h('td', {}, [h('div', { class: 'ap-name', text: u.full_name || '(no name)' }), h('small', { class: 'ap-sub', text: u.username ? '@' + u.username : '' })]);
       var st = h('td', {}, [badge(u.account_status === 'suspended' ? 'Suspended' : 'Active', u.account_status === 'suspended' ? 'bad' : 'good')]);
       if (u.suspension_reason) st.appendChild(h('div', { class: 'ap-sub', text: u.suspension_reason }));
-      body.appendChild(h('tr', {}, [who, h('td', { text: u.email || '' }), h('td', {}, [badge(ROLE_LABEL[u.role] || u.role, u.role === 'student' ? '' : 'staff')]), st,
+      body.appendChild(h('tr', {}, [who, h('td', { text: u.email || '' }), h('td', {}, [badge(ROLE_LABEL[u.role] || u.role, u.role === 'student' ? '' : 'staff'), u.referral_role ? h('div', {}, [badge(REF_KIND[u.referral_role], 'good')]) : null]), st,
         h('td', { class: 'nowrap-cell', text: fmt(u.available) }), h('td', { text: u.is_premium ? 'Premium' : '\u2014' }), h('td', { class: 'nowrap-cell', text: when(u.last_seen_at) }), h('td', {}, [acts])]));
     });
     $('apUsersCount').textContent = 'Showing ' + usersState.rows.length + ' of ' + usersState.total + ' users.';
@@ -238,7 +241,143 @@
     } catch (e) { msg(p, 'err', errText(e)); }
   }
 
-  var loaders = { overview: loadOverview, users: loadUsers, admins: loadAdmins };
+
+  /* ---------- toast + read-only dialog ---------- */
+  function toast(kind, text) {
+    var t = $('apToast'); if (!t) return; t.textContent = '';
+    var n = h('div', { class: 'ap-note ' + kind, role: kind === 'err' ? 'alert' : 'status', text: text }); t.appendChild(n);
+    setTimeout(function () { if (n.parentNode) n.remove(); }, 9000);
+  }
+  function showDialog(title, node) {
+    var d = h('dialog', { class: 'ap-dialog', style: 'width:min(720px,94vw)', 'aria-label': title }, [h('h3', { text: title }), node,
+      h('div', { class: 'ap-actions' }, [h('button', { type: 'button', class: 'pay-btn', text: 'Close', onclick: function () { d.close(); } })])]);
+    d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); d.showModal();
+  }
+
+  /* ---------------- REPLY to a contact message / request / report / contribution ---------------- */
+  function describe(source, r) {
+    if (source === 'contact') return { name: r.name, email: r.email, subject: r.subject || 'your message', text: r.message };
+    if (source === 'course_request') return { name: r.full_name, email: r.email, subject: 'your course request' + (r.course_code ? ' (' + r.course_code + ')' : ''), text: [r.course_code, r.course_title].filter(Boolean).join(' - ') };
+    if (source === 'issue') return { name: r.full_name, email: r.email, subject: 'your issue report', text: r.issue_description };
+    return { name: r.full_name, email: r.email, subject: 'your resource contribution' + (r.course_code ? ' (' + r.course_code + ')' : ''), text: [r.course_code, r.course_title].filter(Boolean).join(' - ') };
+  }
+  async function reply(source, row, onDone) {
+    var info = describe(source, row), thread = h('div', { class: 'ap-thread' });
+    thread.appendChild(h('div', { class: 'ap-quote' }, [h('strong', { text: (info.name || 'Visitor') + ' (' + info.email + ')' }), h('p', { text: info.text || '' })]));
+    try {
+      var past = await sb.from('admin_replies').select('body, created_at, giver:profiles!admin_replies_sent_by_fkey(full_name)')
+        .eq('source', source).eq('source_id', row.id).order('created_at', { ascending: true });
+      (past.data || []).forEach(function (x) {
+        var g = Array.isArray(x.giver) ? x.giver[0] : x.giver;
+        thread.appendChild(h('div', { class: 'ap-quote mine' }, [h('strong', { text: ((g && g.full_name) || 'Staff') + ', ' + when(x.created_at) }), h('p', { text: x.body })]));
+      });
+    } catch (e) { /* history is optional */ }
+    var r = await modal({
+      title: 'Reply to ' + (info.name || info.email), confirm: 'Send reply', altConfirm: 'Send and open email', extra: thread,
+      intro: 'If this person has an Ace Varsity account, the reply also appears in their notifications. "Send and open email" also opens your email app with the reply ready to send.',
+      fields: [
+        { name: 'subject', label: 'Subject', type: 'text', value: 'Re: ' + info.subject, max: 150 },
+        { name: 'body', label: 'Your reply', type: 'textarea', minLen: 5, max: 4000, placeholder: 'Write your reply here' }]
+    });
+    if (!r) return;
+    try {
+      var res = await rpc('admin_reply_to_submission', { p_source: source, p_id: row.id, p_subject: r.subject, p_body: r.body });
+      if (r._via === 'alt') {
+        var a = document.createElement('a');
+        a.href = 'mailto:' + encodeURIComponent(info.email).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(r.subject) + '&body=' + encodeURIComponent(r.body);
+        document.body.appendChild(a); a.click(); a.remove();
+        toast('ok', 'Reply saved. Your email app should open with it ready to send.');
+      } else if (res.in_app) toast('ok', 'Reply saved and sent to their Ace Varsity notifications.');
+      else toast('err', 'Reply saved, but this person has no Ace Varsity account so nothing was delivered. Use "Send and open email" to email them.');
+      if (onDone) onDone();
+    } catch (e) { toast('err', errText(e)); }
+  }
+
+  /* ---------------- REFERRALS (admin view of every referrer) ---------------- */
+  var REF_KIND = { super_admin: 'Super admin', admin: 'Admin', partner: 'Partner', ambassador: 'Ambassador' };
+  async function loadReferrals() {
+    var p = $('panel-referrals'); p.textContent = '';
+    p.appendChild(h('div', { class: 'ap-msg' }));
+    var sel = h('select', { 'aria-label': 'Period', class: 'ap-search', style: 'flex:0 0 auto;min-width:0' }, [['0', 'All time'], ['30', 'Last 30 days'], ['7', 'Last 7 days']].map(function (o) { return h('option', { value: o[0], text: o[1] }); }));
+    var summary = h('div', { class: 'pay-summary' }), body = h('tbody');
+    p.appendChild(h('div', { class: 'pay-toolbar' }, [h('label', { text: 'Show sign-ups for ' }), sel]));
+    p.appendChild(summary);
+    p.appendChild(h('p', { class: 'ap-help', text: 'Partners, ambassadors and admins each get a referral link built from their username. Make someone a partner or ambassador from the Users tab.' }));
+    var head = h('tr', {}, ['Referrer', 'Type', 'Referred (all time)', 'In period', 'Active (30d)', 'Premium', 'Last referral', ''].map(function (c) { return h('th', { scope: 'col', text: c }); }));
+    p.appendChild(h('div', { class: 'admin-table-wrap' }, [h('table', { class: 'admin-table' }, [h('thead', {}, [head]), body])]));
+    async function run() {
+      body.textContent = ''; summary.textContent = '';
+      try {
+        var rows = await rpc('admin_referral_leaderboard', { p_days: Number(sel.value) });
+        var tot = rows.reduce(function (a, r) { return a + Number(r.referred_total); }, 0), per = rows.reduce(function (a, r) { return a + Number(r.referred_period); }, 0);
+        summary.appendChild(statCard('Referrers', fmt(rows.length))); summary.appendChild(statCard('People referred (all time)', fmt(tot))); summary.appendChild(statCard('Referred in this period', fmt(per)));
+        if (!rows.length) body.appendChild(h('tr', { class: 'empty-row' }, [h('td', { colspan: '8', text: 'No referrers yet.' })]));
+        rows.forEach(function (r) {
+          var kind = ['admin', 'super_admin'].indexOf(r.role) > -1 ? r.role : r.referral_role;
+          var view = Number(r.referred_total) ? actionBtn('View people', '', function () { viewReferred(r); }) : '';
+          body.appendChild(h('tr', {}, [
+            h('td', {}, [h('div', { class: 'ap-name', text: r.full_name || '(no name)' }), h('small', { class: 'ap-sub', text: r.username ? '@' + r.username : 'No username yet, so no link' })]),
+            h('td', {}, [badge(REF_KIND[kind] || kind, 'staff')]), h('td', { text: fmt(r.referred_total) }), h('td', { text: fmt(r.referred_period) }),
+            h('td', { text: fmt(r.active_30d) }), h('td', { text: fmt(r.premium_now) }), h('td', { class: 'nowrap-cell', text: when(r.last_referral_at) }), h('td', {}, [view])]));
+        });
+      } catch (e) { msg(p, 'err', errText(e)); }
+    }
+    sel.addEventListener('change', run); run();
+  }
+  async function viewReferred(r) {
+    try {
+      var rows = await rpc('admin_referrals_of', { p_user: r.user_id, p_limit: 100 });
+      var body = h('tbody');
+      rows.forEach(function (x) { body.appendChild(h('tr', {}, [h('td', { text: x.full_name || '(no name)' }), h('td', { text: x.email || '' }), h('td', { class: 'nowrap-cell', text: when(x.joined_at) }),
+        h('td', { text: x.last_seen_at ? when(x.last_seen_at) : '\u2014' }), h('td', { text: x.is_premium ? 'Premium' : '\u2014' })])); });
+      var head = h('tr', {}, ['Name', 'Email', 'Joined', 'Last seen', 'Premium'].map(function (c) { return h('th', { scope: 'col', text: c }); }));
+      showDialog('People referred by ' + (r.username ? '@' + r.username : r.full_name), h('div', { class: 'admin-table-wrap' }, [h('table', { class: 'admin-table' }, [h('thead', {}, [head]), body])]));
+    } catch (e) { toast('err', errText(e)); }
+  }
+
+  /* ---------------- PERFORMANCE of staff (Super Admin: everyone; others: their own) ---------------- */
+  async function loadPerformance() {
+    var p = $('panel-performance'); p.textContent = '';
+    p.appendChild(h('div', { class: 'ap-msg' }));
+    var sel = h('select', { 'aria-label': 'Period', class: 'ap-search', style: 'flex:0 0 auto;min-width:0' }, [['30', 'Last 30 days'], ['7', 'Last 7 days'], ['0', 'All time']].map(function (o) { return h('option', { value: o[0], text: o[1] }); }));
+    var out = h('div');
+    p.appendChild(h('div', { class: 'pay-toolbar' }, [h('label', { text: 'Period ' }), sel]));
+    p.appendChild(h('p', { class: 'ap-help', text: isSuper ? 'What each admin and moderator has done on the platform. Only the Super Admin can see everyone.' : 'Your own activity on the platform.' }));
+    p.appendChild(out);
+    async function run() {
+      out.textContent = '';
+      try {
+        var rows = await rpc(isSuper ? 'admin_team_performance' : 'my_staff_performance', { p_days: Number(sel.value) });
+        if (!isSuper) {
+          var r = rows[0] || {};
+          out.appendChild(h('div', { class: 'pay-summary' }, [statCard('Total actions', fmt(r.total_actions)), statCard('Replies sent', fmt(r.replies)), statCard('Messages and requests handled', fmt(r.handled)),
+            statCard('Points adjustments', fmt(r.points_actions)), statCard('Coins sent', fmt(r.coins_sent), fmt(r.coins_total) + ' coins in total'), statCard('Accounts suspended', fmt(r.suspensions)),
+            statCard('Free Premium given', fmt(r.premium_gifts)), statCard('Article reports handled', fmt(r.reports_handled))]));
+          return;
+        }
+        var body = h('tbody');
+        rows.forEach(function (r) {
+          body.appendChild(h('tr', {}, [h('td', {}, [h('div', { class: 'ap-name', text: r.full_name || '(no name)' }), h('small', { class: 'ap-sub', text: r.email || '' })]), h('td', {}, [badge(ROLE_LABEL[r.role] || r.role, 'staff')]),
+            h('td', { text: fmt(r.replies) }), h('td', { text: fmt(r.handled) }), h('td', { text: fmt(r.points_actions) }), h('td', { text: fmt(r.coins_sent) + ' (' + fmt(r.coins_total) + ')' }),
+            h('td', { text: fmt(r.suspensions) }), h('td', { text: fmt(r.premium_gifts) }), h('td', { text: fmt(r.reports_handled) }), h('td', { class: 'ap-name', text: fmt(r.total_actions) }), h('td', { class: 'nowrap-cell', text: when(r.last_seen_at) })]));
+        });
+        var head = h('tr', {}, ['Staff', 'Role', 'Replies', 'Handled', 'Points changes', 'Coins sent (total)', 'Suspensions', 'Free Premium', 'Reports', 'Total', 'Last seen'].map(function (c) { return h('th', { scope: 'col', text: c }); }));
+        out.appendChild(h('div', { class: 'admin-table-wrap' }, [h('table', { class: 'admin-table' }, [h('thead', {}, [head]), body])]));
+      } catch (e) { msg(p, 'err', errText(e)); }
+    }
+    sel.addEventListener('change', run); run();
+  }
+
+  async function setReferralRole(u) {
+    var r = await modal({ title: 'Referral role for ' + (u.full_name || u.email), confirm: 'Save',
+      intro: 'Partners and ambassadors get a My Referrals page with a link built from their username. Everyone else does not see the page or its links.',
+      fields: [{ name: 'role', label: 'Referral role', type: 'select', value: u.referral_role || 'none', options: [['none', 'None'], ['partner', 'Partner'], ['ambassador', 'Ambassador']] }] });
+    if (!r) return;
+    try { var res = await rpc('admin_set_referral_role', { p_user: u.id, p_role: r.role }); u.referral_role = res.referral_role; toast('ok', 'Referral role saved.'); renderUsers(); }
+    catch (e) { toast('err', errText(e)); }
+  }
+
+  var loaders = { overview: loadOverview, users: loadUsers, admins: loadAdmins, referrals: loadReferrals, performance: loadPerformance };
 
   window.AdminPeople = {
     init: function (opts) {
@@ -246,9 +385,12 @@
       var isAdmin = isSuper || opts.role === 'admin';
       ['overview', 'users'].forEach(function (t) { var b = document.querySelector('.admin-tab[data-tab="' + t + '"]'); if (b) b.hidden = !isAdmin; });
       var ab = document.querySelector('.admin-tab[data-tab="admins"]'); if (ab) ab.hidden = !isSuper;
+      var rb = document.querySelector('.admin-tab[data-tab="referrals"]'); if (rb) rb.hidden = !isAdmin;
+      var pb = document.querySelector('.admin-tab[data-tab="performance"]'); if (pb) pb.hidden = false;
       var badgeEl = $('roleBadge'); if (badgeEl) { badgeEl.textContent = ROLE_LABEL[opts.role] || opts.role; badgeEl.hidden = false; }
       return isAdmin;
     },
+    reply: reply,
     handles: function (tab) { return Object.prototype.hasOwnProperty.call(loaders, tab); },
     load: function (tab) { return loaders[tab](); }
   };
