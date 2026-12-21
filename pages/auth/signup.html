@@ -83,6 +83,14 @@
                             </div>
                         </div>
                         <div class="form-group">
+                            <label for="referral">Referral username <span class="opt">(optional &middot; earn 100 points)</span></label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user-plus field-icon" aria-hidden="true"></i>
+                                <input type="text" id="referral" placeholder="Username of the person who invited you" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="referralHint">
+                            </div>
+                            <small id="referralHint" aria-live="polite" style="display:block;margin-top:.3rem;font-size:.82rem"></small>
+                        </div>
+                        <div class="form-group">
                             <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
                             <div class="password-wrapper input-with-icon">
                                 <i class="fas fa-lock field-icon" aria-hidden="true"></i>
@@ -240,6 +248,39 @@ password.addEventListener('input', function() {
     passwordStrength.className = 'password-strength ' + cls;
 });
 
+// ============================================================
+// REFERRAL USERNAME (optional). Remembered on this device and credited
+// (100 Ace Points) the first time the new account signs in.
+// ============================================================
+const referral = document.getElementById('referral');
+const referralHint = document.getElementById('referralHint');
+let referralState = 'empty';   // empty | ok | bad | unchecked
+function setReferralHint(text, color) { referralHint.textContent = text; referralHint.style.color = color || ''; }
+try { const saved = JSON.parse(localStorage.getItem('avRef') || 'null'); if (saved && saved.u) referral.value = saved.u; } catch (e) { /* ignore */ }
+let referralTimer;
+async function checkReferral() {
+    const v = referral.value.trim().replace(/^@/, '').toLowerCase();
+    referral.value = v;
+    if (!v) { referralState = 'empty'; setReferralHint(''); try { localStorage.removeItem('avRef'); } catch (e) {} return; }
+    if (!/^[a-z0-9_]{3,20}$/.test(v)) { referralState = 'bad'; setReferralHint('Use 3 to 20 letters, numbers or underscores.', '#B91C1C'); return; }
+    setReferralHint('Checking\u2026');
+    try {
+        await window.supabaseReady;
+        const r = await window.supabase.rpc('check_referral_username', { p_ref: v });
+        if (r.error) throw r.error;
+        if (r.data) {
+            referralState = 'ok'; setReferralHint('Valid. You will get 100 Ace Points after you confirm your email and sign in.', '#047857');
+            try { localStorage.setItem('avRef', JSON.stringify({ u: v, t: Date.now() })); } catch (e) {}
+        } else { referralState = 'bad'; setReferralHint('We could not find a partner, ambassador or admin with that username.', '#B91C1C'); }
+    } catch (e) {
+        // could not check (offline?): keep it and let the server decide after sign-in
+        referralState = 'unchecked'; setReferralHint('Saved. We will check it when you sign in.');
+        try { localStorage.setItem('avRef', JSON.stringify({ u: v, t: Date.now() })); } catch (e2) {}
+    }
+}
+referral.addEventListener('input', function () { clearTimeout(referralTimer); referralTimer = setTimeout(checkReferral, 450); });
+if (referral.value) checkReferral();
+
 // Form submission
 form.addEventListener('submit', async function(e) {
     e.preventDefault();
@@ -273,6 +314,11 @@ form.addEventListener('submit', async function(e) {
     }
     if (!termsCheckbox.checked) {
         showMessage('Please agree to the Terms of Service and Privacy Policy.', 'error');
+        return;
+    }
+    if (referral.value.trim() && referralState === 'bad') {
+        showMessage('Check the referral username, or clear that box to continue without one.', 'error');
+        referral.focus();
         return;
     }
 
