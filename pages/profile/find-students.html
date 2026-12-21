@@ -70,7 +70,7 @@
       try {
         var res = searching
           ? await ctx.sb.rpc('search_students', { p_query: s.term, p_limit: PAGE, p_offset: s.offset })
-          : await ctx.sb.rpc('suggested_students', { p_limit: 12 });
+          : await ctx.sb.rpc('list_students', { p_limit: PAGE, p_offset: s.offset });
         if (token !== s.token) return;                 // a newer search superseded this one
         if (res.error) throw res.error;
         var rows = res.data || [];
@@ -79,20 +79,20 @@
           if (!rows.length) {
             results.innerHTML = searching
               ? box('fa-user-slash', 'No students found', 'Try a different name or username.')
-              : box('fa-user-group', 'No suggestions right now', 'Search for classmates by name or @username.');
+              : box('fa-user-group', 'No students yet', 'Search for classmates by name or @username.');
             status.textContent = searching ? 'No students found' : '';
             s.done = true; return;
           }
-          results.innerHTML = (searching ? '' : '<div class="av-section-label">Suggested for you</div>') +
+          results.innerHTML = (searching ? '' : '<div class="av-section-label">Newest students</div>') +
             '<ul class="av-list" id="list"></ul>' +
             '<div class="av-more-wrap" id="moreWrap" hidden><button class="av-more" id="moreBtn" type="button">Load more</button></div>';
           document.getElementById('moreBtn').addEventListener('click', function () { run(false); });
-          status.textContent = rows.length + (searching ? ' result' : ' suggestion') + (rows.length === 1 ? '' : 's');
+          status.textContent = rows.length + (searching ? ' result' : ' student') + (rows.length === 1 ? '' : 's') + ' shown';
         }
         document.getElementById('list').insertAdjacentHTML('beforeend',
           rows.map(function (u) { return F.userCard(u, { myId: ctx.userId }); }).join(''));
         s.offset += rows.length;
-        if (!searching || rows.length < PAGE) s.done = true;   // suggestions are a single page
+        if (rows.length < PAGE) s.done = true;
         document.getElementById('moreWrap').hidden = s.done;
       } catch (err) {
         console.error('find-students error', err);
