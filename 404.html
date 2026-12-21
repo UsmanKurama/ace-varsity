@@ -94,7 +94,7 @@
     function setDarkMode(isDark) {
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
       if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
-      localStorage.setItem('unimaid404Dark', isDark ? 'enabled' : 'disabled');
+      localStorage.setItem('av404Dark', isDark ? 'enabled' : 'disabled');
     }
     function toggleDarkMode() {
       const current = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -102,7 +102,7 @@
     }
     if (darkToggle) {
       darkToggle.addEventListener('click', toggleDarkMode);
-      const saved = localStorage.getItem('unimaid404Dark');
+      const saved = (localStorage.getItem('av404Dark') || localStorage.getItem('unimaid404Dark'));
       if (saved === 'enabled') setDarkMode(true);
       else setDarkMode(false);
     }
@@ -122,7 +122,7 @@
     }
     
     // Optional: log friendly message to console
-    console.log("%c🚀 UniMaid Prep Hub 404 | Even lost students find gold here!", "color: #F59E0B; font-size: 14px; font-weight: bold;");
+    console.log("%c🚀 Ace Varsity 404 | Even lost students find gold here!", "color: #F59E0B; font-size: 14px; font-weight: bold;");
   })();
 </script>
 </body>
