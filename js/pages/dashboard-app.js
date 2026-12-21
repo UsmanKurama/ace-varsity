@@ -313,6 +313,48 @@
     setStat('stViews', viewsCount === null ? '\u2014' : viewsCount, 'Resources viewed'); setStat('stSaved', savedCount === null ? '\u2014' : savedCount, 'Saved resources');
     renderContinue(); renderSaved(); renderGoals(); wireStudyTools();
     document.body.classList.add('ready');
+    initReferralCard();
+  }
+
+  // ---------- Referral username card: shown only to people who never added one ----------
+  var REF_ERR = {
+    invalid: 'Use 3 to 20 letters, numbers or underscores.',
+    unknown_referrer: 'We could not find a partner, ambassador or admin with that username.',
+    not_a_referrer: 'We could not find a partner, ambassador or admin with that username.',
+    self: 'You cannot use your own username.',
+    already_referred: 'You have already added a referral username.',
+    verify_your_email_first: 'Please confirm your email address first.',
+    account_too_old: 'This referral can no longer be added.',
+    no_profile: 'Something went wrong with your account. Please refresh and try again.'
+  };
+  async function initReferralCard() {
+    try {
+      if (sessionStorage.getItem('avRefLater') === '1') return;
+      var st = await sb.rpc('my_referral_status');
+      if (st.error || !st.data || st.data.referred) return;
+      var card = $('refCard'), form = $('refForm'), input = $('refInput'), msg = $('refMsg'), btn = $('refBtn');
+      card.hidden = false;
+      $('refLater').addEventListener('click', function () { try { sessionStorage.setItem('avRefLater', '1'); } catch (e) {} card.hidden = true; });
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var v = input.value.trim().replace(/^@/, '').toLowerCase();
+        msg.className = 'ref-msg';
+        if (!/^[a-z0-9_]{3,20}$/.test(v)) { msg.classList.add('err'); msg.textContent = REF_ERR.invalid; return; }
+        btn.disabled = true; msg.textContent = 'Checking\u2026';
+        var r = await sb.rpc('add_referral_username', { p_ref: v });
+        btn.disabled = false;
+        var d = r.data;
+        if (r.error || !d) { msg.classList.add('err'); msg.textContent = 'Could not save that right now. Please try again.'; return; }
+        if (d.ok) {
+          msg.classList.add('ok'); msg.textContent = 'Done! You earned ' + d.points + ' Ace Points for joining with @' + d.referrer + '.';
+          toast('+' + d.points + ' Ace Points: referral bonus');
+          setTimeout(function () { card.hidden = true; }, 5000);
+        } else {
+          msg.classList.add('err'); msg.textContent = REF_ERR[d.reason] || 'That did not work. Check the username and try again.';
+          if (d.reason === 'already_referred') setTimeout(function () { card.hidden = true; }, 3000);
+        }
+      });
+    } catch (e) { /* the card is optional */ }
   }
   document.addEventListener('DOMContentLoaded', init);
 })();
