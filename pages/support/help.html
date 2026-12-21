@@ -162,10 +162,10 @@
     // ---------- FAQ DATABASE ----------
     const faqData = [
       // Getting Started
-      { id: 1, category: "getting-started", question: "What is Ace Varsity?", answer: "Ace Varsity is an EdTech platform dedicated to University students and JAMB aspirants across the country. We provide past questions, handouts, CBT practice exams, and self-improvement resources all in one place." },
+      { id: 1, category: "getting-started", question: "What is Ace Varsity?", answer: "Ace Varsity is an EdTech platform dedicated to students and learners across Nigeria, including university, polytechnic and college of education students and JAMB aspirants. We provide past questions, handouts, CBT practice exams, and self-improvement resources all in one place." },
       { id: 2, category: "getting-started", question: "Is Ace Varsity free?", answer: "Yes! We offer a freemium model. Basic access to past questions, handouts, and limited CBT practice is completely free. Premium features (advanced CBT, detailed analytics, ad-free experience) are available via Flutterwave payment." },
       { id: 3, category: "getting-started", question: "Do I need to create an account?", answer: "You can browse some resources without an account. However, to take CBT exams, track your progress, save favorite resources, and access premium content, you'll need to create a free account." },
-      { id: 4, category: "getting-started", question: "Who can use this platform?", answer: "Ace Varsity is designed for University students (all Universities, all levels) and JAMB candidates targeting Nigerian University. However, anyone seeking quality Nigerian exam preparation materials can benefit." },
+      { id: 4, category: "getting-started", question: "Who can use this platform?", answer: "Ace Varsity is designed for students and learners across Nigeria: universities, polytechnics, colleges of education, secondary school and JAMB candidates, and independent learners. Content is still growing, so some institutions and courses have more material than others. You can request a course or contribute materials." },
       
       // CBT Exams
       { id: 5, category: "cbt", question: "How do CBT exams work?", answer: "Our CBT simulator mimics real exam conditions. Each test has a timer, multiple-choice questions, and instant scoring. After completion, you'll see your score and detailed explanations for each answer." },
@@ -341,7 +341,7 @@
     function setDarkMode(isDark) {
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
       if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
-      localStorage.setItem('unimaidFaqDark', isDark ? 'enabled' : 'disabled');
+      localStorage.setItem('avFaqDark', isDark ? 'enabled' : 'disabled');
     }
     function toggleDark() {
       const current = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -349,7 +349,7 @@
     }
     if (darkToggle) {
       darkToggle.addEventListener('click', toggleDark);
-      const saved = localStorage.getItem('unimaidFaqDark');
+      const saved = (localStorage.getItem('avFaqDark') || localStorage.getItem('unimaidFaqDark'));
       if (saved === 'enabled') setDarkMode(true);
       else setDarkMode(false);
     }
