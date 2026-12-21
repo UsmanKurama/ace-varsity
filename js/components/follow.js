@@ -84,9 +84,10 @@
     var initial = (name.trim().charAt(0) || '?').toUpperCase();
     var avatar = safeUrl(u.avatar_url);
     var meta = [u.university, u.department, u.level].filter(Boolean).join(' • ');
+    // Profile pages only exist for accounts with a username.
     var href = u.username
       ? '/pages/profile/view.html?u=' + encodeURIComponent(u.username)
-      : (u.id ? '/pages/profile/view.html?id=' + encodeURIComponent(u.id) : '');
+      : (u.id && !u.created_at ? '/pages/profile/view.html?id=' + encodeURIComponent(u.id) : '');
     var open = href ? '<a class="av-user-main" href="' + esc(href) + '">' : '<div class="av-user-main">';
     var close = href ? '</a>' : '</div>';
     var badges = '';
@@ -105,6 +106,7 @@
       '<span class="av-user-text"><span class="av-user-name" data-av-uid="' + esc(u.id) + '">' + esc(name) + '</span>' +
       (u.username ? '<span class="av-user-handle">@' + esc(u.username) + '</span>' : '') +
       (meta ? '<span class="av-user-meta">' + esc(meta) + '</span>' : '') +
+      (u.created_at ? '<span class="av-user-meta">Joined ' + esc(new Date(u.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) + '</span>' : '') +
       (badges ? '<span class="av-badges">' + badges + '</span>' : '') +
       '</span>' + close + action + '</li>';
   }
