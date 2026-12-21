@@ -13,13 +13,13 @@
 <link rel="manifest" href="/images/favicon/site.webmanifest">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Ace Varsity | GPA & CGPA Calculator – 5.0 Scale</title>
+    <title>Free CGPA Calculator for Nigerian Students | Ace Varsity</title>
 <link rel="canonical" href="https://acevarsity.com.ng/pages/tools/gpa-calculator.html">
-    <meta name="description" content="Free online GPA and CGPA calculator for Nigerian students, built on the common 5.0 grading scale. Calculate your semester and cumulative GPA instantly.">
+    <meta name="description" content="Calculate your GPA and CGPA with Ace Varsity. Supports Nigerian university 5.0 and polytechnic 4.0 grading systems, graduation prediction, and degree classification.">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="GPA & CGPA Calculator – 5.0 Scale | Ace Varsity">
-    <meta property="og:description" content="Free online GPA and CGPA calculator for Nigerian students, built on the common 5.0 grading scale.">
+    <meta property="og:title" content="Free CGPA Calculator for Nigerian Students | Ace Varsity">
+    <meta property="og:description" content="Calculate your GPA and CGPA with Ace Varsity. Supports Nigerian university 5.0 and polytechnic 4.0 grading systems, graduation prediction, and degree classification.">
     <meta property="og:url" content="https://acevarsity.com.ng/pages/tools/gpa-calculator.html">
     <meta property="og:image" content="https://acevarsity.com.ng/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -29,8 +29,8 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="GPA & CGPA Calculator – 5.0 Scale | Ace Varsity">
-    <meta name="twitter:description" content="Free online GPA and CGPA calculator for Nigerian university students.">
+    <meta name="twitter:title" content="Free CGPA Calculator for Nigerian Students | Ace Varsity">
+    <meta name="twitter:description" content="Calculate your GPA and CGPA with Ace Varsity. Supports Nigerian university 5.0 and polytechnic 4.0 grading systems, graduation prediction, and degree classification.">
     <meta name="twitter:image" content="https://acevarsity.com.ng/images/og-image.jpg">
 
     <script type="application/ld+json">
@@ -66,12 +66,12 @@
       <div class="gc-hero-row">
         <span class="gc-hero-ico" aria-hidden="true"><i class="fas fa-calculator"></i></span>
         <div>
-          <h1>GPA &amp; CGPA Calculator</h1>
-          <p>Work out your semester GPA as you type, track every semester, and see what it takes to reach your target class of degree.</p>
+          <h1>Your academic performance, simplified.</h1>
+          <p>Calculate your GPA and CGPA, track your progress, predict your graduation class and plan your route there.</p><div class="gc-scale" role="group" aria-label="Grading scale"><button type="button" data-scale="5">5.0 University</button><button type="button" data-scale="4">4.0 Polytechnic</button></div><p><small>These are default rules. Check your institution’s handbook or transcript.</small></p>
         </div>
       </div>
       <ul class="gc-chips">
-        <li><i class="fas fa-building-columns" aria-hidden="true"></i> 5.0 scale</li>
+        
         <li><i class="fas fa-bolt" aria-hidden="true"></i> Live results</li>
         <li><i class="fas fa-lock" aria-hidden="true"></i> Saved privately on this device</li>
       </ul>
@@ -81,8 +81,10 @@
   <div class="gc-wrap gc-body">
 
     <div class="gc-tabs" role="tablist" aria-label="Calculator sections">
-      <button type="button" role="tab" class="gc-tab" id="tab-gpa" data-tab="gpa" aria-controls="gpa-panel" aria-selected="true"><i class="fas fa-pen-ruler" aria-hidden="true"></i><span>Semester GPA</span></button>
+      <button type="button" role="tab" class="gc-tab" id="tab-gpa" data-tab="gpa" aria-controls="gpa-panel" aria-selected="true"><i class="fas fa-pen-ruler" aria-hidden="true"></i><span>Calculate</span></button>
       <button type="button" role="tab" class="gc-tab" id="tab-cgpa" data-tab="cgpa" aria-controls="cgpa-panel" aria-selected="false"><i class="fas fa-chart-line" aria-hidden="true"></i><span>CGPA</span></button>
+      <button type="button" role="tab" class="gc-tab" id="tab-predict" data-tab="predict" aria-controls="predict-panel" aria-selected="false"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Predictor</span></button>
+      <button type="button" role="tab" class="gc-tab" id="tab-target" data-tab="target" aria-controls="target-panel" aria-selected="false"><i class="fas fa-bullseye" aria-hidden="true"></i><span>Targets</span></button>
       <button type="button" role="tab" class="gc-tab" id="tab-history" data-tab="history" aria-controls="history-panel" aria-selected="false"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i><span>History</span><b class="gc-count" id="historyCount" hidden>0</b></button>
       <button type="button" role="tab" class="gc-tab" id="tab-guide" data-tab="guide" aria-controls="guide-panel" aria-selected="false"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guide</span></button>
     </div>
@@ -108,7 +110,7 @@
           <div class="gc-card gc-result" id="gpaResult" data-tone="none">
             <div class="gc-gauge" id="gpaGauge">
               <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gc-track" cx="60" cy="60" r="52"/><circle class="gc-arc" id="gpaArc" cx="60" cy="60" r="52"/></svg>
-              <div class="gc-gauge-txt"><b id="gpaValue">&mdash;</b><small>out of 5.00</small></div>
+              <div class="gc-gauge-txt"><b id="gpaValue">&mdash;</b><small>out of <span class="js-max">5.00</span></small></div>
             </div>
             <div class="gc-badge" id="gpaBadge"><i class="fas fa-circle-info" aria-hidden="true"></i><span>Enter your scores</span></div>
             <p class="gc-next" id="gpaNext"></p>
@@ -164,7 +166,7 @@
             <div class="gc-card-head"><h2><span class="gc-h-ico"><i class="fas fa-bullseye" aria-hidden="true"></i></span>Target planner</h2></div>
             <p class="gc-hint">What GPA do you need next semester to reach your target CGPA?</p>
             <div class="gc-fields">
-              <div class="gc-field"><label for="targetCgpa">Target CGPA</label><input type="number" id="targetCgpa" step="0.01" min="0" max="5" inputmode="decimal" placeholder="e.g. 4.50"></div>
+              <div class="gc-field"><label for="targetCgpa">Target CGPA</label><input type="number" id="targetCgpa" step="0.01" min="0"  inputmode="decimal" placeholder="e.g. 4.50"></div>
               <div class="gc-field"><label for="nextCredits">Credit units next semester</label><input type="number" id="nextCredits" step="0.5" min="1" inputmode="decimal" placeholder="e.g. 20"></div>
             </div>
             <div class="gc-plan" id="planOut" aria-live="polite"></div>
@@ -175,7 +177,7 @@
           <div class="gc-card gc-result" id="cgpaResult" data-tone="none">
             <div class="gc-gauge">
               <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gc-track" cx="60" cy="60" r="52"/><circle class="gc-arc" id="cgpaArc" cx="60" cy="60" r="52"/></svg>
-              <div class="gc-gauge-txt"><b id="cgpaValue">&mdash;</b><small>CGPA / 5.00</small></div>
+              <div class="gc-gauge-txt"><b id="cgpaValue">&mdash;</b><small>CGPA / <span class="js-max">5.00</span></small></div>
             </div>
             <div class="gc-badge" id="cgpaBadge"><i class="fas fa-circle-info" aria-hidden="true"></i><span>No data yet</span></div>
             <p class="gc-next" id="cgpaNext"></p>
@@ -189,6 +191,8 @@
       </div>
     </section>
 
+<section id="predict-panel" class="gc-panel" role="tabpanel" aria-labelledby="tab-predict" hidden><div class="gc-card"><div class="gc-card-head"><h2>Graduation predictor</h2></div><div class="gc-fields"><div class="gc-field"><label for="pCgpa">Current CGPA</label><input type="number" id="pCgpa" min="0" step="0.01" inputmode="decimal"></div><div class="gc-field"><label for="pDone">Credit units completed</label><input type="number" id="pDone" min="0" step="0.01" inputmode="decimal"></div><div class="gc-field"><label for="pRem">Credit units remaining</label><input type="number" id="pRem" min="0" step="0.01" inputmode="decimal"></div><div class="gc-field"><label for="pClass">Desired classification</label><select id="pClass"></select></div></div><div id="pOut" aria-live="polite"></div></div></section>
+<section id="target-panel" class="gc-panel" role="tabpanel" aria-labelledby="tab-target" hidden><div class="gc-card"><div class="gc-card-head"><h2>Academic target calculator</h2></div><div class="gc-fields"><div class="gc-field"><label for="tCgpa">Current CGPA</label><input type="number" id="tCgpa" min="0" step="0.01" inputmode="decimal"></div><div class="gc-field"><label for="tDone">Credit units completed</label><input type="number" id="tDone" min="0" step="0.01" inputmode="decimal"></div><div class="gc-field"><label for="tRem">Credit units remaining</label><input type="number" id="tRem" min="0" step="0.01" inputmode="decimal"></div></div><div id="tOut" aria-live="polite"></div></div></section>
     <!-- ============ HISTORY ============ -->
     <section id="history-panel" class="gc-panel" role="tabpanel" aria-labelledby="tab-history" hidden>
       <div class="gc-card">
@@ -210,17 +214,10 @@
     <section id="guide-panel" class="gc-panel" role="tabpanel" aria-labelledby="tab-guide" hidden>
       <div class="gc-guide">
         <div class="gc-card">
-          <div class="gc-card-head"><h2><span class="gc-h-ico"><i class="fas fa-star" aria-hidden="true"></i></span>5.0 scale</h2></div>
+          <div class="gc-card-head"><h2><span class="gc-h-ico"><i class="fas fa-star" aria-hidden="true"></i></span>Grade points</h2></div>
           <table class="gc-table">
             <thead><tr><th scope="col">Grade</th><th scope="col">Score</th><th scope="col">Points</th></tr></thead>
-            <tbody>
-              <tr><td><span class="gchip g-A">A</span></td><td>70 – 100</td><td>5.0</td></tr>
-              <tr><td><span class="gchip g-B">B</span></td><td>60 – 69</td><td>4.0</td></tr>
-              <tr><td><span class="gchip g-C">C</span></td><td>50 – 59</td><td>3.0</td></tr>
-              <tr><td><span class="gchip g-D">D</span></td><td>45 – 49</td><td>2.0</td></tr>
-              <tr><td><span class="gchip g-E">E</span></td><td>40 – 44</td><td>1.0</td></tr>
-              <tr><td><span class="gchip g-F">F</span></td><td>0 – 39</td><td>0.0</td></tr>
-            </tbody>
+            <tbody id="gradeRows"></tbody>
           </table>
         </div>
         <div class="gc-card">
@@ -276,6 +273,7 @@ fetch("/components/footer.html").then(r => r.text()).then(h => {
 });
 </script>
 <script src="/js/components/bottom-nav.js" defer></script>
+<script src="/js/core/grading-scales.js"></script>
 <script src="/js/pages/gpa-calculator.js"></script>
 </body>
 </html>
