@@ -231,7 +231,12 @@
         .ap-field input, .ap-field select, .ap-field textarea { display:block; width:100%; box-sizing:border-box; margin-top:.25rem; padding:.5rem .6rem; border-radius:6px; border:1px solid rgba(0,0,0,.2); font:inherit; font-weight:400; }
         .ap-field small { display:block; font-weight:400; color:#667; margin-top:.2rem; }
         .ap-err { color:#B91C1C; font-size:.85rem; min-height:1.1rem; }
-        .ap-actions { display:flex; gap:.6rem; margin-top:.6rem; }
+        .ap-actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.6rem; }
+        .ap-thread { max-height:220px; overflow:auto; margin:.5rem 0; }
+        .ap-quote { border-left:3px solid #CBD5E1; padding:.3rem .7rem; margin:.4rem 0; font-size:.85rem; background:#F8FAFC; border-radius:0 6px 6px 0; }
+        .ap-quote p { margin:.25rem 0 0; white-space:pre-wrap; word-break:break-word; }
+        .ap-quote.mine { border-left-color:#1E3A8A; background:#EFF6FF; }
+        #apToast { position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%); z-index:9999; max-width:92vw; }
     </style>
 </head>
 
@@ -272,6 +277,12 @@
                 <button class="admin-tab" data-tab="admins" hidden>
                     <i class="fas fa-user-shield"></i> Admins
                 </button>
+                <button class="admin-tab" data-tab="referrals" hidden>
+                    <i class="fas fa-share-nodes"></i> Referrals
+                </button>
+                <button class="admin-tab" data-tab="performance" hidden>
+                    <i class="fas fa-ranking-star"></i> Performance
+                </button>
                 <button class="admin-tab" data-tab="team">
                     <i class="fas fa-users"></i> Team <span class="count-badge" id="count-team">–</span>
                 </button>
@@ -301,6 +312,8 @@
             <div class="admin-panel" id="panel-overview"></div>
             <div class="admin-panel" id="panel-users"></div>
             <div class="admin-panel" id="panel-admins"></div>
+            <div class="admin-panel" id="panel-referrals"></div>
+            <div class="admin-panel" id="panel-performance"></div>
 
             <div class="admin-panel" id="panel-payments">
                 <div class="pay-summary" id="paySummary" aria-live="polite"></div>
@@ -404,6 +417,7 @@
     <script src="/js/core/auth.js"></script>
     <script src="/js/core/badge.js" defer></script>
     <script src="/js/core/rewards.js" defer></script>
+    <div id="apToast" aria-live="polite"></div>
     <script src="/js/pages/admin-people.js"></script>
     <script>
     // ============================================================
@@ -480,6 +494,7 @@
             contact: {
                 table: 'contact_messages',
                 orderCol: 'created_at',
+                replySource: 'contact',
                 statusOptions: ['unread', 'read', 'replied', 'archived', 'spam'],
                 columns: [
                     { key: 'created_at', label: 'Date', type: 'date' },
@@ -487,7 +502,8 @@
                     { key: 'email', label: 'Email' },
                     { key: 'subject', label: 'Subject' },
                     { key: 'message', label: 'Message', wrap: true },
-                    { key: 'status', label: 'Status', type: 'status' }
+                    { key: 'status', label: 'Status', type: 'status' },
+                    { key: 'id', label: 'Reply', type: 'reply' }
                 ]
             },
             newsletter: {
@@ -504,6 +520,7 @@
             courses: {
                 table: 'course_requests',
                 orderCol: 'created_at',
+                replySource: 'course_request',
                 statusOptions: ['pending', 'in_progress', 'fulfilled', 'declined'],
                 columns: [
                     { key: 'created_at', label: 'Date', type: 'date' },
@@ -515,12 +532,14 @@
                     { key: 'department', label: 'Department' },
                     { key: 'level', label: 'Level' },
                     { key: 'notes', label: 'Notes', wrap: true },
-                    { key: 'status', label: 'Status', type: 'status' }
+                    { key: 'status', label: 'Status', type: 'status' },
+                    { key: 'id', label: 'Reply', type: 'reply' }
                 ]
             },
             contributions: {
                 table: 'resource_contributions',
                 orderCol: 'created_at',
+                replySource: 'contribution',
                 statusOptions: ['pending', 'approved', 'rejected'],
                 storageBucket: 'contributions',
                 fileCol: 'file_url',
@@ -534,12 +553,14 @@
                     { key: 'resource_type', label: 'Type' },
                     { key: 'description', label: 'Description', wrap: true },
                     { key: 'file_url', label: 'File', type: 'file' },
-                    { key: 'status', label: 'Status', type: 'status' }
+                    { key: 'status', label: 'Status', type: 'status' },
+                    { key: 'id', label: 'Reply', type: 'reply' }
                 ]
             },
             issues: {
                 table: 'issue_reports',
                 orderCol: 'created_at',
+                replySource: 'issue',
                 statusOptions: ['open', 'in_progress', 'resolved', 'wont_fix'],
                 storageBucket: 'issue-screenshots',
                 fileCol: 'screenshot_url',
@@ -552,7 +573,8 @@
                     { key: 'page_url', label: 'Page' },
                     { key: 'issue_description', label: 'Description', wrap: true },
                     { key: 'screenshot_url', label: 'Screenshot', type: 'file' },
-                    { key: 'status', label: 'Status', type: 'status' }
+                    { key: 'status', label: 'Status', type: 'status' },
+                    { key: 'id', label: 'Reply', type: 'reply' }
                 ]
             }
         };
@@ -571,6 +593,15 @@
         function buildCell(row, col, tabKey) {
             const td = document.createElement('td');
             const value = row[col.key];
+
+            if (col.type === 'reply') {
+                const btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'file-btn';
+                btn.innerHTML = '<i class="fas fa-reply" aria-hidden="true"></i> Reply';
+                btn.addEventListener('click', () => window.AdminPeople.reply(TABS[tabKey].replySource, row, () => loadTab(tabKey)));
+                td.appendChild(btn);
+                return td;
+            }
 
             if (col.type === 'date') {
                 td.className = 'nowrap-cell';
