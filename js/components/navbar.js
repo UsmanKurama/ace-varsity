@@ -462,12 +462,13 @@
       setAuthState('user');
 
       let displayName = user.email || 'Account';
-      let role = null, accountStatus = null, referralRole = null;
+      let role = null, accountStatus = null, referralRole = null, profilePhoto = null;
       if (typeof window.getUserProfile === 'function') {
         const p = await window.getUserProfile(user.id);
         if (p && p.success && p.profile) {
           if (p.profile.full_name) displayName = p.profile.full_name;
           role = p.profile.role || null;
+          profilePhoto = p.profile.avatar_url || null;
           accountStatus = p.profile.account_status || null;
           referralRole = p.profile.referral_role || null;
         }
@@ -485,6 +486,19 @@
       set('userName', first);
       set('userAvatar', first.charAt(0).toUpperCase() || 'A');
       set('userAvatarLg', first.charAt(0).toUpperCase() || 'A');
+      set('userAvatarTop', first.charAt(0).toUpperCase() || 'A');
+      // Profile photo over the initial; the initial stays if there is no photo or it fails to load.
+      const photo = profilePhoto;
+      if (photo && (/^https:\/\//i.test(photo) || /^\/(?!\/)/.test(photo))) {
+        ['userAvatar', 'userAvatarLg', 'userAvatarTop'].forEach(function (id) {
+          const box = $(id);
+          if (!box) return;
+          const img = new Image();
+          img.alt = '';
+          img.onload = function () { box.textContent = ''; box.appendChild(img); };
+          img.src = photo;
+        });
+      }
       set('userFullName', displayName);
       { const fn = $('userFullName'); if (fn) fn.setAttribute('data-av-uid', user.id); }
       set('userEmail', user.email || '');
