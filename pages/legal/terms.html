@@ -216,7 +216,6 @@
         <p>If you have any questions about these Terms, please contact us:</p>
         <ul>
           <li><i class="fas fa-envelope"></i> Email: <a href="mailto:acevarsityng@gmail.com" style="color: var(--primary-gold);">acevarsityng@gmail.com</a></li>
-          <!--<li><i class="fas fa-map-marker-alt"></i> Address: University of Maiduguri, Borno State, Nigeria</li> -->
         </ul>
       </div>
 
@@ -261,7 +260,7 @@
     function setDarkMode(isDark) {
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
       if (darkToggle) darkToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
-      localStorage.setItem('unimaidTermsDark', isDark ? 'enabled' : 'disabled');
+      localStorage.setItem('avTermsDark', isDark ? 'enabled' : 'disabled');
     }
     function toggleDark() {
       const current = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -269,7 +268,7 @@
     }
     if (darkToggle) {
       darkToggle.addEventListener('click', toggleDark);
-      const saved = localStorage.getItem('unimaidTermsDark');
+      const saved = (localStorage.getItem('avTermsDark') || localStorage.getItem('unimaidTermsDark'));
       if (saved === 'enabled') setDarkMode(true);
       else setDarkMode(false);
     }
