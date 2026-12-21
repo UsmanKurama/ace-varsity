@@ -677,3 +677,6 @@ button,
     display: none;
   }
 }
+
+/* An element with the hidden attribute must stay hidden even if a component sets display on it. */
+[hidden]{display:none !important}
