@@ -619,3 +619,11 @@ body.dark-mode .navbar .logo-img {
 @media (prefers-reduced-motion: reduce) {
   .navbar *, .navbar *::before, .navbar *::after { transition-duration: 0.01ms !important; }
 }
+
+/* Profile photo */
+.user-avatar, .ud-avatar { overflow: hidden; }
+.user-avatar img, .ud-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.navbar a.nav-avatar-top { display: none; }
+@media (max-width: 1024px) {
+  .navbar[data-auth="user"] a.nav-avatar-top { display: inline-grid; flex: none; text-decoration: none; }
+}
