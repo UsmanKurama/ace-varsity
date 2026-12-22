@@ -20,7 +20,7 @@
      1. CONFIGURATION  (the only part you normally edit)
      ------------------------------------------------------------ */
   var CONFIG = {
-    enabled: true,                                             // master switch: false = no ads anywhere
+    enabled: false,                                             // master switch: false = no ads anywhere
 
     consent: {
       required: true,                                          // true = ads load only after the visitor accepts
