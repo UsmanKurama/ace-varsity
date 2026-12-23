@@ -22,7 +22,7 @@
 <div id="nav-bar"></div>
 
 <main class="rw-main" id="main"><div class="rw-wrap">
-<h1>My ambassadorship</h1><div id="ambBody" class="rw-card" role="status">Loading&hellip;</div>
+<h1>My ambassadorship</h1><nav class="rwa-tabs" id="ambTabs" hidden></nav><div id="ambMsg" role="status" aria-live="polite"></div><div id="ambBody">Loading&hellip;</div>
 </div></main>
 <div id="footer"></div>
 
@@ -42,6 +42,8 @@ fetch("/components/footer.html").then(r => r.text()).then(h => {
   const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
 });
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/js/pages/amb-common.js"></script>
 <script src="/js/pages/ambassador.js"></script>
 <script src="/js/components/bottom-nav.js" defer></script>
 </body>
