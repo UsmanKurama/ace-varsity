@@ -22,29 +22,11 @@
     } while (rows.length);
     return out;
   }
-  // Adds a search box above a dropdown. Shows at most 300 matches at a time.
-  function searchable(sel) {
-    var all = Array.from(sel.options).map(function (o) { return { value: o.value, text: o.text }; });
-    var q = h('input', { type: 'search', placeholder: 'Type to search' }), box = h('span', { className: 'rwa-search' });
-    q.setAttribute('aria-label', 'Search the list below');
-    function fill() {
-      var term = q.value.trim().toLowerCase(), keep = sel.value, n = 0;
-      sel.replaceChildren.apply(sel, all.filter(function (o) {
-        return !o.value || o.value === keep || (o.text.toLowerCase().indexOf(term) >= 0 && n++ < 300);
-      }).map(function (o) { return h('option', { value: o.value, textContent: o.text }); }));
-      sel.value = keep;
-    }
-    q.oninput = fill;
-    q.onkeydown = function (e) { if (e.key === 'Enter') e.preventDefault(); };
-    if (sel.parentNode) sel.replaceWith(box);
-    box.append(q, sel);
-    fill();
-    return box;
-  }
   function field(label, el) { return h('label', {}, [label, el]); }
   function select(items, first) {
     return h('select', {}, [h('option', { value: '', textContent: first })].concat(items.map(function (i) { return h('option', { value: i.id, textContent: i.name }); })));
   }
+  function fill(sel, items, first) { sel.replaceChildren.apply(sel, Array.from(select(items, first).options)); sel.value = ''; }
   function btn(text, fn) { return h('button', { type: 'button', className: 'rw-btn', textContent: text, onclick: fn }); }
   function card(title, kids) { return h('section', { className: 'rw-card' }, [h('h2', { textContent: title })].concat(kids)); }
   function form(kids, label, submit) {
@@ -57,14 +39,15 @@
     type.required = true;
     var where = select(inst, 'Choose institution'), parent = select([], 'None: this is a faculty or school'), unit = h('input', { required: true, minLength: 2 });
     where.required = true;
+    var parentBox = AVPicker.select(parent, AVPicker.unitAdder(units, function () { return where.value; }, function () { return 'faculty'; }));
     where.onchange = function () {
-      parent.replaceWith(parent = select(units.filter(function (u) { return u.institution_id === where.value && u.kind === 'faculty'; }), 'None: this is a faculty or school'));
+      fill(parent, units.filter(function (u) { return u.institution_id === where.value && u.kind === 'faculty'; }), 'None: this is a faculty or school'); parentBox.sync();
     };
     return [
       card('Add an institution', [form([field('Name', name), field('Type', type), field('State', state)], 'Add institution', function () {
         run(sb.rpc('amb_admin_save_institution', { p_id: null, p_name: name.value, p_type: type.value, p_state: state.value || null }), 'Institution added');
       })]),
-      card('Add a faculty or department', [form([field('Institution', searchable(where)), field('Faculty (for a department)', parent), field('Name', unit)], 'Add', function () {
+      card('Add a faculty or department', [form([field('Institution', AVPicker.select(where, AVPicker.institutionAdder(inst))), field('Faculty (for a department)', parentBox), field('Name', unit)], 'Add', function () {
         run(sb.rpc('amb_admin_save_unit', { p_id: null, p_institution: where.value, p_parent: parent.value || null, p_name: unit.value }), 'Added');
       })]),
       card('Structure', inst.length ? structure(inst, units) : [h('p', { textContent: 'No institutions yet. Add the first one above.' })])
@@ -126,10 +109,12 @@
       where = select(inst, 'Choose institution'), unit = select([], 'Not needed for Campus'),
       from = h('input', { type: 'date', required: true }), to = h('input', { type: 'date', required: true });
     pos.required = where.required = true;
+    var unitBox = AVPicker.select(unit, AVPicker.unitAdder(units, function () { return where.value; }, function () { return pos.value; }));
     function units_() {
       var opts = units.filter(function (u) { return u.institution_id === where.value && u.kind === pos.value; });
-      unit.replaceWith(unit = select(opts, pos.value === 'campus' ? 'Not needed for Campus' : 'Choose unit'));
-      unit.required = pos.value !== 'campus';
+      fill(unit, opts, pos.value === 'campus' ? 'Not needed for Campus' : 'Choose unit');
+      unit.dataset.need = pos.value === 'campus' ? '' : '1';
+      unitBox.sync();
     }
     pos.onchange = where.onchange = units_;
     var search = btn('Find person', async function () {
@@ -142,7 +127,7 @@
       } catch (e) { say('err', e.message); }
     });
     return [
-      card('Appoint an ambassador', [form([field('Person', q), search, found, field('Position', pos), field('Institution', searchable(where)), field('Faculty or department', unit), field('Starts', from), field('Ends', to)], 'Send offer', function () {
+      card('Appoint an ambassador', [form([field('Person', q), search, found, field('Position', pos), field('Institution', AVPicker.select(where, AVPicker.institutionAdder(inst))), field('Faculty or department', unitBox), field('Starts', from), field('Ends', to)], 'Send offer', function () {
         if (!picked) return say('err', 'Find and select a person first');
         run(sb.rpc('amb_admin_appoint', { p_user: picked, p_position: pos.value, p_institution: where.value, p_unit: unit.value || null, p_starts: from.value, p_ends: to.value }), 'Offer sent');
       })]),
@@ -249,7 +234,7 @@
         instName = new Map(inst.map(function (i) { return [i.id, i.name]; })),
         target = select(inst.concat(units.map(function (u) { return { id: u.id, name: u.kind + ': ' + u.name + ', ' + instName.get(u.institution_id) }; })), 'Nationwide');
       var save = function (c) { run(sb.rpc('amb_admin_save_campaign', { p: c }), 'Campaign saved'); };
-      return [card('New campaign', [form([field('Title', title), field('Description and objectives', details), field('Materials link (https)', url), field('Or upload an image (5 MB)', file), field('Starts', s), field('Ends', e), field('Audience', searchable(target))], 'Publish campaign', async function () {
+      return [card('New campaign', [form([field('Title', title), field('Description and objectives', details), field('Materials link (https)', url), field('Or upload an image (5 MB)', file), field('Starts', s), field('Ends', e), field('Audience', AVPicker.select(target))], 'Publish campaign', async function () {
         var material = url.value || null; try { if (file.files[0]) material = await Amb.upload(sb, 'materials', file.files[0]); } catch (e) { return say('err', 'Upload failed'); }
         var isInst = inst.some(function (i) { return i.id === target.value; });
         save({ title: title.value, details: details.value, materials_url: material, starts_on: s.value, ends_on: e.value, status: 'active',
