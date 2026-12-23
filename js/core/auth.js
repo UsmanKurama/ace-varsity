@@ -127,6 +127,14 @@ async function signIn(email, password) {
     }
 
     try { localStorage.setItem('acevarsityAuthHint', '1'); } catch (e) { /* storage unavailable */ }
+    // Save an institution the user added on the sign-up form (only if it matches this account).
+    try {
+      const school = JSON.parse(localStorage.getItem('avSchool') || 'null');
+      if (school && school.n === data.user.user_metadata?.university) {
+        const added = await supabase.rpc('add_institution', { p_name: school.n, p_type: school.t });
+        if (!added.error) localStorage.removeItem('avSchool');
+      }
+    } catch (e) { /* never block sign-in */ }
     return {
       success: true,
       user: data.user,
