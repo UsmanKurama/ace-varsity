@@ -13,6 +13,34 @@
     try { await get(q); await draw(); say('ok', done); }
     catch (e) { say('err', String(e.message || e).replace(/_/g, ' ')); }
   }
+  // Fetch every row: Supabase caps each request (1,000 by default). Ordering by id keeps pages stable.
+  async function getAll(table) {
+    var out = [], rows;
+    do {
+      rows = await get(sb.from(table).select('*').order('name').order('id').range(out.length, out.length + 999));
+      out = out.concat(rows);
+    } while (rows.length);
+    return out;
+  }
+  // Adds a search box above a dropdown. Shows at most 300 matches at a time.
+  function searchable(sel) {
+    var all = Array.from(sel.options).map(function (o) { return { value: o.value, text: o.text }; });
+    var q = h('input', { type: 'search', placeholder: 'Type to search' }), box = h('span', { className: 'rwa-search' });
+    q.setAttribute('aria-label', 'Search the list below');
+    function fill() {
+      var term = q.value.trim().toLowerCase(), keep = sel.value, n = 0;
+      sel.replaceChildren.apply(sel, all.filter(function (o) {
+        return !o.value || o.value === keep || (o.text.toLowerCase().indexOf(term) >= 0 && n++ < 300);
+      }).map(function (o) { return h('option', { value: o.value, textContent: o.text }); }));
+      sel.value = keep;
+    }
+    q.oninput = fill;
+    q.onkeydown = function (e) { if (e.key === 'Enter') e.preventDefault(); };
+    if (sel.parentNode) sel.replaceWith(box);
+    box.append(q, sel);
+    fill();
+    return box;
+  }
   function field(label, el) { return h('label', {}, [label, el]); }
   function select(items, first) {
     return h('select', {}, [h('option', { value: '', textContent: first })].concat(items.map(function (i) { return h('option', { value: i.id, textContent: i.name }); })));
@@ -36,16 +64,47 @@
       card('Add an institution', [form([field('Name', name), field('Type', type), field('State', state)], 'Add institution', function () {
         run(sb.rpc('amb_admin_save_institution', { p_id: null, p_name: name.value, p_type: type.value, p_state: state.value || null }), 'Institution added');
       })]),
-      card('Add a faculty or department', [form([field('Institution', where), field('Faculty (for a department)', parent), field('Name', unit)], 'Add', function () {
+      card('Add a faculty or department', [form([field('Institution', searchable(where)), field('Faculty (for a department)', parent), field('Name', unit)], 'Add', function () {
         run(sb.rpc('amb_admin_save_unit', { p_id: null, p_institution: where.value, p_parent: parent.value || null, p_name: unit.value }), 'Added');
       })]),
-      card('Structure', inst.length ? inst.map(function (i) {
-        return h('details', {}, [h('summary', { textContent: i.name })].concat(units.filter(function (u) { return u.institution_id === i.id && !u.parent_id; }).map(function (f) {
-          var deps = units.filter(function (u) { return u.parent_id === f.id; }).map(function (u) { return u.name; });
-          return h('p', { textContent: f.name + ': ' + (deps.join(', ') || 'no departments yet') });
-        })));
-      }) : [h('p', { textContent: 'No institutions yet. Add the first one above.' })])
+      card('Structure', inst.length ? structure(inst, units) : [h('p', { textContent: 'No institutions yet. Add the first one above.' })])
     ];
+  }
+
+  // A to Z list, searchable by institution, state, faculty or department.
+  function structure(inst, units) {
+    var az = function (x, y) { return x.name.localeCompare(y.name); }, kids = {}, mine = {};
+    units.forEach(function (u) {
+      (mine[u.institution_id] = mine[u.institution_id] || []).push(u);
+      if (u.parent_id) (kids[u.parent_id] = kids[u.parent_id] || []).push(u);
+    });
+    var sorted = inst.slice().sort(az), list = h('div'), count = h('p'),
+      q = h('input', { type: 'search', placeholder: 'Institution, state, faculty or department' });
+    q.setAttribute('aria-label', 'Search institutions');
+    function show() {
+      var t = q.value.trim().toLowerCase(), has = function (v) { return String(v || '').toLowerCase().indexOf(t) >= 0; };
+      var hits = sorted.filter(function (i) { return has(i.name) || has(i.state) || (mine[i.id] || []).some(function (u) { return has(u.name); }); });
+      count.textContent = hits.length + ' institutions' + (hits.length > 100 ? ', showing the first 100. Search to narrow the list.' : '');
+      list.replaceChildren.apply(list, hits.slice(0, 100).map(function (i) {
+        var whole = !t || has(i.name) || has(i.state);
+        var d = h('details', {}, [h('summary', { textContent: i.name + (i.state ? ' (' + i.state + ')' : '') })]);
+        d.ontoggle = function () {
+          if (!d.open || d.children.length > 1) return;
+          var facs = (mine[i.id] || []).filter(function (u) { return !u.parent_id; }).sort(az);
+          if (!facs.length) d.append(h('p', { textContent: 'No faculties yet.' }));
+          facs.forEach(function (f) {
+            var deps = (kids[f.id] || []).slice().sort(az);
+            if (!whole && !has(f.name)) { deps = deps.filter(function (u) { return has(u.name); }); if (!deps.length) return; }
+            d.append(h('p', { textContent: f.name + ': ' + (deps.map(function (u) { return u.name; }).join(', ') || 'no departments yet') }));
+          });
+        };
+        if (!whole) d.open = true;
+        return d;
+      }));
+    }
+    q.oninput = show;
+    show();
+    return [q, count, list];
   }
 
   function actions(a) {
@@ -83,7 +142,7 @@
       } catch (e) { say('err', e.message); }
     });
     return [
-      card('Appoint an ambassador', [form([field('Person', q), search, found, field('Position', pos), field('Institution', where), field('Faculty or department', unit), field('Starts', from), field('Ends', to)], 'Send offer', function () {
+      card('Appoint an ambassador', [form([field('Person', q), search, found, field('Position', pos), field('Institution', searchable(where)), field('Faculty or department', unit), field('Starts', from), field('Ends', to)], 'Send offer', function () {
         if (!picked) return say('err', 'Find and select a person first');
         run(sb.rpc('amb_admin_appoint', { p_user: picked, p_position: pos.value, p_institution: where.value, p_unit: unit.value || null, p_starts: from.value, p_ends: to.value }), 'Offer sent');
       })]),
@@ -170,8 +229,8 @@
         p('Rewards awaiting approval: ' + paid.filter(function (r) { return r.status === 'pending'; }).length),
         Amb.chart('Appointments by month', Object.entries(list.reduce(function (m, a) { var k = a.created_at.slice(0, 7); m[k] = (m[k] || 0) + 1; return m; }, {})).sort())]
         .concat(inst.map(function (i) { return p(i.name + ': ' + list.filter(function (a) { return a.institution_id === i.id && a.status === 'active'; }).length + ' active'); }))),
-        card('Vacant positions', inst.map(function (i) { return { i: i.id, u: null, n: i.name + ' (Campus)' }; }).concat(units.map(function (u) { return { i: u.institution_id, u: u.id, n: u.name + ' (' + u.kind + ')' }; }))
-          .filter(function (s) { return !list.some(function (a) { return a.status !== 'ended' && a.institution_id === s.i && a.unit_id === s.u; }); }).map(function (s) { return p(s.n); }))];
+        card('Vacant positions (first 200)', inst.map(function (i) { return { i: i.id, u: null, n: i.name + ' (Campus)' }; }).concat(units.map(function (u) { return { i: u.institution_id, u: u.id, n: u.name + ' (' + u.kind + ')' }; }))
+          .filter(function (s) { return !list.some(function (a) { return a.status !== 'ended' && a.institution_id === s.i && a.unit_id === s.u; }); }).slice(0, 200).map(function (s) { return p(s.n); }))];
     }
     if (tab === 'applications') {
       var rows = await get(sb.from('campus_ambassador_applications').select('*').order('created_at', { ascending: false }).limit(200));
@@ -187,9 +246,10 @@
       var subs = await get(sb.from('amb_submissions').select('*').order('submitted_at', { ascending: false }).limit(200));
       var title = h('input', { required: true, minLength: 3 }), details = h('textarea', { required: true }), url = h('input', { type: 'url' }), file = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' }),
         s = h('input', { type: 'date', required: true }), e = h('input', { type: 'date', required: true }),
-        target = select(inst.concat(units.map(function (u) { return { id: u.id, name: u.kind + ': ' + u.name }; })), 'Nationwide');
+        instName = new Map(inst.map(function (i) { return [i.id, i.name]; })),
+        target = select(inst.concat(units.map(function (u) { return { id: u.id, name: u.kind + ': ' + u.name + ', ' + instName.get(u.institution_id) }; })), 'Nationwide');
       var save = function (c) { run(sb.rpc('amb_admin_save_campaign', { p: c }), 'Campaign saved'); };
-      return [card('New campaign', [form([field('Title', title), field('Description and objectives', details), field('Materials link (https)', url), field('Or upload an image (5 MB)', file), field('Starts', s), field('Ends', e), field('Audience', target)], 'Publish campaign', async function () {
+      return [card('New campaign', [form([field('Title', title), field('Description and objectives', details), field('Materials link (https)', url), field('Or upload an image (5 MB)', file), field('Starts', s), field('Ends', e), field('Audience', searchable(target))], 'Publish campaign', async function () {
         var material = url.value || null; try { if (file.files[0]) material = await Amb.upload(sb, 'materials', file.files[0]); } catch (e) { return say('err', 'Upload failed'); }
         var isInst = inst.some(function (i) { return i.id === target.value; });
         save({ title: title.value, details: details.value, materials_url: material, starts_on: s.value, ends_on: e.value, status: 'active',
@@ -251,7 +311,7 @@
 
   async function draw() {
     say();
-    var inst = await get(sb.from('institutions').select('*').order('name')), units = await get(sb.from('institution_units').select('*').order('name'));
+    var both = await Promise.all([getAll('institutions'), getAll('institution_units')]), inst = both[0], units = both[1];
     if (tab === 'institutions') return $('ambBody').replaceChildren.apply($('ambBody'), institutions(inst, units));
     var list = await get(sb.from('amb_appointments').select('*').order('created_at', { ascending: false }).limit(200)), names = {};
     if (list.length) (await get(sb.from('profiles').select('id,full_name').in('id', list.map(function (a) { return a.user_id; })))).forEach(function (p) { names[p.id] = p.full_name; });
