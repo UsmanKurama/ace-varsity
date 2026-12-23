@@ -221,7 +221,7 @@
 
   /* ---------------- images ---------------- */
   var IMG_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-  var MAX_INPUT = 12 * 1024 * 1024;                           // before compression
+  var MAX_INPUT = 30 * 1024 * 1024;                           // before compression
   function loadBitmap(file) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file), img = new Image();
@@ -235,7 +235,7 @@
   }
   async function encode(img, maxW, q) {
     var w = img.naturalWidth, h = img.naturalHeight;
-    var s = Math.min(1, maxW / w);
+    var s = Math.min(1, maxW / w, maxW * 2 / h);   // also cap very tall images
     var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
     var c = document.createElement('canvas'); c.width = cw; c.height = ch;
     var ctx = c.getContext('2d');
@@ -250,7 +250,7 @@
   function validateImage(file) {
     if (!file) return 'Choose an image first.';
     if (IMG_TYPES.indexOf(file.type) === -1) return 'Only JPG, PNG or WebP images are allowed.';
-    if (file.size > MAX_INPUT) return 'That image is larger than 12 MB. Choose a smaller one.';
+    if (file.size > MAX_INPUT) return 'That image is larger than 30 MB. Choose a smaller one.';
     return '';
   }
   // Re-encodes every upload (strips EXIF/location data, caps dimensions, compresses).
