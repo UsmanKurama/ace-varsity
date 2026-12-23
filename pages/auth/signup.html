@@ -138,6 +138,26 @@
     <!-- Scripts -->
 <script src="/js/core/supabase-config.js"></script>
 <script src="/js/core/auth.js"></script>
+<script src="/js/components/picker.js"></script>
+<script>
+// Institution search. A new one is saved to the database after the first sign-in.
+(function () {
+    var input = document.getElementById('university'), rows;
+    AVPicker.attach(input, {
+        list: async function () {
+            rows = rows || (await AVPicker.loadAll('institutions'));
+            return rows.map(function (r) { return { value: r.id, text: r.name }; });
+        },
+        pick: function () {},
+        typed: function () { try { localStorage.removeItem('avSchool'); } catch (e) {} },
+        choices: function () { return AVPicker.types; },
+        add: async function (name, type) {
+            try { localStorage.setItem('avSchool', JSON.stringify({ n: name, t: type })); } catch (e) {}
+            return { value: name, text: name };
+        }
+    });
+})();
+</script>
 
 <script>
 console.log('🚀 Starting page load...');
