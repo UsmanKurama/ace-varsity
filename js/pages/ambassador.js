@@ -19,25 +19,6 @@
     } while (rows.length);
     return out;
   }
-  // Adds a search box above a dropdown. Shows at most 300 matches at a time.
-  function searchable(sel) {
-    var all = Array.from(sel.options).map(function (o) { return { value: o.value, text: o.text }; });
-    var q = h('input', { type: 'search', placeholder: 'Type to search' }), box = h('span', { className: 'rwa-search' });
-    q.setAttribute('aria-label', 'Search the list below');
-    function fill() {
-      var term = q.value.trim().toLowerCase(), keep = sel.value, n = 0;
-      sel.replaceChildren.apply(sel, all.filter(function (o) {
-        return !o.value || o.value === keep || (o.text.toLowerCase().indexOf(term) >= 0 && n++ < 300);
-      }).map(function (o) { return h('option', { value: o.value, textContent: o.text }); }));
-      sel.value = keep;
-    }
-    q.oninput = fill;
-    q.onkeydown = function (e) { if (e.key === 'Enter') e.preventDefault(); };
-    if (sel.parentNode) sel.replaceWith(box);
-    box.append(q, sel);
-    fill();
-    return box;
-  }
   function form(fields, buttons) {
     var f = h('form', { className: 'rwa-form', onsubmit: function (e) { e.preventDefault(); } }), el = {};
     fields.forEach(function (d) {
@@ -65,11 +46,16 @@
       }]]);
     var school = f.el.institution_id, pos = f.el.position, unit = f.el.unit_id;
     // Only list units of the chosen institution and position.
-    pos.onchange = school.onchange = function () {
+    var unitBox;
+    var fill = function () {
       var rows = units.filter(function (u) { return u.institution_id === school.value && u.kind === pos.value; });
       unit.replaceChildren.apply(unit, opts(rows, pos.value === 'campus' ? 'Not needed for Campus' : 'Choose unit').map(function (o) { return h('option', { value: o[0], textContent: o[1] }); }));
+      unit.value = '';
+      if (unitBox) unitBox.sync();
     };
-    searchable(school);
+    pos.onchange = school.onchange = fill;
+    AVPicker.select(school, AVPicker.institutionAdder(inst));
+    unitBox = AVPicker.select(unit, AVPicker.unitAdder(units, function () { return school.value; }, function () { return pos.value; }));
     return [card('Apply to be an ambassador', [f])];
   }
 
