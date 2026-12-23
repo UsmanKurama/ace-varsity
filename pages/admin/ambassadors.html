@@ -25,7 +25,7 @@
 <nav class="rw-crumbs" aria-label="Breadcrumb"><a href="/pages/admin/admin-dashboard.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Admin dashboard</a></nav>
 <div id="ambGate" class="rw-card" role="status">Checking permissions&hellip;</div>
 <div id="ambApp" hidden><h1>Ambassador programme</h1>
-<div class="rwa-tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-t="appointments" aria-selected="true">Appointments</button><button type="button" role="tab" data-t="institutions" aria-selected="false">Institutions</button></div>
+<div class="rwa-tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-t="overview" aria-selected="true">Overview</button><button type="button" role="tab" data-t="applications" aria-selected="false">Applications</button><button type="button" role="tab" data-t="campaigns" aria-selected="false">Campaigns</button><button type="button" role="tab" data-t="reports" aria-selected="false">Reports</button><button type="button" role="tab" data-t="appointments" aria-selected="false">Appointments</button><button type="button" role="tab" data-t="institutions" aria-selected="false">Institutions</button><button type="button" role="tab" data-t="rewards" aria-selected="false">Rewards</button><button type="button" role="tab" data-t="performance" aria-selected="false">Performance</button><button type="button" role="tab" data-t="settings" aria-selected="false">Settings</button><button type="button" role="tab" data-t="audit" aria-selected="false">Audit log</button></div>
 <div id="ambMsg" role="status" aria-live="polite"></div><div id="ambBody"></div></div>
 </div></main>
 <div id="footer"></div>
@@ -46,6 +46,7 @@ fetch("/components/footer.html").then(r => r.text()).then(h => {
   const s = document.createElement('script'); s.src = "/js/components/footer.js"; document.body.appendChild(s);
 });
 </script>
+<script src="/js/pages/amb-common.js"></script>
 <script src="/js/pages/admin-ambassadors.js"></script>
 <script src="/js/components/bottom-nav.js" defer></script>
 </body>
