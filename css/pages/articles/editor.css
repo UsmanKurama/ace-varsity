@@ -30,7 +30,7 @@
 .ed-cover__empty { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; color: var(--ar-muted); font-size: .92rem; }
 .ed-cover__empty i { font-size: 1.6rem; color: var(--ar-accent); }
 .ed-cover__img { position: relative; border-radius: 10px; overflow: hidden; }
-.ed-cover__img img { display: block; width: 100%; max-height: 380px; object-fit: cover; aspect-ratio: 16 / 9; }
+.ed-cover__img img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: var(--ar-tint); }
 .ed-cover__bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .ed-cover__bar input { flex: 1; min-width: 180px; }
 
