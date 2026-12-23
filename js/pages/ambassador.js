@@ -10,6 +10,34 @@
   function say(t) { $('ambMsg').textContent = t || ''; }
   async function get(q) { var r = await q; if (r.error) throw r.error; return r.data; }
   async function run(q, ok) { try { await get(q); await draw(); say(ok); } catch (e) { say(String(e.message).replace(/_/g, ' ')); } }
+  // Fetch every row: Supabase caps each request (1,000 by default). Ordering by id keeps pages stable.
+  async function getAll(table) {
+    var out = [], rows;
+    do {
+      rows = await get(sb.from(table).select('*').order('name').order('id').range(out.length, out.length + 999));
+      out = out.concat(rows);
+    } while (rows.length);
+    return out;
+  }
+  // Adds a search box above a dropdown. Shows at most 300 matches at a time.
+  function searchable(sel) {
+    var all = Array.from(sel.options).map(function (o) { return { value: o.value, text: o.text }; });
+    var q = h('input', { type: 'search', placeholder: 'Type to search' }), box = h('span', { className: 'rwa-search' });
+    q.setAttribute('aria-label', 'Search the list below');
+    function fill() {
+      var term = q.value.trim().toLowerCase(), keep = sel.value, n = 0;
+      sel.replaceChildren.apply(sel, all.filter(function (o) {
+        return !o.value || o.value === keep || (o.text.toLowerCase().indexOf(term) >= 0 && n++ < 300);
+      }).map(function (o) { return h('option', { value: o.value, textContent: o.text }); }));
+      sel.value = keep;
+    }
+    q.oninput = fill;
+    q.onkeydown = function (e) { if (e.key === 'Enter') e.preventDefault(); };
+    if (sel.parentNode) sel.replaceWith(box);
+    box.append(q, sel);
+    fill();
+    return box;
+  }
   function form(fields, buttons) {
     var f = h('form', { className: 'rwa-form', onsubmit: function (e) { e.preventDefault(); } }), el = {};
     fields.forEach(function (d) {
@@ -25,7 +53,7 @@
   async function apply() {
     var opts = function (list, first) { return [['', first]].concat(list.map(function (x) { return [x.id, x.name]; })); };
     var f = form([['full_name', 'Full name'], ['phone', 'Phone', 'tel'], ['position', 'Position', 'select', [['campus', 'Campus'], ['faculty', 'Faculty'], ['department', 'Departmental']]],
-      ['institution_id', 'Institution', 'select', opts(inst, 'Choose')], ['unit_id', 'Faculty or department', 'select', opts(units.map(function (u) { return { id: u.id, name: u.name + ' (' + u.kind + ', ' + label(u.institution_id) + ')' }; }), 'Not needed for Campus'), true],
+      ['institution_id', 'Institution', 'select', opts(inst, 'Choose')], ['unit_id', 'Faculty or department', 'select', [['', 'Not needed for Campus']], true],
       ['previous_experience', 'Relevant experience', 'area', null, true], ['motivation', 'Why do you want this role?', 'area'],
       ['consent', 'May we store these details to review your application?', 'select', [['', 'Choose'], ['yes', 'Yes, I agree']]]],
       [['Send application', async function (v) {
@@ -35,6 +63,13 @@
         if (r.error) return say(r.error.code === '23505' ? 'An application with this email already exists.' : 'Could not send. Check your answers and try again.');
         f.replaceWith(P('Application sent. We will contact you by email.'));
       }]]);
+    var school = f.el.institution_id, pos = f.el.position, unit = f.el.unit_id;
+    // Only list units of the chosen institution and position.
+    pos.onchange = school.onchange = function () {
+      var rows = units.filter(function (u) { return u.institution_id === school.value && u.kind === pos.value; });
+      unit.replaceChildren.apply(unit, opts(rows, pos.value === 'campus' ? 'Not needed for Campus' : 'Choose unit').map(function (o) { return h('option', { value: o[0], textContent: o[1] }); }));
+    };
+    searchable(school);
     return [card('Apply to be an ambassador', [f])];
   }
 
@@ -137,7 +172,7 @@
       if (!(await requireAuth())) return; await window.supabaseReady; sb = window.supabase;
       var u = (await sb.auth.getUser()).data.user;
       me = Object.assign(await get(sb.from('profiles').select('*').eq('id', u.id).single()), { id: u.id, email: u.email });
-      inst = await get(sb.from('institutions').select('*').order('name')); units = await get(sb.from('institution_units').select('*').order('name'));
+      var both = await Promise.all([getAll('institutions'), getAll('institution_units')]); inst = both[0]; units = both[1];
       var role = ((await get(sb.from('amb_appointments').select('position').eq('user_id', me.id).neq('status', 'ended')))[0] || {}).position;
       Object.keys(views).filter(function (k) { return k !== 'team' || role !== 'department'; }).forEach(function (k) {
         $('ambTabs').append(h('button', { type: 'button', textContent: k[0].toUpperCase() + k.slice(1), onclick: function () { tab = k; draw().catch(function (e) { say(e.message); }); } }));
