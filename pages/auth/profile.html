@@ -307,24 +307,7 @@
                             </div>
                             <div class="pf-field">
                                 <label for="faculty">Faculty</label>
-                                <select id="faculty" class="pf-input">
-                                    <option value="">Select faculty</option>
-                                    <option value="Agriculture">Agriculture</option>
-                                    <option value="Allied Health Sciences">Allied Health Sciences</option>
-                                    <option value="Arts">Arts</option>
-                                    <option value="Basic Medical Sciences">Basic Medical Sciences</option>
-                                    <option value="Clinical Sciences">Clinical Sciences</option>
-                                    <option value="Dentistry">Dentistry</option>
-                                    <option value="Education">Education</option>
-                                    <option value="Engineering">Engineering</option>
-                                    <option value="Environmental Sciences">Environmental Sciences</option>
-                                    <option value="Law">Law</option>
-                                    <option value="Management Sciences">Management Sciences</option>
-                                    <option value="Pharmacy">Pharmacy</option>
-                                    <option value="Science">Science</option>
-                                    <option value="Social Sciences">Social Sciences</option>
-                                    <option value="Veterinary Medicine">Veterinary Medicine</option>
-                                </select>
+                                <input type="text" id="faculty" class="pf-input" placeholder="Search or add your faculty" maxlength="150">
                             </div>
                             <div class="pf-field">
                                 <label for="level">Level</label>
@@ -433,6 +416,7 @@
 <script src="/js/core/badge.js" defer></script>
 <script src="/js/core/rewards.js" defer></script>
 <script src="/js/core/auth-guard.js"></script>
+<script src="/js/components/picker.js"></script>
 <script>
 (function () {
     'use strict';
@@ -489,6 +473,52 @@
         sel.value = value;
     }
 
+    // ---------- Institution, faculty and department search ----------
+    const schools = [], units = [], DEFAULT_FACULTIES = ["Agriculture", "Allied Health Sciences", "Arts", "Basic Medical Sciences", "Clinical Sciences", "Dentistry", "Education", "Engineering", "Environmental Sciences", "Law", "Management Sciences", "Pharmacy", "Science", "Social Sciences", "Veterinary Medicine"];
+    let schoolsLoaded, unitsFor = null;
+    const same = (a, b) => AVPicker.norm(a) === AVPicker.norm(b);
+    const asItem = (r) => ({ value: r.id, text: r.name });
+    async function currentSchool() {
+        schoolsLoaded = schoolsLoaded || AVPicker.loadAll('institutions').then((r) => schools.push(...r));
+        await schoolsLoaded;
+        const s = schools.find((i) => same(i.name, el.university.value));
+        if (s && unitsFor !== s.id) {
+            const rows = await AVPicker.loadAll('institution_units', 'institution_id', s.id);
+            units.length = 0; units.push(...rows); unitsFor = s.id;
+        }
+        if (!s) { units.length = 0; unitsFor = null; }
+        return s;
+    }
+    const currentFaculty = () => units.find((u) => u.kind === 'faculty' && same(u.name, el.faculty.value));
+    const picked = () => { el.form.dispatchEvent(new Event('input', { bubbles: true })); };
+    AVPicker.attach(el.university, Object.assign(AVPicker.institutionAdder(schools), {
+        list: async () => { await currentSchool(); return schools.map(asItem); },
+        pick: picked
+    }));
+    const facultyAdder = AVPicker.unitAdder(units, () => unitsFor, () => 'faculty');
+    AVPicker.attach(el.faculty, Object.assign(facultyAdder, {
+        list: async () => {
+            await currentSchool();
+            const rows = units.filter((u) => u.kind === 'faculty').map(asItem);
+            return rows.length ? rows : DEFAULT_FACULTIES.map((f) => ({ value: f, text: f }));
+        },
+        // A default suggestion is only text, so Add stays off until the institution is known.
+        blocked: () => unitsFor ? '' : 'Add your institution first to save a new faculty.',
+        pick: picked
+    }));
+    const departmentAdder = AVPicker.unitAdder(units, () => unitsFor, () => 'department');
+    AVPicker.attach(el.department, {
+        list: async () => {
+            await currentSchool();
+            const f = currentFaculty();
+            return units.filter((u) => u.kind === 'department' && (!f || u.parent_id === f.id)).map(asItem);
+        },
+        blocked: () => currentFaculty() ? '' : 'Choose or add a faculty from your institution first.',
+        choices: () => [{ label: 'as a department', value: currentFaculty().id }],
+        add: departmentAdder.add,
+        pick: picked
+    });
+
     // ---------- Render ----------
     function renderAvatar() {
         el.avatarDisplay.textContent = '';
@@ -532,7 +562,7 @@
     function fillAcademic() {
         el.fullName.value = userData.full_name || '';
         el.university.value = userData.university || '';
-        setSelect(el.faculty, userData.faculty);
+        el.faculty.value = userData.faculty || '';
         el.department.value = userData.department || '';
         setSelect(el.level, userData.level);
         baseline = JSON.stringify(academicFields());
